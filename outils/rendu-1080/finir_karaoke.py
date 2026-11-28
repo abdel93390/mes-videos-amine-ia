@@ -1,0 +1,100 @@
+"""Dernière passe UNIQUE d'une vidéo dont la base est déjà finie (textes français posés, image nette par IA, 1080x1920) :
+sous-titres karaoké À OMBRE (style de la fiche rendu.sous_titres : texte blanc à ombre, comme les sous-titres d'origine,
+sans bandeau ; le mot en train d'être dit s'écrit dans la couleur --couleur), textes de la fiche (rendu.textes, ex. accroche),
+coupe du début, son (mix.wav), et UNE seule compression (crf de la fiche, 20 conseillé). Remplace rendu.py + recoupe + recompression.
+Les sous-titres sont exactement ceux de rendu.py (mêmes moments, mêmes coupures de ligne, même taille, même ombre).
+Usage : python3 finir_karaoke.py <dossier> <base.mp4> <sortie.mp4> [--couleur 216,27,96] [--debut 118] [--crf 20] [--fin N] [--preset slow]
+  <dossier> : fiche.json (rendu.sous_titres en mode "phrase", rendu.textes), analyse.json (fps, images, taille), tts/*.json, mix.wav.
+  --debut N : les N premières images sont coupées (début statique), le son aussi. --fin N : s'arrêter à l'image N (essai court).
+Écrit aussi <dossier>/cues.json décalé de --debut (pour controle.py sur la vidéo coupée). Testé sur MYBEET (28/11/2026)."""
+import argparse,json,os,re,subprocess,sys,time
+import numpy as np
+from PIL import Image,ImageDraw,ImageFilter
+sys.path.insert(0,'/home/user/amine-monteur-video-ia/amine/scripts')
+import rendu   # méthode du formateur, lecture seule : on réutilise ses fonctions telles quelles
+P=argparse.ArgumentParser();P.add_argument('dossier');P.add_argument('base');P.add_argument('sortie')
+P.add_argument('--couleur',default='216,27,96');P.add_argument('--debut',type=int,default=0);P.add_argument('--fin',type=int,default=0)
+P.add_argument('--crf',type=int,default=0);P.add_argument('--preset',default='slow');A=P.parse_args();d=A.dossier
+f=json.load(open(os.path.join(d,'fiche.json')));an=json.load(open(os.path.join(d,'analyse.json')));fps=an['fps'];N=an['images']
+R=f['rendu'];st=R['sous_titres'];W,H=an['largeur'],an['hauteur'];KA=tuple(int(x) for x in A.couleur.split(','))
+assert st.get('mode','phrase')=='phrase',"mode phrase seulement"
+crf=A.crf or R.get('crf',20);fin=min(A.fin or N,N)
+
+# 1. sous-titres : ceux de rendu.py, plus le moment de chaque mot (alignement de la voix finale)
+cues=rendu.fabrique_cues(d,f,st,fps,N);ex=set(st.get('ids_exclus',[]));mots={}
+for l in f['lignes']:
+    if l['id'] in ex:continue
+    al=json.load(open(os.path.join(d,'tts',l['id']+'.json')));full=''.join(al['characters']);S=al['character_start_times_seconds']
+    parts=st.get('scinder',{}).get(l['id']) or [full.strip()];pos=0
+    for p in parts:
+        j=full.index(p,pos);pos=j+len(p);q=j;ts=[]
+        for w in p.split():q=full.index(w,q);ts.append(l['debut']+S[q]);q+=len(w)
+        mots.setdefault((round((l['debut']+S[j])*fps),p),ts)
+PONCT=re.compile(r"^[!?:;»«…%.,]+$")
+def etat(k,o):
+    """(lignes, mot actif (ligne, premier, dernier token) ou None) du sous-titre k à l'image o"""
+    a,b,t=cues[k];lignes=rendu.coupe(t,st.get('max_car_ligne',30));ts=mots.get((a,t))
+    if not ts:return tuple(lignes),None
+    tok=[(li,wi) for li,ln in enumerate(lignes) for wi,_ in enumerate(ln.split())];words=[w for ln in lignes for w in ln.split()]
+    if len(tok)!=len(ts):return tuple(lignes),None
+    act=None
+    for i,(w,t0) in enumerate(zip(words,ts)):
+        if PONCT.match(w):continue
+        if t0*fps<=o+0.5:act=i
+    if act is None:return tuple(lignes),None
+    e=act
+    while e+1<len(words) and PONCT.match(words[e+1]) and tok[e+1][0]==tok[act][0]:e+=1   # « Papa ! » : le point reste avec son mot
+    return tuple(lignes),(tok[act][0],tok[act][1],tok[e][1])
+def calque(lignes,act):
+    s=st;fnt,taille=rendu.ajuste(max(lignes,key=len),s.get('largeur',600),s.get('taille',36),s.get('graisse',700),nom=s.get('police'))
+    blanc=tuple(s.get('couleur',[255,255,255]));ombre=tuple(s.get('couleur_ombre',[0,0,0]));dx,dy=s.get('decalage',[1,2]);trait=s.get('trait',3)
+    base=Image.new('RGBA',(W,H),(0,0,0,0));sh=Image.new('RGBA',(W,H),(0,0,0,0));dr=ImageDraw.Draw(base);ds=ImageDraw.Draw(sh)
+    lh=int(taille*s.get('interligne',1.28));y=s.get('y',int(H*0.8));y0=y-lh*(len(lignes)-1)/2;x=W/2
+    for n,l in enumerate(lignes):
+        yy=y0+n*lh
+        ds.text((x+dx,yy+dy),l,font=fnt,fill=(*ombre,215),anchor='mm',stroke_width=trait,stroke_fill=(*ombre,215))
+        if act is None or act[0]!=n:dr.text((x,yy),l,font=fnt,fill=(*blanc,255),anchor='mm');continue
+        ws=l.split();av=' '.join(ws[:act[1]]);mo=' '.join(ws[act[1]:act[2]+1]);ap=' '.join(ws[act[2]+1:])
+        xx=x-fnt.getlength(l)/2
+        for piece,col in ((av,blanc),(mo,KA),(ap,blanc)):
+            if not piece:continue
+            dr.text((xx,yy),piece,font=fnt,fill=(*col,255),anchor='lm');xx+=fnt.getlength(piece+' ')
+    sh=sh.filter(ImageFilter.GaussianBlur(s.get('flou',2.0)));return rendu.Calque(Image.alpha_composite(sh,base))
+qui=[None]*N   # sous-titre affiché à chaque image (le premier qui couvre l'image, comme rendu.py)
+for k,(a,b,t) in enumerate(cues):
+    for o in range(max(0,a),min(N,b)):
+        if qui[o] is None:qui[o]=k
+textes=[(t['images'][0],t['images'][1],t) for t in R.get('textes',[])]
+def calque_texte(t):
+    return rendu.texte_ombre(W,H,t['lignes'],t['y'],t.get('taille',46),t.get('graisse',700),tuple(t.get('couleur',[255,255,255])),tuple(t.get('couleur_ombre',[0,0,0])),
+                             tuple(t.get('decalage',[1,2])),t.get('flou',2.0),t.get('trait',3),t.get('x'),t.get('interligne',1.08),t.get('largeur',590),t.get('police'))
+
+# 2. une seule passe : lecture de la base, textes + sous-titres, compression unique avec le son coupé pareil
+D0=A.debut;w0,h0=map(int,subprocess.run(['ffprobe','-v','error','-select_streams','v','-show_entries','stream=width,height','-of','csv=p=0',A.base],capture_output=True,text=True).stdout.strip().split(','))
+assert (w0,h0)==(W,H),f"base {w0}x{h0} au lieu de {W}x{H}"
+rd=subprocess.Popen(['ffmpeg','-v','error','-i',A.base,'-vf',f'trim=start_frame={D0}:end_frame={fin},setpts=PTS-STARTPTS','-f','rawvideo','-pix_fmt','rgb24','-'],stdout=subprocess.PIPE)
+mix=os.path.join(d,'mix.wav');son=['-ss',f'{D0/fps:.6f}','-i',mix] if os.path.exists(mix) else []
+wr=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(fps),'-i','-']+son+['-map','0:v']+(['-map','1:a','-c:a','aac','-b:a','192k'] if son else [])+
+                    ['-c:v','libx264','-crf',str(crf),'-preset',A.preset,'-profile:v','high','-pix_fmt','yuv420p','-movflags','+faststart','-shortest',A.sortie],stdin=subprocess.PIPE)
+cache={};t0=time.time();fs=W*H*3
+for o in range(D0,fin):
+    raw=rd.stdout.read(fs)
+    if len(raw)<fs:print('base trop courte à l\'image',o);break
+    tt=[t for a0,b0,t in textes if a0<=o<=b0];k=qui[o]
+    if not tt and k is None:wr.stdin.write(raw);continue
+    a=np.frombuffer(raw,np.uint8).reshape(H,W,3).astype(np.float32)
+    for t in tt:
+        c=cache.get(('t',id(t)))
+        if c is None:c=cache[('t',id(t))]=calque_texte(t)
+        c.pose(a)
+    if k is not None:
+        e=(k,)+etat(k,o);c=cache.get(e)
+        if c is None:
+            if len(cache)>40:cache={x:v for x,v in cache.items() if x[0]=='t'}
+            c=cache[e]=calque(e[1],e[2])
+        c.pose(a)
+    wr.stdin.write(np.clip(a,0,255).astype(np.uint8).tobytes())
+    if (o-D0)%1000==999:print(f'{o+1-D0} / {fin-D0} images, {time.time()-t0:.0f} s',flush=True)
+wr.stdin.close();wr.wait();rd.wait()
+json.dump([[a-D0,b-D0,t] for a,b,t in cues if b>D0],open(os.path.join(d,'cues.json'),'w'),ensure_ascii=False)
+print('fini ->',A.sortie,f'{time.time()-t0:.0f} s ;',len(cues),'sous-titres karaoké')

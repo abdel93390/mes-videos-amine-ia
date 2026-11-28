@@ -8,6 +8,15 @@
 4. `python3 /home/user/mes-videos-amine-ia/outils/rendu-1080/rendu_memoire.py travail/<REF>_1080` (à la place de `rendu.py` : même rendu, 50 fois moins de mémoire ; sinon un rendu 1080 avec beaucoup de textes, ex. karaoké, est tué sans message), puis `cp travail/<REF>_1080/cues_final.json travail/<REF>_1080/cues.json` et `controle.py`.
 5. Envoyer la vidéo telle quelle dans la conversation (une seule compression, environ 200 Mo pour 8 min).
 
+## Fin en une seule passe : karaoké à ombre (sous-titres d'origine effacés, pas de bandeau)
+Quand la base est déjà finie (sous-titres d'origine effacés avec `outils/fond-reel/`, textes français posés, netteté IA en 1080) :
+`python3 /home/user/mes-videos-amine-ia/outils/rendu-1080/finir_karaoke.py travail/<REF>_1080 base_ia.mp4 travail/<REF>_1080/<REF>_FR_9x16_v01.mp4 --couleur 216,27,96 --debut 118`
+- Sous-titres identiques à ceux de rendu.py (mode « phrase », `scinder`, taille, ombre de la fiche), le mot dit en couleur.
+- Ajoute aussi `rendu.textes` (accroche), coupe les `--debut` premières images (et le son), compresse UNE fois (crf de la fiche, 20).
+- Remplace rendu.py + coupe + recompression : une compression de moins, environ 25 min pour 5 min 30 en `--preset slow`.
+- Écrit `cues.json` décalé pour `controle.py` (mettre dans le dossier un `mix.wav` coupé pareil : `ffmpeg -ss <debut/fps> -i mix.wav`).
+- Essai court d'abord : `--fin 700 --preset veryfast` (20 s), puis regarder quelques images.
+
 ## Vidéo comparative (demandée par l'élève)
 `bash /home/user/mes-videos-amine-ia/outils/rendu-1080/comparer.sh comparaison.mp4 "CONCURRENT" source.mp4 "AVANT" v01.mp4 "APRÈS (IA)" v02.mp4`
 2 ou 3 parties synchronisées, son de la dernière vidéo.
