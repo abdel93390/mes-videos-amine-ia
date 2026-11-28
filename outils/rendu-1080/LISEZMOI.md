@@ -35,3 +35,10 @@ Garder : l'accroche, le cœur de l'histoire en 2 ou 3 phrases, le mécanisme, un
 ## Image de couverture
 `python3 /home/user/mes-videos-amine-ia/outils/rendu-1080/couverture.py video.mp4 couverture.jpg --temps 31 --titre "…" --sous-titre "…" [--photo produit/img1.png] --recadre-4x5`
 Titre tiré de l'accroche de la vidéo, sans promesse santé (pas de « soigne », « guérit »).
+
+## Sous-titres karaoké SANS bandeau (sous-titres d'origine effacés)
+Quand les sous-titres d'origine ont été effacés (effaceur, fond réel) et que l'élève veut le karaoké (mot dit en couleur) :
+`python3 /home/user/mes-videos-amine-ia/outils/rendu-1080/karaoke_sans_bandeau.py travail/<REF>_1080 --couleur 216,27,96`
+- Style pris dans `fiche.rendu.sous_titres` (texte blanc à ombre comme l'original, taille, police, coupures de ligne) ; le mot dit passe dans la couleur donnée (rose Betalia 216,27,96), calé sur l'alignement de la voix finale.
+- Écrit `fiche.rendu.textes` (entrées `"karaoke": true`) et range le style dans `sous_titres_karaoke` ; puis `rendu_memoire.py`, puis `cp cues_final.json cues.json` et `controle.py`.
+- Testé sur MYB3 (85 s) : 75 sous-titres, 545 textes. Choisi par l'élève le 28/11/2026 (« je préfère la version avec karaoké »).

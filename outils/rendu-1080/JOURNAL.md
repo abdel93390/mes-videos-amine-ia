@@ -21,3 +21,6 @@
 - Fond déjà rose ou rouge derrière le mot dit (pull rouge du petit-fils, 5:07 et 5:15) : le rose ne se lisait plus. Le mot passe tout seul
   en jaune (`--autre 255,214,0`) quand plus de 20 % de la zone derrière lui est proche du rose. Vérifié sur l'extrait 9060-9520 (`--essai`).
 - `--essai A-B` : essai sur un passage avec un extrait agrandi vite (ffmpeg), sans attendre la netteté IA de toute la vidéo.
+
+## karaoke_sans_bandeau.py (28/11/2026, MYB3 MyBeet → Betalia, 85 s)
+Le karaoké de `bandeau.py` écrit dans un bandeau blanc. Sur MYB3, les sous-titres d'origine (blancs à contour) étaient effacés : l'élève a choisi le karaoké rose Betalia sur des sous-titres blancs à ombre, sans bandeau. Même découpage que rendu.py (mode « mots »), un texte par morceau de ligne et par mot dit. Aperçu vérifié sur 3 images.

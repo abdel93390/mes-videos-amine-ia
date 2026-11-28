@@ -48,6 +48,7 @@ Résultat obtenu sur MYBEET (pub polonaise 3D de 8 min 23, 360x640) : version fr
 - `outils/rendu-1080/passer_en_1080.py`, photos produit en 1080 natif, `bandeau.py --echelle 3 --karaoke 216,27,96` (mot dit en couleur), badges et écrans titres avec `--echelle 3`.
 - Sous-titres d'origine effacés (fond réel) et pas de bandeau : finir en UNE passe avec `outils/rendu-1080/finir_karaoke.py` (karaoké à ombre, accroche, coupe du début, son, compression unique) au lieu de rendu.py.
 - Même cas, mais sous-titres courts en mode « mots » (4 mots, MB1470) : `outils/sous-titres-karaoke/karaoke.py` puis `rendu_memoire.py` (finir_karaoke.py ne prend que le mode « phrase ») ; mot dit en jaune sur les plans à fond rose.
+- Sous-titres d'origine effacés (pas de bandeau) et karaoké voulu : `outils/rendu-1080/karaoke_sans_bandeau.py` (texte blanc à ombre, mot dit en rose).
 - **Rendu avec `outils/rendu-1080/rendu_memoire.py`** (rendu.py seul monte à 13 Go et se fait couper sans message), puis `cp cues_final.json cues.json` et `controle.py`.
 - Une seule compression (crf 20) : environ 300 Mo pour 8 min, envoyés dans la conversation.
 - Couleurs : proposer une image avant / léger / marqué (contraste, vibrance, chaleur), jamais sur les plans photos du produit (MB1470 : léger choisi).
