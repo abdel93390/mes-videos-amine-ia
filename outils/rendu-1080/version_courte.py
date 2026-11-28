@@ -3,7 +3,7 @@ Usage : python3 version_courte.py <dossier> <video_finie.mp4> <sortie.mp4> --phr
 - « Lx-Ly » : phrases de Lx à Ly (dans l'ordre de fiche.lignes) ; « :T » force le début du morceau à T secondes (ex. pour garder un écran titre juste avant).
 - Début d'un morceau : quand la voix commence la 1re phrase (alignement tts/<id>.json) ; fin : 0,35 s après la dernière phrase,
   sans jamais déborder sur la phrase suivante ; si la dernière phrase est la dernière de la vidéo, jusqu'à la fin de la vidéo (carte de fin, badges).
-- Coupes franches à l'image, son en fondu de 30 ms à chaque coupe ; une seule compression (crf 20). Écrit aussi <sortie>.json (morceaux gardés)."""
+- Coupes franches à l'image, son en fondu de 30 ms à chaque coupe ; une seule compression (crf 20), morceau par morceau (peu de mémoire). Écrit aussi <sortie>.json (morceaux gardés)."""
 import sys,os,json,argparse,subprocess
 p=argparse.ArgumentParser();p.add_argument('d');p.add_argument('video');p.add_argument('sortie');p.add_argument('--phrases',required=True);A=p.parse_args()
 f=json.load(open(os.path.join(A.d,'fiche.json')));L=f['lignes'];pos={l['id']:i for i,l in enumerate(L)}
@@ -17,11 +17,15 @@ for g in A.phrases.split(','):
     if ib+1<len(L):e=min(e,L[ib+1]['debut']-0.05)
     else:e=dur
     morceaux.append((round(s,3),round(e,3),[L[i]['id'] for i in range(ia,ib+1)]))
-fc='';cc=''
-for k,(s,e,_) in enumerate(morceaux):
-    d=e-s;fc+=f"[0:v]trim=start={s}:end={e},setpts=PTS-STARTPTS[v{k}];[0:a]atrim=start={s}:end={e},asetpts=PTS-STARTPTS,afade=t=in:d=0.03,afade=t=out:st={max(0,d-0.03):.3f}:d=0.03[a{k}];";cc+=f"[v{k}][a{k}]"
-fc+=f"{cc}concat=n={len(morceaux)}:v=1:a=1[v][a]"
-subprocess.run(['ffmpeg','-v','error','-y','-i',A.video,'-filter_complex',fc,'-map','[v]','-map','[a]','-c:v','libx264','-crf','20','-preset','medium','-pix_fmt','yuv420p','-c:a','aac','-b:a','160k','-movflags','+faststart',A.sortie],check=True)
+import tempfile
+tmp=tempfile.mkdtemp(prefix='courte_');liste=os.path.join(tmp,'liste.txt')
+with open(liste,'w') as fl:
+    for k,(s_,e_,_) in enumerate(morceaux):  # un morceau à la fois (couper tout d'un coup avec trim gardait toute la vidéo en mémoire : tué en 1080)
+        d=e_-s_;m=os.path.join(tmp,f'm{k:02d}.mp4')
+        subprocess.run(['ffmpeg','-v','error','-y','-ss',f'{s_:.3f}','-i',A.video,'-t',f'{d:.3f}','-af',f'afade=t=in:d=0.03,afade=t=out:st={max(0,d-0.03):.3f}:d=0.03',
+                        '-c:v','libx264','-crf','20','-preset','medium','-pix_fmt','yuv420p','-c:a','aac','-b:a','160k','-ar','44100',m],check=True)
+        fl.write(f"file '{m}'\n")
+subprocess.run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i',liste,'-c','copy','-movflags','+faststart',A.sortie],check=True)
 tot=sum(e-s for s,e,_ in morceaux)
 json.dump([{'debut':s,'fin':e,'phrases':ids} for s,e,ids in morceaux],open(A.sortie+'.json','w'),ensure_ascii=False,indent=1)
 for s,e,ids in morceaux:print(f"{s:7.2f}-{e:7.2f} ({e-s:4.1f} s) {ids[0]}…{ids[-1]} : "+' '.join(L[pos[i]]['texte'] for i in ids)[:110])
