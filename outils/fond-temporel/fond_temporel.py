@@ -9,7 +9,7 @@ from scipy import ndimage as nd
 SRC, VM, ZONES, OUT = sys.argv[1:5]
 W, H = 720, 1280
 Y0, Y1 = 850, 976
-K = 240
+K = 10 ** 4
 COUPES = sorted({0, 63, 650, 1011, 1195, 1356, 1944, 2105, 2297, 3201, 3291, 3389, 3551, 3701, 3893, 3917, 4085, 4240, 4330, 4516, 4842, 4988})
 FLACON = (3910, 3950, 280, 450)  # images et colonnes où le flacon glisse dans la bande : on garde Vmake
 zones = {int(k): v for k, v in json.load(open(ZONES))['zones'].items()}
@@ -46,12 +46,13 @@ def sous_titres(f):
     f = f.astype(np.int16); moy = f.mean(-1)
     blanc = (f.min(-1) > 205) & ((f.max(-1) - f.min(-1)) < 35)
     fond = nd.median_filter(moy, size=(1, 61)); sombre = moy < fond - 10
-    ombre = np.zeros_like(sombre); ombre[:-3, :-3] = sombre[3:, 3:]
+    noir = moy < 40  # ombre franche des sous-titres (la craie n'en a pas)
+    ombre = np.zeros_like(noir); ombre[:-3, :-3] = noir[3:, 3:]
     sig = blanc & ombre
     lab, k = nd.label(nd.binary_dilation(blanc, iterations=3))
     if not k: return np.zeros_like(blanc)
     nb = nd.sum(blanc, lab, range(1, k + 1)); ns = nd.sum(sig, lab, range(1, k + 1))
-    garde = np.nonzero((nb > 40) & (ns > 0.25 * np.maximum(nb, 1)))[0] + 1
+    garde = np.nonzero((nb > 40) & (ns > 0.2 * np.maximum(nb, 1)))[0] + 1
     lettres = blanc & np.isin(lab, garde)
     m = nd.binary_dilation(lettres, iterations=3) | (sombre & nd.binary_dilation(lettres, iterations=7))
     return nd.binary_dilation(m, iterations=4)
@@ -68,9 +69,9 @@ def traiter(a, b):
         for x0, y0, x1, y1 in zones.get(a + i, []):
             y0, y1 = max(y0, Y0) - Y0, min(y1, Y1) - Y0
             if y1 > y0: Td[i, y0:y1, x0:x1] |= dif[y0:y1, x0:x1]; Rz[i, max(0, y0 - 6):y1 + 6, max(0, x0 - 6):x1 + 6] = True
-        Td[i] = nd.binary_dilation(Td[i], iterations=5)
+        Td[i] = nd.binary_dilation(Td[i], iterations=5) | Rz[i]  # tout le rectangle du sous-titre (ombres comprises)
         subv = sous_titres(V[i])  # sous-titre encore présent dans l'image Vmake (image mal recalée ou texte manqué)
-        Fuite[i] = subv | (Sub[i] & ~nd.binary_dilation(dif, iterations=3))
+        Fuite[i] = subv
         Sub[i] |= subv
         if FLACON[0] <= a + i <= FLACON[1]: Hm[i, :, FLACON[2]:FLACON[3]] = True
     T = Td | Sub
@@ -93,8 +94,26 @@ def traiter(a, b):
     a_ok = T & ~Hm & (dist <= K)
     ii, yy, xx = np.nonzero(a_ok)
     cand = S[choix[ii, yy, xx], yy, xx]
-    proche = np.abs(cand.astype(np.int16) - V[ii, yy, xx].astype(np.int16)).max(-1) < 35
-    prend = proche | Fuite[ii, yy, xx]
+    # tableau attendu à cet endroit : moyenne des pixels valides voisins de la même image
+    attendu = np.zeros(S.shape, np.float32)
+    for i in range(n):
+        ok = valide[i].astype(np.float32)
+        attendu[i] = nd.gaussian_filter(S[i].astype(np.float32) * ok[..., None], (8, 8, 0)) / np.maximum(nd.gaussian_filter(ok, 8), 1e-3)[..., None]
+    c16 = cand.astype(np.int16)
+    dv = np.abs(c16 - V[ii, yy, xx].astype(np.int16)).max(-1).astype(np.float32)
+    proche_t = np.abs(c16 - attendu[ii, yy, xx].astype(np.int16)).max(-1) < 45
+    # acceptation par carrés de 8 px : le vrai fond n'est pris que s'il colle à l'image Vmake sur tout le carré
+    # (écart moyen < 10, écart max < 24) ; sinon on garde Vmake, qui ne fait pas de taches sombres
+    E = np.full(T.shape, np.nan, np.float32); E[ii, yy, xx] = dv
+    hb, wb = T.shape[1] // 8, T.shape[2] // 8
+    Eb = E[:, :hb * 8, :wb * 8].reshape(n, hb, 8, wb, 8)
+    import warnings
+    with np.errstate(all='ignore'), warnings.catch_warnings():
+        warnings.simplefilter('ignore')
+        moy_b = np.nanmean(Eb, axis=(2, 4)); max_b = np.nanmax(Eb, axis=(2, 4))
+    bon = (moy_b < 10) & (max_b < 24)
+    bon_px = np.zeros(T.shape, bool); bon_px[:, :hb * 8, :wb * 8] = np.repeat(np.repeat(bon, 8, 1), 8, 2)
+    prend = proche_t & (bon_px[ii, yy, xx] | Fuite[ii, yy, xx])
     out[ii[prend], yy[prend], xx[prend]] = cand[prend]
     pris = np.zeros_like(T); pris[ii[prend], yy[prend], xx[prend]] = True
     # raccord d'éclairage calé sur la vraie image : pour chaque image source utilisée, écart (image courante - image source)
@@ -126,8 +145,7 @@ def traiter(a, b):
     for i in range(n):
         r = reste[i] & ~Fuite[i]
         if not r.any(): continue
-        D = ecart(S[i], V[i], valide[i])
-        out[i][r] = np.clip(V[i][r].astype(np.float32) + D[r], 0, 255).astype(np.uint8)
+        out[i][r] = V[i][r]  # image Vmake telle quelle (son écart moyen avec la source est d'environ 1 niveau)
     for i in range(n):  # fuite sans fond voisin : remplissage par les pixels valides de la même image
         sp = reste[i] & Fuite[i] & ~Hm[i]
         if not sp.any(): continue
@@ -138,9 +156,15 @@ def traiter(a, b):
     for i in range(n):
         hz = Hm[i] & (Rz[i] | Sub[i])
         if not hz.any(): continue
-        D = ecart(S[i], V[i], valide[i])
-        out[i][hz] = np.clip(V[i][hz].astype(np.float32) + D[hz], 0, 255).astype(np.uint8)
+        out[i][hz] = V[i][hz]
         T[i] |= hz
+    # filet de sécurité : dans la bande, hors main, un pixel nettement plus sombre que l'image Vmake est une trace
+    # (ombre de sous-titre ou mauvais modèle) : on prend Vmake
+    for i in range(n):
+        tache = ((V[i].astype(np.int16) - out[i].astype(np.int16)).mean(-1) > 22) & ~Hm[i] & ~Fuite[i]
+        if tache.any():
+            tache = nd.binary_dilation(tache, iterations=1) & ~Hm[i]
+            out[i][tache] = V[i][tache]; T[i] |= tache
     # bords fondus entre la zone refaite et l'image d'origine
     for i in range(n):
         if not T[i].any(): continue
