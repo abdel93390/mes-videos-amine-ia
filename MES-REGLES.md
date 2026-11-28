@@ -90,6 +90,8 @@ L'élève veut directement la meilleure version, sans allers-retours. Livrer en 
 ## Script : l'envoyer à l'élève avant les voix
 Avant de générer les voix, envoyer dans la conversation le script français complet (moment, personnage, texte d'origine, texte français), plus les textes écrits à l'écran, pour qu'il le lise. Attendre son accord ou ses corrections avant de dépenser des caractères ElevenLabs.
 
+- **Après chaque série de corrections de phrases, relire la liste complète** (numéro, moment, texte) **avant le mixage** : aucune phrase en double, aucune phrase du script validé qui manque. Piège vécu sur MYBEET (28/11/2026) : après une fusion de phrases, les numéros avaient décalé d'un cran ; une correction faite d'après un ancien tableau a remplacé « Les vibrations, le poignet… » par la phrase précédente, dite alors deux fois, et ça n'a été vu qu'après la livraison. Toujours corriger une phrase en vérifiant son ancien texte, jamais seulement son numéro.
+
 ## Livraison : la vidéo dans la conversation
 Envoyer la vidéo finie directement dans la conversation (outil d'envoi de fichier) : c'est la livraison principale. L'élève ne veut pas passer par le lien GitHub pour la récupérer.
 
