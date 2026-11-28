@@ -15,7 +15,8 @@ Quand la base est déjà finie (sous-titres d'origine effacés avec `outils/fond
 - Ajoute aussi `rendu.textes` (accroche), coupe les `--debut` premières images (et le son), compresse UNE fois (crf de la fiche, 20).
 - Remplace rendu.py + coupe + recompression : une compression de moins, environ 25 min pour 5 min 30 en `--preset slow`.
 - Écrit `cues.json` décalé pour `controle.py` (mettre dans le dossier un `mix.wav` coupé pareil : `ffmpeg -ss <debut/fps> -i mix.wav`).
-- Essai court d'abord : `--fin 700 --preset veryfast` (20 s), puis regarder quelques images.
+- Essai court d'abord : `--fin 700 --preset veryfast` (20 s), ou un passage précis avec `--essai A-B` ; puis regarder quelques images.
+- Mot dit sur un fond déjà rose ou rouge : écrit tout seul en jaune (`--autre`).
 
 ## Vidéo comparative (demandée par l'élève)
 `bash /home/user/mes-videos-amine-ia/outils/rendu-1080/comparer.sh comparaison.mp4 "CONCURRENT" source.mp4 "AVANT" v01.mp4 "APRÈS (IA)" v02.mp4`

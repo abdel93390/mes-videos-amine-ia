@@ -18,3 +18,6 @@
 - Il manquait le karaoké des sous-titres À OMBRE (bandeau.py ne fait que le bandeau blanc) : finir_karaoke.py dessine les sous-titres
   exactement comme rendu.py, le mot dit en rose Betalia (216,27,96), « ! » et « ? » restent avec leur mot.
 - Essai 582 images : 20 s, mots en rose bien calés sur la voix, accroche en haut, rien d'autre changé.
+- Fond déjà rose ou rouge derrière le mot dit (pull rouge du petit-fils, 5:07 et 5:15) : le rose ne se lisait plus. Le mot passe tout seul
+  en jaune (`--autre 255,214,0`) quand plus de 20 % de la zone derrière lui est proche du rose. Vérifié sur l'extrait 9060-9520 (`--essai`).
+- `--essai A-B` : essai sur un passage avec un extrait agrandi vite (ffmpeg), sans attendre la netteté IA de toute la vidéo.
