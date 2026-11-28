@@ -39,7 +39,7 @@ Lire le `LISEZMOI.md` d'un outil avant de l'utiliser ; noter chaque essai dans s
 | Pub « mini-film » à plusieurs personnages : une voix par personnage, émotions jouées, calage | `outils/voix-expressives/` |
 | Pubs « tableau noir » : mots à la craie et étiquette du flacon refaits | `outils/craie-tableau/` |
 | Fond fixe : effacer les sous-titres avec le vrai fond des images voisines ; recaler une sortie Vmake qui a perdu des images | `outils/fond-temporel/` |
-| Son au niveau des réseaux (-14 LUFS), sans toucher à l'image | `outils/son/` |
+| Son au niveau des réseaux (-14 LUFS), sans toucher à l'image ; voix « dans la pièce » (écho du lieu) | `outils/son/` |
 | Rendu en 1080x1920 et vidéo comparative « concurrent / avant / après » | `outils/rendu-1080/` |
 | Produit concurrent tenu en main (pot qui bouge) : étiquette de l'élève collée sur le pot en suivant ses mouvements ; lettres d'un pot qui tourne effacées ; texte d'un bouton changé (« Kup teraz » → « Commander ») | `outils/etiquette/` |
 
@@ -62,6 +62,7 @@ Vmake est trop cher pour l'élève (2 crédits par seconde, soit environ 1 000 c
 3. **Vmake** seulement si l'élève le demande, crédits annoncés (2 par seconde de vidéo).
 
 Ne jamais utiliser ProPainter ni MiniMax-Remover, même via Replicate : leurs licences interdisent l'usage commercial, donc les pubs.
+Pareil pour rendre les visages plus nets : ni GFPGAN (sa licence inclut le StyleGAN2 de NVIDIA, « recherche seulement », et DFDNet, non commercial), ni CodeFormer (licence S-Lab non commerciale), ni GPEN (non commercial). Vérifié le 28/11/2026 ; l'IA de netteté (`outils/ia-nettete/`, BSD-3) suffit pour les visages.
 
 ## Améliorer l'effaceur
 Quand l'élève signale un défaut (reste de lettre, tache, scintillement, autre style de texte) : corriger `outils/effaceur/` dans ce dépôt, tester sur la vidéo concernée, noter le changement et le test dans `outils/effaceur/JOURNAL.md`, monter le numéro de `VERSION` dans `effacer.py`, puis l'enregistrer directement sur la branche `main` (sinon les sessions suivantes ne le verront pas).
