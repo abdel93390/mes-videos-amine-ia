@@ -8,12 +8,14 @@ Lit st_boites.json (detecter.py, coordonnées de la vidéo d'origine), fiche.ren
 et inserts.json s'il existe ([[a,b],...] : images sans sous-titre d'origine, ex. photos produit).
 Écrit dans fiche.rendu.patches les patchs du bandeau (marqués "bandeau": true, remplacés à chaque lancement ; les autres patchs sont gardés)
 et cues_final.json (sous-titres en images), à copier en cues.json APRÈS rendu.py (rendu.py l'écrase) pour controle.py.
+--karaoke 216,27,96 : le mot en train d'être dit est écrit dans cette couleur (style karaoké de l'original ; voix finale seulement).
 --echelle : facteur entre la vidéo d'origine et la vidéo rendue (3 pour 360x640 -> 1080x1920). --sans : images où le bandeau ne s'affiche jamais (écrans titres)."""
 import sys,os,json,re,argparse,numpy as np
 sys.path.insert(0,'/home/user/amine-monteur-video-ia/amine/scripts')
 from common import police,carte_remplacements
 p=argparse.ArgumentParser();p.add_argument('d');p.add_argument('--traduction');p.add_argument('--echelle',type=float,default=1);p.add_argument('--sans',default='')
-p.add_argument('--taille',type=int,default=19);A=p.parse_args();d=A.d
+p.add_argument('--taille',type=int,default=19)
+p.add_argument('--karaoke',default='',help="couleur R,G,B du mot prononcé (ex. 216,27,96) ; voix finale seulement");A=p.parse_args();d=A.d
 f=json.load(open(os.path.join(d,'fiche.json')));an=json.load(open(os.path.join(d,'analyse.json')));fps=an['fps'];N=an['images'];K=A.echelle
 bx={int(k):v for k,v in json.load(open(os.path.join(d,'st_boites.json'))).items()}
 W0=int(round(an['largeur']/K));H0=int(round(an['hauteur']/K))
@@ -60,16 +62,26 @@ else:
         al=json.load(open(os.path.join(d,'tts',l['id']+'.json')));full=''.join(al['characters']);st=al['character_start_times_seconds'];en=al['character_end_times_seconds'];pos=0
         for g in morceaux(l['texte'].strip(),en[-1]):
             ptxt=' '.join(g);j=full.index(ptxt.split()[0],pos);fin=j+len(ptxt);pos=fin
-            cues.append([l['debut']+st[j],l['debut']+en[min(fin,len(en))-1]+0.12,g])
+            mots=[];q=j
+            for li,ln in enumerate(g):
+                for wi,wd in enumerate(ln.split()):
+                    q=full.index(wd,q);mots.append((l['debut']+st[q],li,wi));q+=len(wd)
+            cues.append([l['debut']+st[j],l['debut']+en[min(fin,len(en))-1]+0.12,g,mots])
+cues=[c if len(c)==4 else c+[[]] for c in cues]
 cues.sort(key=lambda c:c[0])
 for a,b in zip(cues[:-1],cues[1:]):
     if a[1]>b[0]-0.03 or b[0]-a[1]<0.7:a[1]=b[0]-0.03
 cues[-1][1]=min(cues[-1][1]+0.4,N/fps-0.02)
-cf=[[round(a*fps),max(round(a*fps)+12,round(b*fps)),g] for a,b,g in cues]
+cf=[[round(a*fps),max(round(a*fps)+12,round(b*fps)),g,mw] for a,b,g,mw in cues]
 for q,r in zip(cf[:-1],cf[1:]):q[1]=min(q[1],r[0])
-txtf=[None]*N
-for a,b,g in cf:
-    for o in range(max(0,a),min(N,b)):txtf[o]=tuple(g)
+txtf=[None]*N;motf=[None]*N
+KA=tuple(int(x) for x in A.karaoke.split(',')) if A.karaoke else None
+for a,b,g,mw in cf:
+    for o in range(max(0,a),min(N,b)):
+        txtf[o]=tuple(g)
+        if KA and mw:
+            act=[(li,wi) for t0,li,wi in mw if t0*fps<=o+0.5]
+            motf[o]=act[-1] if act else None
 carte,_=carte_remplacements(f.get('rendu',{}))
 INS=json.load(open(os.path.join(d,'inserts.json'))) if os.path.exists(os.path.join(d,'inserts.json')) else []
 SANS=set()
@@ -103,17 +115,24 @@ for o in range(N):
     t=txtf[o]
     if t is None:t=prev if prev else nxt[o]
     else:prev=t
-    if vis[o] and t and o not in SANS:etat[o]=(t,d2[o] or len(t)>1)
+    if vis[o] and t and o not in SANS:etat[o]=(t,d2[o] or len(t)>1,motf[o] if txtf[o] is not None else None)
 P=[];s=None;S=lambda v:round(v*K)
 for o in range(N+1):
     e=etat[o] if o<N else None
     if s is not None and e!=etat[s]:
-        (t,tall)=etat[s];y0,y1=Y2L if tall else Y1L;ys=[yc] if len(t)==1 else [yc-LH/2,yc+LH/2]
-        P.append({"bandeau":True,"images":[s,o-1],"rect":[S(X0),S(y0),S(X1),S(y1)],"remplir":[255,255,255],"lignes":[{"texte":x,"x":S(W0/2),"y":S(y),"taille":S(T),"graisse":700,"couleur":[0,0,0],"ancre":"mm","largeur":S(LARG)} for x,y in zip(t,ys)]})
+        (t,tall,act)=etat[s];y0,y1=Y2L if tall else Y1L;ys=[yc] if len(t)==1 else [yc-LH/2,yc+LH/2];LL=[]
+        for li,(x,y) in enumerate(zip(t,ys)):
+            if act is None or act[0]!=li:LL.append({"texte":x,"x":S(W0/2),"y":S(y),"taille":S(T),"graisse":700,"couleur":[0,0,0],"ancre":"mm","largeur":S(LARG)});continue
+            ws=x.split();wi=act[1];Fk=police(S(T),700);x0=S(W0/2)-Fk.getlength(x)/2
+            av=' '.join(ws[:wi])+(' ' if wi else '');mo=ws[wi];ap=(' ' if wi<len(ws)-1 else '')+' '.join(ws[wi+1:])
+            xm=x0+Fk.getlength(av);xa=xm+Fk.getlength(mo)
+            for piece,xx,col in ((av,x0,[0,0,0]),(mo,xm,list(KA)),(ap,xa,[0,0,0])):
+                if piece.strip():LL.append({"texte":piece,"x":round(xx,1),"y":S(y),"taille":S(T),"graisse":700,"couleur":col,"ancre":"lm"})
+        P.append({"bandeau":True,"images":[s,o-1],"rect":[S(X0),S(y0),S(X1),S(y1)],"remplir":[255,255,255],"lignes":LL})
         s=None
     if e is not None and s is None:s=o
 R=f.setdefault('rendu',{});R['patches']=[q for q in R.get('patches',[]) if not q.get('bandeau')]+P
 json.dump(f,open(os.path.join(d,'fiche.json'),'w'),ensure_ascii=False,indent=1)
-json.dump([[a,b,' '.join(g)] for a,b,g in cf],open(os.path.join(d,'cues_final.json'),'w'),ensure_ascii=False)
+json.dump([[a,b,' '.join(g)] for a,b,g,_ in cf],open(os.path.join(d,'cues_final.json'),'w'),ensure_ascii=False)
 print(f"{len(cf)} sous-titres, {len(P)} patchs de bandeau ; bandeau x {X0}-{X1}, 1 ligne y {Y1L}, 2 lignes y {Y2L} (coordonnées d'origine, échelle {K})")
-print('plus courts :',sorted([(round((b-a)/fps,2),' / '.join(g)) for a,b,g in cf])[:4])
+print('plus courts :',sorted([(round((b-a)/fps,2),' / '.join(g)) for a,b,g,_ in cf])[:4])
