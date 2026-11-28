@@ -24,3 +24,4 @@
 
 ## karaoke_sans_bandeau.py (28/11/2026, MYB3 MyBeet → Betalia, 85 s)
 Le karaoké de `bandeau.py` écrit dans un bandeau blanc. Sur MYB3, les sous-titres d'origine (blancs à contour) étaient effacés : l'élève a choisi le karaoké rose Betalia sur des sous-titres blancs à ombre, sans bandeau. Même découpage que rendu.py (mode « mots »), un texte par morceau de ligne et par mot dit. Aperçu vérifié sur 3 images.
+- 28/11/2026, essais envoyés à l'élève : 3 accroches (85, 92, 95 s), accroche écrite 3 s, version 4:5 avec fond flou, fond musical composé (douce / espoir) — FreePD (musique du domaine public) a fermé, d'où la musique composée par le script —, comparaison de voix (clone / Guillaume / Adrien, voix françaises de la bibliothèque ElevenLabs, 702 caractères), proposition de version « sûre » pour Meta (10 phrases).

@@ -49,3 +49,9 @@ Quand les sous-titres d'origine ont été effacés (effaceur, fond réel) et que
 ## Carte de fin (produit de l'élève, offre, bouton)
 `python3 /home/user/mes-videos-amine-ia/outils/rendu-1080/carte_fin.py derniere_image.png photo_produit.png carte.mp4 --recadre 20,60,720,1254 --offre "2 achetées + 1 offerte" --garantie "Satisfait ou remboursé 90 jours" --bouton "Commander"`
 1,6 s par défaut (durée finale ≤ 102 % de la source) : fondu depuis la dernière image floutée, photo de la fiche, pastille de l'offre (couleur de la marque), garantie, bouton qui bat. À coller à la fin de la base vidéo AVANT le rendu (une seule compression), `analyse.json` (images, duree) et `mix.wav` (silence) allongés d'autant. Offre et garantie : seulement celles de la source et de la fiche produit.
+
+## Accroche écrite, version 4:5, fond musical (essais du 28/11/2026)
+- `accroche_ecrite.py <entree> <sortie> --titre "…" [--duree 3]` : gros titre dans le haut pendant les 3 premières secondes (pour ceux qui regardent sans le son).
+- `version_4x5.sh <entree_9x16> <sortie_4x5>` : 1080x1350 pour le fil d'actualité, toute l'image gardée (badges compris) sur un fond flou.
+- `musique_fond.py <entree> <sortie> [--ambiance douce|espoir] [--niveau -24]` : musique composée par le script (libre de droits, aucune réclamation possible), très bas, qui baisse encore quand la voix parle.
+- Accroches multiples : `version_courte.py` avec un premier morceau différent (ex. « L055-L056,L001-L003,… » ou « L087-L088,L001-L003,… »).
