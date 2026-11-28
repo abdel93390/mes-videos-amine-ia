@@ -18,6 +18,8 @@ R = f['rendu']; st = R.get('sous_titres') or R.get('sous_titres_karaoke')
 if not st: raise SystemExit("fiche.rendu.sous_titres absent : il donne le style des sous-titres")
 KA = [int(x) for x in A.couleur.split(',')]
 cues = rendu.fabrique_cues(d, f, st, fps, N)  # [image début, image fin, texte]
+for c1, c2 in zip(cues[:-1], cues[1:]):  # un sous-titre court allongé à 8 images ne doit pas déborder sur le suivant (2 textes l'un sur l'autre)
+    c1[1] = min(c1[1], c2[0] - 1)
 ex = set(st.get('ids_exclus', []))
 mots = []
 for l in f['lignes']:
