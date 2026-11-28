@@ -7,6 +7,10 @@ Usage : python3 finir_karaoke.py <dossier> <base.mp4> <sortie.mp4> [--couleur 21
   --autre : couleur du mot dit quand l'image derrière lui a déjà la couleur du karaoké (pull rouge, flacon rose) : choisie toute seule.
   <dossier> : fiche.json (rendu.sous_titres en mode "phrase", rendu.textes), analyse.json (fps, images, taille), tts/*.json, mix.wav.
   --debut N : les N premières images sont coupées (début statique), le son aussi. --fin N : s'arrêter à l'image N (essai court).
+  --inserer extrait.mp4:liste.json : images corrigées après coup (liste croissante de leurs numéros dans la base), prises à la place de la base.
+  --couleurs leger|marque : couleurs plus vives (vibrance, contraste, un peu plus chaud), sauf sur les images --sans-couleurs a-b,c-d
+  (plans photos du produit : ses couleurs restent exactes). Les textes et sous-titres ne sont pas touchés.
+  Textes de la fiche : "fond" {couleur, marge_x, marge_y, rayon} = bulle derrière le texte ; "fondu" [entrée, sortie] en images.
   --essai A-B : essai sur un passage, <base.mp4> étant un extrait qui commence à l'image A (ex. agrandi vite avec ffmpeg).
 Écrit aussi <dossier>/cues.json décalé de --debut (pour controle.py sur la vidéo coupée). Testé sur MYBEET (28/11/2026)."""
 import argparse,json,os,re,subprocess,sys,time
@@ -16,7 +20,7 @@ sys.path.insert(0,'/home/user/amine-monteur-video-ia/amine/scripts')
 import rendu   # méthode du formateur, lecture seule : on réutilise ses fonctions telles quelles
 P=argparse.ArgumentParser();P.add_argument('dossier');P.add_argument('base');P.add_argument('sortie')
 P.add_argument('--couleur',default='216,27,96');P.add_argument('--autre',default='255,214,0');P.add_argument('--debut',type=int,default=0);P.add_argument('--fin',type=int,default=0)
-P.add_argument('--crf',type=int,default=0);P.add_argument('--essai',default='');P.add_argument('--preset',default='slow');A=P.parse_args();d=A.dossier
+P.add_argument('--crf',type=int,default=0);P.add_argument('--essai',default='');P.add_argument('--inserer',default='');P.add_argument('--couleurs',default='');P.add_argument('--sans-couleurs',default='');P.add_argument('--preset',default='slow');A=P.parse_args();d=A.dossier
 f=json.load(open(os.path.join(d,'fiche.json')));an=json.load(open(os.path.join(d,'analyse.json')));fps=an['fps'];N=an['images']
 R=f['rendu'];st=R['sous_titres'];W,H=an['largeur'],an['hauteur'];KA=tuple(int(x) for x in A.couleur.split(','));KB=tuple(int(x) for x in A.autre.split(','))
 assert st.get('mode','phrase')=='phrase',"mode phrase seulement"
@@ -71,28 +75,49 @@ for k,(a,b,t) in enumerate(cues):
 textes=[(t['images'][0],t['images'][1],t) for t in R.get('textes',[])]
 def calque_texte(t):
     return rendu.texte_ombre(W,H,t['lignes'],t['y'],t.get('taille',46),t.get('graisse',700),tuple(t.get('couleur',[255,255,255])),tuple(t.get('couleur_ombre',[0,0,0])),
-                             tuple(t.get('decalage',[1,2])),t.get('flou',2.0),t.get('trait',3),t.get('x'),t.get('interligne',1.08),t.get('largeur',590),t.get('police'))
+                             tuple(t.get('decalage',[1,2])),t.get('flou',2.0),t.get('trait',3),t.get('x'),t.get('interligne',1.08),t.get('largeur',590),t.get('police'),fond=t.get('fond'))
+def pose(c,a,k=1.0):
+    if k>=1:c.pose(a);return
+    if c.arr is None:return
+    al=c.arr[...,3:4]/255*k;reg=a[c.y0:c.y1,c.x0:c.x1];reg[:]=reg*(1-al)+c.arr[...,:3]*al
+def niveau(t,o):
+    a0,b0=t['images'];fi,fo=t.get('fondu',[0,0])
+    return min(1.0,(o-a0+1)/fi if fi else 1.0,(b0-o+1)/fo if fo else 1.0)
+GRADES={'leger':'vibrance=intensity=0.15,eq=contrast=1.05,colorbalance=rm=0.025:bm=-0.025',
+        'marque':'vibrance=intensity=0.3,eq=contrast=1.09,colorbalance=rm=0.045:bm=-0.045'}
+def grade(sans):
+    if not A.couleurs:return ''
+    ex='+'.join(f'between(n,{x.split("-")[0]},{x.split("-")[1]})' for x in sans.split(',') if x)
+    en=f":enable='not({ex})'" if ex else ''
+    return ','.join(f+en for f in GRADES[A.couleurs].split(','))+','
 
 # 2. une seule passe : lecture de la base, textes + sous-titres, compression unique avec le son coupé pareil
 D0,tdeb=A.debut,A.debut
 if A.essai:D0,fin=map(int,A.essai.split('-'));tdeb=0
 w0,h0=map(int,subprocess.run(['ffprobe','-v','error','-select_streams','v','-show_entries','stream=width,height','-of','csv=p=0',A.base],capture_output=True,text=True).stdout.strip().split(','))
 assert (w0,h0)==(W,H),f"base {w0}x{h0} au lieu de {W}x{H}"
-rd=subprocess.Popen(['ffmpeg','-v','error','-i',A.base,'-vf',f'trim=start_frame={tdeb}:end_frame={tdeb+fin-D0},setpts=PTS-STARTPTS','-f','rawvideo','-pix_fmt','rgb24','-'],stdout=subprocess.PIPE)
+rd=subprocess.Popen(['ffmpeg','-v','error','-i',A.base,'-vf',(grade(A.sans_couleurs) if not A.essai else grade(''))+f'trim=start_frame={tdeb}:end_frame={tdeb+fin-D0},setpts=PTS-STARTPTS','-f','rawvideo','-pix_fmt','rgb24','-'],stdout=subprocess.PIPE)
 mix=os.path.join(d,'mix.wav');son=['-ss',f'{D0/fps:.6f}','-i',mix] if os.path.exists(mix) else []
 wr=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(fps),'-i','-']+son+['-map','0:v']+(['-map','1:a','-c:a','aac','-b:a','192k'] if son else [])+
                     ['-c:v','libx264','-crf',str(crf),'-preset',A.preset,'-profile:v','high','-pix_fmt','yuv420p','-movflags','+faststart','-shortest',A.sortie],stdin=subprocess.PIPE)
-cache={};t0=time.time();fs=W*H*3
+cache={};t0=time.time();fs=W*H*3;INS=[];ins=None
+if A.inserer:
+    vi,li=A.inserer.rsplit(':',1);INS=json.load(open(li));assert INS==sorted(INS)
+    assert not any(int(x.split('-')[0])<=k<=int(x.split('-')[1]) for x in A.sans_couleurs.split(',') if x for k in INS),'images insérées dans une zone sans couleurs'
+    ins=subprocess.Popen(['ffmpeg','-v','error','-i',vi]+(['-vf',grade('').rstrip(',')] if A.couleurs else [])+['-f','rawvideo','-pix_fmt','rgb24','-'],stdout=subprocess.PIPE)
+    while INS and INS[0]<D0:ins.stdout.read(fs);INS.pop(0)
+INSs=set(INS)
 for o in range(D0,fin):
     raw=rd.stdout.read(fs)
     if len(raw)<fs:print('base trop courte à l\'image',o);break
+    if o in INSs:raw=ins.stdout.read(fs);assert len(raw)==fs
     tt=[t for a0,b0,t in textes if a0<=o<=b0];k=qui[o]
     if not tt and k is None:wr.stdin.write(raw);continue
     a=np.frombuffer(raw,np.uint8).reshape(H,W,3).astype(np.float32)
     for t in tt:
         c=cache.get(('t',id(t)))
         if c is None:c=cache[('t',id(t))]=calque_texte(t)
-        c.pose(a)
+        pose(c,a,niveau(t,o))
     if k is not None:
         e=(k,)+etat(k,o);c=cache.get(e)
         if c is None:

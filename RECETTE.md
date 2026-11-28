@@ -70,6 +70,10 @@ Résultat obtenu sur MYBEET (pub polonaise 3D de 8 min 23, 360x640) : version fr
 Chaque outil, réglage ou piège trouvé : dans `outils/<nom>/` (LISEZMOI, JOURNAL, testé depuis le dépôt) ou dans MES-REGLES.md, enregistré directement sur `main`, puis le dire à l'élève en une ligne. Jamais dans un dossier temporaire.
 
 ## Erreurs déjà faites (à ne pas refaire)
+- Textes d'origine qui apparaissent et disparaissent en FONDU (« DZIEŃ 14 » sur MYBEET 1435027404874910) : le repérage du blanc ne voit plus
+  le texte assombri, qui restait visible en polonais 0,5 s à chaque bord. Toujours regarder les images de chaque fondu (bande de 25 images
+  avant et après) ; correction : masque des lettres pris sur une image où elles sont bien blanches, niveau du fondu mesuré sur ce masque,
+  remplissage, texte français écrit au même niveau de fondu.
 - Heure annoncée en UTC au lieu de l'heure de Paris (UTC+1 en hiver).
 - Une phrase de voix remplacée par erreur (décalage de numéros) : relire la liste avant le mixage.
 - Bandeau affiché sur les écrans titres noirs.

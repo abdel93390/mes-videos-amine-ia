@@ -3,9 +3,10 @@ Usage : python3 version_courte.py <dossier> <video_finie.mp4> <sortie.mp4> --phr
 - « Lx-Ly » : phrases de Lx à Ly (dans l'ordre de fiche.lignes) ; « :T » force le début du morceau à T secondes (ex. pour garder un écran titre juste avant).
 - Début d'un morceau : quand la voix commence la 1re phrase (alignement tts/<id>.json) ; fin : 0,35 s après la dernière phrase,
   sans jamais déborder sur la phrase suivante ; si la dernière phrase est la dernière de la vidéo, jusqu'à la fin de la vidéo (carte de fin, badges).
+- --decalage S : la vidéo finie a été coupée de S secondes au début (ex. 3.9333 pour 118 images) ; les « :T » restent en temps de la fiche.
 - Coupes franches à l'image, son en fondu de 30 ms à chaque coupe ; une seule compression (crf 20), morceau par morceau (peu de mémoire). Écrit aussi <sortie>.json (morceaux gardés)."""
 import sys,os,json,argparse,subprocess
-p=argparse.ArgumentParser();p.add_argument('d');p.add_argument('video');p.add_argument('sortie');p.add_argument('--phrases',required=True);A=p.parse_args()
+p=argparse.ArgumentParser();p.add_argument('d');p.add_argument('video');p.add_argument('sortie');p.add_argument('--phrases',required=True);p.add_argument('--decalage',type=float,default=0,help="secondes coupées au début de la vidéo finie (moments de la fiche moins ce décalage)");A=p.parse_args()
 f=json.load(open(os.path.join(A.d,'fiche.json')));L=f['lignes'];pos={l['id']:i for i,l in enumerate(L)}
 dur=float(subprocess.run(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',A.video],capture_output=True,text=True).stdout)
 def al(i):return json.load(open(os.path.join(A.d,'tts',L[i]['id']+'.json')))
@@ -14,8 +15,9 @@ for g in A.phrases.split(','):
     g,_,force=g.partition(':');a,_,b=g.partition('-');b=b or a;ia,ib=pos[a],pos[b]
     s=L[ia]['debut']+al(ia)['character_start_times_seconds'][0] if not force else float(force)
     e=L[ib]['debut']+al(ib)['character_end_times_seconds'][-1]+0.35
-    if ib+1<len(L):e=min(e,L[ib+1]['debut']-0.05)
+    if ib+1<len(L):e=min(e,L[ib+1]['debut']-0.05)-A.decalage
     else:e=dur
+    s-=A.decalage
     morceaux.append((round(s,3),round(e,3),[L[i]['id'] for i in range(ia,ib+1)]))
 import tempfile
 tmp=tempfile.mkdtemp(prefix='courte_');liste=os.path.join(tmp,'liste.txt')

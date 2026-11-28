@@ -25,3 +25,13 @@
 ## karaoke_sans_bandeau.py (28/11/2026, MYB3 MyBeet → Betalia, 85 s)
 Le karaoké de `bandeau.py` écrit dans un bandeau blanc. Sur MYB3, les sous-titres d'origine (blancs à contour) étaient effacés : l'élève a choisi le karaoké rose Betalia sur des sous-titres blancs à ombre, sans bandeau. Même découpage que rendu.py (mode « mots »), un texte par morceau de ligne et par mot dit. Aperçu vérifié sur 3 images.
 - 28/11/2026, essais envoyés à l'élève : 3 accroches (85, 92, 95 s), accroche écrite 3 s, version 4:5 avec fond flou, fond musical composé (douce / espoir) — FreePD (musique du domaine public) a fermé, d'où la musique composée par le script —, comparaison de voix (clone / Guillaume / Adrien, voix françaises de la bibliothèque ElevenLabs, 702 caractères), proposition de version « sûre » pour Meta (10 phrases).
+
+## finir_karaoke v2 — 28/11/2026 (MYBEET 1435027404874910, 5 min 37)
+- finir_karaoke : `--couleurs leger` (vibrance 0,15, contraste 1,05, un peu plus chaud ; `marque` = le double) appliqué par ffmpeg sur la base,
+  sauf `--sans-couleurs` (plans du produit : page du téléphone, flacon, image de fin) ; textes, bulles et sous-titres jamais touchés.
+- Bulles de l'offre : textes de la fiche avec `"fond"` (bulle rose Betalia arrondie) et `"fondu": [6, 4]`, une par argument dit
+  (Betalia, 1 100 mg, fer + vitamine C, 2 gélules, 2 achetées + 1 offerte, garantie 90 jours), y = 1110 et 1225 (au-dessus des
+  sous-titres, sous les visages). Essai 9420-9900 : lisibles sur tous les fonds.
+- `--inserer extrait.mp4:liste.json` : images corrigées après la netteté IA (passées à l'IA à part, même calibrage int8 copié),
+  mises à la place de la base sans refaire toute l'IA. Utilisé pour les fondus des étiquettes JOUR (voir RECETTE, erreurs).
+- version_courte.py : `--decalage 3.9333` quand la vidéo finie a été coupée au début (sinon les morceaux tombent 4 s trop tard).
