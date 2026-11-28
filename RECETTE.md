@@ -1,0 +1,70 @@
+# Recette pas à pas d'une pub traduite (vérifiée sur MYBEET → Betalia, 27-28/11/2026)
+
+À suivre dans l'ordre, pour chaque vidéo. Les règles de l'élève (MES-REGLES.md) passent avant ; les outils sont dans `outils/` (lire leur `LISEZMOI.md`).
+Résultat obtenu sur MYBEET (pub polonaise 3D de 8 min 23, 360x640) : version française en 1080x1920, image améliorée par IA (3 fois plus de détails que l'original), sous-titres karaoké, produit de l'élève, version courte, couvertures, comparaison ; 0 crédit Vmake.
+
+## 0. Avant tout
+- Vérifier l'installation (consigne du formateur) et relire MES-REGLES.md.
+- Regarder la vidéo gratuitement (grille d'images `ffmpeg … tile`) : sujet, langue, durée, style des sous-titres, logos, flacons, textes à l'écran.
+- Sujets refusés par l'élève : problèmes d'érection → le dire en une ligne et ne rien lancer.
+- Vidéo de plus de 90 s : l'annoncer (temps, coûts). Vmake : jamais par défaut (2 crédits/s = 1 000 crédits pour 8 min).
+- Longs calculs : toujours en tâche de fond suivie avec un long délai (2 h), jamais avec `&` ; un seul gros calcul à la fois ; enchaîner les étapes dans une seule commande de fond qui attend la fin de la précédente.
+
+## 1. Brief et produit
+- Demander en une seule question : langue, marque/produit, offre, fond sonore, promesses santé (fidèles ou adoucies).
+- Fiche et photos du produit : `outils/photos-produit/recuperer.py <lien Shopify>` ; lire la description et TOUTES les photos (sur Betalia, une photo disait « obtenu à basse température » : argument gardé).
+- Lister les arguments de la source faux pour son produit (« pressé à froid », dosage…) et lui demander avant de les changer.
+
+## 2. Test gratuit (vidéo longue) : voix d'origine + sous-titres français
+- Transcription : `ADCLONER_DEMUCS=local python3 amine/scripts/analyse.py <vidéo> travail/<REF> --langue <xx>`.
+- Whisper saute des passages et invente des phrases (« Dziękuje za oglądanie ») : relire les sous-titres d'origine à l'écran sur une planche d'images **exactes** (lues avec `lire_images`, pas `ffmpeg -ss … fps=` qui décalait de 1,5 s).
+- `traduction.json` (morceaux horodatés) → `outils/bandeau-blanc/detecter.py` puis `bandeau.py --traduction` → `rendu.py` avec `full.wav` comme `mix.wav` → envoyer à l'élève.
+
+## 3. Séparation voix / musique
+- Sur la machine (`outils/voix-gratuite/`) ; si Replicate : envoi par `curl`, sortie **mp3 320k** (la sortie wav reste bloquée), voir MES-REGLES.md.
+- Demander : garder ou retirer le fond sonore (sur MYBEET : retiré, voix seule).
+
+## 4. Script français
+- Adapter (pas traduire) : phrases courtes, chiffres du pays (tension « vingt-deux, treize »), téléphone d'urgence montré à l'image (112 gardé car affiché), noms adaptés (Zbyszek → Robert), produit et offre de l'élève.
+- Envoyer le script numéroté à l'élève et attendre son « ok » avant toute voix payante ; signaler les phrases trop fortes pour Meta.
+
+## 5. Voix
+- Choix sur un extrait de 15-30 s de SA vidéo par voix (clone d'abord, sinon voix proches ; gratuit d'abord : voix A/B).
+- Mesurer le débit sur l'extrait : le clone parlait plus vite que le narrateur polonais lent → `vitesse` 0,9 sur toutes les lignes AVANT de tout générer.
+- Phrases trop longues (> 1,10) ou trous de voix > 1 s : **réécrire le texte** (jamais accélérer). Éviter « … », « ? » et les longues listes à virgules : ElevenLabs y fait de longues pauses (7 s pour une phrase de 53 caractères).
+- **Relire toute la liste des phrases avant le mixage** : après une fusion, les numéros décalent (sur MYBEET, une phrase a été remplacée par erreur et dite deux fois). Corriger une phrase en vérifiant son ancien texte.
+- `enchainer.py` : remettre d'abord les débuts d'origine (garder un `debuts_source.json`) ; retard maximal < 0,6-0,9 s.
+- Supprimer le clone dès les phrases générées ; pour une correction, recloner (gratuit) et ne régénérer que les phrases changées.
+
+## 6. Images : textes et produit
+- Sous-titres d'origine : effaceur gratuit (`outils/effaceur/`) ou bandeau blanc (`outils/bandeau-blanc/`) ; pas de bandeau sur les écrans titres noirs (`--sans`).
+- Post-it, badges jaunes, écrans titres : `outils/textes-ecran/` ; texte trop petit (< 8 px) ou trop penché : l'effacer et/ou remplacer le plan par les images voisines (`rendu.remplacements`, `aller_retour`).
+- Produit concurrent : photos de l'élève (`outils/photos-produit/inserer.py`), recadrage vertical avec zoom lent ; plans où le flacon passe dans la main : images voisines sans flacon.
+
+## 7. Qualité : IA de netteté + rendu 1080
+- `outils/ia-nettete/agrandir.py` sur la base vidéo (Real-ESRGAN général, bfloat16 : 0,5 s/image, 1 h 48 pour 8 min) — par défaut, sans le redemander.
+- `outils/rendu-1080/passer_en_1080.py`, photos produit en 1080 natif, `bandeau.py --echelle 3 --karaoke 216,27,96` (mot dit en couleur), badges et écrans titres avec `--echelle 3`.
+- **Rendu avec `outils/rendu-1080/rendu_memoire.py`** (rendu.py seul monte à 13 Go et se fait couper sans message), puis `cp cues_final.json cues.json` et `controle.py`.
+- Une seule compression (crf 20) : environ 300 Mo pour 8 min, envoyés dans la conversation.
+
+## 8. Vérification avant d'envoyer
+- Netteté de chaque seconde contre l'original (variance du laplacien, version ramenée à la taille d'origine, bandeau exclu) ; recherche de lettres d'origine hors du bandeau.
+- Planches « original | traduit » plan par plan (image du milieu de chaque plan), gros plans à taille réelle (visages, texte, flacon, badges).
+- Réécouter (Whisper) chaque passage corrigé dans la vidéo finale, pas seulement la phrase seule.
+- Ne rien envoyer tant qu'un défaut connu reste ; dire franchement à l'élève toute erreur trouvée après coup.
+
+## 9. Livraison (dans la conversation)
+- La vidéo complète + une vidéo comparative « CONCURRENT | NOTRE VERSION » (`outils/rendu-1080/comparer.sh`).
+- Proposer : version courte 60-90 s (`version_courte.py`, coupée entre deux phrases), 2-3 accroches différentes, couvertures 9:16 et 4:5 (`couverture.py`), version « sûre » pour Meta.
+- Bilan : crédits consommés par service, problèmes rencontrés (dans `fiche.json` → `bilan`).
+
+## 10. Ranger tout de suite
+Chaque outil, réglage ou piège trouvé : dans `outils/<nom>/` (LISEZMOI, JOURNAL, testé depuis le dépôt) ou dans MES-REGLES.md, enregistré directement sur `main`, puis le dire à l'élève en une ligne. Jamais dans un dossier temporaire.
+
+## Erreurs déjà faites (à ne pas refaire)
+- Heure annoncée en UTC au lieu de l'heure de Paris (UTC+1 en hiver).
+- Une phrase de voix remplacée par erreur (décalage de numéros) : relire la liste avant le mixage.
+- Bandeau affiché sur les écrans titres noirs.
+- Recompression à 98 Mo : 15 % de netteté perdue.
+- Rendu 1080 coupé faute de mémoire ; version courte coupée faute de mémoire (trim de toute la vidéo) : outils corrigés.
+- Couverture : cadre du titre transparent, le sous-titre de la vidéo se voyait à travers.

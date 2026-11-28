@@ -3,6 +3,9 @@
 Ces règles sont celles de l'élève : il possède ce dépôt et paie les comptes des services. Elles complètent les règles du formateur ci-dessus et, comme elles, passent avant le skill quand ils se contredisent. Le dépôt du formateur reste en lecture seule.
 Exception voulue par l'élève à « le seul dépôt où tu écris est mes-videos-amine-ia, par livrer.sh » : on peut aussi modifier `outils/` et `MES-REGLES.md` de ce dépôt, avec son accord.
 
+## Recette pas à pas
+Pour chaque pub, suivre `RECETTE.md` à la racine de ce dépôt (ordre des étapes, commandes, vérifications, erreurs déjà faites). Le compléter dès qu'une étape s'améliore.
+
 ## Demander avant d'agir
 Avant chaque nouvelle action (installer ou essayer un outil, ouvrir un service, lancer une génération, toucher à un de ses comptes), dire en une ou deux phrases ce que je vais faire et attendre son « ok ». Lire un fichier ou regarder une vidéo n'en a pas besoin. Exception : ranger une amélioration dans ce dépôt (section suivante) se fait sans attendre.
 
