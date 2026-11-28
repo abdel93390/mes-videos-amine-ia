@@ -15,3 +15,7 @@ Refait seulement quelques plans après une correction, au lieu de toute la vidé
 ## realigner_vmake.py
 Vmake rend parfois une vidéo qui a perdu des images en cours de route (FB1464 : 20 images perdues réparties dans toute la vidéo). Ce script recale la sortie Vmake image par image sur la source.
 Usage : `python3 .../fond-temporel/realigner_vmake.py src.mp4 vmake_original.mp4 clean_vmake.mp4`, puis `python3 amine/scripts/vmake.py travail/<REF> --existant`.
+
+## retouche.py (après l'IA de netteté)
+Enlève les petits carrés de lumière et les points sombres que fond_temporel peut laisser (surtout près de la main), directement sur la base 1080 déjà agrandie, sans refaire l'IA :
+`python3 .../fond-temporel/retouche.py clean_vmake.mp4 clean_vmake_v2.mp4 src.mp4 vmake_zones.json <base_1080.mp4> <base_1080_retouche.mp4>` (dans le dossier de travail 720 ; clean_vmake = sortie de fond_temporel, clean_vmake_v2 = Vmake d'origine). Environ 15 min pour 3 min 30.

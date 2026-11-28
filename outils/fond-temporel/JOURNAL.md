@@ -19,3 +19,8 @@
 - `refaire_plans.py` (nouveau) : refait seulement quelques plans (`a-b`) et les remplace dans clean_vmake.mp4. Sur FB1464, 2 169 images refaites en environ 25 min au lieu d'une heure.
 - Contrôle de toutes les images après la v2 : passages signalés regardés un par un, tous propres. Restent de très légers points visibles seulement en zoom (0:05, 0:14), sous la main.
 - Testé sur FB1464 (vidéo de 3 min 28, 720x1280) : livraison v07 du 28/11/2026, puis v08 avec l'IA de netteté.
+
+## v3 — 28/11/2026 (FB1464 v08) : retouche.py et points.py
+- En zoom, la v07 montrait encore, surtout près de la main (vers 0:14), de petits carrés plus clairs ou plus sombres et une tache. Ils venaient des carrés de 8 px de vrai fond, un peu décalés en lumière par rapport à Vmake. Il restait aussi quelques points sombres isolés (restes d'ombre).
+- `retouche.py` : se fait APRÈS l'IA de netteté, sans la refaire (4 h sur FB1464). En 720, il calcule l'écart E = nettoyée − Vmake. Il en retire la partie lisse (σ 4) pour garder la texture fine du vrai tableau. Là où la lumière s'écarte de plus de 4 niveaux (σ 2,5), il reprend Vmake avec des bords fondus. Puis il bouche les points sombres (`points.py` : petits amas de 3 à 400 px, plus sombres de 22 que le tableau autour, hors main et objets colorés). La correction est agrandie ×1,5 et ajoutée à la base 1080. Jamais là où l'image Vmake contient encore un sous-titre (fuite).
+- Test sur 8 images (0:05, 0:13-0:14, 1:01, 2:20, 3:10-3:11) : carrés et tache partis, traits de craie et texture gardés, « więcej » toujours effacé.

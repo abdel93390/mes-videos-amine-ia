@@ -27,5 +27,6 @@ Même modèle, mais moteur OpenVINO (Intel, Apache 2.0) + plusieurs images en pa
 - Traiter 2 images à la fois n'accélère pas (essayé : plus lent).
 
 ## Pièges
+- Source déjà en 720x1280 (FB1464, 28/11/2026) : 4 fois plus de pixels qu'une 360x640, donc environ **3 s par image** (et pas 0,5) : 4 h 10 pour 3 min 28. Annoncer le temps selon la taille de la source ; si l'élève est pressé, proposer de réduire la source de moitié avant l'IA.
 - Ne pas recompresser plusieurs fois : sur MYBEET, la compression finale à 98 Mo (1,45 Mbit/s pour 8 min en 1080) faisait perdre 15 % de netteté, plus que l'agrandissement lui-même. Compter environ 300 Mo pour 8 min avec l'IA (crf 20), envoyés dans la conversation (pas GitHub, limité à 100 Mo).
 - Le débruitage `hqdn3d` de la méthode 1080 simple efface un peu de texture : inutile avec l'IA.
