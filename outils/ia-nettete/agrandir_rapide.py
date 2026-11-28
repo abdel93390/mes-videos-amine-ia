@@ -4,11 +4,13 @@ PSNR 45 dB). Mesuré le 28/11/2026 sur une source 720x1280 : torch 3,3 s/image -
 Usage : python3 agrandir_rapide.py <entree.mp4> <sortie.mp4> [--taille 1080x1920] [--int8] [--debut-ia N]
   --debut-ia N : images avant N simplement agrandies (lanczos), par exemple un début qui sera coupé.
   Reprise : morceaux de 1000 images dans <sortie>_morceaux/ ; relancer la même commande reprend où ça s'est arrêté.
+  --max-morceaux N : s'arrête proprement après N morceaux (environ 20 min chacun en 720->1080) ; utile quand une tâche
+  est coupée au bout d'un temps fixe (2 h dans Claude Code cloud) : relancer ensuite pour la suite, puis l'assemblage.
 Installation : bash installer.sh (modèle dans ~/.cache/sr) puis pip install openvino nncf opencv-python-headless."""
 import argparse,os,subprocess,sys,time,json,numpy as np,cv2
 import openvino as ov
 P=argparse.ArgumentParser();P.add_argument('entree');P.add_argument('sortie');P.add_argument('--taille',default='1080x1920')
-P.add_argument('--int8',action='store_true');P.add_argument('--debut-ia',type=int,default=0);A=P.parse_args()
+P.add_argument('--int8',action='store_true');P.add_argument('--debut-ia',type=int,default=0);P.add_argument('--max-morceaux',type=int,default=0);A=P.parse_args()
 TW,TH=map(int,A.taille.split('x'));C=os.path.expanduser('~/.cache/sr');os.makedirs(os.path.join(C,'ov'),exist_ok=True)
 pr=json.loads(subprocess.run(['ffprobe','-v','error','-select_streams','v','-count_packets','-show_entries','stream=width,height,r_frame_rate,nb_read_packets','-of','json',A.entree],capture_output=True,text=True).stdout)['streams'][0]
 w,h,N=pr['width'],pr['height'],int(pr['nb_read_packets']);num,den=map(int,pr['r_frame_rate'].split('/'));fps=num/den
@@ -32,7 +34,7 @@ if A.int8:  # calibration sur 16 morceaux de la vidéo elle-même
         ov.save_model(nncf.quantize(core.read_model(xml),nncf.Dataset(cal),subset_size=len(cal),fast_bias_correction=True),q8)
     modele=q8
 cm=core.compile_model(modele,'CPU',{'INFERENCE_PRECISION_HINT':'bf16','PERFORMANCE_HINT':'THROUGHPUT'});NR=cm.get_property('OPTIMAL_NUMBER_OF_INFER_REQUESTS')
-D=A.sortie+'_morceaux';os.makedirs(D,exist_ok=True);CH=1000;t0=time.time()
+D=A.sortie+'_morceaux';os.makedirs(D,exist_ok=True);CH=1000;t0=time.time();faits=0
 for a in range(0,N,CH):
     b=min(N,a+CH)-1;out=os.path.join(D,f'm{a:06d}.mp4')
     if os.path.exists(out):continue
@@ -51,6 +53,8 @@ for a in range(0,N,CH):
         else:q.start_async((f.astype(np.float32)/255).transpose(2,0,1)[None].copy(),i)
         i+=1;vide()
     q.wait_all();vide();wr.stdin.close();wr.wait();rd.wait();os.replace(tmp,out)
-    print(f'images {a}-{a+i-1} faites, {time.time()-t0:.0f} s depuis le début',flush=True)
+    print(f'images {a}-{a+i-1} faites, {time.time()-t0:.0f} s depuis le début',flush=True);faits+=1
+    reste=[k for k in range(0,N,CH) if not os.path.exists(os.path.join(D,f'm{k:06d}.mp4'))]
+    if A.max_morceaux and faits>=A.max_morceaux and reste:print(f'arrêt après {faits} morceaux, {len(reste)} restent : relancer la même commande');sys.exit(0)
 L=os.path.join(D,'liste.txt');open(L,'w').write(''.join(f"file 'm{a:06d}.mp4'\n" for a in range(0,N,CH)))
 subprocess.run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i',L,'-c','copy',A.sortie],check=True);print('fini ->',A.sortie,f'{time.time()-t0:.0f} s')
