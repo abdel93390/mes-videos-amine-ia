@@ -9,3 +9,4 @@
 ## v2 — 28/11/2026 : version courte et couverture (en cours de test sur MYBEET)
 - `version_courte.py` : garde des groupes de phrases, coupés exactement entre deux phrases (début = 1re lettre dite, fin = +0,35 s sans toucher la phrase suivante), fondus son de 30 ms, une seule compression.
 - `couverture.py` : image forte de la vidéo + titre sur cadre sombre arrondi dans le tiers bas (cache le bandeau), pastille du flacon en option, version 4x5.
+- 28/11/2026 : rendu 1080 avec karaoké (1 481 patchs) tué sans message par manque de mémoire (13 Go, `oom-kill` dans dmesg). Cause dans rendu.py : chaque calque garde une vue de l'image pleine taille (33 Mo en float32), 400 en cache. `rendu_memoire.py` lance rendu.py inchangé en copiant seulement la zone utile : 430 Mo au lieu de 13 Go. À signaler au formateur (bilan de la fiche).

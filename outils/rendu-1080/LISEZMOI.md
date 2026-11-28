@@ -5,7 +5,7 @@
 2. `python3 /home/user/mes-videos-amine-ia/outils/rendu-1080/passer_en_1080.py travail/<REF> travail/<REF>_1080`
 3. Base agrandie : `~/.cache/sr/env/bin/python .../outils/ia-nettete/agrandir.py travail/<REF>/src.mp4 travail/<REF>_1080/src.mp4` (IA, conseillé),
    puis les photos produit en 1080 natif (`outils/photos-produit/inserer.py`).
-4. `python3 amine/scripts/rendu.py travail/<REF>_1080`, puis `cp travail/<REF>_1080/cues_final.json travail/<REF>_1080/cues.json` et `controle.py`.
+4. `python3 /home/user/mes-videos-amine-ia/outils/rendu-1080/rendu_memoire.py travail/<REF>_1080` (à la place de `rendu.py` : même rendu, 50 fois moins de mémoire ; sinon un rendu 1080 avec beaucoup de textes, ex. karaoké, est tué sans message), puis `cp travail/<REF>_1080/cues_final.json travail/<REF>_1080/cues.json` et `controle.py`.
 5. Envoyer la vidéo telle quelle dans la conversation (une seule compression, environ 200 Mo pour 8 min).
 
 ## Vidéo comparative (demandée par l'élève)
