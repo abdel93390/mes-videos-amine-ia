@@ -40,6 +40,7 @@ Résultat obtenu sur MYBEET (pub polonaise 3D de 8 min 23, 360x640) : version fr
 - Sous-titres d'origine : effaceur gratuit (`outils/effaceur/`) ou bandeau blanc (`outils/bandeau-blanc/`) ; pas de bandeau sur les écrans titres noirs (`--sans`).
 - Post-it, badges jaunes, écrans titres : `outils/textes-ecran/` ; texte trop petit (< 8 px) ou trop penché : l'effacer et/ou remplacer le plan par les images voisines (`rendu.remplacements`, `aller_retour`).
 - Produit concurrent : photos de l'élève (`outils/photos-produit/inserer.py`), recadrage vertical avec zoom lent ; plans où le flacon passe dans la main : images voisines sans flacon.
+- Pot concurrent tenu en main sur beaucoup de plans (MYB3, 14 plans) : `outils/etiquette/` colle l'étiquette de l'élève (photo de sa fiche) sur le pot en suivant ses mouvements, en 1080 ; pots qui tournent : étiquette rose unie ; boutons « Kup teraz » → « Commander ». Le lancer AVANT l'effaceur, sur la base 1080 : l'effaceur ne repasse alors plus sur l'étiquette (sinon taches sur « 60 gélules », « 100 % végan »). Regarder aussi les micro-plans (5 images) autour des coupes.
 
 ## 7. Qualité : IA de netteté + rendu 1080
 - `outils/ia-nettete/agrandir.py` sur la base vidéo (Real-ESRGAN général, bfloat16 : 0,5 s/image, 1 h 48 pour 8 min) — par défaut, sans le redemander.

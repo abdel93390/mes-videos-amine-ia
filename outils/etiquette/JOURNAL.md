@@ -1,0 +1,20 @@
+# Journal de l'outil étiquette
+
+## v1 (28/11/2026)
+**Contenu :** collage de l'étiquette de la fiche produit sur le pot tenu en main (suivi de points Lucas-Kanade + homographie RANSAC, éclairage repris du pot d'origine, doigts gardés devant), effacement des lettres d'un pot qui tourne (enveloppe des taches roses, lettres claires bouchées par inpainting), remplacement du texte d'un bouton.
+
+**Test :** pub MyBeet en polonais → Betalia en français (réf. MYB3, 85 s, 360x640, squelette 3D, livrée en 1080x1920).
+- 8 plans collés (pot en gros plan dans la main, 3 pots posés sur le canapé) : l'étiquette suit bien le pot, doigts gardés.
+- 6 plans effacés (pot qui verse des gélules au début, pot contre l'œil, micro-plan de 5 images à 82 s) : la marque ne se lit plus, il reste parfois une petite trace floue.
+- 3 boutons « Kup teraz » → « Commander ».
+- Temps : environ 10 min par vidéo 1080 traitée (src et clean_vmake).
+
+**Pièges trouvés :**
+- Sur le côté sombre du pot, le rose est foncé (98, 48, 69) : la détection du rose doit accepter R > 1,6 × V, pas seulement R − V > 80.
+- Les doigts coupent l'étiquette en plusieurs taches roses : prendre l'enveloppe de chaque tache, pas seulement de la plus grande.
+- Un micro-plan de 5 images (0,17 s) montrait encore la marque : toujours regarder les plans courts autour des coupes.
+- Deux ffmpeg qui écrivent le même fichier en même temps donnent une vidéo abîmée.
+
+**Reste à faire :**
+- Courbure du cylindre (étiquette plate pour l'instant).
+- Relevé automatique des coins de l'étiquette.
