@@ -54,7 +54,7 @@ Résultat obtenu sur MYBEET (pub polonaise 3D de 8 min 23, 360x640) : version fr
 - Accroche écrite pendant les secondes sans parole du début et offre écrite à la fin (bulles aux couleurs de la marque, offre et garantie vérifiées sur la page produit) : maquettes d'abord.
 
 ## 8. Vérification avant d'envoyer
-- Netteté de chaque seconde contre l'original (variance du laplacien, version ramenée à la taille d'origine, bandeau exclu) ; recherche de lettres d'origine hors du bandeau.
+- `outils/rendu-1080/verifier.py` : netteté de chaque seconde contre l'original (variance du laplacien, version ramenée à la taille d'origine, bandeau exclu) ; recherche de lettres d'origine hors du bandeau.
 - Planches « original | traduit » plan par plan (image du milieu de chaque plan), gros plans à taille réelle (visages, texte, flacon, badges).
 - Réécouter (Whisper) chaque passage corrigé dans la vidéo finale, pas seulement la phrase seule.
 - Ne rien envoyer tant qu'un défaut connu reste ; dire franchement à l'élève toute erreur trouvée après coup.

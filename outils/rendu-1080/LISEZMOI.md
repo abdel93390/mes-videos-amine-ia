@@ -22,6 +22,8 @@ Quand la base est déjà finie (sous-titres d'origine effacés avec `outils/fond
 2 ou 3 parties synchronisées, son de la dernière vidéo.
 
 ## Vérification seconde par seconde (MES-REGLES.md)
+`python3 /home/user/mes-videos-amine-ia/outils/rendu-1080/verifier.py original.mp4 traduit.mp4 travail/<REF>/verif --decalage <images coupées au début> --analyse travail/<REF>/analyse.json --exclure 0.62-0.80,0-0.08`
+→ `secondes.txt` (netteté et écart d'image de chaque seconde, alertes) + `planche_XX.jpg` (« original | traduit », une paire par plan) à regarder entièrement. Environ 1 min pour 5 min de vidéo.
 Mesurer la netteté (variance du laplacien) de chaque seconde, version traduite ramenée à la taille de l'original, bandeau exclu : sur MYBEET, 0,7 = 30 % de détails perdus (surtout la compression finale).
 Puis une planche « original | traduit » par plan (image du milieu de chaque plan, 48 plans par planche) à regarder entièrement.
 
