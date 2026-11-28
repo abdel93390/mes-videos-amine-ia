@@ -18,3 +18,8 @@
 **Reste à faire :**
 - Courbure du cylindre (étiquette plate pour l'instant).
 - Relevé automatique des coins de l'étiquette.
+
+## v2 (28/11/2026, demande de l'élève : « beaucoup de flou… quand il prend ma boîte »)
+- Mode `effacer` : la surface rose est refaite unie (lissée à partir du rose seul, ombre du pot gardée) au lieu de boucher les lettres une à une : plus de taches. Rose détecté plus largement (rose clair à contre-jour : R > 1,25 V).
+- Mode `auto` pour les petits pots : détection de l'étiquette rose sur chaque image + suivi ; testé sur MYB3 : pots sur le canapé et sur les genoux suivis du début à la fin du plan (1 et 2 pots) ; pots qui dansent et pots minuscules : pas assez stables, laissés.
+- Ordre trouvé : IA de netteté → effaceur v4 en 1080 → étiquette. Si l'effaceur passe après l'étiquette, il abîme les lettres de l'étiquette là où le sous-titre polonais la croisait (« 60 gélules », « 100 % végan », « FER | VITAMINE C »).

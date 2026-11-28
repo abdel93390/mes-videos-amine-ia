@@ -146,6 +146,52 @@ def bouton(f, pl, sc):
     return np.clip(gg, 0, 255).astype(np.uint8)
 
 
+def pots_auto(imgs, pl):
+    """mode auto : sur chaque image (vidéo de suivi), trouve les étiquettes roses (taches roses de forme d'étiquette)
+    et renvoie, par image, la liste des quadrilatères (HG, HD, BD, BG), lissés dans le temps"""
+    x0, y0, x1, y1 = pl.get('zone', [0, 0, imgs.shape[2], imgs.shape[1]])
+    res = []
+    for f in imgs:
+        z = f[y0:y1, x0:x1].astype(np.int16); R, G, B = z[..., 0], z[..., 1], z[..., 2]
+        rose = ((R - G > 60) & (R > 1.5 * G) & (R > 90)).astype(np.uint8)
+        rose = cv2.morphologyEx(rose, cv2.MORPH_CLOSE, np.ones((pl.get('fermer', 5),) * 2, np.uint8))
+        n, lab, st, cen = cv2.connectedComponentsWithStats(rose)
+        qs = []
+        for i in range(1, n):
+            a = st[i, cv2.CC_STAT_AREA]; w = st[i, cv2.CC_STAT_WIDTH]; h = st[i, cv2.CC_STAT_HEIGHT]
+            if not (pl.get('aire_min', 40) <= a <= pl.get('aire_max', 4000)): continue
+            if not (0.6 <= h / max(w, 1) <= 2.4) or a / float(w * h) < 0.45: continue
+            pts = cv2.findNonZero((lab == i).astype(np.uint8))
+            box = cv2.boxPoints(cv2.minAreaRect(pts)) + np.array([x0, y0], np.float32)
+            box = box[np.argsort(box[:, 1])]; haut = box[:2][np.argsort(box[:2, 0])]; bas = box[2:][np.argsort(box[2:, 0])]
+            qs.append(np.array([haut[0], haut[1], bas[1], bas[0]], np.float32))
+        res.append(qs)
+    # suivi : on relie les étiquettes d'une image à l'autre ; on ne garde que celles vues dans au moins
+    # presence_min des images du plan (sinon l'étiquette clignoterait), trous bouchés, coins lissés
+    pistes = []
+    for k, qs in enumerate(res):
+        for q in qs:
+            c = q.mean(0); larg = np.linalg.norm(q[1] - q[0]); best = None
+            for p in pistes:
+                kd, qd = p[-1]
+                if k - kd > 6 or kd == k: continue
+                d = np.linalg.norm(qd.mean(0) - c)
+                if d < pl.get('saut_max', 10) and abs(np.linalg.norm(qd[1] - qd[0]) - larg) < 0.35 * larg + 2 and (best is None or d < best[0]): best = (d, p)
+            if best: best[1].append((k, q))
+            else: pistes.append([(k, q)])
+    n = len(res); out = [[] for _ in range(n)]
+    for p in pistes:
+        if len(p) < pl.get('presence_min', 0.5) * n: continue
+        ks = np.array([k for k, _ in p]); Q = np.array([q for _, q in p])
+        tenir = pl.get('tenir', 10)  # début ou fin du plan sans détection : on garde la position la plus proche
+        k0 = 0 if ks.min() <= tenir else ks.min(); k1 = n - 1 if n - 1 - ks.max() <= tenir else ks.max()
+        tout = np.arange(k0, k1 + 1)
+        Qi = np.stack([np.interp(tout, ks, Q[:, i, j]) for i in range(4) for j in range(2)], 1).reshape(-1, 4, 2)
+        Ql = np.array([Qi[max(0, i - 2):i + 3].mean(0) for i in range(len(Qi))], np.float32)
+        for t, q in zip(tout, Ql): out[t].append(q)
+    return out
+
+
 def flou_norm(v, m, s):
     a = cv2.GaussianBlur(v * m, (0, 0), s); b = cv2.GaussianBlur(m.astype(np.float32), (0, 0), s)
     return a / np.maximum(b, 1e-3), b
@@ -178,6 +224,13 @@ def main():
         par_image = {}
         for pl in CFG['plans']:
             a, b = pl['images']
+            if pl.get('mode') == 'auto':
+                quads = pots_auto(lire(SUIVI, a, b), pl)
+                for k, qs in enumerate(quads):
+                    for q in qs:
+                        par_image.setdefault(a + k, []).append((cv2.getPerspectiveTransform(tq, (q * sc).astype(np.float32)), pl))
+                print(f"auto {a}-{b} : {sum(len(q) for q in quads)} étiquettes trouvées sur {len(quads)} images", flush=True)
+                continue
             if pl.get('mode') in ('effacer', 'bouton'):
                 for k in range(a, b + 1): par_image.setdefault(k, []).append((None, pl))
                 continue

@@ -42,3 +42,7 @@ Quand les sous-titres d'origine ont été effacés (effaceur, fond réel) et que
 - Style pris dans `fiche.rendu.sous_titres` (texte blanc à ombre comme l'original, taille, police, coupures de ligne) ; le mot dit passe dans la couleur donnée (rose Betalia 216,27,96), calé sur l'alignement de la voix finale.
 - Écrit `fiche.rendu.textes` (entrées `"karaoke": true`) et range le style dans `sous_titres_karaoke` ; puis `rendu_memoire.py`, puis `cp cues_final.json cues.json` et `controle.py`.
 - Testé sur MYB3 (85 s) : 75 sous-titres, 545 textes. Choisi par l'élève le 28/11/2026 (« je préfère la version avec karaoké »).
+
+## Carte de fin (produit de l'élève, offre, bouton)
+`python3 /home/user/mes-videos-amine-ia/outils/rendu-1080/carte_fin.py derniere_image.png photo_produit.png carte.mp4 --recadre 20,60,720,1254 --offre "2 achetées + 1 offerte" --garantie "Satisfait ou remboursé 90 jours" --bouton "Commander"`
+1,6 s par défaut (durée finale ≤ 102 % de la source) : fondu depuis la dernière image floutée, photo de la fiche, pastille de l'offre (couleur de la marque), garantie, bouton qui bat. À coller à la fin de la base vidéo AVANT le rendu (une seule compression), `analyse.json` (images, duree) et `mix.wav` (silence) allongés d'autant. Offre et garantie : seulement celles de la source et de la fiche produit.
