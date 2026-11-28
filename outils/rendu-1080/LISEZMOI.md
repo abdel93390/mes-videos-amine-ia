@@ -18,6 +18,9 @@ Quand la base est déjà finie (sous-titres d'origine effacés avec `outils/fond
 - Essai court d'abord : `--fin 700 --preset veryfast` (20 s), ou un passage précis avec `--essai A-B` ; puis regarder quelques images.
 - Mot dit sur un fond déjà rose ou rouge : écrit tout seul en jaune (`--autre`).
 
+## Karaoké sans bandeau (sous-titres blancs à ombre, comme l'original)
+`python3 /home/user/mes-videos-amine-ia/outils/rendu-1080/rendu_karaoke.py travail/<REF>_1080 --couleur 255,64,140` à la place de rendu_memoire.py (il fait aussi l'économie de mémoire). Le mot dit s'allume en couleur, d'après l'alignement de la voix (`sous_titres.mode` « mots »). Ensuite `cp cues_final.json cues.json` avant controle.py. Testé sur FB1464 (28/11/2026) : 153 sous-titres, 1 seul sans karaoké (mot non retrouvé).
+
 ## Vidéo comparative (demandée par l'élève)
 `bash /home/user/mes-videos-amine-ia/outils/rendu-1080/comparer.sh comparaison.mp4 "CONCURRENT" source.mp4 "AVANT" v01.mp4 "APRÈS (IA)" v02.mp4`
 2 ou 3 parties synchronisées, son de la dernière vidéo.

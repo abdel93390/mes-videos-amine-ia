@@ -1,0 +1,63 @@
+{
+ "police": "/home/user/mes-videos-amine-ia/outils/polices/ArchitectsDaughter-Regular.ttf",
+ "echelle": 1.5,
+ "textes": [
+  {
+   "texte": "BETALIA",
+   "x": 350,
+   "y": 415,
+   "cap": 48,
+   "angle": -3,
+   "plan": [
+    3951,
+    4084
+   ],
+   "ecrire": [
+    [
+     3951,
+     3970,
+     0,
+     7
+    ]
+   ]
+  },
+  {
+   "texte": "2 ACHETÉES",
+   "x": 360,
+   "y": 112,
+   "cap": 38,
+   "angle": -2,
+   "plan": [
+    4588,
+    4841
+   ],
+   "ecrire": [
+    [
+     4588,
+     4607,
+     0,
+     10
+    ]
+   ]
+  },
+  {
+   "texte": "LA 3ÈME OFFERTE !",
+   "x": 360,
+   "y": 175,
+   "cap": 38,
+   "angle": -2,
+   "plan": [
+    4615,
+    4841
+   ],
+   "ecrire": [
+    [
+     4615,
+     4639,
+     0,
+     17
+    ]
+   ]
+  }
+ ]
+}
