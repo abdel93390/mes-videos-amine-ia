@@ -18,6 +18,7 @@ Texte blanc ou jaune à contour sombre seulement. Des objets clairs du décor so
 - Sous-titres tirés de l'alignement de la voix finale (mêmes mots que la voix), coupés en 1 ligne (2 si la phrase va trop vite), jamais sur un petit mot.
 - `--echelle 3` : rendu en 1080x1920 d'une source 360x640 (positions et police multipliées : texte net).
 - `--sans` : images où le bandeau ne doit jamais s'afficher (écrans titres noirs…).
+- `--karaoke 216,27,96` : le mot en train d'être dit s'écrit dans cette couleur (ici le rose Betalia), comme les sous-titres karaoké d'origine. Calé sur l'alignement de la voix finale (pas en mode test). Choisi par l'élève le 28/11/2026.
 - Le bandeau passe en 2 lignes de haut là où l'original a 2 lignes (sinon une ligne dépasse).
 - Plans remplacés (`rendu.remplacements`) : la boîte de l'image donneuse est utilisée. Images de `inserts.json` (photos produit) : pas de sous-titre d'origine.
 - Après `rendu.py` : `cp travail/<REF>/cues_final.json travail/<REF>/cues.json` (rendu.py l'écrase), puis `controle.py`.

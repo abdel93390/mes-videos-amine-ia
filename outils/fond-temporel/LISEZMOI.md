@@ -6,7 +6,11 @@
 Dans la bande des sous-titres, chaque pixel caché par le texte prend la valeur du même pixel dans l'image la plus proche du même plan (±240 images) où il n'est ni sous un sous-titre ni sous la main ; sinon la valeur Vmake (ou effaceur). Sur un fond fixe (tableau, mur), c'est le vrai fond : plus de « flous » qui bougent à chaque changement de sous-titre. Un fond fixe peut s'en passer de Vmake (0 crédit).
 Usage : `python3 .../fond-temporel/fond_temporel.py src.mp4 clean_vmake.mp4 vmake_zones.json sortie.mp4`
 **À adapter en haut du script** : `W, H` (taille), `Y0, Y1` (bande des sous-titres), `COUPES` (débuts de plans : `analyse.json` → `plans`), `FLACON` (plage et colonnes où un objet traverse la bande : on y garde Vmake). Les sous-titres sont repérés à leur ombre décalée de 3 px (`sous_titres()`).
-Avant de livrer : vérifier image par image qu'aucun sous-titre d'origine ne reste dans la bande (`sous_titres()`).
+Version 2 (28/11/2026) : part de Vmake et n'accepte le vrai fond que par carrés de 8 px qui collent ; un filet anti-taches remet Vmake sur toute tache sombre (voir JOURNAL).
+Avant de livrer : contrôler TOUTES les images de la bande, pas seulement quelques captures. Chercher les taches sombres (pixel plus sombre que Vmake de plus de 22, hors main) et les restes de sous-titre (`sous_titres()`), puis regarder un par un les passages signalés.
+
+## refaire_plans.py
+Refait seulement quelques plans après une correction, au lieu de toute la vidéo : `python3 .../fond-temporel/refaire_plans.py 63-650 3389-3551` (dans le dossier de travail, avec src.mp4, clean_vmake_v2.mp4 = Vmake d'origine, vmake_zones.json et clean_vmake.mp4).
 
 ## realigner_vmake.py
 Vmake rend parfois une vidéo qui a perdu des images en cours de route (FB1464 : 20 images perdues réparties dans toute la vidéo). Ce script recale la sortie Vmake image par image sur la source.

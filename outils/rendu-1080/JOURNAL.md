@@ -5,3 +5,10 @@
 - Rendu 1080 avec rendu.py : environ 35 min pour 8 min 23 (4 cœurs). Fichier crf 19 : 292 Mo ; recompressé à 98 Mo (1,45 Mbit/s) → 15 % de netteté perdue. Désormais crf 20 dans rendu.py et plus de recompression.
 - Revue seconde par seconde : aucun défaut visible (texte d'origine, taches, plans remplacés) ; seule la finesse était en dessous de l'original → outils/ia-nettete.
 - Comparaison « concurrent | notre version » côte à côte envoyée à l'élève (environ 99 Mo pour 8 min, 2 parties).
+
+## v2 — 28/11/2026 : version courte et couverture (en cours de test sur MYBEET)
+- `version_courte.py` : garde des groupes de phrases, coupés exactement entre deux phrases (début = 1re lettre dite, fin = +0,35 s sans toucher la phrase suivante), fondus son de 30 ms, une seule compression.
+- `couverture.py` : image forte de la vidéo + titre sur cadre sombre arrondi dans le tiers bas (cache le bandeau), pastille du flacon en option, version 4x5.
+- 28/11/2026 : rendu 1080 avec karaoké (1 481 patchs) tué sans message par manque de mémoire (13 Go, `oom-kill` dans dmesg). Cause dans rendu.py : chaque calque garde une vue de l'image pleine taille (33 Mo en float32), 400 en cache. `rendu_memoire.py` lance rendu.py inchangé en copiant seulement la zone utile : 430 Mo au lieu de 13 Go. À signaler au formateur (bilan de la fiche).
+- Testés sur MYBEET le 28/11 : version courte de 84,7 s (6 morceaux, 48 Mo), coupes vérifiées image par image, texte réécouté (suite logique). Piège corrigé : couper tous les morceaux d'un coup avec trim gardait toute la vidéo 1080 en mémoire (tué) → un morceau à la fois puis concat.
+- Couverture : le cadre du titre doit être opaque et plus large que le bandeau (sinon le sous-titre de la vidéo se voit à travers et sur les côtés) ; pastille du flacon recadrée sur la bouteille (--photo-centre 0.29,0.52 --photo-taille 0.58 pour img1 Betalia).

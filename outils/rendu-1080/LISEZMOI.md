@@ -5,7 +5,7 @@
 2. `python3 /home/user/mes-videos-amine-ia/outils/rendu-1080/passer_en_1080.py travail/<REF> travail/<REF>_1080`
 3. Base agrandie : `~/.cache/sr/env/bin/python .../outils/ia-nettete/agrandir.py travail/<REF>/src.mp4 travail/<REF>_1080/src.mp4` (IA, conseillé),
    puis les photos produit en 1080 natif (`outils/photos-produit/inserer.py`).
-4. `python3 amine/scripts/rendu.py travail/<REF>_1080`, puis `cp travail/<REF>_1080/cues_final.json travail/<REF>_1080/cues.json` et `controle.py`.
+4. `python3 /home/user/mes-videos-amine-ia/outils/rendu-1080/rendu_memoire.py travail/<REF>_1080` (à la place de `rendu.py` : même rendu, 50 fois moins de mémoire ; sinon un rendu 1080 avec beaucoup de textes, ex. karaoké, est tué sans message), puis `cp travail/<REF>_1080/cues_final.json travail/<REF>_1080/cues.json` et `controle.py`.
 5. Envoyer la vidéo telle quelle dans la conversation (une seule compression, environ 200 Mo pour 8 min).
 
 ## Vidéo comparative (demandée par l'élève)
@@ -15,3 +15,11 @@
 ## Vérification seconde par seconde (MES-REGLES.md)
 Mesurer la netteté (variance du laplacien) de chaque seconde, version traduite ramenée à la taille de l'original, bandeau exclu : sur MYBEET, 0,7 = 30 % de détails perdus (surtout la compression finale).
 Puis une planche « original | traduit » par plan (image du milieu de chaque plan, 48 plans par planche) à regarder entièrement.
+
+## Version courte pour tester en pub
+`python3 /home/user/mes-videos-amine-ia/outils/rendu-1080/version_courte.py travail/<REF>_1080 travail/<REF>_1080/<REF>_FR_9x16_v01.mp4 courte.mp4 --phrases "L001-L003,L057,L066-L067,L080-L082,L098-L099:407.03,L112-L121"`
+Garder : l'accroche, le cœur de l'histoire en 2 ou 3 phrases, le mécanisme, un résultat, et toute la fin produit / offre. Viser 60 à 90 s. Relire le texte affiché par le script avant d'envoyer (l'histoire doit rester compréhensible).
+
+## Image de couverture
+`python3 /home/user/mes-videos-amine-ia/outils/rendu-1080/couverture.py video.mp4 couverture.jpg --temps 31 --titre "…" --sous-titre "…" [--photo produit/img1.png] --recadre-4x5`
+Titre tiré de l'accroche de la vidéo, sans promesse santé (pas de « soigne », « guérit »).
