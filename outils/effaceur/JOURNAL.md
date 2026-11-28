@@ -2,6 +2,41 @@
 
 Une entrée par version : ce qui a changé, sur quelle vidéo c'est testé, ce qui reste à faire.
 
+## v4 sur main (28/11/2026, MYB3 MyBeet → Betalia, 85 s)
+Les versions v2 à v4 étaient restées sur la branche `claude/friendly-hawking-r73yjy` ; `main` avait encore la v1, qui efface tout le rectangle autour de chaque ligne : sur MYB3, l'élève a vu « beaucoup de flou, surtout aux sous-titres ». v4 (masque serré : lettres + contour + 5 px) mise sur `main`.
+Essai MYB3 : v4 lancée en 1080 (après l'IA de netteté) avec `--bande 1440 1730` : 10 s en 4,3 min (25,8 fois la durée) ; décor autour des lettres net (os, cuve en inox), petit lissage là où une lettre cachait un détail (genou).
+**À faire dans cet ordre :** IA de netteté → effaceur v4 en 1080 → étiquette du produit (`outils/etiquette/`), pour que l'effaceur ne repasse jamais sur l'étiquette.
+
+## v4 (27/11/2026)
+**Cas :** pub MyBeet 1, animation à la craie sur un tableau noir (3 min 11 s, 360x640). Les dessins à la craie sont blancs sur fond sombre, comme le texte.
+**Changements :**
+- Le filtre « texte sur du noir pur » regarde maintenant le vrai noir (< 20) au lieu de < 35. Sur le tableau (30 à 60), le contour sombre des sous-titres faisait écarter de vrais sous-titres (« Z wiekiem », « się niszczy »). Le carton noir de MyBeet 2 reste écarté.
+- Une ligne de texte doit être au moins 1,8 fois plus large que haute : ça écarte des bouts de dessin.
+- **Sur une vidéo dessinée (craie, tableau, croquis), toujours utiliser `--bande`** autour des sous-titres. Sans ça, des morceaux de dessin sont pris pour du texte. Ici : `--bande 425 495`.
+**Test :** essai de 10 s, texte effacé sur 300 images sur 300, en 1,3 min (8 fois la durée). Les dessins à la craie restent intacts.
+
+## v3 (27/11/2026)
+**Changement :** masque **serré**. Au lieu d'effacer tout le rectangle autour du texte, l'effaceur n'efface plus que les lettres, leur contour et leur ombre (5 px autour du blanc). Le vrai décor entre les lettres et autour reste intact, et LaMa a beaucoup moins à inventer : **nettement moins de flou**. L'ancien mode reste disponible avec `--rectangles`.
+
+**Test :** MyBeet 2, 10 premières secondes, comparé à la v2 en gros plan (zoom x2).
+- Titre d'accroche sur la banane et la fenêtre : la texture (pluie sur la vitre, peau de la banane) est gardée, alors que la v2 lissait tout. Avec 4 px autour des lettres, il restait des petits points sombres (contour des lettres) ; à 5 px, il n'en reste presque plus.
+- Bulles « To co? » et « Znowu późny trening? » : le tapis et les chaussons sont plus nets qu'en v2.
+- Reste : quand le texte cache une partie d'un visage (le haut de la banane), LaMa invente des traits, parfois bizarres.
+- Vitesse : 10,9 fois la durée de la vidéo.
+- Vidéo entière (3 min 12 s) : 5752 images sur 5752, texte effacé sur 3509, en 16,9 min (5,3 fois la durée). Ensuite, `vmake.py --existant` accepte le résultat (même nombre d'images, 47 périodes de texte). Barbe, chemise et cœur bien refaits sur l'aperçu.
+
+## v2 (27/11/2026)
+**Changements :**
+- Le texte est cherché **dans toute l'image**, plus seulement dans une bande : ça couvre les titres en haut et les bulles de dialogue placées près des personnages. `--bande` permet encore de limiter la recherche.
+- Filtre plus strict : il faut au moins 3 lettres blanches séparées, et le texte posé sur du noir pur est ignoré (écran de montre « 72 BPM », carton noir « MIESIĄC PÓŹNIEJ » : la méthode les traite autrement).
+- Chaque groupe de texte (titre, bulle, sous-titre) est effacé à part.
+- Calculs d'image plus rapides avec OpenCV (une première version de la v2 prenait 54 fois la durée de la vidéo).
+
+**Test :** pub MyBeet 2 en polonais, 3 min 12 s, 360x640, animation 3D, avec titre d'accroche en haut et bulles de dialogue un peu partout.
+- Repérage sur une image toutes les 4 s : tous les sous-titres, bulles et titres trouvés, scènes de nuit comprises ; plus de faux repérages (montre, reflet sur une machine).
+- Essai sur 10 s : texte effacé sur 262 images sur 300, en 2,3 min (13,9 fois la durée, à cause du titre et des bulles effacés en même temps). Visages et décor bien refaits ; léger flou par endroits.
+- Pas traité (et c'est voulu) : la carte de fin en couleur (« 2+1 GRATIS » rouge, « Link poniżej » jaune), le carton noir. Ils restent à faire avec les patches de la méthode.
+
 ## v1 (27/11/2026)
 **Contenu :** repérage du texte blanc pur collé à un contour sombre, dans la bande des sous-titres trouvée toute seule. Le masque de chaque image réunit celui des 2 images d'avant et d'après, pour attraper les fondus. Ensuite, LaMa (big-lama, Apache 2.0) efface seulement autour du texte, avec 40 px de contexte et une zone réduite à 480 px de large au plus.
 

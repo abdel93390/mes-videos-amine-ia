@@ -7,6 +7,10 @@ Efface les sous-titres incrustés d'une vidéo, à la place de Vmake, sans créd
 2. Il redessine le décor caché derrière le texte avec **LaMa**, un modèle d'intelligence artificielle libre (licence Apache 2.0, usage commercial autorisé). Il ne travaille que la zone autour du texte : le reste de l'image n'est pas touché.
 3. La vidéo de sortie a exactement les mêmes images, la même cadence et le même son que l'entrée.
 
+## Version 4 (masque serré)
+N'efface que les lettres, leur contour et leur ombre (5 px autour), pas tout le rectangle : beaucoup moins de flou. Texte cherché dans toute l'image (`--bande Y0 Y1` pour se limiter à la bande des sous-titres, conseillé). Ancien mode : `--rectangles`.
+Sur une petite source (360x640) : faire d'abord l'IA de netteté (`outils/ia-nettete/`), puis lancer l'effaceur sur la vidéo 1080 (bande ×3), puis l'étiquette du produit.
+
 ## Utilisation
 ```bash
 bash outils/effaceur/effacer.sh entree.mp4 sortie.mp4 --apercu avant_apres.jpg
