@@ -35,6 +35,7 @@ Résultat obtenu sur MYBEET (pub polonaise 3D de 8 min 23, 360x640) : version fr
 - **Relire toute la liste des phrases avant le mixage** : après une fusion, les numéros décalent (sur MYBEET, une phrase a été remplacée par erreur et dite deux fois). Corriger une phrase en vérifiant son ancien texte.
 - `enchainer.py` : remettre d'abord les débuts d'origine (garder un `debuts_source.json`) ; retard maximal < 0,6-0,9 s.
 - Supprimer le clone dès les phrases générées ; pour une correction, recloner (gratuit) et ne régénérer que les phrases changées.
+- Voix « dans la pièce » (écho du lieu de chaque scène, `outils/son/piece.py`) : proposer un essai de 15 s actuel / léger / marqué, mis au même volume (MB1470 : léger choisi).
 
 ## 6. Images : textes et produit
 - Sous-titres d'origine : effaceur gratuit (`outils/effaceur/`) ou bandeau blanc (`outils/bandeau-blanc/`) ; pas de bandeau sur les écrans titres noirs (`--sans`).
@@ -47,6 +48,8 @@ Résultat obtenu sur MYBEET (pub polonaise 3D de 8 min 23, 360x640) : version fr
 - `outils/rendu-1080/passer_en_1080.py`, photos produit en 1080 natif, `bandeau.py --echelle 3 --karaoke 216,27,96` (mot dit en couleur), badges et écrans titres avec `--echelle 3`.
 - **Rendu avec `outils/rendu-1080/rendu_memoire.py`** (rendu.py seul monte à 13 Go et se fait couper sans message), puis `cp cues_final.json cues.json` et `controle.py`.
 - Une seule compression (crf 20) : environ 300 Mo pour 8 min, envoyés dans la conversation.
+- Couleurs : proposer une image avant / léger / marqué (contraste, vibrance, chaleur), jamais sur les plans photos du produit (MB1470 : léger choisi).
+- Accroche écrite pendant les secondes sans parole du début et offre écrite à la fin (bulles aux couleurs de la marque, offre et garantie vérifiées sur la page produit) : maquettes d'abord.
 
 ## 8. Vérification avant d'envoyer
 - Netteté de chaque seconde contre l'original (variance du laplacien, version ramenée à la taille d'origine, bandeau exclu) ; recherche de lettres d'origine hors du bandeau.
@@ -56,6 +59,7 @@ Résultat obtenu sur MYBEET (pub polonaise 3D de 8 min 23, 360x640) : version fr
 
 ## 9. Livraison (dans la conversation)
 - La vidéo complète + une vidéo comparative « CONCURRENT | NOTRE VERSION » (`outils/rendu-1080/comparer.sh`).
+- Juste avant l'envoi : son au niveau des réseaux, `outils/son/niveau.sh` (-14 LUFS, image non recompressée).
 - Proposer : version courte 60-90 s (`version_courte.py`, coupée entre deux phrases), 2-3 accroches différentes, couvertures 9:16 et 4:5 (`couverture.py`), version « sûre » pour Meta.
 - Bilan : crédits consommés par service, problèmes rencontrés (dans `fiche.json` → `bilan`).
 
