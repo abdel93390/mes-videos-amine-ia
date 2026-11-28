@@ -1,0 +1,240 @@
+{
+ "ref": "MYB3",
+ "langue_source": "pl",
+ "langue_cible": "fr",
+ "marque": "Betalia",
+ "produit": "Betalia - Extrait de betterave, fer et vitamine C (60 gélules)",
+ "site": "velyzio.com",
+ "offre": "2 achetées + 1 offerte ; satisfait ou remboursé 90 jours (sans « Black Friday », sans « même pour les boîtes vides », demandé par l'élève)",
+ "voix": {
+  "id": "clone ElevenLabs de la voix d'origine (supprimé après génération)",
+  "repli_id": "",
+  "vitesse_max": 1.07
+ },
+ "lignes": [
+  {
+   "id": "S1",
+   "texte": "Deux gélules de betterave le matin.",
+   "debut": 0.32,
+   "fin_fenetre": 2.25
+  },
+  {
+   "id": "S2",
+   "texte": "Que se passe-t-il dans ton corps ?",
+   "debut": 2.3,
+   "fin_fenetre": 4.75
+  },
+  {
+   "id": "S3",
+   "texte": "Je te montre sur moi.",
+   "debut": 4.8,
+   "fin_fenetre": 6.55
+  },
+  {
+   "id": "S4",
+   "texte": "D'abord, ton corps transforme les nitrates de betterave en oxyde nitrique.",
+   "debut": 6.6,
+   "fin_fenetre": 11.21
+  },
+  {
+   "id": "S5",
+   "texte": "C'est un signal : vaisseaux, ouvrez-vous !",
+   "debut": 11.26,
+   "fin_fenetre": 14.45
+  },
+  {
+   "id": "S6",
+   "texte": "Après 40 ans, tu en as de moins en moins : tes vaisseaux se resserrent, le sang circule moins bien.",
+   "debut": 14.5,
+   "fin_fenetre": 20.65,
+   "vitesse": 0.9
+  },
+  {
+   "id": "S7",
+   "texte": "Quand ils reçoivent le signal, ils s'ouvrent, et le sang circule librement.",
+   "debut": 20.7,
+   "fin_fenetre": 26.09
+  },
+  {
+   "id": "S8",
+   "texte": "Le matin, tu te lèves, et tu te sens enfin bien, léger et en forme, toute la journée.",
+   "debut": 26.14,
+   "fin_fenetre": 32.35
+  },
+  {
+   "id": "S9",
+   "texte": "Ta tête se sent plus légère, et tes mains ne tremblent plus.",
+   "debut": 32.4,
+   "fin_fenetre": 36.21,
+   "vitesse": 0.9
+  },
+  {
+   "id": "S10",
+   "texte": "Ensuite, le fer aide à porter l'oxygène, et la vitamine C aide à absorber le fer.",
+   "debut": 36.26,
+   "fin_fenetre": 41.95,
+   "vitesse": 0.9
+  },
+  {
+   "id": "S11",
+   "texte": "La forme revient.",
+   "debut": 42.0,
+   "fin_fenetre": 43.11,
+   "vitesse": 0.9
+  },
+  {
+   "id": "S12",
+   "texte": "Fini les jambes en coton : tu montes au troisième étage sans t'arrêter.",
+   "debut": 43.26,
+   "fin_fenetre": 47.99,
+   "vitesse": 0.9
+  },
+  {
+   "id": "S13",
+   "texte": "Et enfin, l'extrait est obtenu à basse température : ses nitrates restent intacts.",
+   "debut": 48.04,
+   "fin_fenetre": 54.05,
+   "vitesse": 0.9
+  },
+  {
+   "id": "S14",
+   "texte": "Les poudres pas chères, chauffées ? De la poussière rouge.",
+   "debut": 54.1,
+   "fin_fenetre": 57.61,
+   "vitesse": 0.9
+  },
+  {
+   "id": "S15",
+   "texte": "Mille cent milligrammes par jour.",
+   "debut": 57.82,
+   "fin_fenetre": 59.75,
+   "vitesse": 0.9
+  },
+  {
+   "id": "S16",
+   "texte": "Deux gélules chaque matin.",
+   "debut": 59.86,
+   "fin_fenetre": 61.93,
+   "vitesse": 0.9
+  },
+  {
+   "id": "S17",
+   "texte": "Ne cours pas l'acheter tout de suite : d'habitude, tu paies chaque boîte.",
+   "debut": 61.98,
+   "fin_fenetre": 66.11,
+   "vitesse": 0.9
+  },
+  {
+   "id": "S18",
+   "texte": "Si tu vois cette vidéo, l'offre deux achetées, une offerte, est en cours.",
+   "debut": 66.16,
+   "fin_fenetre": 70.87,
+   "vitesse": 0.9
+  },
+  {
+   "id": "S19",
+   "texte": "Deux boîtes commandées, la troisième offerte.",
+   "debut": 70.92,
+   "fin_fenetre": 74.21,
+   "vitesse": 0.9
+  },
+  {
+   "id": "S20",
+   "texte": "Et en plus, tu es satisfait ou remboursé pendant 90 jours.",
+   "debut": 74.26,
+   "fin_fenetre": 78.77,
+   "vitesse": 0.9
+  },
+  {
+   "id": "S21",
+   "texte": "Si le bouton Commander est encore là, l'offre continue. S'il n'est plus là, c'est fini.",
+   "debut": 78.94,
+   "fin_fenetre": 84.95,
+   "vitesse": 0.9
+  }
+ ],
+ "mix": {
+  "fond": "aucun"
+ },
+ "notes": "Source : pub MyBeet en polonais, 85 s, 360x640, une seule voix (narrateur squelette), pas de musique. Sous-titres blancs à contour (type 3) effacés avec l'effaceur gratuit v1. Pot MyBeet remplacé par l'étiquette Betalia (photo de la fiche) sur 8 plans, lettres effacées sur 3 plans où le pot tourne vite, petits pots illisibles gardés. Bouton « Kup teraz » -> « Commander ». Tensiomètres 180/120 -> 125/80 (28,3-31 s) remplacés par le plan du canapé (choix B de l'élève).",
+ "controle": {
+  "sans_voix": [],
+  "duree_min_sous_titre": 0.4
+ },
+ "rendu": {
+  "sortie": "rendu_video.mp4",
+  "crf": 17,
+  "zones_vmake": {
+   "mode": "auto",
+   "marge": 30,
+   "adoucir": 10,
+   "limite": [
+    0,
+    1440,
+    1080,
+    1760
+   ]
+  },
+  "remplacements": [
+   {
+    "images": [
+     848,
+     929
+    ],
+    "depuis": [
+     [
+      826,
+      847
+     ]
+    ],
+    "mode": "aller_retour"
+   }
+  ],
+  "sous_titres": {
+   "mode": "mots",
+   "y": 1580,
+   "taille": 62,
+   "police": "/usr/share/fonts/opentype/inter/Inter-SemiBold.otf",
+   "couleur": [
+    255,
+    255,
+    255
+   ],
+   "couleur_ombre": [
+    0,
+    0,
+    0
+   ],
+   "decalage": [
+    2,
+    3
+   ],
+   "flou": 2.5,
+   "trait": 5,
+   "max_mots": 4,
+   "max_car": 24,
+   "max_car_ligne": 14,
+   "largeur": 900,
+   "interligne": 1.2
+  }
+ },
+ "bilan": {
+  "duree_source_s": 85.4,
+  "vmake_s": 0,
+  "effaceur": "v1",
+  "caracteres_elevenlabs": 1595,
+  "replicate_appels": 0,
+  "reprises": "S15 x2 (fausse alerte : 1100 mg écrit en chiffres par Whisper) ; S6, S8, S9 refaites une fois (trous de voix > 1 s, vitesse 0,9) ; S8 refaite une 2e fois (allongée « toute la journée ») puis ralentie à 0,9 avec ffmpeg",
+  "voix": "clone ElevenLabs de la voix d'origine (S1-S8 vitesse 1,0 ; S9-S21 et S6 vitesse 0,9), clone supprimé après génération (2 fois)",
+  "problemes": [
+   "Les calculs lancés en arrière-plan avec & s'arrêtent à la fin du tour : l'effaceur s'est arrêté à 84 %, relancé en tâche de fond suivie",
+   "Les tâches de fond suivies sont coupées après 30 min par défaut : voix B gratuite coupée, relancée avec un délai de 2 h",
+   "Deux ffmpeg ont écrit le même fichier d'essai en même temps : vidéo abîmée, refaite",
+   "Pot MyBeet dans les mains sur 14 plans : outil maison (étiquette Betalia collée en suivant le pot sur 8 plans, lettres effacées sur 6 plans), petits pots illisibles gardés",
+   "Micro-plan de 5 images à 82,4 s avec le pot : vu seulement à la vérification seconde par seconde",
+   "Voix gratuite A et B essayées d'abord (30 s), puis l'élève a choisi ElevenLabs (abonnement d'un an)",
+   "Sous-titres d'abord trop petits (taille 46 en 1080) : passés à 62",
+   "Clone ElevenLabs plus rapide que l'original : 3 trous de voix > 1 s corrigés (vitesse 0,9, S8 allongée)"
+  ]
+ }
+}
