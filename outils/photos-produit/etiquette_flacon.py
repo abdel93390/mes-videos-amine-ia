@@ -47,7 +47,23 @@ for t,fr in enumerate(F):
     if ro.sum()>500 and rn.sum()>500:
         gain=f[ro].mean(0)/np.maximum(lf[rn].mean(0),1);mx=lf.max(2,keepdims=True);sat=np.clip((mx-lf.min(2,keepdims=True))/np.maximum(mx,1),0,1);lf=lf*(1+(gain-1)*sat)
     L=cv2.GaussianBlur(f.mean(2),(0,0),25*W/1080);ombre=np.clip((L/np.median(L[msk>0]))**0.6,0.55,1.25)[...,None]
-    al=cv2.GaussianBlur(((msk/255.0)*(1-peau)).astype(np.float32),(0,0),1.5)[...,None]
+    # 1. silhouette de l'étiquette d'origine (rose + texte blanc dedans) : la nouvelle n'en sort jamais (flacon qui tourne = cylindre)
+    zone=cv2.dilate(msk,np.ones((61,61),np.uint8))>0;rose=((r>110)&(r-gg>60)&(r-b>15)&zone).astype(np.uint8)
+    rose=cv2.morphologyEx(rose,cv2.MORPH_CLOSE,np.ones((25,25),np.uint8));n_,lab_,st_,_=cv2.connectedComponentsWithStats(rose);sil=np.zeros_like(rose)
+    if n_>1:
+        comp=(lab_==1+int(np.argmax(st_[1:,cv2.CC_STAT_AREA]))).astype(np.uint8);cs,_=cv2.findContours(comp,cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_SIMPLE)
+        cv2.fillPoly(sil,[cv2.convexHull(max(cs,key=cv2.contourArea))],1)
+        # 2. bas de l'étiquette d'origine blanc : prolonger vers le bas, sur la largeur du flacon, tant que c'est blanc
+        ys_=np.where(sil.any(1))[0];yb=ys_.max();xs_=np.where(sil[max(0,yb-12):yb+1].any(0))[0];xl,xr=xs_.min(),xs_.max();blanc=(f.min(2)>165)&((f.max(2)-f.min(2))<60)
+        for yy in range(yb+1,min(H,int(Q[:,1].max())+10)):
+            if blanc[yy,xl:xr+1].mean()<0.55:break
+            sil[yy,xl:xr+1]=1
+        sil=cv2.erode(sil,np.ones((3,3),np.uint8))
+        # 3. vrais doigts seulement : morceaux de peau qui viennent de l'extérieur (les petits logos rouges de l'étiquette ne comptent pas)
+        dehors=cv2.dilate(sil,np.ones((9,9),np.uint8))==0;nn,lb,_,_=cv2.connectedComponentsWithStats(peau)
+        garde=np.zeros(nn,bool);garde[np.unique(lb[dehors&(peau>0)])]=True;garde[0]=False;peau=garde[lb].astype(np.uint8)
+    else:sil=np.ones_like(rose)
+    al=cv2.GaussianBlur(((msk/255.0)*sil*(1-peau)).astype(np.float32),(0,0),1.5)[...,None]
     OUT.append(np.clip(f*(1-al)+np.clip(lf*ombre,0,255)*al,0,255).astype(np.uint8))
 wr=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(fps),'-i','-','-i',A.base,'-map','0:v','-map','1:a?','-c:v','libx264','-crf','12','-preset','veryfast','-pix_fmt','yuv420p','-c:a','copy',A.sortie],stdin=subprocess.PIPE)
 rd=subprocess.Popen(['ffmpeg','-v','error','-i',A.base,'-f','rawvideo','-pix_fmt','rgb24','-'],stdout=subprocess.PIPE);n=0;fs=W*H*3
