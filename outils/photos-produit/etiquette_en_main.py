@@ -3,12 +3,14 @@ Remplace l'étiquette du flacon concurrent par celle du produit de l'élève, im
 v3 : l'étiquette est « fondue » dans le flacon (forme exacte de l'ancienne, lumière, couleur et flou de la scène, courbure du flacon).
 Lancer avec l'environnement de l'IA (OpenCV) : ~/.cache/sr/env/bin/pip install opencv-python-headless scipy (une fois par session).
 Usage : ~/.cache/sr/env/bin/python etiquette_en_main.py <base.mp4> <sortie.mp4> --images 14230-14309 --ref 14270 \
-          --coins-ref 150,530,905,1640 --photo produit/img1.png --coins-photo 205,400,688,1035 \
+          --coins-ref 145,527,900,1555 --photo produit/img1.png --coins-photo 203,385,694,1027 \
           [--source src_origine.mp4 --ia [--meme-ia]] [--sans-y 1370-1470] [--chroma 0.8] [--controle dossier]
 - base.mp4 : la vidéo où écrire (ex. base 1080) ; les images hors de --images sont recopiées telles quelles.
 - --source : vidéo d'où prendre les images d'origine du plan (ex. 360x640 si la base a déjà une photo à cet endroit) ; --ia : les agrandir avec outils/ia-nettete.
 - --coins-ref : rectangle de l'étiquette d'origine sur l'image --ref (coordonnées de la base) ; --coins-photo : rectangle de l'étiquette sur la photo du produit
-  (bord haut = haut de l'étiquette, bas = bas du panneau blanc). Les repérer sur une grille (voir JOURNAL.md).
+  Les repérer sur une grille (une ligne tous les 50 px) : gauche/droite = bords du CORPS du flacon (pas le fond),
+  haut = début du rose, bas = VRAI bas de l'étiquette (le trait sous le panneau blanc), pas le fond du flacon : sinon l'étiquette est étirée
+  et recouvre l'arrondi du bas. Mêmes repères sur les deux, pour garder les proportions (voir JOURNAL.md).
 - --sans-y : lignes à ignorer pour le suivi (sous-titres d'origine dans l'étiquette).
 - --meme-ia : la nouvelle étiquette est posée sur l'image d'origine en petite définition puis repassée dans la même IA que la vidéo :
   même grain, même douceur, mêmes lettres « peintes » que le reste du flacon (le petit texte devient aussi flou que celui du concurrent).
@@ -68,10 +70,11 @@ St,_=nconv(T.mean(2),pk,35);St=np.clip(St/np.median(T.mean(2)[pk]),0.6,1.5)
 satP=np.clip((T.max(2)-T.min(2))/np.maximum(T.max(2),1)/0.5,0,1);T=np.clip(T/(1+(St-1)*satP)[...,None],0,255)
 M=160;Tp=np.zeros((T.shape[0]+2*M,T.shape[1]+2*M,3),np.float32);Tp[M:-M,M:-M]=T
 lisse1=lambda v,s:cv2.GaussianBlur(v[:,None,:].astype(np.float32),(0,0),sigmaX=0.1,sigmaY=s)[:,0,:]
-cg,cd=lisse1(T[:,3:23].mean(1),25),lisse1(T[:,-23:-3].mean(1),25);ch,cb=lisse1(T[3:23].mean(0),25),lisse1(T[-23:-3].mean(0),25)
+cg,cd=lisse1(np.median(T[:,14:34],1),25),lisse1(np.median(T[:,-30:-12],1),25);ch,cb=lisse1(np.median(T[6:26],0),25),lisse1(np.median(T[-26:-6],0),25)
 Tp[M:-M,:M]=cg[:,None];Tp[M:-M,-M:]=cd[:,None];Tp[:M,M:-M]=ch[None];Tp[-M:,M:-M]=cb[None]  # bords : couleur du bord, sans rayures
 Tp[:M,:M]=(cg[0]+ch[0])/2;Tp[:M,-M:]=(cd[0]+ch[-1])/2;Tp[-M:,:M]=(cg[-1]+cb[0])/2;Tp[-M:,-M:]=(cd[-1]+cb[-1])/2
-marge=np.ones(Tp.shape[:2],bool);marge[M:-M,M:-M]=False;Tp[marge]=cv2.GaussianBlur(Tp,(0,0),6)[marge]
+Tp[M:-M,M:M+12]=cg[:,None];Tp[M:-M,-M-10:-M]=cd[:,None]  # halo du bord de la photo
+marge=np.ones(Tp.shape[:2],bool);marge[M:-M,M+12:-M-10]=False;Tp[marge]=cv2.GaussianBlur(Tp,(0,0),6)[marge]
 Qtex=np.float32([[M,M],[M+T.shape[1],M],[M+T.shape[1],M+T.shape[0]],[M,M+T.shape[0]]])
 Hpi=np.linalg.inv(cv2.getPerspectiveTransform(Qtex,Qref))
 satT=((Tp.max(2)-Tp.min(2))/np.maximum(Tp.max(2),1)).astype(np.float32)
@@ -100,11 +103,25 @@ def suivi(fr):
     ix=np.clip((ps2[:,0]/G).round().astype(int),0,gw-1);iy=np.clip((ps2[:,1]/G).round().astype(int),0,gh-1)
     np.add.at(Wg,(iy,ix),1);np.add.at(Dx,(iy,ix),d2[:,0]);np.add.at(Dy,(iy,ix),d2[:,1])
     s=70*K/G;Wb=cv2.GaussianBlur(Wg,(0,0),s);k0=1.5/(2*np.pi*s*s)
-    return Hm,(cv2.GaussianBlur(Dx,(0,0),s)/(Wb+k0)).astype(np.float32),(cv2.GaussianBlur(Dy,(0,0),s)/(Wb+k0)).astype(np.float32)
+    return Hm,(cv2.GaussianBlur(Dx,(0,0),s)/(Wb+k0)).astype(np.float32),(cv2.GaussianBlur(Dy,(0,0),s)/(Wb+k0)).astype(np.float32),int(inl.sum())
+
+def lisser_suivi(SV,W=3):  # animation 3D = mouvement fluide : coins de l'étiquette lissés (polynôme d'ordre 2 sur 7 images, pondéré par les points suivis)
+    idx=[t for t,s in enumerate(SV) if s is not None];out=list(SV)
+    if len(idx)<4:return out
+    Q=np.array([cv2.perspectiveTransform(Qref[None],SV[t][0])[0] for t in idx]);w=np.array([SV[t][3] for t in idx],float)
+    for i,t in enumerate(idx):
+        sel=[j for j in range(len(idx)) if abs(idx[j]-t)<=W];x=np.array([idx[j]-t for j in sel],float);ww=np.sqrt(w[sel])
+        deg=2 if len(sel)>=5 else 1;Qs=np.zeros((4,2),np.float32)
+        for c in range(4):
+            for k in range(2):Qs[c,k]=np.polyval(np.polyfit(x,Q[sel,c,k],deg,w=ww),0)
+        nb=[j for j in sel if abs(idx[j]-t)<=2];wn=w[nb]/w[nb].sum()
+        Dx=sum(SV[idx[j]][1]*a for j,a in zip(nb,wn)).astype(np.float32);Dy=sum(SV[idx[j]][2]*a for j,a in zip(nb,wn)).astype(np.float32)
+        out[t]=(cv2.getPerspectiveTransform(Qref,Qs),Dx,Dy,SV[t][3])
+    return out
 yy,xx=np.mgrid[0:H,0:W].astype(np.float32)
 
 def rendu(t,fr,sv,par=None):
-    f=fr.astype(np.float32);Hm,Dx,Dy=sv;Hi=np.linalg.inv(Hm);qx,qy=persp(Hi,xx,yy)
+    f=fr.astype(np.float32);Hm,Dx,Dy=sv[:3];Hi=np.linalg.inv(Hm);qx,qy=persp(Hi,xx,yy)
     for _ in range(3):
         mx_,my_=(qx/G).astype(np.float32),(qy/G).astype(np.float32)
         qx,qy=persp(Hi,xx-cv2.remap(Dx,mx_,my_,cv2.INTER_LINEAR,borderValue=0),yy-cv2.remap(Dy,mx_,my_,cv2.INTER_LINEAR,borderValue=0))
@@ -127,7 +144,7 @@ def rendu(t,fr,sv,par=None):
     for k in range(1,n_):
         if 40*K*K<st_[k,cv2.CC_STAT_AREA]<=400*K*K and pres[lb_==k].mean()>0.5:R0|=lb_==k
     R=enveloppe(R0);ys_=np.where(R.any(1))[0];ytop,ybot=ys_.min(),ys_.max()
-    bl=blanc_de(f);qb=int(min(H-1,Q[:,1].max()+40*K));ext=np.zeros_like(R)
+    bl=blanc_de(f);qb=int(min(H-1,Q[:,1].max()+8*K));ext=np.zeros_like(R)
     xs_=np.where(R[ybot-max(3,(ybot-ytop)//12):ybot+1].any(0))[0];xl,xr=xs_.min(),xs_.max()
     for y in range(ybot+1,qb):
         seg=bl[y,xl:xr+1]
@@ -150,9 +167,13 @@ def rendu(t,fr,sv,par=None):
     garde=np.zeros(nn,bool);garde[np.unique(lb[dehors&pe])]=True;garde[0]=False;doigts=garde[lb];Rin=R&~doigts
     # lumière de la scène (rose et blanc de l'étiquette d'origine, sans son texte)
     ero=cv2.erode(Rin.astype(np.uint8),od(7))>0
-    ro=ero&(cv2.erode(rose_de(f).astype(np.uint8),od(5))>0);bo=ero&(cv2.erode(blanc_de(f).astype(np.uint8),od(3))>0)
+    ro=ero&(cv2.erode(rose_de(f).astype(np.uint8),od(5))>0);ke=max(3,round(10*ech/K));bo=ero&(cv2.erode(blanc_de(f).astype(np.uint8),np.ones((ke,ke),np.uint8))>0)  # blanc épais (panneau), pas le texte
     L=f.mean(2);mr=np.median(L[ro]) if ro.sum()>200 else 1;mb=np.median(L[bo]) if bo.sum()>200 else 1
-    rel=np.where(ro,L/mr,np.where(bo,L/mb,0));S,den=nconv(rel,ro|bo,22*K);S=np.clip(np.where(den>0.02,S,1),0.45,1.5)
+    rel=np.where(ro,L/mr,np.where(bo,L/mb,0));sf=float(np.clip(15*ech,8*K,30*K))
+    def ombre(m):
+        S1,d1=nconv(rel,m,sf);S2,d2=nconv(rel,m,4*sf);w1=np.clip(d1/0.1,0,1);return w1*S1+(1-w1)*np.where(d2>0.01,S2,1)
+    S=ombre(ro|bo);ok=(ro|bo)&(np.abs(np.log(np.maximum(rel,1e-3)/np.maximum(S,1e-3)))<0.2)  # motifs et icônes de l'ancienne étiquette : pas de la lumière
+    S=np.clip(ombre(ok),0.45,1.5)
     if par is None:
         g_rose=(f[ro]/S[ro][:,None]).mean(0)/mu_rose_t if ro.sum()>200 else np.ones(3)
         g_blanc=(f[bo]/S[bo][:,None]).mean(0)/mu_blanc_t if bo.sum()>200 else np.ones(3)
@@ -178,6 +199,7 @@ def rendu(t,fr,sv,par=None):
 
 if A.controle:os.makedirs(A.controle,exist_ok=True)
 SV=[suivi(fr) for fr in F];faibles=[a0+t for t,s in enumerate(SV) if s is None]
+SV=lisser_suivi(SV)
 infos=[rendu(t,F[t],SV[t])[1] if SV[t] is not None else None for t in range(N)]
 def lisse(k,t,w=5):
     v=[i[k] for i in infos[max(0,t-w//2):t+w//2+1] if i is not None];return np.median(np.array(v,np.float64),0)

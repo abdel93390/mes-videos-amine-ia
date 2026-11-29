@@ -32,6 +32,12 @@ Pièges vus : avant que le flacon soit dans la zone de recherche (tenu en main p
 - Marges de la photo : d'abord recopiées en miroir (texte « AVE » répété au bord), puis prolongées (rayures) ; bon réglage : couleur moyenne du bord, lissée le long du bord.
 - Retour suivant : « encore très loin du résultat du concurrent ». Cause : toute la vidéo est passée par la petite définition (360) puis par l'IA de netteté ; notre étiquette, nette comme une photo, ne l'était pas. `--meme-ia` : étiquette posée sur l'image 360 d'origine, puis le tout repassé dans la même IA (Real-ESRGAN général) ; seule la zone de l'étiquette est reprise. Même grain et mêmes lettres « peintes » que le concurrent ; le très petit texte (« Complément alimentaire », « végan ») devient aussi flou que le sien.
 - Erreur rangée : la v2 avait pris le nom `etiquette_flacon.py`, déjà utilisé par l'outil du petit flacon posé (MB1470), et l'avait écrasé. Outil MB1470 remis à l'identique, le mien renommé `etiquette_en_main.py`. Toujours vérifier qu'un nom n'existe pas avant de créer un outil (`ls outils/*/`).
+- v3.1 (29/11, « tu peux encore améliorer jusqu'au même résultat que le concurrent ») : comparaison à taille réelle, image par image :
+  - étiquette étirée de 10 % en hauteur : le rectangle d'origine descendait au fond du flacon (1640) au lieu du vrai bas de l'étiquette (1555) ; repères corrigés des deux côtés (photo : bords du corps 203-694, étiquette 385-1027 ; vidéo : 145,527,900,1555 sur l'image 14270). Proportions identiques au concurrent, le bas arrondi du flacon reste l'original ;
+  - liseré clair sur le bord gauche : halo du fond rose de la photo sur ses 10 premiers pixels → remplacé par la couleur du bord ;
+  - « goutte » sombre en haut : là où l'ancienne étiquette n'a pas de repère de lumière, valeur fixe à bords francs → lumière à deux échelles ;
+  - traces du texte et des icônes rouges de MyBeet dans la lumière (lignes, ombre grise sous « 100 % végan ») → lumière mesurée sur le rose et sur le blanc épais seulement, motifs écartés (écart > 20 % à la lumière locale) ;
+  - tremblement de l'étiquette d'une image à l'autre (3,6 px en moyenne, jusqu'à 15 px à la fin) : la pub est une animation 3D au mouvement fluide → coins lissés sur 7 images (polynôme d'ordre 2, pondéré par les points suivis) et champ de courbure moyenné sur 5 images.
 
 ## 29/11/2026 — étiquette du flacon « mal ancrée » (MYBEET 1435027404874910, plan de fin 5:25-5:33)
 L'élève : « lui, quand il pose sa boîte, ça ne bouge pas, c'est ancré ; toi tu l'as mal fait ».
