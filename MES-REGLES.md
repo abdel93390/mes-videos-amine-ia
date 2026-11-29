@@ -36,6 +36,8 @@ Lire le `LISEZMOI.md` d'un outil avant de l'utiliser ; noter chaque essai dans s
 | Post-it, badges jaunes, écrans titres traduits | `outils/textes-ecran/` (+ `outils/polices/`) |
 | Fiche et photos du produit de l'élève, plans du concurrent remplacés | `outils/photos-produit/` |
 | Flacon concurrent tenu à la main : étiquette de l'élève fondue dans le flacon (forme, lumière, flou, même IA que la vidéo) | `outils/photos-produit/etiquette_en_main.py` |
+| Changer un seul plan d'une vidéo finie sans tout recompresser (images clés) | `outils/rendu-1080/remplacer_plan.py` |
+| Étiquette nette pour le flacon en main : photo propre du flacon de l'élève (ex. refaite par ChatGPT dans la disposition du concurrent), posée avec `--net` (aucun flou ajouté) | `outils/photos-produit/` (JOURNAL v6) |
 | Image plus nette par IA (petites sources) | `outils/ia-nettete/` |
 | Effacer les sous-titres SANS flou : vrai décor repris dans les images voisines (LaMa seulement où ça bouge) | `outils/fond-reel/` |
 | Pub « mini-film » à plusieurs personnages : une voix par personnage, émotions jouées, calage | `outils/voix-expressives/` |

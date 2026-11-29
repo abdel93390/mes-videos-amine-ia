@@ -90,3 +90,13 @@ Capture de l'élève (5:33, concurrent | nous) : chez le concurrent l'étiquette
 - L'élève propose aussi de faire refaire l'étiquette à plat par ChatGPT (image `ETIQUETTE_A_PLAT_concurrent.png` donnée, sans le sous-titre) :
   l'image qu'il rapportera sera recalée sur l'étiquette déroulée puis posée avec le même mode `--zones`.
 
+## v6 — 29/11/2026 : l'étiquette refaite par ChatGPT, posée nette dans la main, puis mise dans la vidéo finale
+- L'élève a fait refaire par ChatGPT une photo du flacon Betalia dans la disposition du concurrent (image nette, « 100 % Végane »).
+  Posée avec `etiquette_en_main.py` comme une photo : `--photo flacon_chatgpt.png --coins-photo 231,458,849,1222` (bords du corps, haut du rose,
+  bas du panneau blanc) et `--net` : jamais de flou ajouté (l'élève : « la personne qui regarde voit un produit flou, elle n'a pas confiance »),
+  étiquette arrêtée à son bord du bas (avant : bande floue et icônes du concurrent sous le panneau), bas de la photo prolongé net.
+- Pièges : la limite du bas dilatée avec une ancre en haut REMONTE le masque (icônes visibles) ; l'étendre à tout le cadre fait déborder
+  sur les côtés quand le flacon tourne → seulement le bas, sur la largeur de l'étiquette.
+- Mise dans la vidéo finale : `outils/rendu-1080/remplacer_plan.py` (seul le morceau entre 2 images clés est réencodé, 215 images ;
+  le reste recopié tel quel, écart 0,00) → MYBEET_FR_9x16_v02.mp4, envoyée à l'élève avec un extrait de 10 s.
+

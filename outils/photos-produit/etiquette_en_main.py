@@ -12,6 +12,7 @@ Usage : ~/.cache/sr/env/bin/python etiquette_en_main.py <base.mp4> <sortie.mp4> 
   haut = début du rose, bas = VRAI bas de l'étiquette (le trait sous le panneau blanc), pas le fond du flacon : sinon l'étiquette est étirée
   et recouvre l'arrondi du bas. Mêmes repères sur les deux, pour garder les proportions (voir JOURNAL.md).
 - --sans-y : lignes à ignorer pour le suivi (sous-titres d'origine dans l'étiquette).
+- --net : aucun flou ajouté (l'élève veut un produit net), étiquette arrêtée à son bord du bas, bas de la photo prolongé net.
 - --zones : image des zones changées (fabriquer_etiquette.py, mode « effacer puis écrire » sur l'étiquette du concurrent, enroulée) :
   seules ces zones sont posées, tout le reste de l'étiquette d'origine est gardé tel quel. C'est le mode le plus intégré.
 - --propre : la « photo » est une étiquette fabriquée par fabriquer_etiquette.py (déjà plate et sans lumière : rien à retirer). À préférer.
@@ -32,7 +33,7 @@ import sys,os,argparse,subprocess,json,numpy as np,cv2
 from PIL import Image
 p=argparse.ArgumentParser();p.add_argument('base');p.add_argument('sortie');p.add_argument('--images',required=True);p.add_argument('--ref',type=int,required=True)
 p.add_argument('--coins-ref',required=True);p.add_argument('--photo',required=True);p.add_argument('--coins-photo',required=True);p.add_argument('--source');p.add_argument('--ia',action='store_true')
-p.add_argument('--sans-y',default='');p.add_argument('--chroma',type=float,default=0.8);p.add_argument('--controle',default='');p.add_argument('--meme-ia',action='store_true');p.add_argument('--propre',action='store_true');p.add_argument('--zones',default='')
+p.add_argument('--sans-y',default='');p.add_argument('--chroma',type=float,default=0.8);p.add_argument('--controle',default='');p.add_argument('--meme-ia',action='store_true');p.add_argument('--propre',action='store_true');p.add_argument('--zones',default='');p.add_argument('--net',action='store_true')
 A=p.parse_args();a0,b0=map(int,A.images.split('-'))
 def probe(v):
     s=json.loads(subprocess.run(['ffprobe','-v','error','-select_streams','v','-show_entries','stream=width,height,r_frame_rate','-of','json',v],capture_output=True,text=True).stdout)['streams'][0]
@@ -77,7 +78,9 @@ cg,cd=lisse1(np.median(T[:,14:34],1),25),lisse1(np.median(T[:,-30:-12],1),25);ch
 Tp[M:-M,:M]=cg[:,None];Tp[M:-M,-M:]=cd[:,None];Tp[:M,M:-M]=ch[None];Tp[-M:,M:-M]=cb[None]  # bords : couleur du bord, sans rayures
 Tp[:M,:M]=(cg[0]+ch[0])/2;Tp[:M,-M:]=(cd[0]+ch[-1])/2;Tp[-M:,:M]=(cg[-1]+cb[0])/2;Tp[-M:,-M:]=(cd[-1]+cb[-1])/2
 Tp[M:-M,M:M+12]=cg[:,None];Tp[M:-M,-M-10:-M]=cd[:,None]  # halo du bord de la photo
-marge=np.ones(Tp.shape[:2],bool);marge[M:-M,M+12:-M-10]=False;Tp[marge]=cv2.GaussianBlur(Tp,(0,0),6)[marge]
+marge=np.ones(Tp.shape[:2],bool);marge[M:-M,M+12:-M-10]=False
+if A.net:marge[-M:]=False  # bas : prolongé net (pas de bande floue sous l'étiquette)
+Tp[marge]=cv2.GaussianBlur(Tp,(0,0),6)[marge]
 Qtex=np.float32([[M,M],[M+T.shape[1],M],[M+T.shape[1],M+T.shape[0]],[M,M+T.shape[0]]])
 Hpi=np.linalg.inv(cv2.getPerspectiveTransform(Qtex,Qref))
 satT=((Tp.max(2)-Tp.min(2))/np.maximum(Tp.max(2),1)).astype(np.float32)
@@ -215,8 +218,15 @@ def rendu(t,fr,sv,par=None):
         return np.percentile(gm,99)/max(np.percentile(v,97)-np.percentile(v,3),1)
     if par is None:
         no=nettete(f);sig=min((abs(nettete(regle(new,s))-no),s) for s in (-1.2,-0.8,-0.4,0,0.5,0.8,1.1,1.5,2,2.6,3.4,4.5))[1]
+        if A.net:sig=min(sig,0)
     else:sig=par['sigma']
     new=regle(new,sig)
+    if A.net:  # l'étiquette va jusqu'à son bord du bas, pas plus loin (le bas du flacon reste l'original, net)
+        bas=np.zeros((H,W),np.uint8);cv2.fillConvexPoly(bas,Q.astype(np.int32),1);kd=max(2,round(10*ech/0.5))
+        noy=np.zeros((2*kd+1,1),np.uint8);noy[:kd+1]=1;bas_=cv2.dilate(bas,noy)>0  # + kd px vers le bas (bord arrondi) ; ancre au centre !
+        zb=np.zeros_like(bas_);zb[int(ytop+0.6*(ybot-ytop)):,xl:xr+1]=True  # bas de l'étiquette seulement, sur sa largeur
+        colbas=np.where(bas_.any(0),H-1-np.argmax(bas_[::-1],0),H)
+        Rin=(Rin|(bas_&zb&~doigts))&(np.arange(H)[:,None]<=colbas[None,:])
     if Zp is not None:Rin=Rin&(cv2.remap(Zp,ux,uy,cv2.INTER_LINEAR,borderValue=0)>0.5)
     a=cv2.GaussianBlur(Rin.astype(np.float32),(0,0),1.2*K)[...,None];out=np.clip(f*(1-a)+np.clip(new,0,255)*a,0,255).astype(np.uint8)
     if A.controle and par is not None and t%10==0:
