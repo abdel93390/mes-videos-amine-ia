@@ -19,7 +19,10 @@ def corriger(b, s, n):
     bf = b.astype(np.float32)
     su = np.asarray(Image.fromarray(s).resize((W, H), Image.BICUBIC), np.float32)
     sg = A.sigma
-    D = nd.gaussian_filter(su - bf, (sg, sg, 0))
+    diff = su - bf
+    # seulement le motif des carrés (échelle de quelques pixels), jamais la lumière d'ensemble : la base garde son ton partout,
+    # sinon la bande des sous-titres (non corrigée) ressort comme un rectangle plus sombre
+    D = nd.gaussian_filter(diff, (sg, sg, 0)) - nd.gaussian_filter(diff, (20, 20, 0))
     m = np.abs(D).max(-1)
     w = np.clip(1 - (m - A.seuil) / 6, 0, 1)                # petits écarts seulement (carrés), pas les vrais changements
     ex = np.zeros((H, W), bool); ex[B0:B1] = True

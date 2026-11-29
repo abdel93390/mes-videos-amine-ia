@@ -19,3 +19,4 @@
 ## 29/11/2026 — carrés sur le tableau (FB1464 v08)
 - L'IA a reçu `clean_vmake.mp4` entière (sortie Vmake recompressée) : carrés de 8 px sur tout le tableau, bien visibles après l'IA (par ex. 1:27, en haut à droite). La v07, agrandie depuis la source hors bande, ne les avait pas. Vu en comparant la v07 et la v08, après 3 h 30 d'IA.
 - Rattrapé avec deblocs_1080.py (σ 3, seuil 14, coring 3) : le fond redevient lisse comme la source, et la craie, les mots et le flacon restent nets.
+- 1re version de deblocs_1080 : elle corrigeait aussi la lumière d'ensemble (la base IA était plus sombre que la source de 9 niveaux sur certains plans). Comme la bande des sous-titres n'est pas corrigée, elle ressortait en rectangle plus sombre (effet « repassé »). Vu en vérifiant la comparaison, avant d'envoyer. Désormais, seul le motif des carrés est corrigé (passe-bande σ 3 à 20) : le ton de la base reste le même partout.
