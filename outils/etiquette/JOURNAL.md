@@ -27,3 +27,6 @@
 ## v3 (29/11/2026) — retour de l'élève : « très mal fait », « tu la tiens pas bien »
 Défauts de la v1/v2 vus à côté de l'original : étiquette rose fluo (photo studio) sur une scène aux roses doux, coins devinés à la main (trop étroite : bout de l'étiquette MyBeet visible à droite à 63 s), étiquette coupée sous le rose donc étirée de 1,5 fois en hauteur, plus nette que l'image, doigts en partie recouverts à 68 s.
 `pot3.py` + `pots_v3.py` : repérage image par image, étiquette entière de la photo, couleur/ombre/douceur de la scène, doigts gardés (couleur des os). Testé sur les 10 plans de MYB3 (aperçus début/milieu/fin à côté de l'original).
+
+## v3.1 (29/11/2026) — « plein de flous sur la boîte »
+Mesure (variance du laplacien, étiquette d'origine dans la base IA contre étiquette posée) : gros plan 63 s 564 contre 144 (4 fois moins net), autres plans égaux. Cause : douceur fixe (photo réduite à 45 % puis agrandie), pensée pour une base 360 agrandie, trop forte sur une base passée à l'IA de netteté. Correction : réglage automatique par plan (`calibrer`), accentuation si la photo elle-même est trop douce, bord du masque 1,0 px au lieu de 1,6, grain du rose uni gardé loin des anciennes lettres (lettres fantômes visibles à 77 s).

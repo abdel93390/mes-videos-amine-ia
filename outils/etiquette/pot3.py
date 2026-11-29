@@ -33,7 +33,7 @@ def rect_pot(f360, zone, centre=None, ouvrir=5, fermer=9):
 def lab(x): return cv2.cvtColor(np.clip(x, 0, 255).astype(np.uint8), cv2.COLOR_RGB2LAB).astype(np.float32)
 
 
-def poser(f, quad, tex, tq, bas, os_mask=None, douceur=0.45, marge=1.04, courbe=True):
+def poser(f, quad, tex, tq, bas, os_mask=None, douceur=0.45, marge=1.04, courbe=True, accent=0.0):
     """f : image (uint8, taille finale) ; quad : coins de la partie rose sur f ; tex : photo de l'élève (float RGB) ;
     tq : coins de la partie rose sur la photo ; bas : bas de la zone collée sur la photo (bande blanche comprise)"""
     H, W = f.shape[:2]
@@ -85,6 +85,7 @@ def poser(f, quad, tex, tq, bas, os_mask=None, douceur=0.45, marge=1.04, courbe=
     Lsh = np.where(cv2.GaussianBlur(sm, (0, 0), sig) > 0.02, Lsh, Lf[so, 0].mean())
     out[..., 0] = out[..., 0] + (Lsh - Lf[so, 0].mean()) * 0.9
     new = cv2.cvtColor(np.clip(out, 0, 255).astype(np.uint8), cv2.COLOR_LAB2RGB).astype(np.float32)
+    if accent > 0: new = np.clip(new + accent * (new - cv2.GaussianBlur(new, (0, 0), 1.2)), 0, 255)
     # masque : toute l'étiquette d'origine (zone collée limitée au pot), SAUF les doigts et leur ombre, qui restent devant.
     # Doigts = os beige : vert nettement au-dessus du bleu (G > B), alors que le rose et les lettres rosées ont G <= B.
     fi = ff.astype(np.int16); R_, G_, B_ = fi[..., 0], fi[..., 1], fi[..., 2]
@@ -117,7 +118,7 @@ def poser(f, quad, tex, tq, bas, os_mask=None, douceur=0.45, marge=1.04, courbe=
         if cnt: cv2.fillConvexPoly(sil, cv2.convexHull(np.vstack(cnt)), 1)
     doigts2 = cv2.dilate(doigts, np.ones((max(3, int(0.008 * larg)) | 1,) * 2, np.uint8))
     garde = (doigts2 > 0) & ~((rose_mask(f) > 0) | ((R_ - G_ > 60) & (R_ > 120)))  # autour des doigts : on garde l'os, pas le rose/rouge d'origine
-    al = cv2.GaussianBlur(((mz > 0) & (sil > 0) & ~garde).astype(np.float32), (0, 0), 1.6)[..., None]
+    al = cv2.GaussianBlur(((mz > 0) & (sil > 0) & ~garde).astype(np.float32), (0, 0), 1.0)[..., None]
     return np.clip(ff * (1 - al) + new * al, 0, 255).astype(np.uint8)
 
 
@@ -137,3 +138,15 @@ def rects_pots(f360, zone, aire_min=60, ouvrir=5, fermer=9):
         box = box[np.argsort(box[:, 1])]; haut = box[:2][np.argsort(box[:2, 0])]; bas = box[2:][np.argsort(box[2:, 0])]
         out.append(np.array([haut[0], haut[1], bas[1], bas[0]], np.float32))
     return out
+
+
+def calibrer(f, quad, tex, tq, bas):
+    """règle douceur/accent pour que l'étiquette posée ait la même netteté que l'étiquette d'origine (variance du laplacien)"""
+    m = np.zeros(f.shape[:2], np.uint8); c = quad.mean(0); cv2.fillConvexPoly(m, (c + (quad - c) * 0.7).astype(np.int32), 1); m = m > 0
+    lap = lambda a: cv2.Laplacian(cv2.cvtColor(a, cv2.COLOR_RGB2GRAY).astype(np.float32), cv2.CV_32F)[m].var()
+    cible = lap(f); best = None
+    for d, ac in ((0.35, 0), (0.45, 0), (0.6, 0), (0.8, 0), (1.2, 0), (1.2, 0.6), (1.2, 1.2), (1.2, 2.0)):
+        v = lap(poser(f, quad, tex, tq, bas, douceur=d, accent=ac))
+        e = abs(np.log(max(v, 1) / max(cible, 1)))
+        if best is None or e < best[0]: best = (e, d, ac, v)
+    return best[1], best[2], cible, best[3]

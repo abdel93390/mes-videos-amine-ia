@@ -106,7 +106,8 @@ def effacer(f, pl, sc):
         den = cv2.GaussianBlur(rp, (0, 0), s)
         for c in range(3): lis[..., c] = cv2.GaussianBlur(zf[..., c] * rp, (0, 0), s) / np.maximum(den, 1e-3)
         grain = zf - cv2.GaussianBlur(zf, (0, 0), 1.5)  # garde un peu de grain pour ne pas faire « plastique »
-        lis = lis + 0.5 * grain * rp[..., None]
+        loin = cv2.erode(rp, np.ones((int(4 * sc) | 1,) * 2, np.uint8))  # pas de grain près des anciennes lettres (sinon on les devine)
+        lis = lis + 0.4 * grain * loin[..., None]
         mm = cv2.GaussianBlur(zone_lisse.astype(np.float32), (0, 0), 0.8 * sc)[..., None]
         g = f.copy(); g[y0:y1, x0:x1] = np.clip(zf * (1 - mm) + lis * mm, 0, 255).astype(np.uint8)
         return g

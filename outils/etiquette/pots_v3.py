@@ -69,6 +69,16 @@ for pl in C['plans']:
         for k, d in enumerate(det): par_image[a + k] = par_image.get(a + k, []) + list(d)
     print(f"plan {a}-{b} ({mode}) : pots trouvés sur {sum(1 for d in det if d)}/{len(det)} images", flush=True)
 
+# 1b) netteté : réglée une fois par plan, sur l'image du milieu, pour égaler celle de l'étiquette d'origine
+regl = {}
+for pl in C['plans']:
+    a, b = pl['images']; k = (a + b) // 2
+    if not par_image.get(k): continue
+    f = next(lire(ENT, 1080, 1920, k, k)).copy(); tqp, basp = reg.get(k, (tq, bas))
+    d, ac, cible, v = pot3.calibrer(f, par_image[k][0] * 3, tex, tqp, basp)
+    for kk in range(a, b + 1): regl[kk] = dict(douceur=d, accent=ac)
+    print(f"plan {a}-{b} : netteté d'origine {cible:.0f}, réglage douceur {d} accent {ac} -> {v:.0f}", flush=True)
+
 # 2) pose en 1080
 if apercu:
     os.makedirs(apercu, exist_ok=True)
@@ -76,7 +86,7 @@ if apercu:
         a, b = pl['images']
         for k in sorted({a, (a + b) // 2, b}):
             f = next(lire(ENT, 1080, 1920, k, k)).copy(); o = f.copy()
-            for q in par_image.get(k, []): f = pot3.poser(f, q * 3, tex, *reg.get(k, (tq, bas)))
+            for q in par_image.get(k, []): f = pot3.poser(f, q * 3, tex, *reg.get(k, (tq, bas)), **regl.get(k, {}))
             x0, y0, x1, y1 = [v * 3 for v in pl['zone']]
             cv2.imwrite(f"{apercu}/p{a}_{k}.jpg", np.hstack([o[y0:y1, x0:x1], f[y0:y1, x0:x1]])[:, :, ::-1])
     sys.exit()
@@ -85,6 +95,6 @@ wr = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fm
 for k, f in enumerate(lire(ENT, 1080, 1920)):
     if k in par_image:
         f = f.copy()
-        for q in par_image[k]: f = pot3.poser(f, q * 3, tex, *reg.get(k, (tq, bas)))
+        for q in par_image[k]: f = pot3.poser(f, q * 3, tex, *reg.get(k, (tq, bas)), **regl.get(k, {}))
     wr.stdin.write(np.ascontiguousarray(f).tobytes())
 wr.stdin.close(); wr.wait(); print('écrit', SORT)
