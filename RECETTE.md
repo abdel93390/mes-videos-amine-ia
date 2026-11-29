@@ -71,6 +71,9 @@ Chaque outil, réglage ou piège trouvé : dans `outils/<nom>/` (LISEZMOI, JOURN
 
 ## Erreurs déjà faites (à ne pas refaire)
 - Variantes (accroches, version sûre) laissées dans `travail/<REF>/` sous le nom `<REF>_..._vNN_xxx.mp4` : `controle.py` prend le DERNIER fichier par ordre alphabétique et a contrôlé la version sûre au lieu de la principale (MB1470). Ranger les variantes dans `travail/<REF>/variantes/`.
+- Texte d'origine écrit sur un OBJET (feuille tendue par le médecin : « POMIAR CIŚNIENIA », MYBEET 1435027404874910) : passé inaperçu
+  en v01 et v02, vu seulement à la vérification plan par plan de la v03. Regarder en gros plan chaque papier, écran, panneau, emballage ;
+  s'il bouge : `outils/textes-ecran/texte_suivi.py` (texte français qui suit l'objet), puis `finir_karaoke.py --inserer`.
 - Textes d'origine qui apparaissent et disparaissent en FONDU (« DZIEŃ 14 » sur MYBEET 1435027404874910) : le repérage du blanc ne voit plus
   le texte assombri, qui restait visible en polonais 0,5 s à chaque bord. Toujours regarder les images de chaque fondu (bande de 25 images
   avant et après) ; correction : masque des lettres pris sur une image où elles sont bien blanches, niveau du fondu mesuré sur ce masque,

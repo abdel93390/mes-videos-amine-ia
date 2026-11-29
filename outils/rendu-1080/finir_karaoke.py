@@ -7,7 +7,7 @@ Usage : python3 finir_karaoke.py <dossier> <base.mp4> <sortie.mp4> [--couleur 21
   --autre : couleur du mot dit quand l'image derrière lui a déjà la couleur du karaoké (pull rouge, flacon rose) : choisie toute seule.
   <dossier> : fiche.json (rendu.sous_titres en mode "phrase", rendu.textes), analyse.json (fps, images, taille), tts/*.json, mix.wav.
   --debut N : les N premières images sont coupées (début statique), le son aussi. --fin N : s'arrêter à l'image N (essai court).
-  --inserer extrait.mp4:liste.json : images corrigées après coup (liste croissante de leurs numéros dans la base), prises à la place de la base.
+  --inserer extrait.mp4:liste.json[,extrait2.mp4:liste2.json] : images corrigées après coup (liste croissante de leurs numéros dans la base), prises à la place de la base.
   --couleurs leger|marque : couleurs plus vives (vibrance, contraste, un peu plus chaud), sauf sur les images --sans-couleurs a-b,c-d
   (plans photos du produit : ses couleurs restent exactes). Les textes et sous-titres ne sont pas touchés.
   Textes de la fiche : "fond" {couleur, marge_x, marge_y, rayon} = bulle derrière le texte ; "fondu" [entrée, sortie] en images.
@@ -100,17 +100,18 @@ rd=subprocess.Popen(['ffmpeg','-v','error','-i',A.base,'-vf',(grade(A.sans_coule
 mix=os.path.join(d,'mix.wav');son=['-ss',f'{D0/fps:.6f}','-i',mix] if os.path.exists(mix) else []
 wr=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(fps),'-i','-']+son+['-map','0:v']+(['-map','1:a','-c:a','aac','-b:a','192k'] if son else [])+
                     ['-c:v','libx264','-crf',str(crf),'-preset',A.preset,'-profile:v','high','-pix_fmt','yuv420p','-movflags','+faststart','-shortest',A.sortie],stdin=subprocess.PIPE)
-cache={};t0=time.time();fs=W*H*3;INS=[];ins=None
-if A.inserer:
-    vi,li=A.inserer.rsplit(':',1);INS=json.load(open(li));assert INS==sorted(INS)
+cache={};t0=time.time();fs=W*H*3;INSs={};lecteurs=[]
+for paire in [x for x in A.inserer.split(',') if x]:   # plusieurs extraits possibles : a.mp4:a.json,b.mp4:b.json
+    vi,li=paire.rsplit(':',1);INS=json.load(open(li));assert INS==sorted(INS)
     assert not any(int(x.split('-')[0])<=k<=int(x.split('-')[1]) for x in A.sans_couleurs.split(',') if x for k in INS),'images insérées dans une zone sans couleurs'
     ins=subprocess.Popen(['ffmpeg','-v','error','-i',vi]+(['-vf',grade('').rstrip(',')] if A.couleurs else [])+['-f','rawvideo','-pix_fmt','rgb24','-'],stdout=subprocess.PIPE)
     while INS and INS[0]<D0:ins.stdout.read(fs);INS.pop(0)
-INSs=set(INS)
+    for k in INS:assert k not in INSs,f'image {k} dans deux extraits';INSs[k]=len(lecteurs)
+    lecteurs.append(ins)
 for o in range(D0,fin):
     raw=rd.stdout.read(fs)
     if len(raw)<fs:print('base trop courte à l\'image',o);break
-    if o in INSs:raw=ins.stdout.read(fs);assert len(raw)==fs
+    if o in INSs:raw=lecteurs[INSs[o]].stdout.read(fs);assert len(raw)==fs
     tt=[t for a0,b0,t in textes if a0<=o<=b0];k=qui[o]
     if not tt and k is None:wr.stdin.write(raw);continue
     a=np.frombuffer(raw,np.uint8).reshape(H,W,3).astype(np.float32)
