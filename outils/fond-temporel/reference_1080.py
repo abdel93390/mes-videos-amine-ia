@@ -8,7 +8,8 @@ On prend la référence la plus proche dans le temps. La main présente en n res
 Puis les derniers points sombres (restes des contours des lettres) sont bouchés (points_1080.detecter).
 Usage : python3 reference_1080.py <base_1080.mp4> <vmake_zones.json> <sortie.mp4> [--config reglages.json] [--test n1,n2,... --dossier D]
   reglages.json : {"coupes": [débuts des plans..., nombre d'images], "garder": [a, b], "forcer": [[début, fin, x0, x1, réf début, réf fin]]}
-  (exemple : exemple_finitions_FB1464.json). Sans coupes, toute la vidéo compte comme un seul plan : à éviter."""
+  (exemple : exemple_finitions_FB1464.json). Sans coupes, toute la vidéo compte comme un seul plan : à éviter.
+  --images a-b : refaire seulement ces images (le cache des bandes <dossier de la base>/bandes_1080.npy est réutilisé s'il existe : l'effacer si la base a changé dans la bande)."""
 import json, os, subprocess, sys, argparse
 import numpy as np
 from scipy import ndimage as nd
@@ -144,14 +145,14 @@ def corriger(n, B, zones):
                     if f0 <= n <= f1 and fx0 <= sx < fx1:
                         for m in range(r0, r1 + 1):
                             zm = masque(zones.get(m) or [], 10); mm = B.main(m)
-                            if zm[y0:y1, ex0:ex1].any() or mm[y0:y1, ex0:ex1].mean() > 0.01: continue
+                            if zm[y0:y1, ex0:ex1].any() or mm[y0:y1, ex0:ex1].mean() > 0.3: continue
                             a = (~zc & ~mn & ~zm & ~mm)[:, wx0:wx1]; Lm = lum_de(B, m)
                             dy, dx = decalage(Ln[:, wx0:wx1], Lm[:, wx0:wx1], a)
                             if np.abs(Ln[:, wx0:wx1] - decale(Lm, dy, dx)[:, wx0:wx1])[a].mean() < 12: trouve = (m, dy, dx); break
             if trouve is None: continue
             m, dy, dx = trouve
             w = np.zeros((HB, W), np.float32); w[y0:y1, sx:sx1] = 1; w = nd.gaussian_filter(w, 6)
-            num += decale(np.asarray(B.b[m], np.float32), dy, dx) * w[..., None]; den += w; faits.append((m, dy, dx))
+            num += decale(np.asarray(B.b[m], np.float32), dy, dx) * w[..., None]; den += w; faits.append((int(m), int(dy), int(dx)))
     if faits:
         cible = np.zeros((HB, W), np.float32)
         for r in rs:
@@ -167,7 +168,9 @@ def corriger(n, B, zones):
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(); ap.add_argument('base'); ap.add_argument('zones'); ap.add_argument('sortie')
-    ap.add_argument('--test'); ap.add_argument('--dossier', default='.'); ap.add_argument('--config'); A = ap.parse_args()
+    ap.add_argument('--test'); ap.add_argument('--dossier', default='.'); ap.add_argument('--config')
+    ap.add_argument('--images', help='a-b : ne traiter que ces images (les autres passent telles quelles)'); A = ap.parse_args()
+    I0, I1 = (int(v) for v in A.images.split('-')) if A.images else (0, 10 ** 7)
     if A.config:
         RG = json.load(open(A.config))
         COUPES[:] = RG.get('coupes', COUPES); FORCER[:] = [tuple(f) for f in RG.get('forcer', [])]
@@ -187,7 +190,7 @@ if __name__ == '__main__':
     while True:
         x = lb.stdout.read(W * H * 3)
         if len(x) < W * H * 3: break
-        if zones.get(n):
+        if zones.get(n) and I0 <= n <= I1:
             out, px, faits = corriger(n, B, zones)
             fr = np.frombuffer(x, np.uint8).reshape(H, W, 3).copy(); fr[Y0:Y1] = out; x = fr.tobytes()
             nref += len(faits); npts += px; journal.append([n, faits, px])
