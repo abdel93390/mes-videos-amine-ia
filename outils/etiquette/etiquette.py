@@ -224,6 +224,16 @@ def main():
         par_image = {}
         for pl in CFG['plans']:
             a, b = pl['images']
+            if pl.get('mode') == 'logo':
+                k0 = pl['ref'] - a; imgs = lire(SUIVI, a, b); Hs = suivre(imgs, k0, pl['quad'])
+                lg = cv2.imread(pl['logo'])[:, :, ::-1].astype(np.float32)
+                alpha = np.clip((lg.min(-1) - 150) / 70, 0, 1)  # blanc du logo
+                hL, wL = alpha.shape; src4 = np.array([[0, 0], [wL, 0], [wL, hL], [0, hL]], np.float32)
+                q0 = np.array(pl['quad'], np.float32)
+                for k, Hk in enumerate(Hs):
+                    qk = cv2.perspectiveTransform(q0[None], Hk)[0] * sc
+                    par_image.setdefault(a + k, []).append((('logo', cv2.getPerspectiveTransform(src4, qk.astype(np.float32)), alpha), pl))
+                continue
             if pl.get('mode') == 'auto':
                 quads = pots_auto(lire(SUIVI, a, b), pl)
                 for k, qs in enumerate(quads):
@@ -249,6 +259,17 @@ def main():
             if len(buf) < W * H * 3: break
             f = np.frombuffer(buf, np.uint8).reshape(H, W, 3).copy()
             for Ht, pl in par_image.get(n, []):
+                if isinstance(Ht, tuple) and Ht[0] == 'logo':
+                    _, Hl, al0 = Ht
+                    a_w = cv2.warpPerspective(cv2.GaussianBlur(al0, (0, 0), 0.6), Hl, (W, H), flags=cv2.INTER_AREA if True else cv2.INTER_LINEAR)
+                    ff = f.astype(np.float32); Lm = cv2.GaussianBlur(ff.mean(-1), (0, 0), 6 * sc)
+                    ref_l = np.percentile(Lm[a_w > 0.3], 90) if (a_w > 0.3).sum() > 10 else 150
+                    ombre = np.clip(Lm / max(ref_l, 1), 0.55, 1.05)[..., None]
+                    osm = cv2.dilate(os_mask(f).astype(np.uint8), np.ones((int(2 * sc) | 1,) * 2, np.uint8)).astype(np.float32)
+                    am = (a_w * (1 - osm) * pl.get('opacite', 0.95))[..., None]
+                    f = np.clip(ff * (1 - am) + 250 * ombre * am, 0, 255).astype(np.uint8)
+                    if apercu and s == sorties[0][1] and (n - pl['images'][0]) % 6 == 0: planches.append((n, f.copy()))
+                    continue
                 if Ht is None:
                     f = effacer(f, pl, sc) if pl.get('mode') == 'effacer' else bouton(f, pl, sc)
                     if apercu and s == sorties[0][1] and (n - pl['images'][0]) % 6 == 0: planches.append((n, f.copy()))
