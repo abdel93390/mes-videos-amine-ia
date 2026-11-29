@@ -70,6 +70,8 @@ Résultat obtenu sur MYBEET (pub polonaise 3D de 8 min 23, 360x640) : version fr
 Chaque outil, réglage ou piège trouvé : dans `outils/<nom>/` (LISEZMOI, JOURNAL, testé depuis le dépôt) ou dans MES-REGLES.md, enregistré directement sur `main`, puis le dire à l'élève en une ligne. Jamais dans un dossier temporaire.
 
 ## Erreurs déjà faites (à ne pas refaire)
+- Phrase de voix refaite (MYB3, phrase 6) sans relancer `karaoke_sans_bandeau.py` (ou `bandeau.py`) : les sous-titres karaoké gardaient l'ancien texte. Après TOUTE phrase refaite : `mix.py`, puis le script des sous-titres, puis le rendu. `controle.py` le trahit par un sous-titre de l'ancien texte dans ses alertes.
+- `controle.py` prend la dernière vidéo `<REF>_*_v*.mp4` du dossier par ordre alphabétique : une comparaison ou une variante rangée à côté est contrôlée à la place de la vidéo finale (« dimensions 1080x960 »). Ranger les variantes dans un sous-dossier `livraison/`.
 - Variantes (accroches, version sûre) laissées dans `travail/<REF>/` sous le nom `<REF>_..._vNN_xxx.mp4` : `controle.py` prend le DERNIER fichier par ordre alphabétique et a contrôlé la version sûre au lieu de la principale (MB1470). Ranger les variantes dans `travail/<REF>/variantes/`.
 - Texte d'origine écrit sur un OBJET (feuille tendue par le médecin : « POMIAR CIŚNIENIA », MYBEET 1435027404874910) : passé inaperçu
   en v01 et v02, vu seulement à la vérification plan par plan de la v03. Regarder en gros plan chaque papier, écran, panneau, emballage ;
