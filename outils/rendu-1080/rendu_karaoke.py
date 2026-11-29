@@ -107,7 +107,7 @@ def texte_k(W, H, lignes, y, taille, graisse=700, couleur=(255, 255, 255), ombre
         else:
             d.text((x, yy), l, font=f, fill=(*couleur, 255), anchor='mm')
         k += len(ws)
-    sh = sh.filter(ImageFilter.GaussianBlur(flou))
+    if not BOITES: sh = sh.filter(ImageFilter.GaussianBlur(flou))   # sur fond sombre : contour franc, jamais d'ombre floue (règle de l'élève)
     out = Image.alpha_composite(sh, base)
     if BOITES:
         # fond sombre arrondi : couvre le texte ET toute la zone de l'ancien sous-titre (jamais de flou visible autour)
