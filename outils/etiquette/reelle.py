@@ -116,31 +116,34 @@ def fabriquer(P):
     print('écrit', base + '_neuve.png', base + '_zones.png', '| couleurs', cols)
 
 
+_SIFT = {}
 def caler(f, Hq, O, Z, ech=0.5):
-    """affine rect->image : l'étiquette de l'image (lettres du concurrent comprises) est recalée sur celle de la référence (ECC, homographie)"""
-    h, w = O.shape[:2]; S = np.diag([ech, ech, 1.0]); ws, hs = int(w * ech), int(h * ech)
-    tpl = cv2.cvtColor(cv2.resize(O, (ws, hs), interpolation=cv2.INTER_AREA).astype(np.uint8), cv2.COLOR_RGB2GRAY).astype(np.float32)
-    Hinv = S @ np.linalg.inv(Hq)  # image -> rect réduit
-    Fw = cv2.warpPerspective(f, Hinv, (ws, hs), flags=cv2.INTER_AREA)
-    vis = cv2.warpPerspective(np.ones(f.shape[:2], np.uint8), Hinv, (ws, hs))
-    fi = Fw.astype(np.int16); dg = (fi[..., 1] - fi[..., 2] > 6) & (fi[..., 0] - fi[..., 2] > 14)  # doigts
-    Os = cv2.resize(O, (ws, hs), interpolation=cv2.INTER_AREA).astype(np.uint8); oi = Os.astype(np.int16)
-    dg_ref = (oi[..., 1] - oi[..., 2] > 6) & (oi[..., 0] - oi[..., 2] > 14)
-    etiq = (pot3.rose_mask(Os) > 0) | ((oi.min(-1) > 150) & ((oi.max(-1) - oi.min(-1)) < 40))
-    etiq = cv2.morphologyEx(etiq.astype(np.uint8), cv2.MORPH_CLOSE, np.ones((15, 15), np.uint8)) > 0  # lettres comprises
-    zone = np.zeros((hs, ws), bool); zone[int(0.12 * hs):int(0.70 * hs), int(0.12 * ws):int(0.92 * ws)] = True  # logo et titres
-    m = ((vis > 0) & etiq & zone & ~cv2.dilate((dg | dg_ref).astype(np.uint8), np.ones((9, 9), np.uint8)).astype(bool)).astype(np.uint8)
-    if m.sum() < 500: return Hq, 0.0
-    img = cv2.cvtColor(Fw.astype(np.uint8), cv2.COLOR_RGB2GRAY).astype(np.float32)
-    Wm = np.eye(3, dtype=np.float32)
-    try:
-        for g in (9, 5):
-            _, Wm = cv2.findTransformECC(tpl, img, Wm, cv2.MOTION_HOMOGRAPHY, (cv2.TERM_CRITERIA_EPS | cv2.TERM_CRITERIA_COUNT, 80, 1e-5), m, g)
-        cc = cv2.findTransformECC(tpl, img, Wm.copy(), cv2.MOTION_HOMOGRAPHY, (cv2.TERM_CRITERIA_COUNT, 1, 1), m, 5)[0]
-    except cv2.error:
-        return Hq, 0.0
-    # Wm : coordonnées rect réduit -> image redressée réduite ; rect -> image = Hq @ S^-1 @ Wm @ S
-    return Hq @ np.linalg.inv(S) @ Wm.astype(np.float64) @ S, float(cc)
+    """rect -> image par points SIFT : les lettres et dessins de l'étiquette du concurrent (référence) retrouvés dans l'image"""
+    sift = _SIFT.setdefault('s', cv2.SIFT_create(4000))
+    if 'ref' not in _SIFT:
+        g = cv2.cvtColor(O.astype(np.uint8), cv2.COLOR_RGB2GRAY); h, w = g.shape
+        oi = O.astype(np.int16); dg = (oi[..., 1] - oi[..., 2] > 6) & (oi[..., 0] - oi[..., 2] > 14)
+        m = np.zeros((h, w), np.uint8); m[int(0.08 * h):int(0.95 * h), int(0.08 * w):int(0.95 * w)] = 255
+        m[cv2.dilate(dg.astype(np.uint8), np.ones((15, 15), np.uint8)) > 0] = 0
+        _SIFT['ref'] = sift.detectAndCompute(g, m)
+    kr, dr = _SIFT['ref']
+    q = cv2.perspectiveTransform(np.float32([[0, 0], [O.shape[1], 0], [O.shape[1], O.shape[0]], [0, O.shape[0]]])[None], Hq)[0]
+    x0, y0 = np.maximum(0, q.min(0) - 200).astype(int); x1, y1 = np.minimum([f.shape[1], f.shape[0]], q.max(0) + 250).astype(int)
+    g = cv2.cvtColor(np.ascontiguousarray(f[y0:y1, x0:x1]), cv2.COLOR_RGB2GRAY)
+    k2, d2 = sift.detectAndCompute(g, None)
+    if d2 is None or len(k2) < 10: return Hq, 0.0
+    bf = cv2.BFMatcher(); bons = []
+    for mm in bf.knnMatch(dr, d2, k=2):
+        if len(mm) == 2 and mm[0].distance < 0.8 * mm[1].distance: bons.append(mm[0])
+    if len(bons) < 12: return Hq, 0.0
+    A = np.float32([kr[m.queryIdx].pt for m in bons]); B = np.float32([k2[m.trainIdx].pt for m in bons]) + [x0, y0]
+    Hk, inl = cv2.findHomography(A, B, cv2.RANSAC, 5.0)
+    if Hk is None or inl.sum() < 12: return Hq, 0.0
+    # garde-fou : pas plus de 25 % d'écart de taille ni de 15 % de déplacement par rapport au rose
+    qk = cv2.perspectiveTransform(np.float32([[0, 0], [O.shape[1], 0], [O.shape[1], O.shape[0]], [0, O.shape[0]]])[None], Hk)[0]
+    l0 = np.linalg.norm(q[1] - q[0]); l1 = np.linalg.norm(qk[1] - qk[0])
+    if not (0.6 < l1 / l0 < 1.7) or np.linalg.norm(qk.mean(0) - q.mean(0)) > 0.45 * l0: return Hq, 0.0
+    return Hk, float(inl.sum()) / 100.0
 
 
 def etendre(q, e):
@@ -159,7 +162,7 @@ def poser(P, POTS, SUIVI, ENT, SORT, apercu=None):
     sel = set(int(x) for x in P.get('images_seules', [])) if P.get('images_seules') else None
     W_, H_ = 1080, 1920
     # passe 1 : calage précis de chaque pot sur l'étiquette de référence
-    Hs = {}; scores = []
+    Hs = {}; scores = []; bon = {}
     lec = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', ENT, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE); k = 0
     while True:
         buf = lec.stdout.read(W_ * H_ * 3)
@@ -168,11 +171,19 @@ def poser(P, POTS, SUIVI, ENT, SORT, apercu=None):
             f = np.frombuffer(buf, np.uint8).reshape(H_, W_, 3); Hs[k] = []
             for q in Q[k]:
                 Hq = cv2.getPerspectiveTransform(rect, etendre(q * 3, e)); Hk, cc = caler(f, Hq, O, Z)
-                Hs[k].append(Hk if cc > P.get('ecc_min', 0.6) else Hq); scores.append(cc)
+                ok = cc > P.get('ecc_min', 0.6); Hs[k].append(Hk if ok else Hq); scores.append(cc)
+                if len(Q[k]) == 1: bon[k] = ok
         k += 1
     print(f"calage : {len(scores)} pots, corrélation médiane {np.median(scores):.2f}, {sum(1 for c in scores if c <= P.get('ecc_min', 0.6))} sous le seuil", flush=True)
-    # passe 2 : coins lissés dans le temps (un pot par image seulement)
-    C = {k: cv2.perspectiveTransform(rect[None], v[0])[0] for k, v in Hs.items() if len(v) == 1}
+    # passe 2 : images où le suivi a échoué -> coins interpolés entre les bonnes voisines ; puis lissage (un pot par image seulement)
+    C = {k: cv2.perspectiveTransform(rect[None], v[0])[0] for k, v in Hs.items() if len(v) == 1 and bon.get(k)}
+    for k, v in Hs.items():
+        if len(v) != 1 or bon.get(k): continue
+        av = [j for j in range(k - 1, k - 13, -1) if j in C]; ap = [j for j in range(k + 1, k + 13) if j in C]
+        if av and ap: a_, b_ = av[0], ap[0]; t = (k - a_) / (b_ - a_); C[k] = C[a_] * (1 - t) + C[b_] * t
+        elif av or ap: C[k] = C[(av or ap)[0]]
+    for k in list(Hs):
+        if len(Hs[k]) == 1 and k not in C: C[k] = cv2.perspectiveTransform(rect[None], Hs[k][0])[0]
     for k in list(C):
         voisins = [C[j] for j in range(k - 2, k + 3) if j in C]
         Hs[k] = [cv2.getPerspectiveTransform(rect, np.mean(voisins, 0).astype(np.float32))]
