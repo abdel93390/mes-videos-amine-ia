@@ -100,3 +100,9 @@ Capture de l'élève (5:33, concurrent | nous) : chez le concurrent l'étiquette
 - Mise dans la vidéo finale : `outils/rendu-1080/remplacer_plan.py` (seul le morceau entre 2 images clés est réencodé, 215 images ;
   le reste recopié tel quel, écart 0,00) → MYBEET_FR_9x16_v02.mp4, envoyée à l'élève avec un extrait de 10 s.
 
+
+## 29/11/2026 — MYB3 : 14 plans animés par Higgsfield (Kling 3.0 Omni Frames, 3,75 crédits le plan)
+- 52,5 crédits pour 14 plans de 3 s. Contrôle en gros plan : 9 propres sur la partie utilisée ; défauts sur 5 (pot levé vers la caméra : texte déformé ; 2 pots en saut : texte illisible ; pot contre la joue : petit texte déformé ; 2 pots qui basculent : texte déformé après 0,6 s ; badge « 100 % Végane » devenu vert dès 0,1 s).
+- Plan 68 s (Kie, déjà livré en v10) : petit texte déformé aussi → `coller_etiquette.py` avec l'image ChatGPT : suivi corrélation 0,92-0,98, texte net sur les 44 images, pas de raccord visible.
+- `coller_etiquette.py` essayé sur le badge vert (pot qui bouge et grossit) : étiquette dédoublée ; sur le pot contre la joue (zone penchée) : suivi perdu (corrélation -1). Gardés en image fixe.
+- Pot posé immobile sur le canapé : zone de l'image ChatGPT collée (recalée par corrélation de phase) → texte stable.

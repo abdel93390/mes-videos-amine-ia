@@ -23,3 +23,8 @@ Mieux que remplacer le plan par une photo : l'étiquette concurrente est suivie 
 4. Lancer `etiquette_en_main.py` (mode d'emploi en haut du script) plan par plan, sur la base 1080, avec l'étiquette fabriquée : `--photo etiquette_enroulee.png --coins-photo 0,0,<largeur>,<hauteur> --propre` (images d'origine en petite définition : `--source src_origine.mp4 --ia`). Ne PAS ajouter `--meme-ia` avec une étiquette fabriquée : l'élève trouve le résultat flou (« sa photo, il n'y a aucun flou de A à Z »).
 5. Vérifier avec `--controle dossier` (masques) et une planche avant / après en gros plan, surtout la fin des plans (flacon qui recule ou tourne) : bords, doigts, restes de l'ancienne étiquette.
 Marche bien quand l'étiquette est assez grande et que les deux étiquettes ont la même disposition (rose en haut, panneau blanc en bas). Plans difficiles (plusieurs flacons, très petit, versement) : à essayer plan par plan, sinon garder la photo.
+
+## Plans animés (Higgsfield / Kling) — 29/11/2026
+- `inserer_clips.py entree.mp4 sortie.mp4 "clip.mp4:a-b;clip2.mp4:c-d:K;..."` : remplace plusieurs plans par des clips animés en un seul passage (mise en 1080x1920 à 30 i/s). `K` : ne garder que les K premières images (avant un défaut), puis aller-retour.
+- `coller_etiquette.py entree.mp4 sortie.mp4 nb fps x0 y0 x1 y1 [image_nette.png]` (ou `POLY="x,y;x,y;..."` pour une zone penchée) : recolle sur toutes les images l'étiquette nette de l'image d'origine, suivie par ECC affine. Pour un pot qui bouge peu ; si la corrélation tombe sous 0,9 ou si l'étiquette se dédouble sur la planche : ne pas l'utiliser.
+- `verif_zone.py planche.jpg clip.mp4 nb x0 y0 x1 y1` : planche de contrôle (une image sur 3, recadrée sur le pot).
