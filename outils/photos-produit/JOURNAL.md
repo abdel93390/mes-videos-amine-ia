@@ -71,3 +71,6 @@ Capture de l'élève (5:33, concurrent | nous) : chez le concurrent l'étiquette
 - 29/11/2026 (3e capture de l'élève) : le bas de l'étiquette restait presque droit. Les bords d'une étiquette sur un flacon rond vus d'un peu
   au-dessus sont des ELLIPSES (y = b·√(1−x²), coins qui remontent vite), pas des paraboles ; b mesuré sur le vrai flacon : 6-8 % de la
   largeur en haut de l'étiquette, environ 12 % en bas (plus on descend, plus l'ellipse s'ouvre).
+- 29/11/2026 (4e retour de l'élève) : « tu es censé prendre le flacon, effacer les informations du concurrent et mettre les miennes ».
+  Nouvelle méthode `etiquette-reelle/` (voir son LISEZMOI) : le vrai flacon garde sa forme et sa lumière ; c'est la méthode par défaut
+  désormais pour un flacon concurrent bien visible.
