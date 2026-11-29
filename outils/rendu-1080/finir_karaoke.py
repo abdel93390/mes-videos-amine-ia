@@ -10,6 +10,7 @@ Usage : python3 finir_karaoke.py <dossier> <base.mp4> <sortie.mp4> [--couleur 21
   --inserer extrait.mp4:liste.json[,extrait2.mp4:liste2.json] : images corrigées après coup (liste croissante de leurs numéros dans la base), prises à la place de la base.
   --couleurs leger|marque : couleurs plus vives (vibrance, contraste, un peu plus chaud), sauf sur les images --sans-couleurs a-b,c-d
   (plans photos du produit : ses couleurs restent exactes). Les textes et sous-titres ne sont pas touchés.
+  Sous-titres nets (demande de l'élève : « pas de flou ») : dans rendu.sous_titres, "contour": 4, "espace_mots": 6, "flou": 0, "decalage": [2, 3].
   Textes de la fiche : "fond" {couleur, marge_x, marge_y, rayon} = bulle derrière le texte ; "fondu" [entrée, sortie] en images.
   --essai A-B : essai sur un passage, <base.mp4> étant un extrait qui commence à l'image A (ex. agrandi vite avec ffmpeg).
 Écrit aussi <dossier>/cues.json décalé de --debut (pour controle.py sur la vidéo coupée). Testé sur MYBEET (28/11/2026)."""
@@ -52,22 +53,32 @@ def etat(k,o):
     while e+1<len(words) and PONCT.match(words[e+1]) and tok[e+1][0]==tok[act][0]:e+=1   # « Papa ! » : le point reste avec son mot
     return tuple(lignes),(tok[act][0],tok[act][1],tok[e][1])
 def calque(lignes,act,img):
+    """style « net » si la fiche a "contour" (px) : contour noir franc + ombre décalée nette, mots dessinés un par un
+    et écartés de "espace_mots" (px) pour que le contour ne les colle pas ; sinon ombre floue (ancien style de rendu.py)."""
     s=st;fnt,taille=rendu.ajuste(max(lignes,key=len),s.get('largeur',600),s.get('taille',36),s.get('graisse',700),nom=s.get('police'))
     blanc=tuple(s.get('couleur',[255,255,255]));ombre=tuple(s.get('couleur_ombre',[0,0,0]));dx,dy=s.get('decalage',[1,2]);trait=s.get('trait',3)
+    net=s.get('contour') is not None;ct=s.get('contour',0);esp=s.get('espace_mots',0) if net else 0
     base=Image.new('RGBA',(W,H),(0,0,0,0));sh=Image.new('RGBA',(W,H),(0,0,0,0));dr=ImageDraw.Draw(base);ds=ImageDraw.Draw(sh)
-    lh=int(taille*s.get('interligne',1.28));y=s.get('y',int(H*0.8));y0=y-lh*(len(lignes)-1)/2;x=W/2
+    lh=int(taille*s.get('interligne',1.28));y=s.get('y',int(H*0.8));y0=y-lh*(len(lignes)-1)/2;x=W/2;sp=fnt.getlength(' ')+esp
     for n,l in enumerate(lignes):
-        yy=y0+n*lh
-        ds.text((x+dx,yy+dy),l,font=fnt,fill=(*ombre,215),anchor='mm',stroke_width=trait,stroke_fill=(*ombre,215))
-        if act is None or act[0]!=n:dr.text((x,yy),l,font=fnt,fill=(*blanc,255),anchor='mm');continue
-        ws=l.split();av=' '.join(ws[:act[1]]);mo=' '.join(ws[act[1]:act[2]+1]);ap=' '.join(ws[act[2]+1:])
-        xx=x-fnt.getlength(l)/2
-        xm=xx+(fnt.getlength(av+' ') if av else 0);zone=img[max(0,int(yy-taille*0.55)):int(yy+taille*0.55),max(0,int(xm)):int(xm+fnt.getlength(mo))]
-        proche=float((np.linalg.norm(zone-np.array(KA,np.float32),axis=-1)<100).mean()) if zone.size else 0
-        for piece,col in ((av,blanc),(mo,KB if proche>0.2 else KA),(ap,blanc)):
-            if not piece:continue
-            dr.text((xx,yy),piece,font=fnt,fill=(*col,255),anchor='lm');xx+=fnt.getlength(piece+' ')
-    sh=sh.filter(ImageFilter.GaussianBlur(s.get('flou',2.0)));return rendu.Calque(Image.alpha_composite(sh,base))
+        yy=y0+n*lh;ws=l.split();larg=sum(fnt.getlength(w) for w in ws)+sp*(len(ws)-1);xs=[];xx=x-larg/2
+        for w in ws:xs.append(xx);xx+=fnt.getlength(w)+sp
+        col=[blanc]*len(ws)
+        if act is not None and act[0]==n:
+            xm=xs[act[1]];xe=xs[act[2]]+fnt.getlength(ws[act[2]])
+            zone=img[max(0,int(yy-taille*0.55)):int(yy+taille*0.55),max(0,int(xm)):int(xe)]
+            proche=float((np.linalg.norm(zone-np.array(KA,np.float32),axis=-1)<100).mean()) if zone.size else 0
+            for j in range(act[1],act[2]+1):col[j]=KB if proche>0.2 else KA
+        for w,xw,c in zip(ws,xs,col):
+            if net:
+                ds.text((xw+dx,yy+dy),w,font=fnt,fill=(*ombre,170),anchor='lm',stroke_width=ct,stroke_fill=(*ombre,170))   # ombre décalée
+                dr.text((xw,yy),w,font=fnt,fill=(*c,255),anchor='lm',stroke_width=ct,stroke_fill=(*ombre,255))           # contour franc
+            else:
+                ds.text((xw+dx,yy+dy),w,font=fnt,fill=(*ombre,215),anchor='lm',stroke_width=trait,stroke_fill=(*ombre,215))
+                dr.text((xw,yy),w,font=fnt,fill=(*c,255),anchor='lm')
+    fl=s.get('flou',2.0)
+    if fl>0:sh=sh.filter(ImageFilter.GaussianBlur(fl))
+    return rendu.Calque(Image.alpha_composite(sh,base))
 qui=[None]*N   # sous-titre affiché à chaque image (le premier qui couvre l'image, comme rendu.py)
 for k,(a,b,t) in enumerate(cues):
     for o in range(max(0,a),min(N,b)):
