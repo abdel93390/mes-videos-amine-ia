@@ -13,7 +13,7 @@ P.add_argument('--config', default='craie_flacon_etiquette.json'); P.add_argumen
 A = P.parse_args()
 W, H, K = 1080, 1920, 1.5
 # photo : colonnes de l'étiquette, haut du rose, fin du rose (début de la bande blanche), bas de l'étiquette
-PX0, PX1, PTOP, PBANDE, PBAS = 229, 853, 444, 1055, 1228
+PX0, PX1, PTOP, PBANDE, PBAS = 229, 853, 444, 1055, 1228   # mesurés sur la photo Betalia 1092x1441 (profil de lumière au centre) : à remesurer pour une autre photo
 TOP, BANDE, TASSE = 0.022, 0.983, 0.85
 photo = np.array(Image.open(A.photo).convert('RGB'), np.float32)
 haut_p, bande_p = photo[PTOP:PBANDE, PX0:PX1], photo[PBANDE:PBAS, PX0:PX1]

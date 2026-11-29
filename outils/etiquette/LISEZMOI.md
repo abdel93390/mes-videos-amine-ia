@@ -19,6 +19,16 @@ L'élève a trouvé la v1/v2 « très mal faite » : étiquette rose fluo à cô
 Exemple : `exemple_MYB3_pots_v3.json` (10 plans). Toujours regarder les aperçus en grand, à côté de l'original, avant de lancer toute la vidéo : couleur, bords, doigts, restes de lettres ou de pictogrammes.
 Ensuite `etiquette.py` pour le reste (pots qui tournent en rose uni, logo, boutons). Ordre : IA de netteté → effaceur v4 → `pots_v3.py` → `etiquette.py`.
 
+## Flacon posé à plat, plans fixes (tableau à la craie, FB1464, 29/11/2026) : `etiquette_complete.py`
+L'élève a vu qu'en bas de l'étiquette restaient « 60 kapsułek » et les 2 pictogrammes du concurrent : l'ancienne étiquette ne couvrait que le rose. Cet outil pose l'étiquette **entière** de sa photo (rose + bande blanche « 60 gélules », « 100 % Végane ») sur la vidéo 1080 finie (avant les sous-titres), plan par plan, avec les rectangles 720 de `craie_flacon_etiquette.json` (x 1,5).
+- rangées mesurées sur la vidéo : haut du rose = haut du rect + 0,022 h, fin du rose = + 0,983 h ; la bande blanche suit, **tassée à 0,85** (plus courte sur le flacon d'origine), le bas du flacon reste visible ;
+- couleurs : gain du rose et gain du blanc pris sur la vidéo, ombre du cylindre par colonnes ;
+- main, manche et tableau gardés, mais **seulement les grandes taches** (150 px et plus) : sinon des pixels des anciennes lettres pris pour de la peau laissent des points blancs dans le texte ;
+- sortie sans perte ; ensuite `rendu_karaoke.py` sur cette base. Tester d'abord : `--test 3930,4150,4300,4900 --dossier D` (original | nouveau).
+```bash
+python3 outils/etiquette/etiquette_complete.py base_finale.mp4 base_etiquette.mp4 --photo photo_produit.webp --config craie_flacon_etiquette.json
+```
+
 ## Ancienne méthode (v1-v2, `etiquette.py`, mode par défaut « coller ») : ne plus l'utiliser pour les gros plans
 
 Remplace l'étiquette d'un pot concurrent (ex. MyBeet) par celle de l'élève (ex. Betalia), **directement sur le pot que tient le personnage**, image par image, en suivant ses mouvements. Gratuit : tout tourne sur la machine de la session (0 €, 0 crédit).
