@@ -34,3 +34,9 @@ Même modèle, mais moteur OpenVINO (Intel, Apache 2.0) + plusieurs images en pa
 ## Entrée de l'IA : la SOURCE hors bande, jamais la sortie de l'effaceur entière (leçon FB1464, 29/11/2026)
 La sortie de Vmake (ou de tout effaceur en ligne) est recompressée : des carrés de 8 px apparaissent sur tout le tableau. L'IA de netteté les rend bien nets. Avant l'IA, recomposer : source (avec les mots traduits) partout, et vidéo nettoyée seulement dans la bande des sous-titres. Garder aussi les fichiers intermédiaires sans perte (ou en crf 12 au plus) et en petit nombre : une seule compression visible.
 - Rattrapage si c'est déjà fait : `deblocs_1080.py <base_1080.mp4> <src_720.mp4> <vmake_zones.json> <sortie.mp4> --sigma 3 --seuil 14 --coring 3`. Il reprend le fond lisse de la source et garde la netteté de l'IA. Il ne touche ni la bande ni les vrais changements (mots refaits, étiquette, ajouts à la craie). Environ 1 s par image : le couper en 3 avec `--plage a-b` lancés ensemble (`xargs -P 3`), puis les recoller (`ffmpeg -f concat -c copy`). Toujours `--test` sur quelques images d'abord.
+
+## composer_ia.py : préparer l'entrée de l'IA (à faire AVANT agrandir.py / agrandir_rapide.py)
+`python3 outils/ia-nettete/composer_ia.py <src_720.mp4> <nettoyee_720.mp4> <vmake_zones.json> <ia_entree.mp4> [--bande 840,990]`
+- Source (mots traduits compris) partout ; vidéo nettoyée seulement sur les anciens sous-titres de la bande, avec 16 px de marge et un fondu dans l'espace et dans le temps (±6 images, pas de saut quand un sous-titre apparaît).
+- Les zones de l'effaceur hors de la bande sont de fausses détections (des dessins) : la source est gardée.
+- Sortie sans perte (qp 0), environ 4 s par image en 720. Ensuite : `agrandir_rapide.py ia_entree.mp4 base_ia.mp4 --taille 1080x1920 --int8`.

@@ -145,3 +145,6 @@ Heures annoncées : toujours les lire avec `date` (+1 h pour Paris), jamais les 
 
 ## Toujours demander la vidéo en HD (29/11/2026)
 À chaque vidéo à traduire, demander tout de suite à l'élève de l'envoyer dans la meilleure qualité : en HD (1080x1920, ou au moins 720x1280), jamais en SD (360x640). Lui dire la taille reçue, et attendre la version HD avant de lancer quoi que ce soit, sauf s'il confirme qu'il n'y a pas mieux. Une source HD donne de vrais détails : l'IA de netteté ne les invente pas.
+
+## Flou des sous-titres effacés : fond sombre (29/11/2026)
+L'élève veut zéro flou là où les anciens sous-titres sont effacés. Par défaut : sous-titres français sur fond sombre arrondi qui couvre aussi la zone effacée (`rendu_karaoke.py --fond-sombre`). Toujours demander d'abord s'il existe une version de la pub sans sous-titres (bibliothèque Meta) : c'est le seul vrai zéro flou sans fond.

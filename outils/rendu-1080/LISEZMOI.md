@@ -55,3 +55,6 @@ Quand les sous-titres d'origine ont été effacés (effaceur, fond réel) et que
 - `version_4x5.sh <entree_9x16> <sortie_4x5>` : 1080x1350 pour le fil d'actualité, toute l'image gardée (badges compris) sur un fond flou.
 - `musique_fond.py <entree> <sortie> [--ambiance douce|espoir] [--niveau -24]` : musique composée par le script (libre de droits, aucune réclamation possible), très bas, qui baisse encore quand la voix parle.
 - Accroches multiples : `version_courte.py` avec un premier morceau différent (ex. « L055-L056,L001-L003,… » ou « L087-L088,L001-L003,… »).
+
+## Sous-titres sur fond sombre (zéro flou visible) : `rendu_karaoke.py ... --fond-sombre vmake_zones.json`
+Choix de l'élève (29/11/2026, FB1464) : un fond sombre arrondi derrière chaque sous-titre (opacité 0,8), assez grand pour couvrir AUSSI toute la zone de l'ancien sous-titre effacé, avec le karaoké par-dessus. Quand un ancien sous-titre reste sans sous-titre français, le sous-titre d'avant est prolongé (2 s au plus) pour garder le fond. C'est la seule façon sûre à 100 % de ne jamais voir le flou de l'effacement, sauf si on trouve une version de la pub sans sous-titres.
