@@ -10,7 +10,7 @@ from scipy import ndimage as nd
 from PIL import Image
 ap = argparse.ArgumentParser(); ap.add_argument('base'); ap.add_argument('src'); ap.add_argument('zones'); ap.add_argument('sortie')
 ap.add_argument('--test'); ap.add_argument('--dossier', default='.'); ap.add_argument('--sigma', type=float, default=5.0)
-ap.add_argument('--coring', type=float, default=2.5); ap.add_argument('--seuil', type=float, default=10); A = ap.parse_args()
+ap.add_argument('--coring', type=float, default=2.5); ap.add_argument('--seuil', type=float, default=10); ap.add_argument('--plage', help='a-b : seulement les images a à b-1 (pour calculer en plusieurs morceaux en parallèle)'); A = ap.parse_args()
 W, H = 1080, 1920; B0, B1 = 1240, 1500
 ZONES = {int(k): v for k, v in json.load(open(A.zones))['zones'].items()}
 
@@ -48,15 +48,17 @@ if A.test:
         b = lire(A.base, n, W, H); s = lire(A.src, n, 720, 1280); o = corriger(b, s, n)
         Image.fromarray(np.hstack([b, o])).save(f'{A.dossier}/d{n}.png'); print(n)
     sys.exit()
-lb = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', A.base, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
-ls = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', A.src, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
+P0, P1 = (int(v) for v in A.plage.split('-')) if A.plage else (0, 10 ** 7)
+sel = ['-vf', f"select='between(n\\,{P0}\\,{P1 - 1})'", '-fps_mode', 'passthrough'] if A.plage else []
+lb = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', A.base] + sel + ['-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
+ls = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', A.src] + sel + ['-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
 ec = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', '24', '-i', '-',
                       '-c:v', 'libx264', '-crf', '12', '-preset', 'fast', '-pix_fmt', 'yuv420p', A.sortie], stdin=subprocess.PIPE)
-n = 0
+n = P0
 while True:
     x = lb.stdout.read(W * H * 3); s = ls.stdout.read(720 * 1280 * 3)
     if len(x) < W * H * 3: break
     if len(s) == 720 * 1280 * 3:
         x = corriger(np.frombuffer(x, np.uint8).reshape(H, W, 3), np.frombuffer(s, np.uint8).reshape(1280, 720, 3), n).tobytes()
     ec.stdin.write(x); n += 1
-ec.stdin.close(); ec.wait(); print(f'{A.sortie} : {n} images')
+ec.stdin.close(); ec.wait(); print(f'{A.sortie} : {n - P0} images')
