@@ -23,3 +23,7 @@
 - Mode `effacer` : la surface rose est refaite unie (lissée à partir du rose seul, ombre du pot gardée) au lieu de boucher les lettres une à une : plus de taches. Rose détecté plus largement (rose clair à contre-jour : R > 1,25 V).
 - Mode `auto` pour les petits pots : détection de l'étiquette rose sur chaque image + suivi ; testé sur MYB3 : pots sur le canapé et sur les genoux suivis du début à la fin du plan (1 et 2 pots) ; pots qui dansent et pots minuscules : pas assez stables, laissés.
 - Ordre trouvé : IA de netteté → effaceur v4 en 1080 → étiquette. Si l'effaceur passe après l'étiquette, il abîme les lettres de l'étiquette là où le sous-titre polonais la croisait (« 60 gélules », « 100 % végan », « FER | VITAMINE C »).
+
+## v3 (29/11/2026) — retour de l'élève : « très mal fait », « tu la tiens pas bien »
+Défauts de la v1/v2 vus à côté de l'original : étiquette rose fluo (photo studio) sur une scène aux roses doux, coins devinés à la main (trop étroite : bout de l'étiquette MyBeet visible à droite à 63 s), étiquette coupée sous le rose donc étirée de 1,5 fois en hauteur, plus nette que l'image, doigts en partie recouverts à 68 s.
+`pot3.py` + `pots_v3.py` : repérage image par image, étiquette entière de la photo, couleur/ombre/douceur de la scène, doigts gardés (couleur des os). Testé sur les 10 plans de MYB3 (aperçus début/milieu/fin à côté de l'original).

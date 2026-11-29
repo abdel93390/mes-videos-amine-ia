@@ -1,5 +1,21 @@
 # Étiquette : mettre le produit de l'élève à la place du produit concurrent
 
+## v3 (29/11/2026) — À UTILISER pour un pot tenu en main ou posé : `pots_v3.py`
+L'élève a trouvé la v1/v2 « très mal faite » : étiquette rose fluo à côté d'une scène aux couleurs douces, étiquette étirée, bord de l'ancienne étiquette visible, **doigts recouverts** (« ça se voit que tu la tiens pas bien »). La v3 corrige tout ça :
+- le pot est **repéré sur chaque image** (tache rose de l'étiquette d'origine sur la vidéo 360, morceaux réunis, rectangle lissé dans le temps) : l'étiquette couvre toute la largeur du pot, sans deviner les coins à la main ;
+- **proportions justes** : sur la photo, prendre l'étiquette ENTIÈRE, du haut du rose jusqu'au bas de la bande blanche (« 60 gélules »), pas seulement le rose (sinon étirée de 1,5 fois) ;
+- **couleur et ombre de la scène** : rose de l'élève ramené au rose d'origine (Lab, moyenne et écart), lumière lente du pot d'origine reprise, blanc ramené au blanc d'origine ; **même douceur** que la vidéo (photo réduite avant d'être posée) ;
+- **doigts devant** : tout ce qui est beige (os : vert > bleu, alors que le rose et les lettres rosées ont vert ≤ bleu) reste l'image d'origine ;
+- modes : `un` (un pot, morceaux réunis), `plusieurs` (une tache = un pot, la fermeture éclair fine est écartée), `fixe` (coins donnés au début et à la fin du plan, interpolés : pots qui se chevauchent, le pot de devant en dernier).
+```bash
+~/.cache/voix-gratuite/sep/bin/python outils/etiquette/pots_v3.py reglages.json suivi360.mp4 base1080.mp4 sortie.mp4 --apercu dossier   # début/milieu/fin de chaque plan, original | nouveau
+~/.cache/voix-gratuite/sep/bin/python outils/etiquette/pots_v3.py reglages.json suivi360.mp4 base1080.mp4 sortie.mp4
+```
+Exemple : `exemple_MYB3_pots_v3.json` (10 plans). Toujours regarder les aperçus en grand, à côté de l'original, avant de lancer toute la vidéo : couleur, bords, doigts, restes de lettres ou de pictogrammes.
+Ensuite `etiquette.py` pour le reste (pots qui tournent en rose uni, logo, boutons). Ordre : IA de netteté → effaceur v4 → `pots_v3.py` → `etiquette.py`.
+
+## Ancienne méthode (v1-v2, `etiquette.py`, mode par défaut « coller ») : ne plus l'utiliser pour les gros plans
+
 Remplace l'étiquette d'un pot concurrent (ex. MyBeet) par celle de l'élève (ex. Betalia), **directement sur le pot que tient le personnage**, image par image, en suivant ses mouvements. Gratuit : tout tourne sur la machine de la session (0 €, 0 crédit).
 Il sait aussi effacer les lettres d'un pot qui tourne trop vite, et changer le texte d'un bouton (« Kup teraz » → « Commander »).
 
