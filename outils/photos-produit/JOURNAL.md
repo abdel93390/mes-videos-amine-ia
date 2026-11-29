@@ -50,3 +50,13 @@ L'élève : « lui, quand il pose sa boîte, ça ne bouge pas, c'est ancré ; to
      tiers bas, hauteur = rapport mesuré sur le flacon posé ; peau retirée du masque ; flou de bougé comme l'image (0,5 × déplacement) ;
   3. images refaites en 720, passées à l'IA à part, insérées avec `finir_karaoke.py --inserer` (zone sans couleurs gérée).
 - À vérifier toujours : planche « original | nous » image par image sur le passage où la main pose le produit.
+
+## 29/11/2026 (suite) — « regarde la différence » : étiquette plate comme un autocollant
+Capture de l'élève (5:33, concurrent | nous) : chez le concurrent l'étiquette fait le tour du flacon rond ; la nôtre était un rectangle plat.
+- Mesure sur le vrai flacon : haut de l'étiquette plus bas au milieu qu'aux bords de 3 % de la largeur (caméra un peu au-dessus) ;
+  bords de l'étiquette plus clairs (reflets).
+- Correction (`exemples/flacon_ancre_MYBEET.py`, `flacon_fixe`) : étiquette ENROULÉE sur un cylindre (colonnes en arcsin, demi-angle 65° :
+  texte resserré sur les côtés), haut et bas courbés (3 % en haut, 4,5 % en bas), côtés assombris (0,8 + 0,2 cos θ), reflets du rose
+  d'origine colonne par colonne, 3,5 % plus large pour couvrir tout le rose d'origine (sinon couture rouge/magenta sur les bords),
+  photo rognée de 8 px (liseré sombre), flacon coupé par le bord de l'image géré (copie élargie).
+- À faire pour toute étiquette remplacée sur un objet rond : jamais un rectangle plat collé.
