@@ -12,8 +12,11 @@ Faire les lèvres sur la **petite image d'origine** (360x640, visage d'environ 1
 1. `bash /home/user/mes-videos-amine-ia/outils/levres-ia/installer.sh` (une fois par session, environ 2 min, 3,9 Go de modèles).
 2. Plan à la taille d'origine (`plan_360.mp4`, base effacée et corrigée) + voix française seule, sans écho (`voix.wav`, 16 kHz).
 3. `~/.cache/sr/env/bin/python /home/user/mes-videos-amine-ia/outils/levres-ia/levres_musetalk.py plan_360.mp4 voix.wav plan_levres.mp4 --fps 30`
-4. `agrandir.py` (IA de netteté) puis couleurs de la vidéo, puis recoller seulement la bouche dans la vidéo 1080 (zone où le résultat diffère de l'entrée, élargie et adoucie) : voir `travail/essai_levres` de MB1470 dans JOURNAL.md.
-Visage repéré par YuNet (OpenCV, MIT) ; pas de mmpose ni d'analyse du visage (impossibles à installer ici) : le bas du visage est recollé dans une ellipse adoucie.
+   Toute une vidéo : `--lot travaux.json --bf16` (modèle chargé une fois, 2 fois plus rapide ; environ 2 s par image, 3 100 images = 1 h 50 : au-delà de 2 h, couper en deux lots).
+4. **Vérifier** avant d'aller plus loin : `~/.cache/sr/env/bin/python .../verifier_levres.py travaux.json` → refaire les passages « À REFAIRE ».
+5. Mettre les sorties bout à bout, `agrandir.py` (IA de netteté), couleurs de la vidéo, puis
+   `python3 .../recoller_levres.py base_1080.mp4 travaux.json levres_1080.mp4 sortie.mp4` : recolle seulement la bouche et remet la texture d'origine de la barbe et de la peau.
+Visage repéré par YuNet (OpenCV, MIT), le **plus sûr** et non le plus grand (une cheminée a été prise pour un visage) ; pas de mmpose ni d'analyse du visage (impossibles à installer ici) : le bas du visage est recollé dans une ellipse adoucie.
 
 ## LatentSync (démo en ligne)
 `Client('fffiloni/LatentSync').predict(input_video_path=handle_file(plan), input_audio_path=handle_file(voix), api_name='/generate_lip_sync_video')`.

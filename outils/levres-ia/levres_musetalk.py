@@ -31,7 +31,7 @@ def traiter(video,audio,sortie):
     for im in fr:
         _,f=det.detect(im)
         if f is None or not len(f):boxes.append(None);continue
-        f=max(f,key=lambda v:v[2]*v[3]);x,y,w,h=f[:4];nez_y=f[9]
+        f=max(f,key=lambda v:v[14]);x,y,w,h=f[:4];nez_y=f[9]  # le plus sûr (pas le plus grand : une cheminée a été prise pour un visage)
         y2=y+h+A.marge;y1=nez_y-(y2-nez_y);boxes.append([x,y1,x+w,y2])
     ok=[i for i,b in enumerate(boxes) if b is not None]
     if not ok:print('aucun visage :',video,flush=True);return
