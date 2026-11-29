@@ -51,7 +51,7 @@ def flacon_fixe(k,a_,i):
     """étiquette Betalia ENROULÉE sur le flacon (cylindre) : texte resserré sur les côtés, haut et bas courbés comme le vrai flacon
     vu d'un peu au-dessus (milieu plus bas : 3 % de la largeur en haut, 4,5 % en bas), reflets des bords pris sur l'étiquette d'origine."""
     if np.isnan(y0[i]):return
-    Wl=int(round(w[i]*1.035));x0=int(round(xc[i]-Wl/2));x1=x0+Wl;yy=int(round(y0[i]))   # 3,5 % plus large : couvre le rose d'origine jusqu'au bord du flacon
+    Wl=int(round(w[i]*1.015));x0=int(round(xc[i]-Wl/2));x1=x0+Wl;yy=int(round(y0[i]))   # 3,5 % plus large : couvre le rose d'origine jusqu'au bord du flacon
     hl,hb=int(round(1.075*w[i])),int(round(0.31*w[i]));h=hl+hb;st,sb=0.03*Wl,0.045*Wl;H2=h+int(np.ceil(sb))+2;Hh,Ww=a_.shape[:2]
     if yy+H2>=Hh or x1<=8 or x0>=Ww-8:return
     pl,pr=max(0,-x0),max(0,x1-Ww)   # flacon coupé par le bord de l'image : on travaille sur une copie élargie, puis on ne garde que l'image

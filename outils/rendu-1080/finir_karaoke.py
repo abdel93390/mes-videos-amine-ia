@@ -10,6 +10,7 @@ Usage : python3 finir_karaoke.py <dossier> <base.mp4> <sortie.mp4> [--couleur 21
   --inserer extrait.mp4:liste.json[,extrait2.mp4:liste2.json] : images corrigées après coup (liste croissante de leurs numéros dans la base), prises à la place de la base.
   --couleurs leger|marque : couleurs plus vives (vibrance, contraste, un peu plus chaud), sauf sur les images --sans-couleurs a-b,c-d
   (plans photos du produit : ses couleurs restent exactes). Les textes et sous-titres ne sont pas touchés.
+  "positions": [[image_début, image_fin, y], ...] dans rendu.sous_titres : sous-titres à une autre hauteur sur ces images (ex. sous le flacon).
   Sous-titres nets (demande de l'élève : « pas de flou ») : dans rendu.sous_titres, "contour": 4, "espace_mots": 6, "flou": 0, "decalage": [2, 3].
   Textes de la fiche : "fond" {couleur, marge_x, marge_y, rayon} = bulle derrière le texte ; "fondu" [entrée, sortie] en images.
   --essai A-B : essai sur un passage, <base.mp4> étant un extrait qui commence à l'image A (ex. agrandi vite avec ffmpeg).
@@ -59,7 +60,10 @@ def calque(lignes,act,img):
     blanc=tuple(s.get('couleur',[255,255,255]));ombre=tuple(s.get('couleur_ombre',[0,0,0]));dx,dy=s.get('decalage',[1,2]);trait=s.get('trait',3)
     net=s.get('contour') is not None;ct=s.get('contour',0);esp=s.get('espace_mots',0) if net else 0
     base=Image.new('RGBA',(W,H),(0,0,0,0));sh=Image.new('RGBA',(W,H),(0,0,0,0));dr=ImageDraw.Draw(base);ds=ImageDraw.Draw(sh)
-    lh=int(taille*s.get('interligne',1.28));y=s.get('y',int(H*0.8));y0=y-lh*(len(lignes)-1)/2;x=W/2;sp=fnt.getlength(' ')+esp
+    lh=int(taille*s.get('interligne',1.28));y=s.get('y',int(H*0.8))
+    for pa,pb,py in s.get('positions',[]):   # autre hauteur sur certaines images (ex. sous le produit au plan de fin)
+        if pa<=o_courant[0]<=pb:y=py
+    y0=y-lh*(len(lignes)-1)/2;x=W/2;sp=fnt.getlength(' ')+esp
     for n,l in enumerate(lignes):
         yy=y0+n*lh;ws=l.split();larg=sum(fnt.getlength(w) for w in ws)+sp*(len(ws)-1);xs=[];xx=x-larg/2
         for w in ws:xs.append(xx);xx+=fnt.getlength(w)+sp
@@ -79,6 +83,7 @@ def calque(lignes,act,img):
     fl=s.get('flou',2.0)
     if fl>0:sh=sh.filter(ImageFilter.GaussianBlur(fl))
     return rendu.Calque(Image.alpha_composite(sh,base))
+o_courant=[0]
 qui=[None]*N   # sous-titre affiché à chaque image (le premier qui couvre l'image, comme rendu.py)
 for k,(a,b,t) in enumerate(cues):
     for o in range(max(0,a),min(N,b)):
@@ -132,10 +137,10 @@ for o in range(D0,fin):
         if c is None:c=cache[('t',id(t))]=calque_texte(t)
         pose(c,a,niveau(t,o))
     if k is not None:
-        e=(k,)+etat(k,o);c=cache.get(e)
+        o_courant[0]=o;yp=next((py for pa,pb,py in st.get('positions',[]) if pa<=o<=pb),None);e=(k,yp)+etat(k,o);c=cache.get(e)
         if c is None:
             if len(cache)>40:cache={x:v for x,v in cache.items() if x[0]=='t'}
-            c=cache[e]=calque(e[1],e[2],a)
+            c=cache[e]=calque(e[2],e[3],a)
         c.pose(a)
     wr.stdin.write(np.clip(a,0,255).astype(np.uint8).tobytes())
     if (o-D0)%1000==999:print(f'{o+1-D0} / {fin-D0} images, {time.time()-t0:.0f} s',flush=True)
