@@ -15,3 +15,7 @@
 - Temps sur 720x1280 : torch bf16 3,3 s/image ; OpenVINO bf16 1,93 s ; OpenVINO débit (4 requêtes en parallèle) 1,66 s ; OpenVINO INT8 (nncf, 17 morceaux 256x256 de calibration) environ 30 % de mieux encore, écart 1,06/255 (PSNR 45 dB), invisible. 10 000 images : environ 3 h 15 au lieu de 9 h.
 - Ne pas lancer l'IA pendant un autre gros calcul (effacement, montage) : tout ralentit, et la conversion du modèle en pleine taille avait manqué de mémoire (convertir avec une petite entrée 64x64 et une taille dynamique).
 - Outil `agrandir_rapide.py` testé depuis le dépôt (60 images, 30 IA + 30 lanczos, 1080x1920).
+
+## 29/11/2026 — carrés sur le tableau (FB1464 v08)
+- L'IA a reçu `clean_vmake.mp4` entière (sortie Vmake recompressée) : carrés de 8 px sur tout le tableau, bien visibles après l'IA (par ex. 1:27, en haut à droite). La v07, agrandie depuis la source hors bande, ne les avait pas. Vu en comparant la v07 et la v08, après 3 h 30 d'IA.
+- Rattrapé avec deblocs_1080.py (σ 3, seuil 14, coring 3) : le fond redevient lisse comme la source, et la craie, les mots et le flacon restent nets.
