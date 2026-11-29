@@ -19,3 +19,10 @@ Usage : `python3 .../fond-temporel/realigner_vmake.py src.mp4 vmake_original.mp4
 ## retouche.py (après l'IA de netteté)
 Enlève les petits carrés de lumière et les points sombres que fond_temporel peut laisser (surtout près de la main), directement sur la base 1080 déjà agrandie, sans refaire l'IA :
 `python3 .../fond-temporel/retouche.py clean_vmake.mp4 clean_vmake_v2.mp4 src.mp4 vmake_zones.json <base_1080.mp4> <base_1080_retouche.mp4>` (dans le dossier de travail 720 ; clean_vmake = sortie de fond_temporel, clean_vmake_v2 = Vmake d'origine). Environ 15 min pour 3 min 30.
+
+## reference_1080.py (+ points_1080.py) : dernière finition de la bande des sous-titres, sur la base 1080
+`python3 outils/fond-temporel/reference_1080.py <base_1080.mp4> <vmake_zones.json> <sortie.mp4> --config reglages.json` (exemple : `exemple_finitions_FB1464.json`)
+- Sous un ancien sous-titre, reprend le vrai dessin d'une autre image du même plan où cet endroit est visible. Le travail se fait par bandes de 48 px, recalées, car la caméra peut zoomer lentement. L'image n'est acceptée que si le tableau autour est identique.
+- Puis bouche les restes sombres des contours des lettres, que l'IA de netteté rend plus visibles. Les zones de dessins à la craie ne sont jamais touchées.
+- `forcer` : pour un endroit où l'effaceur a bavé sur tout le dessin (le contrôle est alors impossible), on donne à la main les images de référence. À vérifier à l'œil sur la source.
+- Environ 0,4 s par image.

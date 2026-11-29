@@ -8,3 +8,7 @@
 ## 28/11/2026 — craie_ajout.py (FB1464 v08)
 - Demande de l'élève : écrire l'offre et le nom de la marque à la craie au moment où la voix les dit. « BETALIA » au-dessus du flacon (2:44, images 3951-4084) ; « 2 ACHETÉES » et « LA 3ÈME OFFERTE ! » en haut de la dernière scène (3:11, images 4588-4841), au-dessus de « UNE RÉCOLTE PAR AN ».
 - Testé sur deux extraits en 720 : écriture au rythme de la voix, passe derrière la main, ne touche aucun dessin. « 2 ACHETÉES = 1 OFFERTE » écarté, car le « 1 » de la police se lisait « I ».
+
+## 29/11/2026 — craie_1080.py (FB1464 v08)
+- Contrôle mot par mot de la v08 (fin de chaque plan, source à côté) : défauts présents depuis la v01 et pas vus avant. « NITRATE: » et « NITRIQUI » (dernière lettre jamais écrite : la progression plafonnait sous 100 %). « QUEL…QUES HEURES » barré avec des restes de « KILKA GODZIN » (les pixels le long des barres étaient remis tels quels, lettres comprises). Une tache noire sur « HEURES ». Le « 1 » de « 1 KG = 1 PORTION » se lisait « I ». Des trous noirs dans la main près du bâton de craie.
+- craie_1080.py refait tous les mots directement en 1080, après l'IA. Une barre est gardée seulement si c'est un trait continu de 60 px ou plus (sinon c'est le haut des lettres). Testé à la fin de tous les plans et pendant l'écriture : propre.

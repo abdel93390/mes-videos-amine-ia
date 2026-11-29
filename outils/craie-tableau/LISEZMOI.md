@@ -15,3 +15,10 @@ Réglages : voir `exemple_FB1464.json` (police, mots avec plan, rectangle, texte
 Écrit un nouveau texte à la craie au moment où la voix le dit (de gauche à droite, au rythme des mots), derrière la main, jusqu'à la fin du plan. Il se lance sur la base vidéo à n'importe quelle taille (positions en 720x1280, `echelle` 1,5 pour une base 1080).
 `python3 .../craie-tableau/craie_ajout.py exemple_ajout_FB1464.json base.mp4 base_avec_craie.mp4`
 Les images des mots viennent de `tts/<ligne>.json` (début de la ligne + temps du mot × 24). Avec cette police, le chiffre « 1 » ressemble à un « I » : l'écrire en lettres, ou tourner la phrase autrement (« LA 3ÈME OFFERTE »).
+
+## craie_1080.py : refaire les mots APRÈS l'IA de netteté (texte net, sans restes)
+`python3 outils/craie-tableau/craie_1080.py <craie_flacon.json> <source_720.mp4> <base_1080.mp4> <sortie.mp4> --zones vmake_zones.json`
+- Même réglages que `craie_flacon.py` (même json) ; l'analyse (cadre, angle, progression, barres) se fait sur la source.
+- Corrige : dernière lettre jamais écrite, restes des lettres d'origine autour des barres et croix, tache dans un mot, « 1 » qui se lit « I » (petit drapeau ajouté), bâton de craie abîmé dans la main.
+- N'efface que ce qui n'est pas du tableau : le grain du tableau reste.
+- **Toujours** faire `--test <fin de chaque plan>` et regarder chaque mot (haut = avant, bas = après) avant le calcul complet. Environ 40 min pour 3 min 28 s en 1080.
