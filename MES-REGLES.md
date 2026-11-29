@@ -24,6 +24,7 @@ Règle de l'élève (28/11/2026) : chaque amélioration trouvée doit être gard
 - L'enregistrer **directement sur la branche `main`**, sans attendre son accord (`git pull --rebase` puis `git push origin HEAD:main`), puis le lui dire en une ligne.
 - Ne pas attendre la fin de la vidéo : ranger au fur et à mesure, pour qu'une coupure de session ne fasse rien perdre.
 - Vérifier toujours que la licence autorise l'usage commercial (les pubs).
+- Avant de créer un fichier d'outil, vérifier que son nom n'existe pas déjà (`ls outils/*/`) : plusieurs agents rangent dans ce dépôt, un même nom écrase l'outil d'un autre (arrivé le 28/11 avec `etiquette_flacon.py`).
 
 ## Boîte à outils de l'élève (`outils/`, tous gratuits, licences compatibles avec les pubs)
 Lire le `LISEZMOI.md` d'un outil avant de l'utiliser ; noter chaque essai dans son `JOURNAL.md`.
@@ -34,6 +35,7 @@ Lire le `LISEZMOI.md` d'un outil avant de l'utiliser ; noter chaque essai dans s
 | Voix française gratuite (à la place d'ElevenLabs) et séparation voix/musique sur la machine | `outils/voix-gratuite/` |
 | Post-it, badges jaunes, écrans titres traduits | `outils/textes-ecran/` (+ `outils/polices/`) |
 | Fiche et photos du produit de l'élève, plans du concurrent remplacés | `outils/photos-produit/` |
+| Flacon concurrent tenu à la main : étiquette de l'élève fondue dans le flacon (forme, lumière, flou, même IA que la vidéo) | `outils/photos-produit/etiquette_en_main.py` |
 | Image plus nette par IA (petites sources) | `outils/ia-nettete/` |
 | Effacer les sous-titres SANS flou : vrai décor repris dans les images voisines (LaMa seulement où ça bouge) | `outils/fond-reel/` |
 | Pub « mini-film » à plusieurs personnages : une voix par personnage, émotions jouées, calage | `outils/voix-expressives/` |

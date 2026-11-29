@@ -19,3 +19,17 @@ Pièges vus : avant que le flacon soit dans la zone de recherche (tenu en main p
 - Proportions différentes (MyBeet plus haute que Betalia) : l'étiquette est un peu étirée en hauteur, peu visible.
 - Outil testé depuis le dépôt sur le même plan (source 360 agrandie par l'IA).
 - v2.1 (29/11) : l'élève a vu que la fin du plan « n'allait pas du tout » : quand le flacon recule et tourne, l'étiquette plate débordait du flacon (effet carte collée). Corrigé : la nouvelle étiquette est découpée selon la silhouette de l'ancienne (rose + son bas blanc, prolongé sur la largeur du flacon), et seuls les morceaux de peau venant de l'extérieur sont gardés par-dessus (les petits logos rouges de MyBeet étaient pris pour des doigts et réapparaissaient en taches).
+
+## v3 — 29/11/2026 : étiquette « fondue » dans le flacon (`etiquette_en_main.py`)
+- Retour de l'élève sur la v2.1 : « à la fin, on a l'impression que tu as rajouté une étiquette sur l'étiquette d'origine ». Vu en gros plan : bords droits de la photo, coin qui dépasse sur l'épaule du flacon, liseré de l'ancienne étiquette visible à gauche, rose plus vif que la scène.
+- Corrigé (essai MYBEET 14230-14309) :
+  - forme = enveloppe du rose de l'ancienne étiquette + son bas blanc + son liseré (petits morceaux roses et rouge foncé collés au bord), et la photo, prolongée en rose uni au-delà de ses bords, remplit exactement cette forme ;
+  - le rose de l'étiquette se reconnaît à « peu de vert, plus de bleu que de vert » (la peau, même dans l'ombre, a l'inverse ; l'ancien test prenait le rose sombre pour des doigts) ;
+  - lumière : éclairage de la photo retiré, éclairage de l'ancienne étiquette (rose et blanc séparément) appliqué ;
+  - couleur : chaque pixel est un mélange blanc/rose, on change le blanc et le rose et on garde le mélange (un gain par couleur rendait le texte blanc vert-bleu) ; couleurs de la photo mesurées sur l'étiquette seule, pas sur ses marges ;
+  - flou réglé sur la netteté du texte de l'ancienne étiquette, réglages lissés sur 5 images ;
+  - courbure : écarts des points suivis au modèle plat, lissés en un champ de correction.
+- Marges de la photo : d'abord recopiées en miroir (texte « AVE » répété au bord), puis prolongées (rayures) ; bon réglage : couleur moyenne du bord, lissée le long du bord.
+- Retour suivant : « encore très loin du résultat du concurrent ». Cause : toute la vidéo est passée par la petite définition (360) puis par l'IA de netteté ; notre étiquette, nette comme une photo, ne l'était pas. `--meme-ia` : étiquette posée sur l'image 360 d'origine, puis le tout repassé dans la même IA (Real-ESRGAN général) ; seule la zone de l'étiquette est reprise. Même grain et mêmes lettres « peintes » que le concurrent ; le très petit texte (« Complément alimentaire », « végan ») devient aussi flou que le sien.
+- Erreur rangée : la v2 avait pris le nom `etiquette_flacon.py`, déjà utilisé par l'outil du petit flacon posé (MB1470), et l'avait écrasé. Outil MB1470 remis à l'identique, le mien renommé `etiquette_en_main.py`. Toujours vérifier qu'un nom n'existe pas avant de créer un outil (`ls outils/*/`).
+
