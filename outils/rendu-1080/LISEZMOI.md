@@ -63,3 +63,8 @@ Choix de l'élève (29/11/2026, FB1464) : un fond sombre arrondi derrière chaqu
 `python3 /home/user/mes-videos-amine-ia/outils/rendu-1080/couverture_produit.py photo.jpg couverture.jpg --format 9x16` (ou `4x5`).
 Pour une image faite avec ChatGPT : vérifier avant qu'elle porte SA marque et SES vrais badges, sans texte inventé (« RICIE EN… »),
 sans logo ni drapeau du concurrent, flacon entier (29/11/2026 : 2 essais refusés pour ces raisons, le 3e gardé).
+
+## Écran de fin (`ecran_fin.py`)
+Style choisi par l'élève le 29/11/2026 (MB1470) : photo de son produit avec zoom lent, offre en bandeau rose, garantie en blanc, « Lien ci-dessous » en jaune avec une flèche rose.
+`python3 outils/rendu-1080/ecran_fin.py <photo_produit> travail/<REF>/ecran_fin.mp4 --offre "2 ACHETÉS + 1 OFFERT" --garantie "GARANTIE 90 JOURS"` (99 images = 3,3 s).
+Le recoller sur les dernières secondes de la base (sans parole), avec un fondu de 10 images, et arrêter avant les bulles de fin de la fiche. Vérifier l'offre et la garantie sur la page produit.
