@@ -68,3 +68,6 @@ Capture de l'élève (5:33, concurrent | nous) : chez le concurrent l'étiquette
 - Réglages ajoutés à `etiquette_en_main.py` : netteté réglable dans les deux sens (l'IA de la vidéo rend les bords très francs : masque de netteté si besoin), lumière du panneau blanc prise sur le blanc seul et très douce (les icônes de l'ancienne étiquette faisaient des taches grises).
 - Résultat sur MYBEET 14230-14309 : lettres nettes du début à la fin, y compris quand le flacon recule ; plan de l'étiquette rangé dans `exemple_betalia.json`.
 
+- 29/11/2026 (3e capture de l'élève) : le bas de l'étiquette restait presque droit. Les bords d'une étiquette sur un flacon rond vus d'un peu
+  au-dessus sont des ELLIPSES (y = b·√(1−x²), coins qui remontent vite), pas des paraboles ; b mesuré sur le vrai flacon : 6-8 % de la
+  largeur en haut de l'étiquette, environ 12 % en bas (plus on descend, plus l'ellipse s'ouvre).

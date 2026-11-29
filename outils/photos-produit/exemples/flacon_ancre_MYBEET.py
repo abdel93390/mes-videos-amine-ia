@@ -52,7 +52,7 @@ def flacon_fixe(k,a_,i):
     vu d'un peu au-dessus (milieu plus bas : 3 % de la largeur en haut, 4,5 % en bas), reflets des bords pris sur l'étiquette d'origine."""
     if np.isnan(y0[i]):return
     Wl=int(round(w[i]*1.015));x0=int(round(xc[i]-Wl/2));x1=x0+Wl;yy=int(round(y0[i]))   # 3,5 % plus large : couvre le rose d'origine jusqu'au bord du flacon
-    hl,hb=int(round(1.075*w[i])),int(round(0.31*w[i]));h=hl+hb;st,sb=0.03*Wl,0.045*Wl;H2=h+int(np.ceil(sb))+2;Hh,Ww=a_.shape[:2]
+    hl,hb=int(round(1.075*w[i])),int(round(0.31*w[i]));h=hl+hb;st,sb=0.065*Wl,0.12*Wl;H2=h+int(np.ceil(sb))+2;Hh,Ww=a_.shape[:2]   # ellipses mesurées : haut 6-8 % de la largeur, bas plus ouvert (caméra au-dessus)
     if yy+H2>=Hh or x1<=8 or x0>=Ww-8:return
     pl,pr=max(0,-x0),max(0,x1-Ww)   # flacon coupé par le bord de l'image : on travaille sur une copie élargie, puis on ne garde que l'image
     et=np.vstack([np.array(M.BET['et'].resize((Wl,hl),Image.LANCZOS)),np.array(M.BET['bd'].resize((Wl,hb),Image.LANCZOS))]).astype(np.float32)
@@ -61,7 +61,7 @@ def flacon_fixe(k,a_,i):
     gr=et.mean(2,keepdims=True);et=gr+(et-gr)*0.85
     # enroulement : colonne écran -> colonne de l'étiquette (arcsin), et ligne décalée vers le bas au milieu (ellipse)
     xs_=((np.arange(Wl)+0.5)/Wl)*2-1;u=np.arcsin(np.clip(xs_*np.sin(PHI),-1,1))/PHI;src_c=(u+1)/2*Wl-0.5
-    rr=np.arange(H2,dtype=np.float32)[:,None];sag=(st+(sb-st)*np.clip(rr/h,0,1))*(1-xs_[None,:]**2)
+    rr=np.arange(H2,dtype=np.float32)[:,None];sag=(st+(sb-st)*np.clip(rr/h,0,1))*np.sqrt(np.clip(1-xs_[None,:]**2,0,1))   # ellipse (coins qui remontent), pas parabole
     mx=np.repeat(src_c[None,:].astype(np.float32),H2,0);my=(rr-sag).astype(np.float32)
     ew=cv2.remap(et,mx,my,cv2.INTER_CUBIC,borderMode=cv2.BORDER_CONSTANT,borderValue=0)
     al=cv2.remap(np.ones((h,Wl),np.float32),mx,my,cv2.INTER_LINEAR,borderMode=cv2.BORDER_CONSTANT,borderValue=0)
