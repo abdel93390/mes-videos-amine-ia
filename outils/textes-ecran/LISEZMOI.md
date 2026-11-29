@@ -23,3 +23,10 @@ Ordre conseillé : post-it (base vidéo) → photos produit (`outils/photos-prod
 - Images du plan (première, dernière), image de référence où le texte est net, ligne de base du texte d'origine sur cette image (gauche, droite).
 - Le texte français garde la hauteur, l'angle et la couleur de l'original, puis suit l'objet image par image (lumière et petit flou de bougé compris).
 - Sortie à insérer dans la passe finale : `finir_karaoke.py ... --inserer fix/papier.mp4:fix/papier.json`. Regarder `fix/papier_controle.jpg`, surtout début et fin du plan.
+
+## Écran de fin en pastilles (modèle de l'élève, 29/11/2026) : `ecran_fin_pastilles.py`
+« 2 ACHETÉS + 1 OFFERT » blanc sur pastille rose de la marque (Inter Black resserré), « GARANTIE 90 JOURS » noir sur pastille blanche,
+« Lien ci-dessous » noir sur pastille jaune + flèche rose vers le bas ; ombre douce sous chaque pastille. Plus lisible que du texte
+posé sur l'image. Les textes d'origine sont effacés (remplissage) et les pastilles apparaissent au même rythme qu'eux.
+Écrit pour MYBEET (positions en coordonnées 360 × S de montage_hd) : adapter les zones et le texte de l'offre (vérifiée sur la page produit).
+Garder de la place sous la pastille jaune pour la flèche, et les sous-titres au-dessus (fiche : `rendu.sous_titres.positions`).

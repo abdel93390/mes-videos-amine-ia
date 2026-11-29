@@ -5,6 +5,7 @@ import os,sys,json,subprocess,numpy as np,cv2
 from scipy import ndimage
 HD='/home/user/amine-monteur-video-ia/travail/MYBEET/hd';E=os.path.join(HD,'etiq');sys.path.insert(0,HD);sys.argv=[sys.argv[0]]
 import montage_hd as M
+sys.path.insert(0,E);import fin_offre as FO
 from PIL import Image
 S_=M.S;Z=M.Z;A0,A1,REF=9871,10109,10100
 F=M.images(10000,10020).astype(int);r0,r1,c0,c1=Z(60,112,40,320);b0,b1=Z(112,150);l0,l1,m0,m1=Z(518,562,95,265)
@@ -66,7 +67,7 @@ print('inclinaisons (main) :',[round(float(ang[k]),1) for k in main][:30])
 print('images avec étiquette :',len(Hs),'/',len(N))
 out=[];prevc=None
 for i in range(len(N)):
-    x=N[i].astype(np.float32);M.offre(i+A0,x)
+    x=N[i].astype(np.float32);FO.fin_offre(i+A0,x,M)
     if i in Hs and Hs[i][0]>=0.6:
         Hm=Hs[i][1];ech=float(np.sqrt(abs(np.linalg.det(Hm[:2,:2]))))
         p=pat.copy()
