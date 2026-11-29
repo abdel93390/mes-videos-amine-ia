@@ -1,0 +1,3 @@
+FB1464 v08 (MyBeet PL -> Betalia FR), 1080x1920, 3 min 28, livrée le 29/11/2026 directement dans la conversation (108 Mo : trop lourde pour GitHub, limite 100 Mo).
+Dossier : fiche.json (avec bilan), controle.txt + controle_planche.jpg, couvertures 9:16 et 4:5, image avant/après (v07 -> v08).
+Nouveautés v08 : IA de netteté sur toute la vidéo ; mots à la craie refaits en 1080 (lettres manquantes, restes polonais, « 1 » lisible) ; bande des sous-titres finie (restes de contours, bocal à 2:24) ; carrés de compression retirés du tableau ; « BETALIA » et l'offre écrits à la craie ; sous-titres karaoké ; musique au niveau de l'original ; 3 phrases refaites (silences comblés).
