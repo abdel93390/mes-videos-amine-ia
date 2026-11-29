@@ -73,6 +73,12 @@ Résultat obtenu sur MYBEET (pub polonaise 3D de 8 min 23, 360x640) : version fr
 ## 10. Ranger tout de suite
 Chaque outil, réglage ou piège trouvé : dans `outils/<nom>/` (LISEZMOI, JOURNAL, testé depuis le dépôt) ou dans MES-REGLES.md, enregistré directement sur `main`, puis le dire à l'élève en une ligne. Jamais dans un dossier temporaire.
 
+## Produit tenu en main par un personnage (méthode validée par l'élève, MYB3 29/11/2026)
+1. Envoyer à l'élève, dans un zip, une image propre (base IA, sans sous-titres) de chaque plan où on voit le produit, numérotée, + la photo de son produit + le texte à coller dans ChatGPT (« recrée à l'identique… remplace seulement le pot »).
+2. Il les refait dans ChatGPT (son abonnement) et renvoie le zip.
+3. `outils/photos-produit/images_sur_plans.py` : chaque image sur son plan, plein écran, léger zoom ; puis `rendu_memoire.py` et la comparaison.
+À proposer dès le diagnostic. Écartés : collage d'étiquette sur un pot qui bouge (« mal fait », « flou »), Kie nano-banana (texte de l'étiquette mal recopié, 4 crédits), Kie Kling 2.1 standard (texte déformé quand le pot bouge, 50,5 crédits pour 5 s).
+
 ## Erreurs déjà faites (à ne pas refaire)
 - MYB3 (29/11/2026) : 48 h passées à coller l'étiquette de l'élève sur un pot tenu par un squelette qui bouge (étiquette « mal faite », « floue », « on ne voit même pas le produit »). Ce que l'élève a gardé : SA photo du produit en plein écran à la place des gros plans du pot (`outils/photos-produit/photo_plein_ecran.py`, zoom lent, sous-titres descendus sous le pot). Pour un pot concurrent qui bouge : proposer d'ABORD ça (quelques minutes), et demander à l'élève sa meilleure photo du produit.
 - Étiquette du produit qui tremble ou saute sur le flacon (repérée image par image, doigts mêlés au rose) : lisser la position quand le flacon est posé, se caler sur le bas de l'étiquette quand une main le tient (`outils/photos-produit/JOURNAL.md`, 29/11/2026).
