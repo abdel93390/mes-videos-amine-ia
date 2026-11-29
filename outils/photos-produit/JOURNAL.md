@@ -74,3 +74,19 @@ Capture de l'élève (5:33, concurrent | nous) : chez le concurrent l'étiquette
 - 29/11/2026 (4e retour de l'élève) : « tu es censé prendre le flacon, effacer les informations du concurrent et mettre les miennes ».
   Nouvelle méthode `etiquette-reelle/` (voir son LISEZMOI) : le vrai flacon garde sa forme et sa lumière ; c'est la méthode par défaut
   désormais pour un flacon concurrent bien visible.
+
+## v5 — 29/11/2026 : garder l'étiquette du CONCURRENT, n'effacer que ses informations (mode `--zones`)
+- Demande de l'élève : « normalement tu es censé prendre le flacon, effacer les informations du concurrent et mettre les miennes… pourquoi on invente la roue ? ».
+- Méthode : `fabriquer_etiquette.py derouler` sur l'image où le flacon est de face (MYBEET 14270, corps 145-900, étiquette 527-1555, k=2, 85°) ;
+  plan avec « fond_image » + « effacer » (logo, titres : boîte entière remplie de rose ; texte de pastille, « kapsulek », icônes : blanc ;
+  sous-titre incrusté : bande blanche aux bords fondus, sa fin sur le rose ; rond « 60 » redessiné) + textes de l'élève aux mêmes tailles et
+  couleurs (prises sur l'étiquette) ; `exemple_mybeet_vers_betalia.py` écrit ce plan. `dessiner` sort aussi `_zones.png` (ce qui change).
+- Pose : `etiquette_en_main.py --zones zones_enroulee.png` : seules ces zones sont remplacées, le reste de l'étiquette reste l'original image par image.
+  Lumière des zones = rapport « vidéo / image de référence » couleur par couleur, pris sur le rose autour pour le rose et sur le blanc épais pour
+  le blanc (le rapport du rose appliqué au blanc donnait des reflets colorés) ; sans ça, rectangles visibles autour des zones.
+- Pièges : une boîte « clair » laisse l'ombre des anciennes lettres (bords anti-crénelés) → effacer la boîte entière ; remplir le blanc
+  avec du blanc peu coloré seulement (sinon voile rose) et une couleur moyenne loin de tout repère (sinon zone noire) ; zones prolongées
+  au bord de l'étiquette (bas des icônes).
+- L'élève propose aussi de faire refaire l'étiquette à plat par ChatGPT (image `ETIQUETTE_A_PLAT_concurrent.png` donnée, sans le sous-titre) :
+  l'image qu'il rapportera sera recalée sur l'étiquette déroulée puis posée avec le même mode `--zones`.
+

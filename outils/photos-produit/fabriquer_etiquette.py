@@ -9,6 +9,10 @@ Usage :
      ~/.cache/sr/env/bin/python fabriquer_etiquette.py dessiner <plan.json> <etiquette_plate.png>
   3) l'enrouler sur le flacon (image au format de la photo, à donner à etiquette_en_main.py avec --coins-photo 0,0,<largeur>,<hauteur> --propre) :
      ~/.cache/sr/env/bin/python fabriquer_etiquette.py enrouler <etiquette_plate.png> <etiquette_enroulee.png> [--degres 88]
+Changer les informations du CONCURRENT sur SON étiquette (meilleure intégration : tout le reste reste l'original) :
+  dérouler l'étiquette du concurrent sur une image où elle est de face, puis plan avec « fond_image » (l'image déroulée) et « effacer » :
+  [{"boite":[x0,y0,x1,y1], "quoi":"clair"|"fonce"|"tout", "remplir":"rose"|"blanc"|"auto"}] ; dessiner écrit aussi <sortie>_zones.png
+  (zones changées), à enrouler aussi et à donner à etiquette_en_main.py --zones. Exemple : exemple_mybeet_vers_betalia.py.
 Éléments du plan : fond, anneaux (cercles décoratifs), rect (rectangle arrondi), cercle, texte (ajusté exactement à sa boîte mesurée ;
 « graisse » -3..3 pour des lettres plus fines ou plus grasses ; mesurer chaque mot séparément si les espaces diffèrent),
 icone (dessin repris de l'image déroulée par seuil, contours lissés, recoloré). Police : outils/polices (Poppins-Bold par défaut)."""
@@ -37,11 +41,38 @@ def texte_dans_boite(txt,police,boite,ech=4,graisse=0):
     return np.asarray(Image.fromarray(a).resize((w,h),Image.LANCZOS)).astype(np.float32)/255
 
 def dessiner(A):
-    S=json.load(open(A.plan));W,H=S['taille'];ech=4  # dessin 4 fois plus grand puis réduit : bords nets et sans escalier
-    img=np.zeros((H,W,3),np.float32)+np.array(S['fond'],np.float32)
+    S=json.load(open(A.plan));W,H=S.get('taille',(0,0));ech=4  # dessin 4 fois plus grand puis réduit : bords nets et sans escalier
+    if 'fond_image' in S:  # étiquette du CONCURRENT déroulée : on la garde, on efface seulement ses informations
+        img=np.asarray(Image.open(S['fond_image']).convert('RGB')).astype(np.float32);H,W=img.shape[:2]
+    else:img=np.zeros((H,W,3),np.float32)+np.array(S['fond'],np.float32)
+    zones=np.zeros((H,W),np.float32)  # tout ce qui change (effacé ou dessiné) : seules ces zones seront posées sur la vidéo
+    if S.get('effacer'):
+        mn,mx=img.min(2),img.max(2);clair=(mn>150)&((mx-mn)<0.3*mx);rose=(img[...,1]<0.4*img[...,0])&(img[...,0]>100)
+        tout=np.zeros((H,W),bool);ms=[]
+        for e in S['effacer']:
+            x0,y0,x1,y1=e['boite'];m=np.zeros((H,W),bool);q=e.get('quoi','clair')
+            if q=='soustitre':  # sous-titre incrusté : lettres jaunes ou blanches à contour sombre (le fond reste)
+                z=img[y0:y1,x0:x1];jaune=(z[...,0]>150)&(z[...,1]>140)&(z[...,2]<0.6*z[...,1]);sombre=z.min(2)<95
+                m[y0:y1,x0:x1]=jaune|sombre|(cv2.dilate(sombre.astype(np.uint8),np.ones((9,9),np.uint8))>0)&clair[y0:y1,x0:x1]
+            else:m[y0:y1,x0:x1]=clair[y0:y1,x0:x1] if q=='clair' else (~clair[y0:y1,x0:x1] if q=='fonce' else True)
+            k=e.get('marge',6);m=cv2.dilate(m.astype(np.uint8),np.ones((2*k+1,2*k+1),np.uint8))>0;m[:y0-k-2]=0;m[y1+k+2:]=0;m[:,:max(0,x0-k-2)]=0;m[:,x1+k+2:]=0
+            ms.append((m,e.get('remplir','auto')));tout|=m
+        def remplit(ref,sg=18):
+            num=cv2.GaussianBlur(img*ref[...,None],(0,0),sg);den=cv2.GaussianBlur(ref.astype(np.float32),(0,0),sg)
+            num2=cv2.GaussianBlur(img*ref[...,None],(0,0),4*sg);den2=cv2.GaussianBlur(ref.astype(np.float32),(0,0),4*sg)
+            moy=(img*ref[...,None]).sum((0,1))/max(ref.sum(),1);w2=np.clip(den2/0.02,0,1)[...,None]
+            loin=w2*num2/np.maximum(den2,1e-4)[...,None]+(1-w2)*moy  # très loin de tout repère : couleur moyenne
+            w=np.clip(den/0.15,0,1)[...,None];return w*num/np.maximum(den,1e-4)[...,None]+(1-w)*loin,den
+        Fr,dr=remplit((rose&~tout).astype(np.float32));Fb,db=remplit((clair&((mx-mn)<0.12*mx)&~tout).astype(np.float32))  # blanc peu coloré : pas de voile rose
+        for m,rp in ms:
+            if rp=='inpaint':  # petites zones (lettres) : reconstruites depuis les bords (cv2.inpaint)
+                img[:]=cv2.inpaint(np.clip(img,0,255).astype(np.uint8),m.astype(np.uint8),7,cv2.INPAINT_TELEA).astype(np.float32);zones[m]=1;continue
+            fill=Fr if rp=='rose' else Fb if rp=='blanc' else np.where((dr>db)[...,None],Fr,Fb)
+            w=np.clip(cv2.distanceTransform(m.astype(np.uint8),cv2.DIST_L2,3)/10,0,1)[...,None]  # bords fondus sur 10 px : pas de cassure
+            img[:]=img*(1-w)+fill*w;zones[m]=1
     def pose(masque,couleur,x0=0,y0=0,opacite=1.0):
         h,w=masque.shape;sl=img[y0:y0+h,x0:x0+w];a=masque[:sl.shape[0],:sl.shape[1],None]*opacite
-        sl[:]=sl*(1-a)+np.array(couleur,np.float32)*a
+        sl[:]=sl*(1-a)+np.array(couleur,np.float32)*a;zs=zones[y0:y0+h,x0:x0+w];zs[:]=np.maximum(zs,masque[:zs.shape[0],:zs.shape[1]]*opacite)
     def forme(fn):
         big=Image.new('L',(W*ech,H*ech),0);fn(ImageDraw.Draw(big),ech)
         return np.asarray(big.resize((W,H),Image.LANCZOS)).astype(np.float32)/255
@@ -70,8 +101,13 @@ def dessiner(A):
             n,lb,st,_=cv2.connectedComponentsWithStats(m.astype(np.uint8))  # points parasites retirés
             if n>2:m*=np.isin(lb,[k for k in range(1,n) if st[k,cv2.CC_STAT_AREA]>=0.03*st[1:,cv2.CC_STAT_AREA].max()])
             big=cv2.resize(m,None,fx=ech,fy=ech,interpolation=cv2.INTER_CUBIC);big=(cv2.GaussianBlur(big,(0,0),1.2*ech)>0.5).astype(np.float32)
-            pose(cv2.resize(big,(m.shape[1],m.shape[0]),interpolation=cv2.INTER_AREA),c,x0,y0)
+            if 'vers' in e:
+                v0,w0,v1,w1=e['vers'];pose(cv2.resize(big,(v1-v0+1,w1-w0+1),interpolation=cv2.INTER_AREA),c,v0,w0)
+            else:pose(cv2.resize(big,(m.shape[1],m.shape[0]),interpolation=cv2.INTER_AREA),c,x0,y0)
     Image.fromarray(np.clip(img,0,255).round().astype(np.uint8)).save(A.sortie);print('étiquette plate :',A.sortie,W,'x',H)
+    if 'fond_image' in S:
+        z=cv2.dilate((zones>0.02).astype(np.uint8)*255,np.ones((9,9),np.uint8));zp=os.path.splitext(A.sortie)[0]+'_zones.png'
+        Image.fromarray(z).save(zp);print('zones changées :',zp,'(à enrouler aussi, puis --zones pour etiquette_en_main.py)')
 
 def enrouler(A):
     F=np.asarray(Image.open(A.plate).convert('RGB')).astype(np.float32);H,Wf=F.shape[:2]

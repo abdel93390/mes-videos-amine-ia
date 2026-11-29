@@ -12,6 +12,8 @@ Usage : ~/.cache/sr/env/bin/python etiquette_en_main.py <base.mp4> <sortie.mp4> 
   haut = début du rose, bas = VRAI bas de l'étiquette (le trait sous le panneau blanc), pas le fond du flacon : sinon l'étiquette est étirée
   et recouvre l'arrondi du bas. Mêmes repères sur les deux, pour garder les proportions (voir JOURNAL.md).
 - --sans-y : lignes à ignorer pour le suivi (sous-titres d'origine dans l'étiquette).
+- --zones : image des zones changées (fabriquer_etiquette.py, mode « effacer puis écrire » sur l'étiquette du concurrent, enroulée) :
+  seules ces zones sont posées, tout le reste de l'étiquette d'origine est gardé tel quel. C'est le mode le plus intégré.
 - --propre : la « photo » est une étiquette fabriquée par fabriquer_etiquette.py (déjà plate et sans lumière : rien à retirer). À préférer.
 - --meme-ia : la nouvelle étiquette est posée sur l'image d'origine en petite définition puis repassée dans la même IA que la vidéo :
   même grain, même douceur, mêmes lettres « peintes » que le reste du flacon (le petit texte devient aussi flou que celui du concurrent).
@@ -30,7 +32,7 @@ import sys,os,argparse,subprocess,json,numpy as np,cv2
 from PIL import Image
 p=argparse.ArgumentParser();p.add_argument('base');p.add_argument('sortie');p.add_argument('--images',required=True);p.add_argument('--ref',type=int,required=True)
 p.add_argument('--coins-ref',required=True);p.add_argument('--photo',required=True);p.add_argument('--coins-photo',required=True);p.add_argument('--source');p.add_argument('--ia',action='store_true')
-p.add_argument('--sans-y',default='');p.add_argument('--chroma',type=float,default=0.8);p.add_argument('--controle',default='');p.add_argument('--meme-ia',action='store_true');p.add_argument('--propre',action='store_true')
+p.add_argument('--sans-y',default='');p.add_argument('--chroma',type=float,default=0.8);p.add_argument('--controle',default='');p.add_argument('--meme-ia',action='store_true');p.add_argument('--propre',action='store_true');p.add_argument('--zones',default='')
 A=p.parse_args();a0,b0=map(int,A.images.split('-'))
 def probe(v):
     s=json.loads(subprocess.run(['ffprobe','-v','error','-select_streams','v','-show_entries','stream=width,height,r_frame_rate','-of','json',v],capture_output=True,text=True).stdout)['streams'][0]
@@ -68,7 +70,7 @@ def persp(Hm,x,y):
 P=np.asarray(Image.open(A.photo).convert('RGB')).astype(np.float32);T=P[py0:py1,px0:px1].copy()
 pk=cv2.erode(rose_de(T).astype(np.uint8),np.ones((5,5),np.uint8))>0
 St,_=nconv(T.mean(2),pk,35);St=np.clip(St/np.median(T.mean(2)[pk]),0.6,1.5)
-satP=np.clip((T.max(2)-T.min(2))/np.maximum(T.max(2),1)/0.5,0,1);T=T if A.propre else np.clip(T/(1+(St-1)*satP)[...,None],0,255)
+satP=np.clip((T.max(2)-T.min(2))/np.maximum(T.max(2),1)/0.5,0,1);T=T if (A.propre or A.zones) else np.clip(T/(1+(St-1)*satP)[...,None],0,255)
 M=160;Tp=np.zeros((T.shape[0]+2*M,T.shape[1]+2*M,3),np.float32);Tp[M:-M,M:-M]=T
 lisse1=lambda v,s:cv2.GaussianBlur(v[:,None,:].astype(np.float32),(0,0),sigmaX=0.1,sigmaY=s)[:,0,:]
 cg,cd=lisse1(np.median(T[:,14:34],1),25),lisse1(np.median(T[:,-30:-12],1),25);ch,cb=lisse1(np.median(T[6:26],0),25),lisse1(np.median(T[-26:-6],0),25)
@@ -79,6 +81,10 @@ marge=np.ones(Tp.shape[:2],bool);marge[M:-M,M+12:-M-10]=False;Tp[marge]=cv2.Gaus
 Qtex=np.float32([[M,M],[M+T.shape[1],M],[M+T.shape[1],M+T.shape[0]],[M,M+T.shape[0]]])
 Hpi=np.linalg.inv(cv2.getPerspectiveTransform(Qtex,Qref))
 satT=((Tp.max(2)-Tp.min(2))/np.maximum(Tp.max(2),1)).astype(np.float32)
+Zp=None
+if A.zones:  # zones changées, au format de la texture (marges = rien de changé)
+    Zp=cv2.copyMakeBorder(np.asarray(Image.open(A.zones).convert('L')).astype(np.float32)/255,M,M,M,M,cv2.BORDER_REPLICATE)  # zone au bord de l'étiquette : prolongée (bas des icônes)
+    if Zp.shape[:2]!=Tp.shape[:2]:sys.exit('--zones : même taille que la photo attendue')
 roseT=cv2.erode(rose_de(Tp).astype(np.uint8),np.ones((5,5),np.uint8))>0;blancT=blanc_de(Tp)
 interieur=np.zeros(Tp.shape[:2],bool);interieur[M:-M,M:-M]=True  # couleurs mesurées sur la vraie étiquette, pas sur ses marges
 mu_rose_t=Tp[roseT&interieur].mean(0);mu_blanc_t=Tp[blancT&interieur&(np.arange(Tp.shape[0])[:,None]>M+T.shape[0]*0.7)].mean(0)
@@ -188,6 +194,18 @@ def rendu(t,fr,sv,par=None):
     kp=max(3,int(9*ech/0.5));pan=cv2.morphologyEx((al<0.25).astype(np.uint8),cv2.MORPH_OPEN,np.ones((kp,kp),np.uint8)).astype(np.float32)
     pan=cv2.GaussianBlur(pan,(0,0),3);S=pan*np.clip(Sb,0.45,1.5)+(1-pan)*S
     new=(Wo+al[...,None]*(Pc-Wo)+e.mean(2,keepdims=True)*(Wo.mean()/mu_blanc_t.mean()))*S[...,None]
+    if Zp is not None:  # étiquette du concurrent modifiée : même étiquette, donc on garde SA lumière, couleur par couleur, prise sur son rose autour
+        sg=float(np.clip(20*ech,10*K,40*K));kb=max(3,round(10*ech/K))
+        ro_t=(cv2.erode(rose_de(lab).astype(np.uint8),np.ones((5,5),np.uint8))>0)&ero
+        bo_t=(cv2.erode(blanc_de(lab).astype(np.uint8),np.ones((kb,kb),np.uint8))>0)&ero
+        def rapport_(mf,mt,s_):  # lumière de la vidéo / lumière de l'image de référence, couleur par couleur, sur une même matière
+            r_=np.ones_like(lab)
+            for c in range(3):
+                cf,df=nconv(f[...,c],mf,s_);ct,dt_=nconv(lab[...,c],mt,s_);cf2,_=nconv(f[...,c],mf,4*s_);ct2,_=nconv(lab[...,c],mt,4*s_)
+                r_[...,c]=np.where((df>0.02)&(dt_>0.02),cf/np.maximum(ct,1),cf2/np.maximum(ct2,1))
+            return np.clip(r_,0.4,2.5)
+        rr=rapport_(ro,ro_t,sg);rb=rapport_(bo&ok,bo_t,2*sg)  # le rose pour le rose, le blanc pour le blanc (lettres blanches comprises)
+        a_=np.clip(al,0,1)[...,None];new=lab*(a_*rr+(1-a_)*rb)
     # même flou que l'original (netteté comparée sur le texte de l'étiquette)
     zt=ero&~(cv2.dilate(doigts.astype(np.uint8),od(15))>0)
     def regle(im,s):  # s > 0 : flou ; s < 0 : plus net (masque de netteté)
@@ -199,6 +217,7 @@ def rendu(t,fr,sv,par=None):
         no=nettete(f);sig=min((abs(nettete(regle(new,s))-no),s) for s in (-1.2,-0.8,-0.4,0,0.5,0.8,1.1,1.5,2,2.6,3.4,4.5))[1]
     else:sig=par['sigma']
     new=regle(new,sig)
+    if Zp is not None:Rin=Rin&(cv2.remap(Zp,ux,uy,cv2.INTER_LINEAR,borderValue=0)>0.5)
     a=cv2.GaussianBlur(Rin.astype(np.float32),(0,0),1.2*K)[...,None];out=np.clip(f*(1-a)+np.clip(new,0,255)*a,0,255).astype(np.uint8)
     if A.controle and par is not None and t%10==0:
         c=f.copy();c[R0]=c[R0]*0.5+np.array([0,255,0])*0.5;c[ext]=c[ext]*0.5+np.array([0,0,255])*0.5;c[doigts]=c[doigts]*0.5+np.array([255,0,0])*0.5
