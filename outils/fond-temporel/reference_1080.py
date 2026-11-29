@@ -9,7 +9,9 @@ Puis les derniers points sombres (restes des contours des lettres) sont bouchés
 Usage : python3 reference_1080.py <base_1080.mp4> <vmake_zones.json> <sortie.mp4> [--config reglages.json] [--test n1,n2,... --dossier D]
   reglages.json : {"coupes": [débuts des plans..., nombre d'images], "garder": [a, b], "forcer": [[début, fin, x0, x1, réf début, réf fin]]}
   (exemple : exemple_finitions_FB1464.json). Sans coupes, toute la vidéo compte comme un seul plan : à éviter.
-  --images a-b : refaire seulement ces images (le cache des bandes <dossier de la base>/bandes_1080.npy est réutilisé s'il existe : l'effacer si la base a changé dans la bande)."""
+  --images a-b : refaire seulement ces images (le cache des bandes <dossier de la base>/bandes_1080.npy est réutilisé s'il existe : l'effacer si la base a changé dans la bande).
+  --plage a-b : sortir seulement les images a à b-1, pour calculer en 3 morceaux en même temps ; construire d'abord le cache
+  (un --test sur une image), sinon les 3 morceaux le construisent ensemble."""
 import json, os, subprocess, sys, argparse
 import numpy as np
 from scipy import ndimage as nd
@@ -169,7 +171,8 @@ def corriger(n, B, zones):
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(); ap.add_argument('base'); ap.add_argument('zones'); ap.add_argument('sortie')
     ap.add_argument('--test'); ap.add_argument('--dossier', default='.'); ap.add_argument('--config')
-    ap.add_argument('--images', help='a-b : ne traiter que ces images (les autres passent telles quelles)'); A = ap.parse_args()
+    ap.add_argument('--images', help='a-b : ne traiter que ces images (les autres passent telles quelles)')
+    ap.add_argument('--plage', help='a-b : ne SORTIR que ces images (calcul en morceaux, à recoller ensuite)'); A = ap.parse_args()
     I0, I1 = (int(v) for v in A.images.split('-')) if A.images else (0, 10 ** 7)
     if A.config:
         RG = json.load(open(A.config))
@@ -183,10 +186,12 @@ if __name__ == '__main__':
             Image.fromarray(np.vstack([np.asarray(B.b[n]), out])).save(f'{A.dossier}/r{n}.png')
             print(n, 'références', faits, 'points', px)
         sys.exit()
-    lb = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', A.base, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
+    Q0, Q1 = (int(v) for v in A.plage.split('-')) if A.plage else (0, 10 ** 7)
+    selq = ['-vf', f"select='between(n\\,{Q0}\\,{Q1 - 1})'", '-fps_mode', 'passthrough'] if A.plage else []
+    lb = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', A.base] + selq + ['-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
     ec = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', '24', '-i', '-',
                           '-c:v', 'libx264', '-crf', '14', '-preset', 'fast', '-pix_fmt', 'yuv420p', A.sortie], stdin=subprocess.PIPE)
-    n = 0; nref = 0; npts = 0; journal = []
+    n = Q0; nref = 0; npts = 0; journal = []
     while True:
         x = lb.stdout.read(W * H * 3)
         if len(x) < W * H * 3: break

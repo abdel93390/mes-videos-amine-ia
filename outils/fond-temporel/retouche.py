@@ -5,7 +5,8 @@ Méthode (en 720, sur la vidéo nettoyée qui a servi à la base 1080) :
   E = nettoyée - Vmake ; on retire la partie lisse de E (lumière, taches larges) et on garde la texture fine (le vrai tableau),
   puis on bouche les points sombres (points.py). La correction (nouvelle - ancienne) est agrandie x1,5 et ajoutée à la base 1080.
 Jamais là où l'image Vmake contient encore un sous-titre (fuite) : là, la version nettoyée est déjà la bonne.
-Usage : python3 retouche.py <nettoyee_720.mp4> <vmake_720.mp4> <src_720.mp4> <vmake_zones.json> <base_1080.mp4> <sortie_1080.mp4>"""
+Usage : python3 retouche.py <nettoyee_720.mp4> <vmake_720.mp4> <src_720.mp4> <vmake_zones.json> <base_1080.mp4> <sortie_1080.mp4>
+  Calcul en morceaux : PLAGE=a-b python3 retouche.py ... (sort seulement les images a à b-1), puis recoller avec ffmpeg -f concat -c copy."""
 import json, subprocess, sys
 import numpy as np
 from scipy import ndimage as nd
@@ -44,13 +45,16 @@ if __name__ == '__main__':
     CL, VM, SR_, ZON, BASE, OUT = ARGS
     zones = {int(k): v for k, v in json.load(open(ZON))['zones'].items()}
     b7 = 720 * HB * 3; W, H = 1080, 1920; S_ = W * H * 3; y0h, y1h = int(Y0 * 1.5), int(Y1 * 1.5)
+    import os
+    P0, P1 = (int(v) for v in os.environ['PLAGE'].split('-')) if os.environ.get('PLAGE') else (0, 10 ** 7)
+    selv = f"select='between(n\\,{P0}\\,{P1 - 1})'," if os.environ.get('PLAGE') else ''
     def lec(v, crop=True):
-        vf = ['-vf', f'crop=720:{HB}:0:{Y0}'] if crop else []
+        vf = ['-vf', f'{selv}crop=720:{HB}:0:{Y0}', '-fps_mode', 'passthrough'] if crop else (['-vf', selv.rstrip(','), '-fps_mode', 'passthrough'] if selv else [])
         return subprocess.Popen(['ffmpeg', '-v', 'error', '-i', v] + vf + ['-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
     lc, lv, ls, lb = lec(CL), lec(VM), lec(SR_), lec(BASE, False)
     ec = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', '24', '-i', '-',
                           '-c:v', 'libx264', '-crf', '14', '-preset', 'fast', '-pix_fmt', 'yuv420p', OUT], stdin=subprocess.PIPE)
-    n = 0; touches = 0
+    n = P0; touches = 0
     while True:
         c = lc.stdout.read(b7); v = lv.stdout.read(b7); s = ls.stdout.read(b7); x = lb.stdout.read(S_)
         if len(x) < S_: break

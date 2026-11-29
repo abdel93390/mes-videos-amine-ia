@@ -8,7 +8,8 @@ L'analyse (cadre, angle, taille, progression de l'écriture, barres) reprend cel
 Usage : python3 craie_1080.py <craie_flacon.json> <source_720.mp4> <base_1080.mp4> <sortie.mp4> [--zones vmake_zones.json] [--test n1,n2 --dossier D] [--seuls i,j] [--coller autre_base.mp4]
   --zones : rectangles des sous-titres d'origine (jamais repris de la source quand on répare la main).
   --test : écrit, pour ces images, le cadre de chaque mot avant (haut) / après (bas) : TOUJOURS regarder la fin de chaque plan ET un moment de l'écriture.
-  --coller : traite <base_1080> mais colle seulement les mots refaits dans <autre_base> (pour refaire quelques mots sans tout recalculer)."""
+  --coller : traite <base_1080> mais colle seulement les mots refaits dans <autre_base> (pour refaire quelques mots sans tout recalculer).
+  --plage a-b : sortir seulement les images a à b-1 (calcul en 3 morceaux en même temps, puis ffmpeg -f concat -c copy)."""
 import json, subprocess, sys, argparse
 import numpy as np
 from scipy import ndimage as nd
@@ -16,7 +17,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 ap = argparse.ArgumentParser(); ap.add_argument('cfg'); ap.add_argument('source'); ap.add_argument('base'); ap.add_argument('sortie')
 ap.add_argument('--test'); ap.add_argument('--dossier', default='.'); ap.add_argument('--seuls')
-ap.add_argument('--coller'); ap.add_argument('--zones'); ap.add_argument('--police', default=__file__.replace('craie-tableau/craie_1080.py', 'polices/ArchitectsDaughter-Regular.ttf')); A = ap.parse_args()
+ap.add_argument('--coller'); ap.add_argument('--zones'); ap.add_argument('--plage'); ap.add_argument('--police', default=__file__.replace('craie-tableau/craie_1080.py', 'polices/ArchitectsDaughter-Regular.ttf')); A = ap.parse_args()
 
 # analyse de craie_flacon.py (sans lancer son main)
 _code = open(__file__.replace('craie_1080.py', 'craie_flacon.py')).read().rsplit('\nmain()', 1)[0]
@@ -263,12 +264,14 @@ if A.test:
         print(n, len(act), 'mots')
     sys.exit()
 
-lb = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', A.base, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
-lc = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', A.coller, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE) if A.coller else None
-ls = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', A.source, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
+P0, P1 = (int(v) for v in A.plage.split('-')) if A.plage else (0, 10 ** 7)
+sel = ['-vf', f"select='between(n\\,{P0}\\,{P1 - 1})'", '-fps_mode', 'passthrough'] if A.plage else []
+lb = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', A.base] + sel + ['-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
+lc = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', A.coller] + sel + ['-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE) if A.coller else None
+ls = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', A.source] + sel + ['-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
 ec = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', '24', '-i', '-',
                       '-c:v', 'libx264', '-crf', '14', '-preset', 'fast', '-pix_fmt', 'yuv420p', A.sortie], stdin=subprocess.PIPE)
-n = 0; faits = 0
+n = P0; faits = 0
 while True:
     x = lb.stdout.read(W * H * 3); sbuf = ls.stdout.read(720 * 1280 * 3)
     if len(x) < W * H * 3: break
