@@ -1,5 +1,5 @@
 {
- "photo": "/home/user/amine-monteur-video-ia/travail/MYB3/produit/photo1.png",
+ "photo": "/home/user/amine-monteur-video-ia/travail/MYB3_IA/photo1_pot.png",
  "tex_quad": [
   [
    202,
@@ -18,7 +18,7 @@
    1035
   ]
  ],
- "tex_bas": 1040,
+ "tex_bas": 1120,
  "fps": 30,
  "plans": [
   {
@@ -244,7 +244,7 @@
     2296
    ],
    "zone": [
-    150,
+    192,
     340,
     330,
     620
