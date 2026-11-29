@@ -77,6 +77,7 @@ Chaque outil, réglage ou piège trouvé : dans `outils/<nom>/` (LISEZMOI, JOURN
 1. Envoyer à l'élève, dans un zip, une image propre (base IA, sans sous-titres) de chaque plan où on voit le produit, numérotée, + la photo de son produit + le texte à coller dans ChatGPT (« recrée à l'identique… remplace seulement le pot »).
 2. Il les refait dans ChatGPT (son abonnement) et renvoie le zip.
 3. `outils/photos-produit/images_sur_plans.py` : chaque image sur son plan, plein écran, léger zoom ; puis `rendu_memoire.py` et la comparaison.
+4. Pour que le personnage bouge : image ChatGPT → Kie `kling/v2-1-standard` (image vers vidéo, 5 s, 50 crédits), consigne « subtle natural motion… the jar stays almost still… label stays sharp » + negative « jar rotation, distorted text » : clin d'œil et tête qui bougent, étiquette nette (MYB3 68 s, validé). Garder le début du clip, passé à 30 i/s et en 1080, puis `outils/photos-produit/inserer_clip.py`. Image d'entrée publiée dans `kie/` du dépôt (adresse publique). Clé Kie : secret réseau de l'environnement « Amine », sans liste blanche d'IP.
 À proposer dès le diagnostic. Écartés : collage d'étiquette sur un pot qui bouge (« mal fait », « flou »), Kie nano-banana (texte de l'étiquette mal recopié, 4 crédits), Kie Kling 2.1 standard (texte déformé quand le pot bouge, 50,5 crédits pour 5 s).
 
 ## Erreurs déjà faites (à ne pas refaire)
