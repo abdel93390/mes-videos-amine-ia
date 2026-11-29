@@ -30,3 +30,9 @@ Ordre conseillé : post-it (base vidéo) → photos produit (`outils/photos-prod
 posé sur l'image. Les textes d'origine sont effacés (remplissage) et les pastilles apparaissent au même rythme qu'eux.
 Écrit pour MYBEET (positions en coordonnées 360 × S de montage_hd) : adapter les zones et le texte de l'offre (vérifiée sur la page produit).
 Garder de la place sous la pastille jaune pour la flèche, et les sous-titres au-dessus (fiche : `rendu.sous_titres.positions`).
+
+## Plan de fin = photo nette du produit de l'élève (`plan_fin_photo.py`, MYBEET 29/11/2026)
+Quand le flacon du concurrent est trop petit ou flou pour une belle étiquette, l'élève préfère sa propre photo produit (faite avec
+ChatGPT à partir de sa photo, vérifiée : sa marque, ses vrais badges, pas de texte inventé). Tout le dernier plan (8 s) : photo sur
+fond flou, zoom lent de 6 %, CHAQUE image refaite depuis la photo d'origine (Lanczos) pour rester nette, pastilles de l'offre,
+sous-titres plus bas (`rendu.sous_titres.positions`). Insérée en 1080 avec `finir_karaoke.py --inserer` (pas d'IA nécessaire).
