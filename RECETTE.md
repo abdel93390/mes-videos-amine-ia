@@ -5,6 +5,7 @@ Résultat obtenu sur MYBEET (pub polonaise 3D de 8 min 23, 360x640) : version fr
 
 ## 0. Avant tout
 - Vérifier l'installation (consigne du formateur) et relire MES-REGLES.md.
+- **Qualité de la source, à CHAQUE vidéo reçue (demande de l'élève, 29/11/2026)** : lire sa taille (`ffprobe`) et, dans la première réponse, avant tout calcul, lui écrire : « Envoie-moi la meilleure qualité possible : en HD (1080x1920, ou au moins 720x1280), pas en SD. » Lui dire la taille reçue. Si c'est de la SD (360x640, 480x854…), attendre la version HD. On ne continue avec la SD que s'il confirme qu'il n'y a pas mieux.
 - Regarder la vidéo gratuitement (grille d'images `ffmpeg … tile`) : sujet, langue, durée, style des sous-titres, logos, flacons, textes à l'écran.
 - Sujets refusés par l'élève : problèmes d'érection → le dire en une ligne et ne rien lancer.
 - Vidéo de plus de 90 s : l'annoncer (temps, coûts). Vmake : jamais par défaut (2 crédits/s = 1 000 crédits pour 8 min).
