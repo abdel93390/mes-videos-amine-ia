@@ -9,7 +9,8 @@ import numpy as np, cv2
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import pot3
 
-av = sys.argv[1:]; apercu = None
+av = sys.argv[1:]; apercu = None; quads_out = None
+if '--quads' in av: i = av.index('--quads'); quads_out = av[i + 1]; del av[i:i + 2]
 if '--apercu' in av: i = av.index('--apercu'); apercu = av[i + 1]; del av[i:i + 2]
 C = json.load(open(av[0])); SUIVI, ENT, SORT = av[1], av[2], av[3]
 tex = cv2.imread(C['photo'])[:, :, ::-1].astype(np.float32); tq = np.array(C['tex_quad'], np.float32); bas = C.get('tex_bas', 1040)
@@ -69,6 +70,8 @@ for pl in C['plans']:
         for k, d in enumerate(det): par_image[a + k] = par_image.get(a + k, []) + list(d)
     print(f"plan {a}-{b} ({mode}) : pots trouvés sur {sum(1 for d in det if d)}/{len(det)} images", flush=True)
 
+if quads_out:  # calcul seul : coins de chaque pot (coordonnées 360), pour reelle.py
+    json.dump({str(k): [np.asarray(q).tolist() for q in v] for k, v in par_image.items()}, open(quads_out, 'w')); print('coins écrits', quads_out); sys.exit()
 # 1b) netteté : réglée une fois par plan, sur l'image du milieu, pour égaler celle de l'étiquette d'origine
 regl = {}
 for pl in C['plans']:

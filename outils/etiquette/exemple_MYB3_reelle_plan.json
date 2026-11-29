@@ -1,0 +1,262 @@
+{
+ "ref": "rect_1903.png",
+ "etendre_bas": 0.1,
+ "douceur": 0.6,
+ "couleurs": {
+  "blanc_txt": {
+   "boite": [
+    242,
+    500,
+    1048,
+    758
+   ],
+   "quoi": "clair"
+  },
+  "pastille_txt": {
+   "boite": [
+    403,
+    1019,
+    884,
+    1084
+   ],
+   "quoi": "fonce"
+  },
+  "blanc_pastille": {
+   "boite": [
+    340,
+    1000,
+    940,
+    1100
+   ],
+   "quoi": "clair"
+  },
+  "panneau_txt": {
+   "boite": [
+    307,
+    1350,
+    557,
+    1414
+   ],
+   "quoi": "fonce"
+  },
+  "rond": {
+   "boite": [
+    200,
+    1305,
+    262,
+    1390
+   ],
+   "quoi": "fonce"
+  }
+ },
+ "effacer": [
+  {
+   "boite": [
+    265,
+    222,
+    1015,
+    395
+   ],
+   "remplir": "rose"
+  },
+  {
+   "boite": [
+    222,
+    482,
+    1068,
+    778
+   ],
+   "remplir": "rose"
+  },
+  {
+   "boite": [
+    236,
+    782,
+    1030,
+    898
+   ],
+   "remplir": "rose"
+  },
+  {
+   "boite": [
+    392,
+    1010,
+    898,
+    1095
+   ],
+   "remplir": "blanc"
+  },
+  {
+   "boite": [
+    292,
+    1333,
+    578,
+    1428
+   ],
+   "remplir": "blanc"
+  },
+  {
+   "boite": [
+    622,
+    1252,
+    1112,
+    1518
+   ],
+   "remplir": "blanc"
+  }
+ ],
+ "elements": [
+  {
+   "type": "icone",
+   "image": "/home/user/amine-monteur-video-ia/travail/MYB3_IA/reelle/feuille.png",
+   "boite": [
+    366,
+    252,
+    482,
+    352
+   ],
+   "couleur": "blanc_txt"
+  },
+  {
+   "type": "texte",
+   "texte": "Betalia",
+   "boite": [
+    510,
+    258,
+    916,
+    352
+   ],
+   "couleur": "blanc_txt"
+  },
+  {
+   "type": "texte",
+   "texte": "EXTRAIT",
+   "boite": [
+    377,
+    513,
+    913,
+    607
+   ],
+   "couleur": "blanc_txt"
+  },
+  {
+   "type": "texte",
+   "texte": "DE BETTERAVE",
+   "boite": [
+    232,
+    650,
+    1057,
+    734
+   ],
+   "couleur": "blanc_txt"
+  },
+  {
+   "type": "texte",
+   "texte": "FER",
+   "boite": [
+    327,
+    812,
+    447,
+    864
+   ],
+   "couleur": "blanc_txt"
+  },
+  {
+   "type": "rect",
+   "boite": [
+    479,
+    800,
+    487,
+    876
+   ],
+   "rayon": 3,
+   "couleur": "blanc_txt"
+  },
+  {
+   "type": "texte",
+   "texte": "VITAMINE C",
+   "boite": [
+    519,
+    812,
+    938,
+    864
+   ],
+   "couleur": "blanc_txt"
+  },
+  {
+   "type": "rect",
+   "boite": [
+    247,
+    992,
+    1035,
+    1106
+   ],
+   "rayon": 57,
+   "couleur": "blanc_pastille"
+  },
+  {
+   "type": "texte",
+   "texte": "Complément alimentaire",
+   "boite": [
+    299,
+    1020,
+    983,
+    1078
+   ],
+   "couleur": "pastille_txt"
+  },
+  {
+   "type": "texte",
+   "texte": "gélules",
+   "boite": [
+    307,
+    1350,
+    475,
+    1401
+   ],
+   "couleur": "panneau_txt"
+  },
+  {
+   "type": "cercle",
+   "centre": [
+    975,
+    1385
+   ],
+   "rayon": 112,
+   "couleur": "rond"
+  },
+  {
+   "type": "icone",
+   "image": "/home/user/amine-monteur-video-ia/travail/MYB3_IA/reelle/feuille.png",
+   "boite": [
+    951,
+    1300,
+    999,
+    1341
+   ],
+   "couleur": "blanc_txt"
+  },
+  {
+   "type": "texte",
+   "texte": "100%",
+   "boite": [
+    905,
+    1350,
+    1044,
+    1392
+   ],
+   "couleur": "blanc_txt"
+  },
+  {
+   "type": "texte",
+   "texte": "végan",
+   "boite": [
+    920,
+    1400,
+    1030,
+    1438
+   ],
+   "couleur": "blanc_txt"
+  }
+ ]
+}

@@ -30,3 +30,9 @@ Défauts de la v1/v2 vus à côté de l'original : étiquette rose fluo (photo s
 
 ## v3.1 (29/11/2026) — « plein de flous sur la boîte »
 Mesure (variance du laplacien, étiquette d'origine dans la base IA contre étiquette posée) : gros plan 63 s 564 contre 144 (4 fois moins net), autres plans égaux. Cause : douceur fixe (photo réduite à 45 % puis agrandie), pensée pour une base 360 agrandie, trop forte sur une base passée à l'IA de netteté. Correction : réglage automatique par plan (`calibrer`), accentuation si la photo elle-même est trop douce, bord du masque 1,0 px au lieu de 1,6, grain du rose uni gardé loin des anciennes lettres (lettres fantômes visibles à 77 s).
+
+## reelle.py — EN COURS, pas encore utilisable seul (29/11/2026, MYB3)
+But (demande de l'élève, image de référence « concurrent | notre version ») : garder la vraie étiquette MyBeet et n'effacer que ses écritures, comme `photos-produit/etiquette-reelle/`, mais sur un pot qui penche (squelette).
+- `fabriquer` marche très bien : étiquette redressée avec le quadrilatère du pot (image 1903), boîtes entières effacées par LaMa, textes Betalia en Poppins aux mêmes tailles → résultat proche de l'image de l'élève (`rect_1903_avant_apres.jpg`).
+- `poser` : parfait sur le plan de référence (1889-1918), mais décalé sur les autres plans (le quadrilatère du rose change avec les doigts) : restes de lettres MyBeet. Calage ECC sur les lettres d'origine essayé : corrélation médiane 0,17-0,34, pas fiable. À faire : suivi par points (SIFT, comme `photos-produit/etiquette_en_main.py`) depuis une image de référence PAR PLAN, ou une étiquette « fabriquée » par plan.
+- Leçon : l'élève trouve que 48 h pour une vidéo de 85 s, c'est trop. Proposer d'abord la méthode la plus simple qui marche (photo du produit en plan de coupe) avant de passer des heures sur le pot tenu en main.
