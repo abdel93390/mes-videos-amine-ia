@@ -72,6 +72,7 @@ Résultat obtenu sur MYBEET (pub polonaise 3D de 8 min 23, 360x640) : version fr
 Chaque outil, réglage ou piège trouvé : dans `outils/<nom>/` (LISEZMOI, JOURNAL, testé depuis le dépôt) ou dans MES-REGLES.md, enregistré directement sur `main`, puis le dire à l'élève en une ligne. Jamais dans un dossier temporaire.
 
 ## Erreurs déjà faites (à ne pas refaire)
+- Étiquette du produit qui tremble ou saute sur le flacon (repérée image par image, doigts mêlés au rose) : lisser la position quand le flacon est posé, se caler sur le bas de l'étiquette quand une main le tient (`outils/photos-produit/JOURNAL.md`, 29/11/2026).
 - Base de l'IA de netteté prise sur la vidéo effacée ENTIÈRE (`clean_vmake.mp4`) : l'effaceur se trompe aussi hors des sous-titres (pulls à motifs, MB1470 : 235 images abîmées sans texte, « flous » vus par l'élève). Avant l'IA : remettre l'image d'origine partout hors des vrais sous-titres (boîtes de `outils/bandeau-blanc/detecter.py`, élargies de 10-12 px).
 - Étiquette du produit collée « à plat » et d'une autre couleur que la scène, doigts recouverts : l'élève l'a vu tout de suite (« c'est très mal fait »). Utiliser `outils/etiquette/pots_v3.py` et comparer chaque plan à l'original, en grand, AVANT d'envoyer.
 - Phrase de voix refaite (MYB3, phrase 6) sans relancer `karaoke_sans_bandeau.py` (ou `bandeau.py`) : les sous-titres karaoké gardaient l'ancien texte. Après TOUTE phrase refaite : `mix.py`, puis le script des sous-titres, puis le rendu. `controle.py` le trahit par un sous-titre de l'ancien texte dans ses alertes.

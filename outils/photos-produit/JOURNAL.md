@@ -33,3 +33,14 @@ Pièges vus : avant que le flacon soit dans la zone de recherche (tenu en main p
 - Retour suivant : « encore très loin du résultat du concurrent ». Cause : toute la vidéo est passée par la petite définition (360) puis par l'IA de netteté ; notre étiquette, nette comme une photo, ne l'était pas. `--meme-ia` : étiquette posée sur l'image 360 d'origine, puis le tout repassé dans la même IA (Real-ESRGAN général) ; seule la zone de l'étiquette est reprise. Même grain et mêmes lettres « peintes » que le concurrent ; le très petit texte (« Complément alimentaire », « végan ») devient aussi flou que le sien.
 - Erreur rangée : la v2 avait pris le nom `etiquette_flacon.py`, déjà utilisé par l'outil du petit flacon posé (MB1470), et l'avait écrasé. Outil MB1470 remis à l'identique, le mien renommé `etiquette_en_main.py`. Toujours vérifier qu'un nom n'existe pas avant de créer un outil (`ls outils/*/`).
 
+## 29/11/2026 — étiquette du flacon « mal ancrée » (MYBEET 1435027404874910, plan de fin 5:25-5:33)
+L'élève : « lui, quand il pose sa boîte, ça ne bouge pas, c'est ancré ; toi tu l'as mal fait ».
+- Cause : position de l'étiquette repérée image par image sur le rose d'origine : sauts de 15 à 35 px quand les doigts touchent
+  l'étiquette (la peau se mêle au rose), tremblement de 1 à 2 px ensuite.
+- Correction (`exemples/flacon_ancre_MYBEET.py`) :
+  1. flacon posé : médiane glissante (sauts retirés) puis lissage large (Savitzky-Golay 31 images) — l'étiquette ne bouge plus que
+     avec le zoom de la caméra ;
+  2. flacon dans la main : se caler sur le BAS du rose (jamais caché par les doigts, qui tiennent par le haut) et sa largeur dans le
+     tiers bas, hauteur = rapport mesuré sur le flacon posé ; peau retirée du masque ; flou de bougé comme l'image (0,5 × déplacement) ;
+  3. images refaites en 720, passées à l'IA à part, insérées avec `finir_karaoke.py --inserer` (zone sans couleurs gérée).
+- À vérifier toujours : planche « original | nous » image par image sur le passage où la main pose le produit.

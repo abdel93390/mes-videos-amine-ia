@@ -114,8 +114,9 @@ wr=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb2
 cache={};t0=time.time();fs=W*H*3;INSs={};lecteurs=[]
 for paire in [x for x in A.inserer.split(',') if x]:   # plusieurs extraits possibles : a.mp4:a.json,b.mp4:b.json
     vi,li=paire.rsplit(':',1);INS=json.load(open(li));assert INS==sorted(INS)
-    assert not any(int(x.split('-')[0])<=k<=int(x.split('-')[1]) for x in A.sans_couleurs.split(',') if x for k in INS),'images insérées dans une zone sans couleurs'
-    ins=subprocess.Popen(['ffmpeg','-v','error','-i',vi]+(['-vf',grade('').rstrip(',')] if A.couleurs else [])+['-f','rawvideo','-pix_fmt','rgb24','-'],stdout=subprocess.PIPE)
+    dans=[any(int(x.split('-')[0])<=k<=int(x.split('-')[1]) for x in A.sans_couleurs.split(',') if x) for k in INS]
+    assert all(dans) or not any(dans),'extrait à cheval sur une zone sans couleurs : le couper en deux'
+    ins=subprocess.Popen(['ffmpeg','-v','error','-i',vi]+(['-vf',grade('').rstrip(',')] if A.couleurs and not any(dans) else [])+['-f','rawvideo','-pix_fmt','rgb24','-'],stdout=subprocess.PIPE)
     while INS and INS[0]<D0:ins.stdout.read(fs);INS.pop(0)
     for k in INS:assert k not in INSs,f'image {k} dans deux extraits';INSs[k]=len(lecteurs)
     lecteurs.append(ins)
