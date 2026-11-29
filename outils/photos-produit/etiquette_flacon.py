@@ -1,60 +1,56 @@
-"""Remplace le corps d'un petit flacon concurrent (posé sur une table, tenu en main…) par celui du flacon de l'élève, suivi image par image.
-Pour un flacon trop petit ou trop court à l'écran pour remplacer tout le plan par une photo (MB1470, 28/11/2026 : flacon MyBeet sur la table, 8 s).
-Usage (Python avec OpenCV, celui de l'effaceur) :
-  ~/.cache/effaceur/env/bin/python etiquette_flacon.py <entree.mp4> <sortie.mp4> reglages.json [--essai 7400,7470 --apercu prefixe]
-reglages.json (positions dans la vidéo d'entrée, en pixels) :
-  {"photo": "travail/<REF>/produit/photo1.jpg", "photo_zone": [x0,y0,x1,y1],   corps du flacon de l'élève sur sa photo (sans le bouchon)
-   "image_ref": 7470, "corps": [x0,y0,x1,y1],                                    corps du flacon concurrent sur l'image de référence
-   "suivi": [x0,y0,x1,y1],                                                       modèle de suivi (flacon + bouchon, un peu plus large)
-   "images": [premiere, derniere], "marge_suivi": [70,130,90]}                   plage (s'arrêter AVANT la coupe de plan) ; recherche gauche/droite, haut, bas
-Ce que fait le script : suivi par corrélation (cv2.matchTemplate), couleurs du flacon de l'élève ramenées à la lumière de la scène (Lab),
-même douceur que la vidéo (réduit puis agrandi), flou de bougé quand le flacon descend, doigts gardés (masque peau), bords adoucis.
-Pièges : sur une image sans le flacon (avant qu'il entre, ou après la coupe), le suivi colle l'étiquette n'importe où : faire --essai sur
-la première et la dernière image, et ne pas inclure l'image de la coupe. Flacon tenu en main qui tourne vite : garder plutôt la photo du plan d'avant."""
-import cv2,numpy as np,subprocess,sys,json,os
-E,S,RG=sys.argv[1],sys.argv[2],json.load(open(sys.argv[3]))
-ESSAI=[int(x) for x in sys.argv[sys.argv.index('--essai')+1].split(',')] if '--essai' in sys.argv else None
-APERCU=sys.argv[sys.argv.index('--apercu')+1] if '--apercu' in sys.argv else 'essai_flacon'
-pr=subprocess.run(['ffprobe','-v','error','-select_streams','v:0','-show_entries','stream=width,height,r_frame_rate','-of','csv=p=0',E],capture_output=True,text=True).stdout.strip().split(',')
-W,H=int(pr[0]),int(pr[1]);FPS=eval(pr[2]);FS=W*H*3
-A,B=RG['images'];REF=RG['image_ref'];CX0,CY0,CX1,CY1=RG['corps'];TX0,TY0,TX1,TY1=RG['suivi'];MX,MH,MB=RG.get('marge_suivi',[70,130,90])
-def lire(p,ss=None,n=None):
-    cmd=['ffmpeg','-v','error']+(['-ss',f'{ss/FPS+0.001:.4f}'] if ss is not None else [])+['-i',p]+(['-frames:v',str(n)] if n else [])+['-f','rawvideo','-pix_fmt','rgb24','-']
-    p_=subprocess.Popen(cmd,stdout=subprocess.PIPE)
-    while True:
-        b=p_.stdout.read(FS)
-        if len(b)<FS:break
-        yield np.frombuffer(b,np.uint8).reshape(H,W,3)
-ref=next(lire(E,REF,1));T=cv2.cvtColor(ref,cv2.COLOR_RGB2GRAY)[TY0:TY1,TX0:TX1]
-x0p,y0p,x1p,y1p=RG['photo_zone'];ph=cv2.cvtColor(cv2.imread(RG['photo']),cv2.COLOR_BGR2RGB)[y0p:y1p,x0p:x1p]
-w,h=CX1-CX0,CY1-CY0
-pat=cv2.resize(cv2.resize(ph,(max(1,w//3),max(1,h//3)),interpolation=cv2.INTER_AREA),(w,h),interpolation=cv2.INTER_CUBIC)
-lab=lambda x:cv2.cvtColor(x,cv2.COLOR_RGB2LAB).astype(np.float32)
-o=lab(ref[CY0:CY1,CX0:CX1]);p=lab(pat)
-p=(p-p.reshape(-1,3).mean(0))/(p.reshape(-1,3).std(0)+1e-3)*o.reshape(-1,3).std(0)+o.reshape(-1,3).mean(0)
-pat=cv2.cvtColor(np.clip(p,0,255).astype(np.uint8),cv2.COLOR_LAB2RGB).astype(np.float32)
-m=np.ones((h,w),np.float32);m[:,:2]=0;m[:,-2:]=0;m[-2:,:]=0;m=cv2.GaussianBlur(m,(5,5),1.2)
-DYP=None
-def poser(fr):
-    global DYP
-    g=cv2.cvtColor(fr,cv2.COLOR_RGB2GRAY);sx0,sy0=max(0,TX0-MX),max(0,TY0-MH)
-    r=cv2.matchTemplate(g[sy0:min(H,TY1+MB),sx0:min(W,TX1+MX)],T,cv2.TM_CCOEFF_NORMED);_,sc,_,loc=cv2.minMaxLoc(r)
-    dx=sx0+loc[0]-TX0;dy=sy0+loc[1]-TY0;v=0 if DYP is None else abs(dy-DYP);DYP=dy
-    pp=pat if v<2 else cv2.filter2D(pat,-1,np.ones((v,1),np.float32)/v)
-    x0,y0=CX0+dx,CY0+dy;zone=fr[y0:y0+h,x0:x0+w].astype(np.float32)
-    hsv=cv2.cvtColor(fr[y0:y0+h,x0:x0+w],cv2.COLOR_RGB2HSV);peau=((hsv[...,0]>=4)&(hsv[...,0]<=25)&(hsv[...,1]>35)&(hsv[...,2]>50)).astype(np.float32)
-    peau=cv2.GaussianBlur(cv2.dilate(peau,np.ones((3,3))),(5,5),1);mm=(m*(1-peau))[...,None]
-    out=fr.copy();out[y0:y0+h,x0:x0+w]=np.clip(zone*(1-mm)+pp*mm,0,255).astype(np.uint8);return out,sc,dx,dy
-if ESSAI:
-    for k in ESSAI:
-        fr=next(lire(E,k,1));out,sc,dx,dy=poser(fr);print(k,'score',round(sc,2),'décalage',dx,dy)
-        a0,b0=max(0,CY0-120),min(H,CY1+120);c0,c1=max(0,CX0-100),min(W,CX1+100)
-        cv2.imwrite(f"{APERCU}_{k}.png",cv2.cvtColor(np.hstack([fr[a0:b0,c0:c1],out[a0:b0,c0:c1]]),cv2.COLOR_RGB2BGR))
-    sys.exit()
-wr=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-i',E,'-map','0:v','-map','1:a?','-c:v','libx264','-crf','14','-preset','veryfast','-pix_fmt','yuv420p','-c:a','copy',S],stdin=subprocess.PIPE)
-sc_=[]
-for i,fr in enumerate(lire(E)):
-    if A<=i<=B:fr,sc,dx,dy=poser(fr);sc_.append((i,round(sc,2)))
-    wr.stdin.write(np.ascontiguousarray(fr).tobytes())
-wr.stdin.close();wr.wait()
-print(len(sc_),'images traitées ; score de suivi le plus bas',min(s[1] for s in sc_),'; à regarder (score < 0,6) :',[s for s in sc_ if s[1]<0.6][:10])
+"""Remplace l'étiquette du flacon concurrent par celle du produit de l'élève, image par image, en gardant le flacon dans la main.
+Lancer avec l'environnement de l'IA (OpenCV) : ~/.cache/sr/env/bin/pip install opencv-python-headless scipy (une fois par session).
+Usage : ~/.cache/sr/env/bin/python etiquette_flacon.py <base.mp4> <sortie.mp4> --images 14230-14309 --ref 14270 \
+          --coins-ref 150,530,905,1640 --photo produit/img1.png --coins-photo 205,400,688,1035 \
+          [--source src_origine.mp4 --ia] [--sans-y 1370-1470]
+- base.mp4 : la vidéo où écrire (ex. base 1080) ; les images hors de --images sont recopiées telles quelles.
+- --source : vidéo d'où prendre les images d'origine du plan (ex. 360x640 si la base a déjà une photo à cet endroit) ; --ia : les agrandir avec outils/ia-nettete.
+- --coins-ref : rectangle de l'étiquette d'origine sur l'image --ref (coordonnées de la base) ; --coins-photo : rectangle de l'étiquette sur la photo du produit.
+  Les repérer sur une grille (voir JOURNAL.md). --sans-y : lignes à ignorer pour le suivi (sous-titres d'origine dans l'étiquette).
+Méthode : suivi de l'étiquette par points SIFT + homographie (RANSAC), photo déformée sur l'étiquette, doigts gardés par-dessus (couleur peau),
+rose de la photo ramené à la couleur de la scène, ombres de la scène gardées (luminance floue), bord adouci."""
+import sys,os,argparse,subprocess,json,numpy as np,cv2
+from PIL import Image
+p=argparse.ArgumentParser();p.add_argument('base');p.add_argument('sortie');p.add_argument('--images',required=True);p.add_argument('--ref',type=int,required=True)
+p.add_argument('--coins-ref',required=True);p.add_argument('--photo',required=True);p.add_argument('--coins-photo',required=True);p.add_argument('--source');p.add_argument('--ia',action='store_true');p.add_argument('--sans-y',default='')
+A=p.parse_args();a0,b0=map(int,A.images.split('-'))
+def probe(v):
+    s=json.loads(subprocess.run(['ffprobe','-v','error','-select_streams','v','-show_entries','stream=width,height,r_frame_rate','-of','json',v],capture_output=True,text=True).stdout)['streams'][0]
+    n,d=map(int,s['r_frame_rate'].split('/'));return s['width'],s['height'],n/d
+W,H,fps=probe(A.base)
+def lire(v,a,b,w,h):
+    raw=subprocess.run(['ffmpeg','-v','error','-i',v,'-vf',f"select='between(n\\,{a}\\,{b})'",'-vsync','0','-f','rawvideo','-pix_fmt','rgb24','-'],capture_output=True).stdout
+    return np.frombuffer(raw,np.uint8).reshape(-1,h,w,3)
+src=A.source or A.base;sw,sh_,_=probe(src);F=lire(src,a0,b0,sw,sh_)
+if (sw,sh_)!=(W,H):
+    if A.ia:
+        sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','ia-nettete'));from sr import charge,agrandit
+        m=charge('general');F=np.stack([agrandit(m,f,(W,H)) for f in F])
+    else:F=np.stack([np.asarray(Image.fromarray(f).resize((W,H),Image.LANCZOS)) for f in F])
+x0,y0,x1,y1=map(float,A.coins_ref.split(','));Qref=np.float32([[x0,y0],[x1,y0],[x1,y1],[x0,y1]])
+x0,y0,x1,y1=map(float,A.coins_photo.split(','));Qph=np.float32([[x0,y0],[x1,y0],[x1,y1],[x0,y1]])
+P=np.asarray(Image.open(A.photo).convert('RGB'));sift=cv2.SIFT_create(4000);g=lambda a:cv2.cvtColor(np.ascontiguousarray(a),cv2.COLOR_RGB2GRAY)
+mref=np.zeros((H,W),np.uint8);cv2.fillConvexPoly(mref,Qref.astype(np.int32),255)
+if A.sans_y:ya,yb=map(int,A.sans_y.split('-'));mref[ya:yb]=0
+kr,dr=sift.detectAndCompute(g(F[A.ref-a0]),mref);bf=cv2.BFMatcher();OUT=[];faibles=[]
+for t,fr in enumerate(F):
+    kt,dt=sift.detectAndCompute(g(fr),None);good=[m for m,n in bf.knnMatch(dr,dt,k=2) if m.distance<0.7*n.distance]
+    if len(good)<12:faibles.append(a0+t);OUT.append(fr);continue
+    Hm,inl=cv2.findHomography(np.float32([kr[m.queryIdx].pt for m in good]),np.float32([kt[m.trainIdx].pt for m in good]),cv2.RANSAC,4.0)
+    if Hm is None or inl.sum()<10:faibles.append(a0+t);OUT.append(fr);continue
+    Q=cv2.perspectiveTransform(Qref[None],Hm)[0];lab=cv2.warpPerspective(P,cv2.getPerspectiveTransform(Qph,Q),(W,H),flags=cv2.INTER_LANCZOS4)
+    msk=np.zeros((H,W),np.uint8);cv2.fillConvexPoly(msk,Q.astype(np.int32),255)
+    f=fr.astype(np.float32);r,gg,b=f[...,0],f[...,1],f[...,2]
+    peau=((r>140)&(r-gg>35)&(gg-b<70)&(b>60)&~((r>150)&(gg<110)&(r-gg>90))).astype(np.uint8)
+    peau=cv2.dilate(cv2.morphologyEx(peau,cv2.MORPH_OPEN,np.ones((7,7),np.uint8)),np.ones((5,5),np.uint8))
+    lf=lab.astype(np.float32);ins=(msk>0)&(peau==0);ro=ins&(r>120)&(r-gg>70);rn=ins&(lf[...,0]-lf[...,1]>70)
+    if ro.sum()>500 and rn.sum()>500:
+        gain=f[ro].mean(0)/np.maximum(lf[rn].mean(0),1);mx=lf.max(2,keepdims=True);sat=np.clip((mx-lf.min(2,keepdims=True))/np.maximum(mx,1),0,1);lf=lf*(1+(gain-1)*sat)
+    L=cv2.GaussianBlur(f.mean(2),(0,0),25*W/1080);ombre=np.clip((L/np.median(L[msk>0]))**0.6,0.55,1.25)[...,None]
+    al=cv2.GaussianBlur(((msk/255.0)*(1-peau)).astype(np.float32),(0,0),1.5)[...,None]
+    OUT.append(np.clip(f*(1-al)+np.clip(lf*ombre,0,255)*al,0,255).astype(np.uint8))
+wr=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(fps),'-i','-','-i',A.base,'-map','0:v','-map','1:a?','-c:v','libx264','-crf','12','-preset','veryfast','-pix_fmt','yuv420p','-c:a','copy',A.sortie],stdin=subprocess.PIPE)
+rd=subprocess.Popen(['ffmpeg','-v','error','-i',A.base,'-f','rawvideo','-pix_fmt','rgb24','-'],stdout=subprocess.PIPE);n=0;fs=W*H*3
+while len(raw:=rd.stdout.read(fs))==fs:
+    wr.stdin.write(OUT[n-a0].tobytes() if a0<=n<=b0 else raw);n+=1
+wr.stdin.close();wr.wait();print(f"écrit : {A.sortie} ; images {a0}-{b0} traitées"+(f" ; suivi trop faible (gardées telles quelles) : {faibles}" if faibles else ""))

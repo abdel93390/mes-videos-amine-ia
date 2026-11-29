@@ -11,3 +11,10 @@
 ## Étiquette du petit flacon suivie image par image (28/11/2026, MB1470, pub MyBeet → Betalia)
 Flacon MyBeet posé sur une table de 4:05 à 4:13 pendant que le narrateur parle (étiquette illisible mais présente). `etiquette_flacon.py` : corps du flacon Betalia (photo1) posé sur le flacon d'origine, suivi par `cv2.matchTemplate` (score 0,93 à 0,98 une fois posé, 0,6 à 0,8 pendant que la main le pose), couleurs ramenées à la lumière de la pièce, flou de bougé, doigts gardés. Résultat jugé naturel (lumière et douceur raccord).
 Pièges vus : avant que le flacon soit dans la zone de recherche (tenu en main plus haut), le suivi collait l'étiquette sur le canapé ; et la dernière image de la plage était déjà la coupe du plan suivant (étiquette collée sur la cheminée). Solutions : photo du plan précédent prolongée de 0,7 s sur les images « en main », plage arrêtée 1 image avant la coupe.
+
+## v2 — 29/11/2026 : étiquette remplacée sur le flacon tenu à la main
+- Demande de l'élève : « lui, il montre l'objet avec sa main et toi, tu mets juste la photo, pourquoi ? ». Essai sur MYBEET 14230-14309 (2,7 s, flacon tendu vers la caméra qui s'approche) : 78 à 1 244 points suivis par image, étiquette Betalia bien collée, doigts gardés.
+- Réglages : étiquette d'origine 150,530,905,1640 sur l'image 14270 (base 1080 IA) ; étiquette de la photo img1 205,400,688,1035 ; sous-titres polonais 1370-1470 ignorés pour le suivi.
+- Premier rendu trop « collé » (rose de la photo plus vif que la scène) : couleur ramenée au rose de l'étiquette d'origine, proportionnellement à la saturation (le blanc reste blanc), plus ombres de la scène (luminance floue, exposant 0,6).
+- Proportions différentes (MyBeet plus haute que Betalia) : l'étiquette est un peu étirée en hauteur, peu visible.
+- Outil testé depuis le dépôt sur le même plan (source 360 agrandie par l'IA).
