@@ -33,6 +33,7 @@ Résultat obtenu sur MYBEET (pub polonaise 3D de 8 min 23, 360x640) : version fr
 - Choix sur un extrait de 15-30 s de SA vidéo par voix (clone d'abord, sinon voix proches ; gratuit d'abord : voix A/B).
 - Mesurer le débit sur l'extrait : le clone parlait plus vite que le narrateur polonais lent → `vitesse` 0,9 sur toutes les lignes AVANT de tout générer.
 - Phrases trop longues (> 1,10) ou trous de voix > 1 s : **réécrire le texte** (jamais accélérer). Éviter « … », « ? » et les longues listes à virgules : ElevenLabs y fait de longues pauses (7 s pour une phrase de 53 caractères).
+- Après la génération : `outils/voix-expressives/ecoute_langue.py` (réécoute sans imposer la langue) ; toute réplique « en anglais » ou mal dite : d'abord une autre prise déjà payée de la même voix.
 - **Relire toute la liste des phrases avant le mixage** : après une fusion, les numéros décalent (sur MYBEET, une phrase a été remplacée par erreur et dite deux fois). Corriger une phrase en vérifiant son ancien texte.
 - `enchainer.py` : remettre d'abord les débuts d'origine (garder un `debuts_source.json`) ; retard maximal < 0,6-0,9 s.
 - Supprimer le clone dès les phrases générées ; pour une correction, recloner (gratuit) et ne régénérer que les phrases changées.
