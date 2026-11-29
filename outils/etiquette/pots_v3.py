@@ -39,10 +39,13 @@ def un_pot(f, zone):
     return [np.array([h_[0], h_[1], b_[1], b_[0]], np.float32)]
 
 
+reg = {}
 # 1) coins de chaque pot, image par image, lissés dans le temps (sur la vidéo de suivi, rapide)
 par_image = {}
 for pl in C['plans']:
     a, b = pl['images']; mode = pl.get('mode', 'un')
+    tqp = np.array(pl.get('tex_quad', C['tex_quad']), np.float32); basp = pl.get('tex_bas', bas)
+    for k in range(a, b + 1): reg[k] = (tqp, basp)
     if mode == 'cles':  # un pot, coins donnés à quelques images clés, interpolés entre elles
         ks = [k for k, _ in pl['cles']]; Qs = np.array([q for _, q in pl['cles']], np.float32)
         for k in range(a, b + 1):
@@ -73,7 +76,7 @@ if apercu:
         a, b = pl['images']
         for k in sorted({a, (a + b) // 2, b}):
             f = next(lire(ENT, 1080, 1920, k, k)).copy(); o = f.copy()
-            for q in par_image.get(k, []): f = pot3.poser(f, q * 3, tex, tq, bas)
+            for q in par_image.get(k, []): f = pot3.poser(f, q * 3, tex, *reg.get(k, (tq, bas)))
             x0, y0, x1, y1 = [v * 3 for v in pl['zone']]
             cv2.imwrite(f"{apercu}/p{a}_{k}.jpg", np.hstack([o[y0:y1, x0:x1], f[y0:y1, x0:x1]])[:, :, ::-1])
     sys.exit()
@@ -82,6 +85,6 @@ wr = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fm
 for k, f in enumerate(lire(ENT, 1080, 1920)):
     if k in par_image:
         f = f.copy()
-        for q in par_image[k]: f = pot3.poser(f, q * 3, tex, tq, bas)
+        for q in par_image[k]: f = pot3.poser(f, q * 3, tex, *reg.get(k, (tq, bas)))
     wr.stdin.write(np.ascontiguousarray(f).tobytes())
 wr.stdin.close(); wr.wait(); print('écrit', SORT)
