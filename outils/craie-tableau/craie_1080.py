@@ -5,9 +5,10 @@ Corrige les défauts de craie_flacon.py :
     seules les barres DÉJÀ tracées à cette image sont gardées (repérées sur la source, hors lettres) ;
   - « 1 » qui se lit « I » avec cette police -> un « 1 » avec son petit drapeau.
 L'analyse (cadre, angle, taille, progression de l'écriture, barres) reprend celle de craie_flacon.py, sur la source 720.
-Usage : python3 craie_1080.py <craie_flacon.json> <source_720.mp4> <base_1080.mp4> <sortie.mp4> [--zones vmake_zones.json] [--test n1,n2 --dossier D] [--seuls i,j]
+Usage : python3 craie_1080.py <craie_flacon.json> <source_720.mp4> <base_1080.mp4> <sortie.mp4> [--zones vmake_zones.json] [--test n1,n2 --dossier D] [--seuls i,j] [--coller autre_base.mp4]
   --zones : rectangles des sous-titres d'origine (jamais repris de la source quand on répare la main).
-  --test : écrit, pour ces images, le cadre de chaque mot avant (haut) / après (bas) : TOUJOURS regarder la fin de chaque plan."""
+  --test : écrit, pour ces images, le cadre de chaque mot avant (haut) / après (bas) : TOUJOURS regarder la fin de chaque plan ET un moment de l'écriture.
+  --coller : traite <base_1080> mais colle seulement les mots refaits dans <autre_base> (pour refaire quelques mots sans tout recalculer)."""
 import json, subprocess, sys, argparse
 import numpy as np
 from scipy import ndimage as nd
@@ -15,7 +16,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 ap = argparse.ArgumentParser(); ap.add_argument('cfg'); ap.add_argument('source'); ap.add_argument('base'); ap.add_argument('sortie')
 ap.add_argument('--test'); ap.add_argument('--dossier', default='.'); ap.add_argument('--seuls')
-ap.add_argument('--zones'); ap.add_argument('--police', default=__file__.replace('craie-tableau/craie_1080.py', 'polices/ArchitectsDaughter-Regular.ttf')); A = ap.parse_args()
+ap.add_argument('--coller'); ap.add_argument('--zones'); ap.add_argument('--police', default=__file__.replace('craie-tableau/craie_1080.py', 'polices/ArchitectsDaughter-Regular.ttf')); A = ap.parse_args()
 
 # analyse de craie_flacon.py (sans lancer son main)
 _code = open(__file__.replace('craie_1080.py', 'craie_flacon.py')).read().rsplit('\nmain()', 1)[0]
@@ -182,16 +183,30 @@ class Mot1080:
             for i in ids:
                 comp = lab == i
                 if (comp & s.m.lettres).sum() < 0.5 * comp.sum(): baton7 |= comp
+            # le bâton touche parfois un mot ou une barre : on ne garde que ce qui est près de la main, hors lettres et barres d'origine
+            baton_rep = baton7 & nd.binary_dilation(hs, iterations=30) & ~nd.binary_dilation(s.m.lettres, iterations=1) & ~s.m.bande
+            baton7 &= nd.binary_dilation(hs, iterations=8) & ~s.m.bande
+        else:
+            baton_rep = baton7
         st = np.zeros(hs.shape, bool)   # sous-titres d'origine sur la source : jamais repris
         for zx0, zy0, zx1, zy1 in ZONES.get(s.m.a + k, []):
             st[max(0, zy0 - y0 - 10):max(0, zy1 - y0 + 10), max(0, zx0 - x0 - 10):max(0, zx1 - x0 + 10)] = True
         HM = agrandir(nd.binary_dilation(hs | baton7, iterations=1) & ~st, (hh, ww))
         su = np.array(Image.fromarray(srcb).resize((ww, hh), Image.BICUBIC), np.float32)
         lb_ = reg.astype(np.float32).mean(-1)
-        rep = nd.binary_dilation(HM & (np.abs(lb_ - su.mean(-1)) > 35), iterations=2)
+        sf = su.astype(np.int16); peau = (sf[..., 0] - sf[..., 1] > 25) & (sf[..., 1] - sf[..., 2] > 8) & (sf[..., 0] > 110)
+        BR = agrandir(baton_rep & ~st, (hh, ww))
+        HS = agrandir(hs & ~st, (hh, ww))
+        trou = nd.binary_dilation(HS, iterations=6) & (su.mean(-1) - lb_ > 60)   # trou sombre dans la main ou le bâton
+        rep = nd.binary_dilation((((HM & peau) | BR) & (np.abs(lb_ - su.mean(-1)) > 35)) | trou, iterations=2)   # doigts et bâton abîmés
         if rep.any():
             t = nd.gaussian_filter(rep.astype(np.float32), 1.0)[..., None]
             reg[:] = np.clip(reg * (1 - t) + su * t, 0, 255).astype(np.uint8)
+        # une tache sombre de la base n'est pas une manche si elle ne touche pas la main vue sur la source
+        lab_, n_ = nd.label(main)
+        if n_:
+            ids_ = np.unique(lab_[nd.binary_dilation(HM, iterations=40) & (lab_ > 0)])
+            main = np.isin(lab_, ids_)
         main = main | HM
         Pe = s.Pe[:hh, :ww]
         # barres déjà tracées : vues sur la source hors lettres, prolongées sur les croisements
@@ -202,10 +217,16 @@ class Mot1080:
             lig = s.ligne[:hh, :ww] & nd.binary_dilation(vu, iterations=9) & craie(reg, 100)
         # à effacer : seulement ce qui n'est pas du tableau (craie, restes clairs ou sombres) ; ailleurs on garde le vrai tableau
         g = reg.astype(np.float32); lum = g.mean(-1)
-        q = lum[::4, ::4]; fq = nd.percentile_filter(q, 30, size=11)
+        q = lum[::4, ::4]; fq = nd.percentile_filter(q, 30, size=21)
         floc = np.array(Image.fromarray(fq.astype(np.float32)).resize((ww, hh), Image.BILINEAR))
         baton = craie(reg, 100) & nd.binary_dilation(main, iterations=14)   # le bâton de craie dans la main
-        E = nd.binary_dilation((lum > floc + 18) | (lum < floc - 16), iterations=3) & Pe & ~main & ~baton & ~lig
+        tableau = np.median(lum[~Pe & ~main]) if (~Pe & ~main).sum() > 100 else np.median(lum)
+        pres = nd.binary_dilation(main, iterations=20)   # près de la main : on garde la base telle quelle (bâton, ombres, lettre en cours)
+        cb = craie(reg, 100); lb2, nb2 = nd.label(cb)
+        if nb2:   # le bâton entier (trait de craie qui touche la main)
+            ids2 = np.unique(lb2[nd.binary_dilation(main, iterations=2) & (lb2 > 0)])
+            pres |= nd.binary_dilation(np.isin(lb2, ids2) & nd.binary_dilation(main, iterations=60), iterations=3)
+        E = nd.binary_dilation((lum > floc + 18) | (lum < floc - 16) | (lum < 0.6 * tableau), iterations=3) & Pe & ~pres & ~lig
         ok = ~E & ~main & ~nd.binary_dilation(craie(reg, 100), iterations=2)
         fond = np.where(E[..., None], remplir_tableau(reg, ok), g)
         # grain du tableau
@@ -217,7 +238,7 @@ class Mot1080:
         a = s.alpha[:hh, :ww] * (s.ordre[:hh, :ww] <= pk)
         new = fond * (1 - a[..., None]) + CRAIE * a[..., None]
         # on garde la main et les barres tracées
-        garde = nd.gaussian_filter((main | lig | baton).astype(np.float32), 1.0)
+        garde = nd.gaussian_filter((pres | lig).astype(np.float32), 3.0)
         bord = nd.gaussian_filter(Pe.astype(np.float32), 2.0)
         w = (bord * (1 - garde))[..., None]
         reg[:] = np.clip(g * (1 - w) + new * w, 0, 255).astype(np.uint8)
@@ -243,6 +264,7 @@ if A.test:
     sys.exit()
 
 lb = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', A.base, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
+lc = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', A.coller, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE) if A.coller else None
 ls = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', A.source, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
 ec = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', '24', '-i', '-',
                       '-c:v', 'libx264', '-crf', '14', '-preset', 'fast', '-pix_fmt', 'yuv420p', A.sortie], stdin=subprocess.PIPE)
@@ -250,11 +272,21 @@ n = 0; faits = 0
 while True:
     x = lb.stdout.read(W * H * 3); sbuf = ls.stdout.read(720 * 1280 * 3)
     if len(x) < W * H * 3: break
+    cbuf = lc.stdout.read(W * H * 3) if lc else None
     act = [m for m in mots if m.m.a <= n <= m.m.b and not m.vide]
     if act and len(sbuf) == 720 * 1280 * 3:
         img = np.frombuffer(x, np.uint8).reshape(H, W, 3).copy(); s = np.frombuffer(sbuf, np.uint8).reshape(1280, 720, 3)
         for m in act: m.appliquer(n - m.m.a, img, s)
+        if lc:
+            dst = np.frombuffer(cbuf, np.uint8).reshape(H, W, 3).copy()
+            for m in act:
+                bx0, by0, bx1, by1 = m.boxK; hh, ww = by1 - by0, bx1 - bx0
+                a = nd.gaussian_filter(nd.binary_dilation(m.Pe[:hh, :ww], iterations=4).astype(np.float32), 2)[..., None]
+                dst[by0:by1, bx0:bx1] = np.clip(dst[by0:by1, bx0:bx1] * (1 - a) + img[by0:by1, bx0:bx1] * a, 0, 255).astype(np.uint8)
+            img = dst
         x = img.tobytes(); faits += 1
+    elif lc:
+        x = cbuf
     ec.stdin.write(x); n += 1
 ec.stdin.close(); ec.wait()
 print(f'{A.sortie} : {n} images, {faits} avec mots refaits')
