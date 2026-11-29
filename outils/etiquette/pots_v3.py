@@ -43,6 +43,12 @@ def un_pot(f, zone):
 par_image = {}
 for pl in C['plans']:
     a, b = pl['images']; mode = pl.get('mode', 'un')
+    if mode == 'cles':  # un pot, coins donnés à quelques images clés, interpolés entre elles
+        ks = [k for k, _ in pl['cles']]; Qs = np.array([q for _, q in pl['cles']], np.float32)
+        for k in range(a, b + 1):
+            q = np.stack([np.interp(k, ks, Qs[:, i, j]) for i in range(4) for j in range(2)]).reshape(4, 2).astype(np.float32)
+            par_image[k] = par_image.get(k, []) + [q]
+        continue
     if mode == 'fixe':  # coins donnés au début (quads) et, si la caméra bouge, à la fin (quads_fin) : interpolés
         q0 = np.array(pl['quads'], np.float32); q1 = np.array(pl.get('quads_fin', pl['quads']), np.float32)
         for k in range(a, b + 1):

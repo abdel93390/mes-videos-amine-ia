@@ -7,8 +7,9 @@ L'élève a trouvé la v1/v2 « très mal faite » : étiquette rose fluo à cô
 - **couleur et ombre de la scène** : rose de l'élève ramené au rose d'origine (Lab, moyenne et écart), lumière lente du pot d'origine reprise, blanc ramené au blanc d'origine ; **même douceur** que la vidéo (photo réduite avant d'être posée) ;
 - **doigts devant** : tout ce qui est beige (os : vert > bleu, alors que le rose et les lettres rosées ont vert ≤ bleu) reste l'image d'origine ;
 - **arrondi du pot** : le bord haut de l'étiquette d'origine est ajusté par une parabole, et l'étiquette de l'élève est courbée d'autant ; elle est **coupée au contour du pot d'origine** (pas de coin qui dépasse) ; autour des doigts, le rose/rouge d'origine est remplacé mais l'os reste ;
+- lettres d'origine jaunies par l'IA de netteté : elles ressemblent à l'os ; les doigts sont donc ouverts (traits fins enlevés) avant d'être gardés ;
 - **photo préparée** : sous le pot, la photo de la fiche a souvent des gélules posées ; refaire le bas du pot en blanc (copie d'une ligne blanche juste sous l'étiquette) avant de s'en servir (`photo1_pot.png` sur MYB3), et `tex_bas` un peu sous l'étiquette pour couvrir les pictogrammes d'origine ;
-- modes : `un` (un pot, morceaux réunis), `plusieurs` (une tache = un pot, la fermeture éclair fine est écartée), `fixe` (coins donnés au début et à la fin du plan, interpolés : pots qui se chevauchent, le pot de devant en dernier).
+- modes : `un` (un pot, morceaux réunis), `plusieurs` (une tache = un pot, la fermeture éclair fine est écartée), `cles` (un pot, coins relevés sur 2 ou 3 images clés et interpolés : pot qui s'approche, zone qui toucherait la fermeture éclair), `fixe` (coins donnés au début et à la fin du plan, interpolés : pots qui se chevauchent, le pot de devant en dernier).
 ```bash
 ~/.cache/voix-gratuite/sep/bin/python outils/etiquette/pots_v3.py reglages.json suivi360.mp4 base1080.mp4 sortie.mp4 --apercu dossier   # début/milieu/fin de chaque plan, original | nouveau
 ~/.cache/voix-gratuite/sep/bin/python outils/etiquette/pots_v3.py reglages.json suivi360.mp4 base1080.mp4 sortie.mp4

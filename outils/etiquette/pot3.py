@@ -89,7 +89,8 @@ def poser(f, quad, tex, tq, bas, os_mask=None, douceur=0.45, marge=1.04, courbe=
     # Doigts = os beige : vert nettement au-dessus du bleu (G > B), alors que le rose et les lettres rosées ont G <= B.
     fi = ff.astype(np.int16); R_, G_, B_ = fi[..., 0], fi[..., 1], fi[..., 2]
     doigts = ((G_ - B_ > 6) & (R_ - B_ > 14) & (R_ > 60)).astype(np.uint8)
-    doigts = cv2.morphologyEx(doigts, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
+    kf = max(3, int(0.02 * larg)) | 1  # ouverture : enlève les traits fins des lettres d'origine (jaunies), garde les doigts (épais)
+    doigts = cv2.morphologyEx(doigts, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (kf, kf)))
     n_, lab_, st_d, _ = cv2.connectedComponentsWithStats(doigts)
     garde = np.zeros(n_, bool); garde[1:] = st_d[1:, cv2.CC_STAT_AREA] >= max(30, int(0.0004 * larg * larg))
     doigts = cv2.dilate(garde[lab_].astype(np.uint8), np.ones((3, 3), np.uint8))
