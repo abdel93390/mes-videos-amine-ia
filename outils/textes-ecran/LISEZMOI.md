@@ -17,3 +17,9 @@ Trouver les tranches de hauteur (`lignes_y`) sur une capture zoomée de la fin d
 Passer les mêmes plages à `outils/bandeau-blanc/bandeau.py --sans …` : pas de bandeau sur un écran titre.
 
 Ordre conseillé : post-it (base vidéo) → photos produit (`outils/photos-produit/`) → voix → bandeau → badges, écrans titres → rendu.
+
+## Texte écrit sur un objet qui bouge (feuille, panneau, carton) : `texte_suivi.py`
+`python3 /home/user/mes-videos-amine-ia/outils/textes-ecran/texte_suivi.py base_ia.mp4 8493 8550 fix/papier.mp4 --ref 8515 --ligne 222,1071,418,1027 --texte "TENSION ARTÉRIELLE"`
+- Images du plan (première, dernière), image de référence où le texte est net, ligne de base du texte d'origine sur cette image (gauche, droite).
+- Le texte français garde la hauteur, l'angle et la couleur de l'original, puis suit l'objet image par image (lumière et petit flou de bougé compris).
+- Sortie à insérer dans la passe finale : `finir_karaoke.py ... --inserer fix/papier.mp4:fix/papier.json`. Regarder `fix/papier_controle.jpg`, surtout début et fin du plan.
