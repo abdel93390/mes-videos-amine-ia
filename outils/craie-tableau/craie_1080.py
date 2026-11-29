@@ -270,7 +270,7 @@ lb = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', A.base] + sel + ['-f', 'ra
 lc = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', A.coller] + sel + ['-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE) if A.coller else None
 ls = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', A.source] + sel + ['-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
 ec = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', '24', '-i', '-',
-                      '-c:v', 'libx264', '-crf', '14', '-preset', 'fast', '-pix_fmt', 'yuv420p', A.sortie], stdin=subprocess.PIPE)
+                      '-c:v', 'libx264', '-qp', '0', '-preset', 'ultrafast', '-pix_fmt', 'yuv444p', A.sortie], stdin=subprocess.PIPE)
 n = P0; faits = 0
 while True:
     x = lb.stdout.read(W * H * 3); sbuf = ls.stdout.read(720 * 1280 * 3)

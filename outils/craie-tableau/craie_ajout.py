@@ -57,7 +57,7 @@ for t in CFG['textes']:
     a, xmap, (X0, Y0), xs = calque(t); TX.append((t, a, xmap, X0, Y0, xs))
 lect = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', ENT, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
 ecr = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', FPS, '-i', '-',
-                       '-c:v', 'libx264', '-crf', '14', '-preset', 'fast', '-pix_fmt', 'yuv420p', SOR], stdin=subprocess.PIPE)
+                       '-c:v', 'libx264', '-qp', '0', '-preset', 'ultrafast', '-pix_fmt', 'yuv444p', SOR], stdin=subprocess.PIPE)
 S = W * H * 3; n = 0; faits = 0
 while True:
     buf = lect.stdout.read(S)

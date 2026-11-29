@@ -190,7 +190,7 @@ if __name__ == '__main__':
     selq = ['-vf', f"select='between(n\\,{Q0}\\,{Q1 - 1})'", '-fps_mode', 'passthrough'] if A.plage else []
     lb = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', A.base] + selq + ['-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
     ec = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', '24', '-i', '-',
-                          '-c:v', 'libx264', '-crf', '14', '-preset', 'fast', '-pix_fmt', 'yuv420p', A.sortie], stdin=subprocess.PIPE)
+                          '-c:v', 'libx264', '-qp', '0', '-preset', 'ultrafast', '-pix_fmt', 'yuv444p', A.sortie], stdin=subprocess.PIPE)
     n = Q0; nref = 0; npts = 0; journal = []
     while True:
         x = lb.stdout.read(W * H * 3)

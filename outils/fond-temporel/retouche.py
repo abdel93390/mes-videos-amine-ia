@@ -53,7 +53,7 @@ if __name__ == '__main__':
         return subprocess.Popen(['ffmpeg', '-v', 'error', '-i', v] + vf + ['-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
     lc, lv, ls, lb = lec(CL), lec(VM), lec(SR_), lec(BASE, False)
     ec = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', '24', '-i', '-',
-                          '-c:v', 'libx264', '-crf', '14', '-preset', 'fast', '-pix_fmt', 'yuv420p', OUT], stdin=subprocess.PIPE)
+                          '-c:v', 'libx264', '-qp', '0', '-preset', 'ultrafast', '-pix_fmt', 'yuv444p', OUT], stdin=subprocess.PIPE)
     n = P0; touches = 0
     while True:
         c = lc.stdout.read(b7); v = lv.stdout.read(b7); s = ls.stdout.read(b7); x = lb.stdout.read(S_)
