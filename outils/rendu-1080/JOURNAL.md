@@ -35,3 +35,10 @@ Le karaoké de `bandeau.py` écrit dans un bandeau blanc. Sur MYB3, les sous-tit
 - `--inserer extrait.mp4:liste.json` : images corrigées après la netteté IA (passées à l'IA à part, même calibrage int8 copié),
   mises à la place de la base sans refaire toute l'IA. Utilisé pour les fondus des étiquettes JOUR (voir RECETTE, erreurs).
 - version_courte.py : `--decalage 3.9333` quand la vidéo finie a été coupée au début (sinon les morceaux tombent 4 s trop tard).
+
+## finir_karaoke v3 — 29/11/2026 : sous-titres NETS (l'élève : « il reste du flou à côté de chaque sous-titre »)
+- Mesure : la zone effacée n'était pas floue (autour des lettres effacées, 1,4 fois plus de détails que l'original ; zone refaite aussi nette
+  que le décor). Le « flou » vu par l'élève était l'ombre floue (flou 3,6 px) autour des lettres françaises : un halo noir autour de chaque sous-titre.
+- Nouveau style « net » : `"contour": 4` (contour noir franc), `"decalage": [2, 3]` (petite ombre nette), `"flou": 0`, `"espace_mots": 6`
+  (mots dessinés un par un : sans écart, le contour collait les mots, « C'estle signal »). Accroche : `flou 0, decalage [0,0], trait 4`, doubles espaces.
+- Essais sur fond sombre, mains, pull rouge : plus aucun halo, lisible partout.

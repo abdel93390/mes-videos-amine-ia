@@ -33,3 +33,12 @@ L'historique des versions et des tests est dans [JOURNAL.md](JOURNAL.md).
 ## Vérifier qu'il n'y a ni flou ni reste de lettre (demande de l'élève)
 `python3 /home/user/mes-videos-amine-ia/outils/effaceur/verifier.py travail/<REF>/src.mp4 travail/<REF>/clean_vmake.mp4 --bande Y0 Y1`
 Donne la netteté de la zone effacée par rapport au décor autour (1 = aussi net) et les pires images, puis le nombre d'images avec des restes de lettres. Regarder les pires en gros plan (original | effacé | final) et montrer l'image à l'élève.
+
+## Vrai décor sous les sous-titres effacés (`vrai_decor.py`) — à faire AVANT l'IA de netteté
+L'effaceur invente le décor sous le texte : sur un fond à motifs (pull, veste, nœud) ça se voit en « zone lissée », surtout après l'IA de netteté, qui rend tout le reste très net. Il se trompe aussi parfois hors des sous-titres (pull à sapins retouché sans aucun texte sur MB1470).
+1. Repérer les vrais sous-titres : `python3 outils/bandeau-blanc/detecter.py travail/<REF>` → `st_boites.json`.
+2. `python3 outils/effaceur/vrai_decor.py travail/<REF>/src.mp4 travail/<REF>/clean_vmake.mp4 travail/<REF>/analyse.json <dossier_sortie> --images A-B --boites travail/<REF>/st_boites.json --bande 380,530` (par tranches de 500 images : environ 2 min chacune en 360x640).
+   - Hors des vrais sous-titres : l'image d'origine (l'effaceur s'y est trompé).
+   - Dans les sous-titres : chaque pixel reprend le vrai pixel d'une image voisine du même plan (±90 images) où il n'y a pas de texte ET où rien ne bouge autour ; sinon on garde l'effaceur.
+3. Base de l'IA : la vidéo effacée avec ces corrections (voir `exemple_recoller_1080_MB1470.py` : seules les images qui changent repassent dans l'IA, puis sont recollées dans la base 1080 avec un bord adouci ; du grain fin est ajouté là où l'effaceur reste, pour qu'il ne paraisse plus lissé).
+Sur MB1470 (essai 45-60 s) : col et sapins du pull de la fillette rendus intacts, motif de la manche du papi retrouvé ; 26 % des pixels de texte repris du vrai décor (plans où les personnes bougent : le reste garde l'effaceur + grain).

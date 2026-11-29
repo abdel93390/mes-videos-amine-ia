@@ -24,6 +24,7 @@ Règle de l'élève (28/11/2026) : chaque amélioration trouvée doit être gard
 - L'enregistrer **directement sur la branche `main`**, sans attendre son accord (`git pull --rebase` puis `git push origin HEAD:main`), puis le lui dire en une ligne.
 - Ne pas attendre la fin de la vidéo : ranger au fur et à mesure, pour qu'une coupure de session ne fasse rien perdre.
 - Vérifier toujours que la licence autorise l'usage commercial (les pubs).
+- Avant de créer un fichier d'outil, vérifier que son nom n'existe pas déjà (`ls outils/*/`) : plusieurs agents rangent dans ce dépôt, un même nom écrase l'outil d'un autre (arrivé le 28/11 avec `etiquette_flacon.py`).
 
 ## Boîte à outils de l'élève (`outils/`, tous gratuits, licences compatibles avec les pubs)
 Lire le `LISEZMOI.md` d'un outil avant de l'utiliser ; noter chaque essai dans son `JOURNAL.md`.
@@ -34,6 +35,7 @@ Lire le `LISEZMOI.md` d'un outil avant de l'utiliser ; noter chaque essai dans s
 | Voix française gratuite (à la place d'ElevenLabs) et séparation voix/musique sur la machine | `outils/voix-gratuite/` |
 | Post-it, badges jaunes, écrans titres traduits | `outils/textes-ecran/` (+ `outils/polices/`) |
 | Fiche et photos du produit de l'élève, plans du concurrent remplacés | `outils/photos-produit/` |
+| Flacon concurrent tenu à la main : étiquette de l'élève fondue dans le flacon (forme, lumière, flou, même IA que la vidéo) | `outils/photos-produit/etiquette_en_main.py` |
 | Image plus nette par IA (petites sources) | `outils/ia-nettete/` |
 | Effacer les sous-titres SANS flou : vrai décor repris dans les images voisines (LaMa seulement où ça bouge) | `outils/fond-reel/` |
 | Pub « mini-film » à plusieurs personnages : une voix par personnage, émotions jouées, calage | `outils/voix-expressives/` |
@@ -90,6 +92,7 @@ L'élève veut directement la meilleure version, sans allers-retours. Livrer en 
   mettre `largeur`/`hauteur` à 1080/1920 dans l'`analyse.json` du dossier 1080, multiplier par l'échelle (3 pour une source 360x640) les positions et tailles de la section `rendu` (rect, x, y, taille, largeur, rayon), et refaire en 1080 natif les plans faits à partir de photos. Sous-titres, badges et photos sortent nets.
 - Si ce n'est pas possible (zones Vmake, blocs automatiques…) : agrandir la vidéo finie avec le même filtre, puis `-c:v libx264 -preset slow -crf 18 -maxrate 3400k -bufsize 6800k -profile:v high -pix_fmt yuv420p -c:a copy -movflags +faststart`.
 - **Netteté par IA : TOUJOURS, par défaut, sans le redemander** (choix de l'élève du 28/11/2026, après avoir vu « concurrent / avant / après » sur MYBEET : « c'est parfait »). Dès que la source est plus petite que 1080 de large, agrandir la base avec `outils/ia-nettete/` (Real-ESRGAN, modèle « général ») au lieu du filtre ffmpeg ci-dessus : vrais détails recréés au lieu d'une image molle. 0 €, environ 0,5 s par image (2 h 15 pour 8 min) : annoncer ce temps avec les coûts. Mode d'emploi : `outils/ia-nettete/LISEZMOI.md`.
+- **Sous-titres nets, jamais d'ombre floue** (l'élève, 29/11/2026 : « il reste du flou à côté de chaque sous-titre ») : contour noir franc + petite ombre nette (`finir_karaoke.py`, fiche `"contour": 4, "flou": 0, "espace_mots": 6`). Le halo flou de l'ancien style était pris pour des traces d'effacement.
 - **Avec la vidéo finie, envoyer aussi une vidéo comparative** « CONCURRENT | NOTRE VERSION » synchronisée (`outils/rendu-1080/comparer.sh`) : l'élève l'a demandée sur chaque vidéo.
 - **Rendu en 1080 : lancer `outils/rendu-1080/rendu_memoire.py` à la place de `rendu.py`** (même résultat ; `rendu.py` seul peut monter à 13 Go et être coupé sans message dès qu'il y a beaucoup de textes, ex. sous-titres karaoké).
 - **Son au niveau des réseaux : toujours, en dernier, avant l'envoi** : `bash outils/son/niveau.sh <finie.mp4> <sortie.mp4>` (-14 LUFS, gain constant + limiteur, image non recompressée). Sur MB1470, la version française sortait 5 dB plus faible que l'originale (-20,7 contre -15,8 LUFS).

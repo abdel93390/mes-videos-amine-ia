@@ -10,3 +10,8 @@
 - Essai d'égaliser le timbre des voix françaises sur celui des voix d'origine (spectre moyen par scène) : écarts incohérents d'une scène à l'autre (la voix de la personne compte plus que la pièce). Abandonné.
 - Essai de mesurer l'écho des voix d'origine (pente de décroissance après chaque phrase) : 1,2 à 1,9 s, même dehors, donc on mesure la fin des mots, pas la pièce. Abandonné : réglages fixes par type de lieu.
 - Essai envoyé à l'élève sur 51,5-66,5 s (cuisine) : actuel / léger (force 1) / marqué (force 1,8), mis au même volume.
+
+## 29/11/2026 — MB1470 : calage sur la bouche
+- L'élève voyait un décalage bouche / voix. Débuts : écart médian 0,03 s (bons). Durées : 30 phrases sur 56 hors de ±15 %.
+- 19 phrases réécrites (671 caractères ElevenLabs ; clones maman et garçon recréés depuis les extraits gardés puis supprimés), 9 ralenties de 10-12 % (atempo).
+- Résultat sur les 25 phrases retouchées : 1 → 18 dans la bonne durée. Restent longues : mots très courts (« Pas chère ? », « Le lien est en dessous. » chez Patrick, voix posée).

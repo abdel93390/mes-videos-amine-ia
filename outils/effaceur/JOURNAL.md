@@ -58,3 +58,8 @@ Essai MYB3 : v4 lancée en 1080 (après l'IA de netteté) avec `--bande 1440 173
 
 ## Vérification de v1 sur une vidéo longue (28/11/2026, MB1470, 4 min 19, 3D réaliste, 360x640)
 Vidéo entière : texte effacé sur 4 013 images sur 7 782 en 21 min (4,9 fois la durée). `verifier.py` (nouveau) : netteté de la zone effacée / décor = 1,05 en médiane, 0,86 pour les 5 % les plus bas ; pires à 0,6 (pull rouge à flocons, 0:16) invisibles à l'œil en gros plan ; aucun reste de lettre sur 3 765 images. Pas besoin du bandeau blanc sur cette vidéo.
+
+## 29/11/2026 — MB1470 : « flous » sous les sous-titres vus par l'élève (v07)
+- Cause 1 (2 %) : base de l'IA prise sur la vidéo effacée entière ; l'effaceur avait retouché 235 images sans sous-titre (pulls à motifs). Corrigé : image d'origine hors des boîtes de `detecter.py`.
+- Cause 2 (98 %) : décor inventé sous le texte, lissé sur les motifs. Essai de 4 solutions sur 45-60 s (actuel / vrai décor + grain / bande sombre / bandeau blanc) : vrai décor choisi.
+- `vrai_decor.py` : seuil de mouvement 4 (sur 255), preuve de non-mouvement exigée autour (poids > 0,25), portée ±90 images dans le plan.

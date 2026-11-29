@@ -24,3 +24,10 @@ Les voix de synthèse sonnent « studio », trop sèches à côté de l'image : 
 4. Copier le mix choisi en `mix.wav`, `rendu.py`, puis `niveau.sh` sur la vidéo finie.
 
 Vérifié : avec une liste de lieux vide, le résultat est identique à `mix.py` (à l'échantillon près).
+
+# Calage sur la bouche : `calage_bouche.py`
+Quand l'élève voit « un décalage entre la bouche et les paroles » : la plupart du temps les débuts sont bons, ce sont les DURÉES qui ne collent pas (la bouche bouge encore après la voix, ou l'inverse).
+1. `python3 outils/son/calage_bouche.py travail/<REF> --voixoff <phrases dites hors champ>` : tableau COURT / LONG / OK.
+2. Proposer à l'élève (tableau numéroté, coût annoncé) : les COURTES à ralentir (gratuit) ou à réécrire plus longues, les LONGUES à réécrire plus courtes. Personnes visibles d'abord.
+3. Après son accord : réécrire dans la fiche, régénérer seulement ces phrases (clones recréés puis supprimés, voix.reprises 0, voix.vitesse_max 1.0),
+   puis `--ralentir L03:0.88,...` ; refaire le mixage (`piece.py`), le karaoké et le rendu.

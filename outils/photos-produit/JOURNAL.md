@@ -11,3 +11,42 @@
 ## Étiquette du petit flacon suivie image par image (28/11/2026, MB1470, pub MyBeet → Betalia)
 Flacon MyBeet posé sur une table de 4:05 à 4:13 pendant que le narrateur parle (étiquette illisible mais présente). `etiquette_flacon.py` : corps du flacon Betalia (photo1) posé sur le flacon d'origine, suivi par `cv2.matchTemplate` (score 0,93 à 0,98 une fois posé, 0,6 à 0,8 pendant que la main le pose), couleurs ramenées à la lumière de la pièce, flou de bougé, doigts gardés. Résultat jugé naturel (lumière et douceur raccord).
 Pièges vus : avant que le flacon soit dans la zone de recherche (tenu en main plus haut), le suivi collait l'étiquette sur le canapé ; et la dernière image de la plage était déjà la coupe du plan suivant (étiquette collée sur la cheminée). Solutions : photo du plan précédent prolongée de 0,7 s sur les images « en main », plage arrêtée 1 image avant la coupe.
+
+## v2 — 29/11/2026 : étiquette remplacée sur le flacon tenu à la main
+- Demande de l'élève : « lui, il montre l'objet avec sa main et toi, tu mets juste la photo, pourquoi ? ». Essai sur MYBEET 14230-14309 (2,7 s, flacon tendu vers la caméra qui s'approche) : 78 à 1 244 points suivis par image, étiquette Betalia bien collée, doigts gardés.
+- Réglages : étiquette d'origine 150,530,905,1640 sur l'image 14270 (base 1080 IA) ; étiquette de la photo img1 205,400,688,1035 ; sous-titres polonais 1370-1470 ignorés pour le suivi.
+- Premier rendu trop « collé » (rose de la photo plus vif que la scène) : couleur ramenée au rose de l'étiquette d'origine, proportionnellement à la saturation (le blanc reste blanc), plus ombres de la scène (luminance floue, exposant 0,6).
+- Proportions différentes (MyBeet plus haute que Betalia) : l'étiquette est un peu étirée en hauteur, peu visible.
+- Outil testé depuis le dépôt sur le même plan (source 360 agrandie par l'IA).
+- v2.1 (29/11) : l'élève a vu que la fin du plan « n'allait pas du tout » : quand le flacon recule et tourne, l'étiquette plate débordait du flacon (effet carte collée). Corrigé : la nouvelle étiquette est découpée selon la silhouette de l'ancienne (rose + son bas blanc, prolongé sur la largeur du flacon), et seuls les morceaux de peau venant de l'extérieur sont gardés par-dessus (les petits logos rouges de MyBeet étaient pris pour des doigts et réapparaissaient en taches).
+
+## v3 — 29/11/2026 : étiquette « fondue » dans le flacon (`etiquette_en_main.py`)
+- Retour de l'élève sur la v2.1 : « à la fin, on a l'impression que tu as rajouté une étiquette sur l'étiquette d'origine ». Vu en gros plan : bords droits de la photo, coin qui dépasse sur l'épaule du flacon, liseré de l'ancienne étiquette visible à gauche, rose plus vif que la scène.
+- Corrigé (essai MYBEET 14230-14309) :
+  - forme = enveloppe du rose de l'ancienne étiquette + son bas blanc + son liseré (petits morceaux roses et rouge foncé collés au bord), et la photo, prolongée en rose uni au-delà de ses bords, remplit exactement cette forme ;
+  - le rose de l'étiquette se reconnaît à « peu de vert, plus de bleu que de vert » (la peau, même dans l'ombre, a l'inverse ; l'ancien test prenait le rose sombre pour des doigts) ;
+  - lumière : éclairage de la photo retiré, éclairage de l'ancienne étiquette (rose et blanc séparément) appliqué ;
+  - couleur : chaque pixel est un mélange blanc/rose, on change le blanc et le rose et on garde le mélange (un gain par couleur rendait le texte blanc vert-bleu) ; couleurs de la photo mesurées sur l'étiquette seule, pas sur ses marges ;
+  - flou réglé sur la netteté du texte de l'ancienne étiquette, réglages lissés sur 5 images ;
+  - courbure : écarts des points suivis au modèle plat, lissés en un champ de correction.
+- Marges de la photo : d'abord recopiées en miroir (texte « AVE » répété au bord), puis prolongées (rayures) ; bon réglage : couleur moyenne du bord, lissée le long du bord.
+- Retour suivant : « encore très loin du résultat du concurrent ». Cause : toute la vidéo est passée par la petite définition (360) puis par l'IA de netteté ; notre étiquette, nette comme une photo, ne l'était pas. `--meme-ia` : étiquette posée sur l'image 360 d'origine, puis le tout repassé dans la même IA (Real-ESRGAN général) ; seule la zone de l'étiquette est reprise. Même grain et mêmes lettres « peintes » que le concurrent ; le très petit texte (« Complément alimentaire », « végan ») devient aussi flou que le sien.
+- Erreur rangée : la v2 avait pris le nom `etiquette_flacon.py`, déjà utilisé par l'outil du petit flacon posé (MB1470), et l'avait écrasé. Outil MB1470 remis à l'identique, le mien renommé `etiquette_en_main.py`. Toujours vérifier qu'un nom n'existe pas avant de créer un outil (`ls outils/*/`).
+- v3.1 (29/11, « tu peux encore améliorer jusqu'au même résultat que le concurrent ») : comparaison à taille réelle, image par image :
+  - étiquette étirée de 10 % en hauteur : le rectangle d'origine descendait au fond du flacon (1640) au lieu du vrai bas de l'étiquette (1555) ; repères corrigés des deux côtés (photo : bords du corps 203-694, étiquette 385-1027 ; vidéo : 145,527,900,1555 sur l'image 14270). Proportions identiques au concurrent, le bas arrondi du flacon reste l'original ;
+  - liseré clair sur le bord gauche : halo du fond rose de la photo sur ses 10 premiers pixels → remplacé par la couleur du bord ;
+  - « goutte » sombre en haut : là où l'ancienne étiquette n'a pas de repère de lumière, valeur fixe à bords francs → lumière à deux échelles ;
+  - traces du texte et des icônes rouges de MyBeet dans la lumière (lignes, ombre grise sous « 100 % végan ») → lumière mesurée sur le rose et sur le blanc épais seulement, motifs écartés (écart > 20 % à la lumière locale) ;
+  - tremblement de l'étiquette d'une image à l'autre (3,6 px en moyenne, jusqu'à 15 px à la fin) : la pub est une animation 3D au mouvement fluide → coins lissés sur 7 images (polynôme d'ordre 2, pondéré par les points suivis) et champ de courbure moyenné sur 5 images.
+
+## 29/11/2026 — étiquette du flacon « mal ancrée » (MYBEET 1435027404874910, plan de fin 5:25-5:33)
+L'élève : « lui, quand il pose sa boîte, ça ne bouge pas, c'est ancré ; toi tu l'as mal fait ».
+- Cause : position de l'étiquette repérée image par image sur le rose d'origine : sauts de 15 à 35 px quand les doigts touchent
+  l'étiquette (la peau se mêle au rose), tremblement de 1 à 2 px ensuite.
+- Correction (`exemples/flacon_ancre_MYBEET.py`) :
+  1. flacon posé : médiane glissante (sauts retirés) puis lissage large (Savitzky-Golay 31 images) — l'étiquette ne bouge plus que
+     avec le zoom de la caméra ;
+  2. flacon dans la main : se caler sur le BAS du rose (jamais caché par les doigts, qui tiennent par le haut) et sa largeur dans le
+     tiers bas, hauteur = rapport mesuré sur le flacon posé ; peau retirée du masque ; flou de bougé comme l'image (0,5 × déplacement) ;
+  3. images refaites en 720, passées à l'IA à part, insérées avec `finir_karaoke.py --inserer` (zone sans couleurs gérée).
+- À vérifier toujours : planche « original | nous » image par image sur le passage où la main pose le produit.

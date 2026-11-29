@@ -39,10 +39,19 @@ def un_pot(f, zone):
     return [np.array([h_[0], h_[1], b_[1], b_[0]], np.float32)]
 
 
+reg = {}
 # 1) coins de chaque pot, image par image, lissés dans le temps (sur la vidéo de suivi, rapide)
 par_image = {}
 for pl in C['plans']:
     a, b = pl['images']; mode = pl.get('mode', 'un')
+    tqp = np.array(pl.get('tex_quad', C['tex_quad']), np.float32); basp = pl.get('tex_bas', bas)
+    for k in range(a, b + 1): reg[k] = (tqp, basp)
+    if mode == 'cles':  # un pot, coins donnés à quelques images clés, interpolés entre elles
+        ks = [k for k, _ in pl['cles']]; Qs = np.array([q for _, q in pl['cles']], np.float32)
+        for k in range(a, b + 1):
+            q = np.stack([np.interp(k, ks, Qs[:, i, j]) for i in range(4) for j in range(2)]).reshape(4, 2).astype(np.float32)
+            par_image[k] = par_image.get(k, []) + [q]
+        continue
     if mode == 'fixe':  # coins donnés au début (quads) et, si la caméra bouge, à la fin (quads_fin) : interpolés
         q0 = np.array(pl['quads'], np.float32); q1 = np.array(pl.get('quads_fin', pl['quads']), np.float32)
         for k in range(a, b + 1):
@@ -60,6 +69,16 @@ for pl in C['plans']:
         for k, d in enumerate(det): par_image[a + k] = par_image.get(a + k, []) + list(d)
     print(f"plan {a}-{b} ({mode}) : pots trouvés sur {sum(1 for d in det if d)}/{len(det)} images", flush=True)
 
+# 1b) netteté : réglée une fois par plan, sur l'image du milieu, pour égaler celle de l'étiquette d'origine
+regl = {}
+for pl in C['plans']:
+    a, b = pl['images']; k = (a + b) // 2
+    if not par_image.get(k): continue
+    f = next(lire(ENT, 1080, 1920, k, k)).copy(); tqp, basp = reg.get(k, (tq, bas))
+    d, ac, cible, v = pot3.calibrer(f, par_image[k][0] * 3, tex, tqp, basp)
+    for kk in range(a, b + 1): regl[kk] = dict(douceur=d, accent=ac)
+    print(f"plan {a}-{b} : netteté d'origine {cible:.0f}, réglage douceur {d} accent {ac} -> {v:.0f}", flush=True)
+
 # 2) pose en 1080
 if apercu:
     os.makedirs(apercu, exist_ok=True)
@@ -67,7 +86,7 @@ if apercu:
         a, b = pl['images']
         for k in sorted({a, (a + b) // 2, b}):
             f = next(lire(ENT, 1080, 1920, k, k)).copy(); o = f.copy()
-            for q in par_image.get(k, []): f = pot3.poser(f, q * 3, tex, tq, bas)
+            for q in par_image.get(k, []): f = pot3.poser(f, q * 3, tex, *reg.get(k, (tq, bas)), **regl.get(k, {}))
             x0, y0, x1, y1 = [v * 3 for v in pl['zone']]
             cv2.imwrite(f"{apercu}/p{a}_{k}.jpg", np.hstack([o[y0:y1, x0:x1], f[y0:y1, x0:x1]])[:, :, ::-1])
     sys.exit()
@@ -76,6 +95,6 @@ wr = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fm
 for k, f in enumerate(lire(ENT, 1080, 1920)):
     if k in par_image:
         f = f.copy()
-        for q in par_image[k]: f = pot3.poser(f, q * 3, tex, tq, bas)
+        for q in par_image[k]: f = pot3.poser(f, q * 3, tex, *reg.get(k, (tq, bas)), **regl.get(k, {}))
     wr.stdin.write(np.ascontiguousarray(f).tobytes())
 wr.stdin.close(); wr.wait(); print('écrit', SORT)

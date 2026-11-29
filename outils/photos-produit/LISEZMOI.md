@@ -13,3 +13,12 @@ Regarder un aperçu des recadrages avant toute la vidéo (bords coupés, texte d
 Quand remplacer tout le plan par une photo casserait la scène (le personnage parle encore), remplacer seulement le corps du flacon par celui du flacon de l'élève, suivi image par image :
 `~/.cache/effaceur/env/bin/python /home/user/mes-videos-amine-ia/outils/photos-produit/etiquette_flacon.py <base 1080>.mp4 <sortie>.mp4 reglages.json --essai <1re>,<milieu>,<dernière> --apercu travail/<REF>/essai_flacon`
 Regarder les aperçus (avant | après), puis relancer sans `--essai`. Le faire sur `src.mp4` ET `clean_vmake.mp4` de la base 1080. Mode d'emploi et pièges en haut du script.
+
+## Garder le flacon dans la main, avec l'étiquette de l'élève (`etiquette_en_main.py`) — 29/11/2026
+Mieux que remplacer le plan par une photo : l'étiquette concurrente est suivie image par image (OpenCV, points SIFT) et remplacée par celle de la photo du produit, **fondue** dans le flacon : elle prend la forme exacte de l'ancienne étiquette (plus de coin qui dépasse), sa lumière, sa couleur et son flou, suit la courbure du flacon, et les doigts restent devant.
+(`etiquette_flacon.py` est un autre outil : petit flacon posé sur une table, MB1470.)
+1. Installer OpenCV dans l'environnement de l'IA : `~/.cache/sr/env/bin/pip install opencv-python-headless scipy`.
+2. Repérer, sur une grille, le rectangle de l'étiquette d'origine sur une image nette du plan (`--ref`) et celui de l'étiquette sur la photo du produit (haut de l'étiquette → bas du panneau blanc).
+3. Lancer `etiquette_en_main.py` (mode d'emploi en haut du script) plan par plan, sur la base 1080, avec les images d'origine en petite définition et **`--source src_origine.mp4 --ia --meme-ia`** : l'étiquette passe par le même chemin que la vidéo (petite définition puis même IA), elle a alors le même grain que le reste du flacon. Sans `--meme-ia` : petit texte plus lisible mais étiquette un peu « trop HD ».
+4. Vérifier avec `--controle dossier` (masques) et une planche avant / après en gros plan, surtout la fin des plans (flacon qui recule ou tourne) : bords, doigts, restes de l'ancienne étiquette.
+Marche bien quand l'étiquette est assez grande et que les deux étiquettes ont la même disposition (rose en haut, panneau blanc en bas). Plans difficiles (plusieurs flacons, très petit, versement) : à essayer plan par plan, sinon garder la photo.
