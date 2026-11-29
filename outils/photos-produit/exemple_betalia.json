@@ -1,0 +1,365 @@
+{
+ "taille": [
+  2262,
+  1926
+ ],
+ "fond": [
+  210,
+  4,
+  90
+ ],
+ "elements": [
+  {
+   "type": "anneaux",
+   "centre": [
+    460,
+    110
+   ],
+   "rayons": [
+    330,
+    250,
+    170,
+    90
+   ],
+   "sombre": [
+    165,
+    0,
+    62
+   ],
+   "clair": [
+    240,
+    70,
+    145
+   ],
+   "opacite": 0.45
+  },
+  {
+   "type": "anneaux",
+   "centre": [
+    220,
+    1320
+   ],
+   "rayons": [
+    300,
+    225,
+    150,
+    75
+   ],
+   "sombre": [
+    165,
+    0,
+    62
+   ],
+   "clair": [
+    240,
+    70,
+    145
+   ],
+   "opacite": 0.45
+  },
+  {
+   "type": "anneaux",
+   "centre": [
+    2020,
+    1120
+   ],
+   "rayons": [
+    320,
+    240,
+    160,
+    80
+   ],
+   "sombre": [
+    165,
+    0,
+    62
+   ],
+   "clair": [
+    240,
+    70,
+    145
+   ],
+   "opacite": 0.45
+  },
+  {
+   "type": "icone",
+   "source": "deroulee.png",
+   "boite": [
+    668,
+    294,
+    904,
+    472
+   ],
+   "seuil": 170,
+   "couleur": [
+    252,
+    250,
+    250
+   ]
+  },
+  {
+   "type": "texte",
+   "texte": "Betalia",
+   "boite": [
+    959,
+    302,
+    1660,
+    461
+   ],
+   "couleur": [
+    252,
+    250,
+    250
+   ]
+  },
+  {
+   "type": "texte",
+   "texte": "EXTRAIT",
+   "boite": [
+    687,
+    613,
+    1606,
+    764
+   ],
+   "couleur": [
+    252,
+    250,
+    250
+   ]
+  },
+  {
+   "type": "texte",
+   "texte": "DE BETTERAVE",
+   "boite": [
+    413,
+    802,
+    1896,
+    946
+   ],
+   "couleur": [
+    252,
+    250,
+    250
+   ]
+  },
+  {
+   "type": "texte",
+   "texte": "FER",
+   "boite": [
+    650,
+    1001,
+    852,
+    1082
+   ],
+   "couleur": [
+    252,
+    250,
+    250
+   ]
+  },
+  {
+   "type": "rect",
+   "boite": [
+    931,
+    991,
+    941,
+    1099
+   ],
+   "rayon": 3,
+   "couleur": [
+    252,
+    250,
+    250
+   ]
+  },
+  {
+   "type": "texte",
+   "texte": "VITAMINE",
+   "boite": [
+    1015,
+    1001,
+    1567,
+    1082
+   ],
+   "couleur": [
+    252,
+    250,
+    250
+   ]
+  },
+  {
+   "type": "texte",
+   "texte": "C",
+   "boite": [
+    1611,
+    1002,
+    1684,
+    1083
+   ],
+   "couleur": [
+    252,
+    250,
+    250
+   ]
+  },
+  {
+   "type": "rect",
+   "boite": [
+    665,
+    1236,
+    1682,
+    1389
+   ],
+   "rayon": 77,
+   "couleur": [
+    250,
+    247,
+    248
+   ]
+  },
+  {
+   "type": "texte",
+   "texte": "Complément alimentaire",
+   "boite": [
+    729,
+    1283,
+    1628,
+    1379
+   ],
+   "couleur": [
+    205,
+    8,
+    92
+   ],
+   "graisse": -3
+  },
+  {
+   "type": "rect",
+   "boite": [
+    335,
+    1506,
+    1845,
+    1990
+   ],
+   "rayon": 90,
+   "coins": [
+    true,
+    true,
+    false,
+    false
+   ],
+   "couleur": [
+    245,
+    241,
+    242
+   ]
+  },
+  {
+   "type": "cercle",
+   "centre": [
+    547,
+    1729
+   ],
+   "rayon": 101,
+   "couleur": [
+    205,
+    8,
+    92
+   ]
+  },
+  {
+   "type": "texte",
+   "texte": "60",
+   "boite": [
+    476,
+    1687,
+    627,
+    1770
+   ],
+   "couleur": [
+    252,
+    250,
+    250
+   ]
+  },
+  {
+   "type": "texte",
+   "texte": "gélules",
+   "boite": [
+    712,
+    1694,
+    1080,
+    1797
+   ],
+   "couleur": [
+    205,
+    8,
+    92
+   ]
+  },
+  {
+   "type": "cercle",
+   "centre": [
+    1467,
+    1720
+   ],
+   "rayon": 206,
+   "couleur": [
+    205,
+    8,
+    92
+   ]
+  },
+  {
+   "type": "icone",
+   "source": "deroulee.png",
+   "boite": [
+    1385,
+    1550,
+    1550,
+    1712
+   ],
+   "seuil": 170,
+   "cercle": [
+    1467,
+    1720,
+    175
+   ],
+   "couleur": [
+    252,
+    250,
+    250
+   ]
+  },
+  {
+   "type": "texte",
+   "texte": "100%",
+   "boite": [
+    1338,
+    1723,
+    1585,
+    1789
+   ],
+   "couleur": [
+    252,
+    250,
+    250
+   ]
+  },
+  {
+   "type": "texte",
+   "texte": "végan",
+   "boite": [
+    1348,
+    1811,
+    1577,
+    1882
+   ],
+   "couleur": [
+    252,
+    250,
+    250
+   ]
+  }
+ ]
+}

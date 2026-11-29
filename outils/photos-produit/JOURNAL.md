@@ -60,3 +60,11 @@ Capture de l'élève (5:33, concurrent | nous) : chez le concurrent l'étiquette
   d'origine colonne par colonne, 3,5 % plus large pour couvrir tout le rose d'origine (sinon couture rouge/magenta sur les bords),
   photo rognée de 8 px (liseré sombre), flacon coupé par le bord de l'image géré (copie élargie).
 - À faire pour toute étiquette remplacée sur un objet rond : jamais un rectangle plat collé.
+
+## v4 — 29/11/2026 : étiquette FABRIQUÉE (`fabriquer_etiquette.py`) au lieu d'un morceau de photo
+- Retour de l'élève : « sa photo (du concurrent), il n'y a aucun flou de A à Z, l'étiquette est bien faite et bien fabriquée. Notre problème, on n'arrive pas à fabriquer correctement l'étiquette ».
+- Cause : la « photo » collée est déjà une prise de vue (lumière, arrondi, petite définition, gélule devant le bas) ; repassée par l'IA (`--meme-ia`), le petit texte devient flou.
+- Solution : 1) dérouler l'étiquette de la photo (cylindre : x = centre + rayon × sin(angle)) ; 2) mesurer chaque élément (boîtes des textes mot par mot, pastille, panneau aux coins arrondis de 90, ronds « 60 » et badge, cercles décoratifs) ; 3) la redessiner à plat en grand (Poppins Bold ajustée exactement à chaque boîte, « Complément alimentaire » amincie, logos feuille repris de la photo par seuil puis lissés) ; 4) l'enrouler comme sur un flacon ; 5) `etiquette_en_main.py --propre`, sans `--meme-ia`.
+- Réglages ajoutés à `etiquette_en_main.py` : netteté réglable dans les deux sens (l'IA de la vidéo rend les bords très francs : masque de netteté si besoin), lumière du panneau blanc prise sur le blanc seul et très douce (les icônes de l'ancienne étiquette faisaient des taches grises).
+- Résultat sur MYBEET 14230-14309 : lettres nettes du début à la fin, y compris quand le flacon recule ; plan de l'étiquette rangé dans `exemple_betalia.json`.
+
