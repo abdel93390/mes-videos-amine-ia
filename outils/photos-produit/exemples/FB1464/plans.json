@@ -1,0 +1,137 @@
+{
+ "plans": [
+  {
+   "images": [
+    3917,
+    3938
+   ],
+   "mode": "glisse",
+   "gauche_droite": [
+    454,
+    670
+   ]
+  },
+  {
+   "images": [
+    3939,
+    4016
+   ]
+  },
+  {
+   "images": [
+    4017,
+    4084
+   ]
+  },
+  {
+   "images": [
+    4085,
+    4240
+   ]
+  },
+  {
+   "images": [
+    4241,
+    4329
+   ]
+  },
+  {
+   "images": [
+    4330,
+    4515
+   ]
+  },
+  {
+   "images": [
+    4516,
+    4697
+   ]
+  },
+  {
+   "images": [
+    4698,
+    4841
+   ]
+  },
+  {
+   "images": [
+    4842,
+    4987
+   ]
+  }
+ ],
+ "fondus": [
+  {
+   "images": [
+    4238,
+    4244
+   ],
+   "de": 3,
+   "vers": 4
+  }
+ ],
+ "sous_titres": {
+  "reglages": {
+   "mode": "mots",
+   "y": 1358,
+   "taille": 45,
+   "graisse": 700,
+   "police": "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
+   "couleur": [
+    255,
+    255,
+    255
+   ],
+   "couleur_ombre": [
+    0,
+    0,
+    0
+   ],
+   "decalage": [
+    3,
+    4
+   ],
+   "flou": 2.2,
+   "trait": 0,
+   "max_mots": 6,
+   "max_car": 26,
+   "max_car_ligne": 26,
+   "fusion_min": 0.45,
+   "images": [
+    0,
+    4987
+   ],
+   "largeur": 900
+  },
+  "textes": [
+   {
+    "images": [
+     3919,
+     3938
+    ],
+    "texte": "confiance,"
+   },
+   {
+    "images": [
+     4013,
+     4036
+    ],
+    "texte": "mille cent milligrammes"
+   },
+   {
+    "images": [
+     4037,
+     4051
+    ],
+    "texte": "par jour,"
+   },
+   {
+    "images": [
+     4052,
+     4084
+    ],
+    "texte": "avec fer et vitamine C."
+   }
+  ]
+ }
+}

@@ -1,0 +1,377 @@
+{
+ "taille": [
+  2262,
+  2069
+ ],
+ "fond": [
+  210,
+  4,
+  90
+ ],
+ "elements": [
+  {
+   "type": "anneaux",
+   "centre": [
+    460,
+    118
+   ],
+   "rayons": [
+    330,
+    250,
+    170,
+    90
+   ],
+   "sombre": [
+    165,
+    0,
+    62
+   ],
+   "clair": [
+    240,
+    70,
+    145
+   ],
+   "opacite": 0.45
+  },
+  {
+   "type": "anneaux",
+   "centre": [
+    220,
+    1418
+   ],
+   "rayons": [
+    300,
+    225,
+    150,
+    75
+   ],
+   "sombre": [
+    165,
+    0,
+    62
+   ],
+   "clair": [
+    240,
+    70,
+    145
+   ],
+   "opacite": 0.45
+  },
+  {
+   "type": "anneaux",
+   "centre": [
+    2020,
+    1203
+   ],
+   "rayons": [
+    320,
+    240,
+    160,
+    80
+   ],
+   "sombre": [
+    165,
+    0,
+    62
+   ],
+   "clair": [
+    240,
+    70,
+    145
+   ],
+   "opacite": 0.45
+  },
+  {
+   "type": "icone",
+   "source": "/home/user/amine-monteur-video-ia/travail/MYB3_IA/reelle/deroulee_photo.png",
+   "boite": [
+    668,
+    294,
+    904,
+    472
+   ],
+   "seuil": 170,
+   "couleur": [
+    252,
+    250,
+    250
+   ],
+   "vers": [
+    668,
+    322,
+    904,
+    500
+   ]
+  },
+  {
+   "type": "texte",
+   "texte": "Betalia",
+   "boite": [
+    959,
+    330,
+    1660,
+    489
+   ],
+   "couleur": [
+    252,
+    250,
+    250
+   ]
+  },
+  {
+   "type": "texte",
+   "texte": "EXTRAIT",
+   "boite": [
+    687,
+    664,
+    1606,
+    815
+   ],
+   "couleur": [
+    252,
+    250,
+    250
+   ]
+  },
+  {
+   "type": "texte",
+   "texte": "DE BETTERAVE",
+   "boite": [
+    413,
+    867,
+    1896,
+    1011
+   ],
+   "couleur": [
+    252,
+    250,
+    250
+   ]
+  },
+  {
+   "type": "texte",
+   "texte": "FER",
+   "boite": [
+    650,
+    1078,
+    852,
+    1159
+   ],
+   "couleur": [
+    252,
+    250,
+    250
+   ]
+  },
+  {
+   "type": "rect",
+   "boite": [
+    931,
+    1069,
+    941,
+    1177
+   ],
+   "rayon": 3,
+   "couleur": [
+    252,
+    250,
+    250
+   ]
+  },
+  {
+   "type": "texte",
+   "texte": "VITAMINE",
+   "boite": [
+    1015,
+    1078,
+    1567,
+    1159
+   ],
+   "couleur": [
+    252,
+    250,
+    250
+   ]
+  },
+  {
+   "type": "texte",
+   "texte": "C",
+   "boite": [
+    1611,
+    1079,
+    1684,
+    1160
+   ],
+   "couleur": [
+    252,
+    250,
+    250
+   ]
+  },
+  {
+   "type": "rect",
+   "boite": [
+    665,
+    1333,
+    1682,
+    1486
+   ],
+   "rayon": 77,
+   "couleur": [
+    250,
+    247,
+    248
+   ]
+  },
+  {
+   "type": "texte",
+   "texte": "Complément alimentaire",
+   "boite": [
+    729,
+    1382,
+    1628,
+    1478
+   ],
+   "couleur": [
+    205,
+    8,
+    92
+   ],
+   "graisse": -3
+  },
+  {
+   "type": "rect",
+   "boite": [
+    335,
+    1636,
+    1845,
+    2133
+   ],
+   "rayon": 90,
+   "coins": [
+    true,
+    true,
+    false,
+    false
+   ],
+   "couleur": [
+    245,
+    241,
+    242
+   ]
+  },
+  {
+   "type": "cercle",
+   "centre": [
+    547,
+    1857
+   ],
+   "rayon": 101,
+   "couleur": [
+    205,
+    8,
+    92
+   ]
+  },
+  {
+   "type": "texte",
+   "texte": "60",
+   "boite": [
+    476,
+    1815,
+    627,
+    1898
+   ],
+   "couleur": [
+    252,
+    250,
+    250
+   ]
+  },
+  {
+   "type": "texte",
+   "texte": "gélules",
+   "boite": [
+    712,
+    1824,
+    1080,
+    1927
+   ],
+   "couleur": [
+    205,
+    8,
+    92
+   ]
+  },
+  {
+   "type": "cercle",
+   "centre": [
+    1467,
+    1848
+   ],
+   "rayon": 206,
+   "couleur": [
+    205,
+    8,
+    92
+   ]
+  },
+  {
+   "type": "icone",
+   "source": "/home/user/amine-monteur-video-ia/travail/MYB3_IA/reelle/deroulee_photo.png",
+   "boite": [
+    1385,
+    1550,
+    1550,
+    1712
+   ],
+   "seuil": 170,
+   "cercle": [
+    1467,
+    1720,
+    175
+   ],
+   "couleur": [
+    252,
+    250,
+    250
+   ],
+   "vers": [
+    1385,
+    1671,
+    1550,
+    1833
+   ]
+  },
+  {
+   "type": "texte",
+   "texte": "100 %",
+   "boite": [
+    1338,
+    1853,
+    1585,
+    1919
+   ],
+   "couleur": [
+    252,
+    250,
+    250
+   ]
+  },
+  {
+   "type": "texte",
+   "texte": "Végane",
+   "boite": [
+    1348,
+    1948,
+    1577,
+    2019
+   ],
+   "couleur": [
+    252,
+    250,
+    250
+   ]
+  }
+ ]
+}

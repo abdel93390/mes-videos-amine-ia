@@ -106,3 +106,9 @@ Capture de l'élève (5:33, concurrent | nous) : chez le concurrent l'étiquette
 - Plan 68 s (Kie, déjà livré en v10) : petit texte déformé aussi → `coller_etiquette.py` avec l'image ChatGPT : suivi corrélation 0,92-0,98, texte net sur les 44 images, pas de raccord visible.
 - `coller_etiquette.py` essayé sur le badge vert (pot qui bouge et grossit) : étiquette dédoublée ; sur le pot contre la joue (zone penchée) : suivi perdu (corrélation -1). Gardés en image fixe.
 - Pot posé immobile sur le canapé : zone de l'image ChatGPT collée (recalée par corrélation de phase) → texte stable.
+
+## 01/12/2026 — FB1464 v08 : toute l'étiquette du pot refaite (0 crédit)
+- Défauts trouvés dans la v07 livrée : bas de l'étiquette resté MyBeet (texte polonais « kapsułek », pastille drapeau polonais) ; étiquette collée qui glisse sur le pot (texte coupé à droite en fin de vidéo) ; fondu 4238-4244 avec l'ancien pot MyBeet en transparence ; sous-titres doublés sur le pot (4013-4084).
+- Le pot MyBeet est plus haut que celui de Betalia (étiquette 1,405 au lieu de 1,31) : étiquette fabriquée plus haute, lettres non étirées.
+- Repérage : couleur rose ; 8 plans fixes (pot et caméra immobiles, coupes franches) + entrée en glissant (3917-3938) + 1 fondu.
+- Essais ratés corrigés : flou de mouvement ajouté à l'entrée (l'original est net, rendu « brouillé ») ; détection de peau à l'entrée (prenait l'ombre des sous-titres : ancienne étiquette visible) ; fondu corrigé par différence (l'ancien pot MyBeet restait) -> image du fondu refaite avec les deux pots propres.
