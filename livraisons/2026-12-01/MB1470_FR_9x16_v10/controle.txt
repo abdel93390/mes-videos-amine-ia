@@ -1,0 +1,4 @@
+Contrôle MB1470 v10 (01/12/2026)
+- 1080x1920, 259,4 s, 7782 images (identique à la v09), son copié.
+- Seules les images 7348-7585 (pot sur la table) sont modifiées. Vérifié en gros plan : pose du pot par la main (7348-7365) et pot posé (7366-7585).
+- Reste : image douce d'origine (vidéo IA), le petit texte de l'étiquette est lisible mais pas parfaitement net.
