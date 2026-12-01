@@ -1,0 +1,5 @@
+Contrôle FB1464 v08 (01/12/2026)
+- Vidéo : 1080x1920, 207,8 s, 4988 images (identique à la v07), son copié de la v07.
+- Seule la partie 2:43-3:28 (images 3917-4987) est modifiée : étiquette du pot.
+- Vérifié en gros plan : chaque plan (début / milieu / fin), l'entrée du pot, le fondu 4238-4244, les sous-titres sur le pot (4013-4084), la main devant le pot (3944-3962).
+- Reste connu : 1 à 2 images floues où la main passe vite sur le pot (3952-3955) gardent de très petits bords de l'ancienne étiquette au ras des doigts.
