@@ -15,6 +15,7 @@ p = argparse.ArgumentParser(); p.add_argument('video'); p.add_argument('sortie')
 p.add_argument('--ratio', type=float, default=1.405, help='hauteur / largeur de l étiquette vue de face')
 p.add_argument('--bande-st', default='1300,1420', help='lignes y des sous-titres incrustés')
 p.add_argument('--apercu', default=None)
+p.add_argument('--images', default='', help='avec --apercu : liste d images à montrer (sinon début / milieu / fin)')
 p.add_argument('--rendu', default='/home/user/amine-monteur-video-ia/amine/scripts', help='dossier de rendu.py (pour redessiner les sous-titres)')
 A = p.parse_args()
 ST0, ST1 = map(int, A.bande_st.split(','))
@@ -116,9 +117,21 @@ def poser(f, k, top, L, R, fond_propre=None, flou=0):
     if e is None: return f
     x0, y0, x1, y1, big, a = e
     if fond_propre is not None:  # main, craie : écart avec le pot sans rien devant (médiane du plan)
-        d = np.abs(f[y0:y1, x0:x1].astype(np.int16) - fond_propre[y0:y1, x0:x1].astype(np.int16)).max(2)
-        m = cv2.morphologyEx((d > 38).astype(np.uint8), cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
-        occ = cv2.dilate(m, np.ones((5, 5), np.uint8)).astype(np.float32)
+        # ce qui passe devant : la main repérée à sa couleur (peau en YCrCb, nettement à part du rose et du blanc de l'étiquette),
+        # la manche (noire), la craie tenue (blanche, collée aux doigts, là où l'étiquette neuve n'est pas blanche) ; bords doux
+        z = f[y0:y1, x0:x1]; ycc = cv2.cvtColor(z, cv2.COLOR_BGR2YCrCb).astype(np.float32); Y, Cr, Cb = ycc[..., 0], ycc[..., 1], ycc[..., 2]
+        peau = np.clip((170 - Cr) / 4, 0, 1) * np.clip((Cr - 144) / 4, 0, 1) * np.clip((118 - Cb) / 4, 0, 1) * np.clip((Y - 70) / 20, 0, 1)  # main FB1464 : Cr 154-158, Cb 109-111 ; étiquette : Cb >= 120
+        manche = np.clip((50 - Y) / 15, 0, 1) * (np.abs(z.astype(np.int16) - fond_propre[y0:y1, x0:x1].astype(np.int16)).max(2) > 30)
+        main = np.maximum(peau, manche)
+        mb = cv2.morphologyEx((main > 0.5).astype(np.uint8), cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8))
+        n_, lb_, st_, _ = cv2.connectedComponentsWithStats(mb)
+        garde = np.isin(lb_, [j for j in range(1, n_) if st_[j, 4] >= 400]).astype(np.float32)
+        main = np.maximum(main * cv2.dilate(garde, np.ones((7, 7), np.uint8)), garde)  # bords doux de la main, pas d'élargissement
+        hs = cv2.cvtColor(z, cv2.COLOR_BGR2HSV).astype(np.int16)
+        neuve_blanche = big.min(2) > 200
+        craie = (hs[..., 1] < 25) & (hs[..., 2] > 215) & ~neuve_blanche & (cv2.dilate(garde, np.ones((13, 13), np.uint8)) > 0)
+        occ = np.maximum(main, craie.astype(np.float32))
+        occ = cv2.GaussianBlur(cv2.dilate(occ, np.ones((3, 3), np.uint8)), (0, 0), 1.5)
     else:  # pot qui entre en glissant, seul (pas de main) : rien devant, sauf le sous-titre (redessiné ou gardé ci-dessous)
         occ = np.zeros((y1 - y0, x1 - x0), np.float32)
     c = calque_de(k)
@@ -191,6 +204,7 @@ if A.apercu:
     os.makedirs(A.apercu, exist_ok=True)
     ks = sorted({k for g in G for k in (g['a'], (g['a'] + g['b']) // 2, g['b'])} | {k for fd in FONDUS for k in range(fd['images'][0], fd['images'][1] + 1)}
                 | {k for (a, b) in CALQUES for k in (a, (a + b) // 2)})
+    if A.images: ks = [int(v) for v in A.images.split(',')]
     for k in ks:
         f = lire(k); g, info = corrige(f, k)
         cv2.imwrite(f'{A.apercu}/{k}.jpg', np.hstack([f, g])[200:1700]); print(k, info or '')
