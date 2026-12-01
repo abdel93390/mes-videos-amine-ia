@@ -15,6 +15,7 @@ p = argparse.ArgumentParser(); p.add_argument('video'); p.add_argument('sortie')
 p.add_argument('--ratio', type=float, default=1.405, help='hauteur / largeur de l étiquette vue de face')
 p.add_argument('--bande-st', default='1300,1420', help='lignes y des sous-titres incrustés')
 p.add_argument('--apercu', default=None)
+p.add_argument('--maxrate', default='3400k', help='débit vidéo maximal (fichier sous 100 Mo pour GitHub)')
 p.add_argument('--images', default='', help='avec --apercu : liste d images à montrer (sinon début / milieu / fin)')
 p.add_argument('--rendu', default='/home/user/amine-monteur-video-ia/amine/scripts', help='dossier de rendu.py (pour redessiner les sous-titres)')
 A = p.parse_args()
@@ -30,23 +31,30 @@ def lire(k):
 
 
 def rose(f):
-    h = cv2.cvtColor(f, cv2.COLOR_BGR2HSV).astype(np.int16)
-    return ((h[..., 0] > 155) | (h[..., 0] < 6)) & (h[..., 1] > 110) & (h[..., 2] > 100)
+    h = cv2.cvtColor(f, cv2.COLOR_BGR2HSV).astype(np.int16); vmin = OPT.get('rose_v_min', 100) if 'OPT' in globals() else 100
+    return ((h[..., 0] > 155) | (h[..., 0] < 6)) & (h[..., 1] > 110) & (h[..., 2] > vmin)
 
 
-def mesure(f):
-    """haut, gauche, droite de l'étiquette rose (plus grande tache rose), bords pris au-dessus des sous-titres."""
-    m = cv2.morphologyEx(rose(f).astype(np.uint8), cv2.MORPH_OPEN, np.ones((5, 5), np.uint8))
+def mesure(f, zone=None):
+    """haut, gauche, droite de l'étiquette rose (plus grande tache rose, dans la zone si donnée), bords pris au-dessus des sous-titres."""
+    if zone:
+        x0, y0, x1, y1 = zone; r = mesure_brut(f[y0:y1, x0:x1], 600)
+        return None if r is None else (r[0] + y0, r[1] + x0, r[2] + x0)
+    return mesure_brut(f, 6000)
+
+
+def mesure_brut(f, aire_min):
+    m = cv2.morphologyEx(rose(f).astype(np.uint8), cv2.MORPH_OPEN, np.ones((3 if aire_min < 6000 else 5,) * 2, np.uint8))
     n, lb, st, _ = cv2.connectedComponentsWithStats(m)
     if n < 2: return None
     j = 1 + st[1:, 4].argmax(); x, y, w, h, a = st[j]
-    if a < 6000: return None
-    rows = [r for r in range(y + 8, min(y + 70, f.shape[0])) if not (ST0 - 5 <= r <= ST1 + 5)]
+    if a < aire_min: return None
+    rows = [r for r in range(y + 4, min(y + max(12, int(0.35 * h)), f.shape[0])) if not (ST0 - 5 <= r <= ST1 + 5)]
     L, R = [], []
     for r in rows:
         xs = np.where(lb[r] == j)[0]
         if len(xs) > 0.6 * w: L.append(xs.min()); R.append(xs.max())
-    if len(L) < 5: return None
+    if len(L) < 4: return None
     return float(y), float(np.median(L)), float(np.median(R) + 1)
 
 
@@ -77,6 +85,18 @@ def sous_titres_masque(f, x0, x1, ya, yb):
     m[a - ya:b - ya] = cv2.dilate(lettres, np.ones((3, 3), np.uint8)); return m
 
 
+OPT = {}
+
+
+def teinte_bouchon(etq, f, top, L, R):
+    """blanc du bouchon / épaule du pot (au-dessus de l'étiquette) : balance des blancs de la scène, rose Betalia gardé."""
+    w = R - L; y0, y1 = int(top - 0.30 * w), int(top - 0.08 * w); x0, x1 = int(L + 0.25 * w), int(R - 0.25 * w)
+    z = f[max(0, y0):y1, x0:x1].reshape(-1, 3).astype(np.float32)
+    if len(z) < 20: return etq
+    blanc = np.percentile(z, 80, axis=0); g = blanc / 250.0
+    return np.clip(etq * g[None, None, :], 0, 255)
+
+
 def teinte(etq, f, x0, y0, x1, y1):
     """couleurs calées sur la scène (rose et blanc de l'étiquette d'origine) et ombre du cylindre (luminosité du rose par colonne)."""
     z = f[y0:y1, x0:x1].astype(np.float32); r = rose(f[y0:y1, x0:x1]); hh = cv2.cvtColor(f[y0:y1, x0:x1], cv2.COLOR_BGR2HSV)
@@ -104,6 +124,24 @@ def geometrie(top, L, R):
 
 def etiquette_posee(f_ref, top, L, R, flou=0):
     """étiquette propre au rectangle (sous-pixel), teintée d'après f_ref ; renvoie (x0,y0,x1,y1, image, alpha)."""
+    if OPT.get('teinte') == 'bouchon' or OPT.get('douceur'):
+        x0, y0, x1, y1, a, w, h = geometrie(top, L, R)
+        if y1 <= y0 or x1 <= x0: return None
+        M = np.float32([[w / ETQ.shape[1], 0, L - x0], [0, h / ETQ.shape[0], top - y0]])
+        big = cv2.warpAffine(ETQ, M, (x1 - x0, y1 - y0), flags=cv2.INTER_AREA, borderMode=cv2.BORDER_REPLICATE)
+        if OPT.get('courbure'):  # pot vu d'un peu au-dessus : les lignes de l'étiquette s'arrondissent vers le bas au milieu
+            hh, ww = big.shape[:2]; u = (np.arange(ww) + x0 + 0.5 - (L + R) / 2) / (w / 2); dy = OPT['courbure'] * h * (1 - np.clip(u, -1, 1) ** 2)
+            mx, my = np.meshgrid(np.arange(ww, dtype=np.float32), np.arange(hh, dtype=np.float32)); my = my - dy[None, :].astype(np.float32)
+            big = cv2.remap(big, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+            yy = np.arange(hh)[:, None] + y0 + 0.5; top_c = top + dy[None, :]; bot_c = top + h + dy[None, :]
+            a = np.clip(np.minimum(yy - top_c, bot_c - yy) + 0.5, 0, 1) * np.clip(1.6 * (1 - np.abs(np.clip(u, -1, 1))) * w / 6, 0, 1)[None, :]
+        if OPT.get('douceur'): big = cv2.GaussianBlur(big, (0, 0), OPT['douceur'])
+        if isinstance(flou, tuple) and max(flou) > 1.5:  # pot qui bouge vite : même flou de mouvement que l'image
+            big = cv2.blur(big, (max(1, int(flou[0]) | 1), max(1, int(flou[1]) | 1)))
+        big = teinte_bouchon(big, f_ref, top, L, R) if OPT.get('teinte') == 'bouchon' else teinte(big, f_ref, x0, y0, x1, y1)
+        # ombre du cylindre : bords un peu plus sombres
+        xx = (np.arange(x1 - x0) + x0 + 0.5 - (L + R) / 2) / (w / 2); big = big * np.clip(1 - 0.18 * np.abs(xx) ** 3, 0.6, 1)[None, :, None]
+        return x0, y0, x1, y1, big, a
     x0, y0, x1, y1, a, w, h = geometrie(top, L, R)
     if y1 <= y0 or x1 <= x0: return None
     M = np.float32([[w / ETQ.shape[1], 0, L - x0], [0, h / ETQ.shape[0], top - y0]])
@@ -113,10 +151,16 @@ def etiquette_posee(f_ref, top, L, R, flou=0):
 
 
 def poser(f, k, top, L, R, fond_propre=None, flou=0):
+    flou = flou if isinstance(flou, tuple) else flou
     e = etiquette_posee(f if fond_propre is None else fond_propre, top, L, R, flou)
     if e is None: return f
     x0, y0, x1, y1, big, a = e
-    if fond_propre is not None:  # main, craie : écart avec le pot sans rien devant (médiane du plan)
+    if OPT.get('masque') == 'couleur':  # l'étiquette neuve seulement là où l'ancienne se voit (rose ou blanc) : doigts et main devant
+        hs = cv2.cvtColor(f[y0:y1, x0:x1], cv2.COLOR_BGR2HSV).astype(np.int16)
+        etq = (((hs[..., 0] > 150) | (hs[..., 0] < 5)) & (hs[..., 1] > 70) & (hs[..., 2] > 60)) | ((hs[..., 1] < 45) & (hs[..., 2] > 140))
+        etq = cv2.morphologyEx(etq.astype(np.uint8), cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8))
+        occ = 1 - cv2.morphologyEx(etq, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8)).astype(np.float32)
+    elif fond_propre is not None:  # main, craie : écart avec le pot sans rien devant (médiane du plan)
         # ce qui passe devant : la main repérée à sa couleur (peau en YCrCb, nettement à part du rose et du blanc de l'étiquette),
         # la manche (noire), la craie tenue (blanche, collée aux doigts, là où l'étiquette neuve n'est pas blanche) ; bords doux
         z = f[y0:y1, x0:x1]; ycc = cv2.cvtColor(z, cv2.COLOR_BGR2YCrCb).astype(np.float32); Y, Cr, Cb = ycc[..., 0], ycc[..., 1], ycc[..., 2]
@@ -152,19 +196,29 @@ def poser(f, k, top, L, R, fond_propre=None, flou=0):
 
 # ------------------------------------------------------------------ 1) géométrie et pot « propre » de chaque plan
 G = []
+OPT.update(CF.get('options', {}))
 for n, pl in enumerate(PL):
-    a, b = pl['images']
-    if pl.get('mode') == 'glisse':
+    a, b = pl['images']; Z = pl.get('zone')
+    if pl.get('mode') == 'suivi':  # pot tenu ou posé par une main : position mesurée à chaque image (lissée)
+        M_ = {}
+        for k in range(a, b + 1):
+            r = mesure(lire(k), Z)
+            if r: M_[k] = r
+        kk = sorted(M_); arr = np.array([M_[k] for k in kk])
+        tt = np.stack([np.interp(range(a, b + 1), kk, arr[:, i]) for i in range(3)], 1)
+        lis = pl.get('lissage', 1); tt = np.array([np.median(tt[max(0, i - lis):i + lis + 1], 0) for i in range(len(tt))])
+        G.append(dict(a=a, b=b, mode='suivi', pos=tt)); print(f'plan {n} {a}-{b} suivi : {len(kk)}/{b - a + 1} mesures', flush=True)
+    elif pl.get('mode') == 'glisse':
         L, R = pl['gauche_droite']; tops = {}
         for k in range(a, b + 1):
-            r = mesure(lire(k))
+            r = mesure(lire(k), Z)
             if r: tops[k] = r[0]
         kk = sorted(tops); tt = np.interp(range(a, b + 1), kk, [tops[k] for k in kk])
         G.append(dict(a=a, b=b, mode='glisse', L=L, R=R, tops=tt)); print(f'plan {n} {a}-{b} glisse : haut {tt[0]:.0f} -> {tt[-1]:.0f}', flush=True)
     else:
         ech = np.linspace(a, b, min(41, b - a + 1)).astype(int); mes, imgs = [], []
         for k in ech:
-            f = lire(k); imgs.append(f); r = mesure(f)
+            f = lire(k); imgs.append(f); r = mesure(f, Z)
             if r: mes.append(r)
         top, L, R = np.median(np.array(mes), 0); fond = np.median(np.stack(imgs), 0).astype(np.uint8)
         G.append(dict(a=a, b=b, mode='fixe', top=top, L=L, R=R, fond=fond))
@@ -195,6 +249,10 @@ def corrige(f, k):
     for g in G:
         if g['a'] <= k <= g['b']:
             if g['mode'] == 'fixe': return poser(f, k, g['top'], g['L'], g['R'], g['fond']), None
+            if g['mode'] == 'suivi':
+                P_ = g['pos']; i = k - g['a']; t_, L_, R_ = P_[i]; j0, j1 = max(i - 1, 0), min(i + 1, len(P_) - 1)
+                v = np.abs(P_[j1] - P_[j0]) / max(j1 - j0, 1)
+                return poser(f, k, t_, L_, R_, None, flou=(0.8 * v[1], 0.8 * v[0])), None
             i = k - g['a']; tt = g['tops']; v = abs(tt[min(i + 1, len(tt) - 1)] - tt[max(i - 1, 0)]) / 2
             return poser(f, k, tt[i], g['L'], g['R'], None), None  # pas de flou : l'original est net
     return f, None
@@ -212,7 +270,7 @@ if A.apercu:
 
 # ------------------------------------------------------------------ 2) toute la vidéo, son copié
 w = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-i', A.video,
-                      '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-preset', 'slow', '-crf', '18', '-maxrate', '3400k', '-bufsize', '6800k',
+                      '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-preset', 'slow', '-crf', '18', '-maxrate', A.maxrate, '-bufsize', str(2 * int(A.maxrate.rstrip('k'))) + 'k',
                       '-profile:v', 'high', '-pix_fmt', 'yuv420p', '-c:a', 'copy', '-movflags', '+faststart', A.sortie], stdin=subprocess.PIPE)
 cap.set(cv2.CAP_PROP_POS_FRAMES, 0); k = 0; modif = 0
 debut, fin = min(g['a'] for g in G), max(g['b'] for g in G)

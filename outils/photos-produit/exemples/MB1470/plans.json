@@ -1,0 +1,3 @@
+{"options": {"masque": "couleur", "teinte": "bouchon", "douceur": 0.9, "courbure": 0.05, "rose_v_min": 130},
+ "plans": [{"images": [7348, 7359], "mode": "suivi", "zone": [150, 1300, 430, 1720], "lissage": 0},
+           {"images": [7360, 7585], "mode": "suivi", "zone": [150, 1300, 430, 1720], "lissage": 7}]}
