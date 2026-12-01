@@ -24,6 +24,7 @@ L'élève a vu qu'en bas de l'étiquette restaient « 60 kapsułek » et les 2 p
 - rangées mesurées sur la vidéo : haut du rose = haut du rect + 0,022 h, fin du rose = + 0,983 h ; la bande blanche suit, **tassée à 0,85** (plus courte sur le flacon d'origine), le bas du flacon reste visible ;
 - couleurs : gain du rose et gain du blanc pris sur la vidéo, ombre du cylindre par colonnes ;
 - main, manche et tableau gardés, mais **seulement les grandes taches** (150 px et plus) : sinon des pixels des anciennes lettres pris pour de la peau laissent des points blancs dans le texte ;
+- **fondus entre deux plans** : quand un plan entre en fondu, le flacon d'origine apparaît en transparence 2 ou 3 images AVANT que l'étiquette soit posée (rose trop pâle pour être repéré). FB1464 : « MyBeet » visible à 2:56 (images 4238-4240), vu seulement en regardant le début et la fin de chaque plan. Après la pose, vérifier les images juste avant chaque plan ; `fondu_flacon.py --avant N --apres M --zone x0,y0,x1,y1` refait le fondu avec l'image propre (a mesuré sur chaque image).
 - sortie sans perte ; ensuite `rendu_karaoke.py` sur cette base. Tester d'abord : `--test 3930,4150,4300,4900 --dossier D` (original | nouveau).
 ```bash
 python3 outils/etiquette/etiquette_complete.py base_finale.mp4 base_etiquette.mp4 --photo photo_produit.webp --config craie_flacon_etiquette.json
