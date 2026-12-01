@@ -17,7 +17,8 @@ from PIL import Image, ImageDraw, ImageFont
 
 ap = argparse.ArgumentParser(); ap.add_argument('cfg'); ap.add_argument('source'); ap.add_argument('base'); ap.add_argument('sortie')
 ap.add_argument('--test'); ap.add_argument('--dossier', default='.'); ap.add_argument('--seuls')
-ap.add_argument('--coller'); ap.add_argument('--zones'); ap.add_argument('--plage'); ap.add_argument('--police', default=__file__.replace('craie-tableau/craie_1080.py', 'polices/ArchitectsDaughter-Regular.ttf')); A = ap.parse_args()
+ap.add_argument('--coller'); ap.add_argument('--grain', action='store_true', help='ancien rendu granuleux et adouci (avant le 01/12/2026)'); ap.add_argument('--zones'); ap.add_argument('--plage'); ap.add_argument('--police', default=__file__.replace('craie-tableau/craie_1080.py', 'polices/ArchitectsDaughter-Regular.ttf')); A = ap.parse_args()
+A.net = not A.grain   # par défaut : texte NET (dessiné 3x plus grand puis réduit, grain très léger), comme les mots d'origine
 
 # analyse de craie_flacon.py (sans lancer son main)
 _code = open(__file__.replace('craie_1080.py', 'craie_flacon.py')).read().rsplit('\nmain()', 1)[0]
@@ -47,6 +48,7 @@ def calque_1080(m, c, shK):
     u = (pts[:, 1] - cen[1]) * ca + (pts[:, 0] - cen[0]) * sa
     v = -(pts[:, 1] - cen[1]) * sa + (pts[:, 0] - cen[0]) * ca
     umin, umax = np.percentile(u, [0.5, 99.5]); vmin, vmax = np.percentile(v, [1, 99])
+    SS = 3 if A.net else 1; KR = K * SS   # rendu sur-échantillonné
     lignes = c['texte'].split('\n'); nl = len(lignes); haut = vmax - vmin
     ref = ImageFont.truetype(A.police, 100); bb = ref.getbbox('H'); cap100 = bb[3] - bb[1]
     interl = c.get('interligne', 1.35); hl = haut / (nl + (nl - 1) * (interl - 1))
@@ -56,33 +58,37 @@ def calque_1080(m, c, shK):
         if max(lw) <= larg_max or taille <= 10: break
         taille -= 1
     # rendu à l'échelle K (mêmes positions que craie_flacon, en unités 720)
-    fK = ImageFont.truetype(A.police, int(round(taille * K)))
+    fK = ImageFont.truetype(A.police, int(round(taille * KR)))
     f = ImageFont.truetype(A.police, taille); capb = f.getbbox('H'); cap = capb[3] - capb[1]
     pas = cap * interl; bloc_h = cap + pas * (nl - 1); bw = max(lw); cw, ch = int(bw + 40), int(bloc_h + 60)
-    calque = Image.new('L', (int(cw * K), int(ch * K)), 0); dr = ImageDraw.Draw(calque)
-    ordre = np.zeros((int(ch * K), int(cw * K)), np.float32); total = sum(lw); deja = 0
+    calque = Image.new('L', (int(cw * KR), int(ch * KR)), 0); dr = ImageDraw.Draw(calque)
+    ordre = np.zeros((int(ch * KR), int(cw * KR)), np.float32); total = sum(lw); deja = 0
     capbK = fK.getbbox('H'); capK = capbK[3] - capbK[1]
     for i, l in enumerate(lignes):
         al = c.get('align', 'centre')
         x = 20 + (bw - lw[i]) * (0.5 if al == 'centre' else (1.0 if al == 'droite' else 0.0)) - f.getbbox(l)[0]
         ytop = 30 + i * pas
-        xK = x * K; yK = ytop * K
-        dr.text((xK, yK - capbK[1]), l, font=fK, fill=255, stroke_width=1 if taille * K >= 50 else 0, stroke_fill=255)
+        xK = x * KR; yK = ytop * KR
+        dr.text((xK, yK - capbK[1]), l, font=fK, fill=255, stroke_width=(1 if taille * K >= 50 else 0) * SS, stroke_fill=255)
         drapeau_un(dr, xK, yK, fK, l, capK)
-        y0, y1 = int((ytop - cap * 0.45) * K), int((ytop + cap * 1.45) * K)
-        xs = np.arange(int(cw * K)) / K
-        ordre[max(0, y0):min(int(ch * K), y1), :] = np.clip((deja + (xs - x)) / total, 0, 1)[None, :]
+        y0, y1 = int((ytop - cap * 0.45) * KR), int((ytop + cap * 1.45) * KR)
+        xs = np.arange(int(cw * KR)) / KR
+        ordre[max(0, y0):min(int(ch * KR), y1), :] = np.clip((deja + (xs - x)) / total, 0, 1)[None, :]
         deja += lw[i]
     a = np.array(calque, np.float32) / 255
     rng = np.random.default_rng(len(c['texte']))
-    tex = np.clip(0.80 + 0.22 * nd.gaussian_filter(rng.standard_normal(a.shape), 0.9 * K) * 2.2, 0.45, 1.0)
-    a = nd.gaussian_filter(a, 0.45 * K) * tex
+    if A.net:   # grain très léger (les lettres d'origine sont nettes et pleines), anti-crénelage seulement
+        tex = np.clip(0.94 + 0.06 * nd.gaussian_filter(rng.standard_normal(a.shape), 0.9 * KR) * 2.2, 0.82, 1.0)
+        a = nd.gaussian_filter(a, 0.5 * SS) * tex
+    else:
+        tex = np.clip(0.80 + 0.22 * nd.gaussian_filter(rng.standard_normal(a.shape), 0.9 * K) * 2.2, 0.45, 1.0)
+        a = nd.gaussian_filter(a, 0.45 * K) * tex
     uc = (umin + umax) / 2; vc = (vmin + vmax) / 2
     hK, wK = shK
     yy, xx = np.mgrid[0:hK, 0:wK].astype(np.float32); yy /= K; xx /= K
     du = (xx - cen[1]) * ca + (yy - cen[0]) * sa - uc
     dv = -(xx - cen[1]) * sa + (yy - cen[0]) * ca - vc
-    cx = (20 + bw / 2 + du + c.get('decalage', [0, 0])[0]) * K; cy = (30 + bloc_h / 2 + dv + c.get('decalage', [0, 0])[1]) * K
+    cx = (20 + bw / 2 + du + c.get('decalage', [0, 0])[0]) * KR + (SS - 1) / 2; cy = (30 + bloc_h / 2 + dv + c.get('decalage', [0, 0])[1]) * KR + (SS - 1) / 2
     return nd.map_coordinates(a, [cy, cx], order=1, cval=0), nd.map_coordinates(ordre, [cy, cx], order=0, cval=1)
 
 

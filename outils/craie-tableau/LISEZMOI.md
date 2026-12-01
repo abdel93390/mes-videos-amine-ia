@@ -22,3 +22,6 @@ Les images des mots viennent de `tts/<ligne>.json` (début de la ligne + temps d
 - Corrige : dernière lettre jamais écrite, restes des lettres d'origine autour des barres et croix, tache dans un mot, « 1 » qui se lit « I » (petit drapeau ajouté), bâton de craie abîmé dans la main.
 - N'efface que ce qui n'est pas du tableau : le grain du tableau reste.
 - **Toujours** faire `--test <fin de chaque plan>` et regarder chaque mot (haut = avant, bas = après) avant le calcul complet. Environ 40 min pour 3 min 28 s en 1080.
+
+## Texte net par défaut (01/12/2026, FB1464 v12)
+L'élève voyait encore « des flous » : c'étaient les mots français à la craie (« À FROID », « AJOUTE AU PANIER »), granuleux et adoucis (grain fort 0,45-1,0 et flou 0,45 x 1,5 px), à côté des mots d'origine nets et pleins. Repéré en comparant la netteté (laplacien par carrés de 80 px) de la vidéo finie et de la source agrandie : seuls les carrés des mots refaits étaient plus flous. `craie_1080.py` dessine maintenant le texte 3 fois plus grand puis le réduit (bords nets), avec un grain très léger (0,82-1,0). `--grain` redonne l'ancien rendu.
