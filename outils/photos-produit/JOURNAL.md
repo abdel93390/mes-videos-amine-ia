@@ -113,3 +113,16 @@ Capture de l'élève (5:33, concurrent | nous) : chez le concurrent l'étiquette
 - Repérage : couleur rose ; 8 plans fixes (pot et caméra immobiles, coupes franches) + entrée en glissant (3917-3938) + 1 fondu.
 - Essais ratés corrigés : flou de mouvement ajouté à l'entrée (l'original est net, rendu « brouillé ») ; détection de peau à l'entrée (prenait l'ombre des sous-titres : ancienne étiquette visible) ; fondu corrigé par différence (l'ancien pot MyBeet restait) -> image du fondu refaite avec les deux pots propres.
 - Main qui passe devant le pot (3944-3962) : l'écart avec le pot « propre » faisait réapparaître l'ancienne étiquette (la v07 la perdait sous la main). Main repérée à sa couleur en YCrCb (peau FB1464 : Cr 154-158, Cb 109-111 ; étiquette : Cb >= 120), morceaux < 400 px retirés, bords doux ; fin de la glissade (3939-3941) traitée comme pot en mouvement. Livrée en v08.
+
+## 01/12/2026 — MYBEET 1435027404874910 : fin animée par Kling + flacon de la cuisine (Higgsfield de l'élève, 11,5 crédits annoncés)
+- Prix réels Higgsfield (estimate_video_cost) : kling_o3_flf pro sans son = 1,25 crédit/s (8 s = 10 crédits, 4 s = 5) ; gpt_image_2_6
+  (moteur de ChatGPT) = 0,75 crédit en qualité « low » 1k (sortie 752x1344 seulement), 1 crédit « medium », 2 crédits « high » 2k.
+- Fin : photo de l'élève agrandie en 9:16 par gpt_image_2_6 (scène réussie mais basse définition) → flacon NET de la photo d'origine
+  recollé dessus (repère = étiquette rose, `exemples/kling_depart_photo_nette.py`), bande du haut assombrie en dégradé ; Kling 8 s,
+  image de début = image de fin, consigne « bottle perfectly still… only leaf shadows and breeze » : étiquette identique et nette sur
+  les 193 images (contrôle toutes les 24 images en gros plan). Passé à 30 i/s (minterpolate), pastilles (`textes-ecran/plan_fin_kling.py`).
+- Cuisine (flacon posé, personnages qui bougent) : PAS de Kling (il aurait recréé les visages et les mains). L'image refaite par
+  gpt_image_2_6 avait le bon flacon mais les petits textes faux (« Chmplément alirnentaire ») : on n'en garde rien. À la place,
+  la VRAIE boîte de la photo (texte exact), aux proportions de la photo (le flacon de la vidéo est plus allongé : ne jamais étirer
+  l'étiquette), calée image par image sur l'étiquette rose du flacon de la vidéo (centre, largeur ×1,10, bas), lumière prise sur le
+  blanc du bouchon de la vidéo, ce qui dépasse de l'ancien flacon effacé avec LaMa (`exemples/boite_reelle_sur_plan.py`).
