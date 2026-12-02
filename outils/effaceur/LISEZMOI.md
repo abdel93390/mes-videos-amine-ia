@@ -42,3 +42,11 @@ L'effaceur invente le décor sous le texte : sur un fond à motifs (pull, veste,
    - Dans les sous-titres : chaque pixel reprend le vrai pixel d'une image voisine du même plan (±90 images) où il n'y a pas de texte ET où rien ne bouge autour ; sinon on garde l'effaceur.
 3. Base de l'IA : la vidéo effacée avec ces corrections (voir `exemple_recoller_1080_MB1470.py` : seules les images qui changent repassent dans l'IA, puis sont recollées dans la base 1080 avec un bord adouci ; du grain fin est ajouté là où l'effaceur reste, pour qu'il ne paraisse plus lissé).
 Sur MB1470 (essai 45-60 s) : col et sapins du pull de la fillette rendus intacts, motif de la manche du papi retrouvé ; 26 % des pixels de texte repris du vrai décor (plans où les personnes bougent : le reste garde l'effaceur + grain).
+
+## Vidéo longue (plus de 2 min) : `effacer_en_morceaux.sh`, deux fois plus vite
+Lancer DEUX fois la même commande en même temps, chacune en tâche de fond suivie (délai 2 h) ; relancer si des morceaux restent :
+```bash
+bash outils/effaceur/effacer_en_morceaux.sh travail/<REF>/src.mp4 travail/<REF>/effaceur --bande 840 1020 --jaune
+```
+Morceaux de 1 000 images, 2 cœurs par travailleur, reprise automatique ; à la fin : `travail/<REF>/effaceur/clean.mp4`.
+Sur 8 min 23 en 720x1280 : environ 13 min par morceau et par travailleur (au lieu de plus de 5 h avec un seul effaceur).

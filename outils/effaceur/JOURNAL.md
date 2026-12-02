@@ -74,3 +74,10 @@ Demande de l'élève : « est-ce que tu peux supprimer les sous-titres ? » (auc
 - Pub MyBeet « escalier » : sous-titres karaoké polonais, mots blancs et mot dit en jaune, contour sombre. La v4 n'effaçait que le blanc : « Bo », « klatkę », « 41 » restaient en jaune.
 - `--jaune` : une lettre compte aussi si elle est jaune vif (R > 200, V > 170, R-B > 90, V-B > 70) ; le masque serré prend aussi ses bords adoucis. Sans l'option, rien ne change (casques jaunes et gilets ailleurs dans l'image : on garde `--bande`).
 - Test : `effacer.sh src_hd.mp4 clean_10s.mp4 --duree 10 --bande 840 1020 --jaune` : texte effacé sur 300 images sur 300 (226 avec la v4), 3,1 min pour 10 s en 720x1280 ; aperçu : plus aucun reste jaune.
+
+## 02/12/2026 — `effacer_en_morceaux.sh` : vidéo longue en morceaux, 2 travailleurs (MYBEET 8 min 23, 720x1280)
+- Un seul effaceur sur 4 cœurs : 48 images/min (66,6 min pour les 4 000 premières images), soit plus de 5 h pour 8 min 23 ; et une tâche de fond coupée à 2 h perd tout le morceau en cours.
+- Deux effaceurs lancés côte à côte sans réglage : celui à 4 cœurs tombait à 1,8 images/min. Avec `--fils 2` chacun : 13 min par morceau de 1 000 images et par travailleur (environ 150 images/min à deux). Les 11 086 images restantes en 70 min.
+- Morceau sans sous-titre (carte de fin, 15000-15085) : l'effaceur s'arrête sur « AUCUN sous-titre » ; les images sont reprises telles quelles dans le même format (crf 16, passage en RVB comme l'effaceur), sinon le collage sans recompression échoue.
+- Raccords entre morceaux regardés (3999/4000, 9999/10000, 14999/15000) : invisibles. Décodage complet sans erreur.
+- Test de l'outil rangé : 2 morceaux de 30 images avec sous-titres (texte effacé 30/30 et 30/30) et 2 sans sous-titre (repris tels quels), collés : 60 images sur 60.
