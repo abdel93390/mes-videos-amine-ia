@@ -63,3 +63,9 @@ Vidéo entière : texte effacé sur 4 013 images sur 7 782 en 21 min (4,9 fois l
 - Cause 1 (2 %) : base de l'IA prise sur la vidéo effacée entière ; l'effaceur avait retouché 235 images sans sous-titre (pulls à motifs). Corrigé : image d'origine hors des boîtes de `detecter.py`.
 - Cause 2 (98 %) : décor inventé sous le texte, lissé sur les motifs. Essai de 4 solutions sur 45-60 s (actuel / vrai décor + grain / bande sombre / bandeau blanc) : vrai décor choisi.
 - `vrai_decor.py` : seuil de mouvement 4 (sur 255), preuve de non-mouvement exigée autour (poids > 0,25), portée ±90 images dans le plan.
+
+## 02/12/2026 — Essai v4 en 1080 sur MYB3 (squelette 3D, 360x640, 85 s), 0:04 → 0:14
+Demande de l'élève : « est-ce que tu peux supprimer les sous-titres ? » (aucune version sans sous-titres trouvée).
+- Chaîne : IA de netteté en 1080 (`agrandir.py --debut 4 --duree 10`, 140 s pour 300 images), puis `effacer.sh --bande 1380 1770 --largeur-max 0` (texte effacé sur 288 images sur 300, 6,3 min, 38 fois la durée).
+- Gros plans 1:1 : propre sur le décor flou (labo, vaisseau sanguin, fermeture éclair) ; une tache lissée sur la jambe du squelette derrière « sam zamienia » (0:08), là où un objet net passe sous les lettres.
+- Vidéo entière estimée : environ 20 min (netteté) + 55 min (effaceur), 0 €.
