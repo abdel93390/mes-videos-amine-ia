@@ -149,3 +149,10 @@ Le karaoké de `bandeau.py` écrit dans un bandeau blanc. Sur MYB3, les sous-tit
 - Ajouts pour faire tout le rendu final en UNE passe (une seule compression) : `--inserer clip:debut[:plages]` (plans photos Betalia, post-it refaits en 1080), `--remplacements` (comme la fiche, `aller_retour` ; images prises dans la base déjà retouchée), `--patches` + `--echelle-patches 3` (patchs 360x640 de la v01 tracés comme rendu.py), `--positions a-b:y` (sous-titres plus bas sur les photos du flacon pour ne pas cacher l'étiquette : 1800, 1700 sur la photo carrée, 1640 au-dessus du badge « 2+1 OFFERTE »).
 - Deux sous-titres qui se suivent avec le même texte (coupés en deux dans la v01, « rendez-vous chez le cardiologue, ») : fusionnés, sinon le karaoké repartait du 1er mot au milieu de la phrase. 265 -> 244 sous-titres, 991 mots sur 1 165 calés sur la voix (85 %).
 - Tests sur base 1080 provisoire : 12000-12299 (post-it en main effacé, gros plan « CARDIOLOGUE – APPELER », plans remplacés, « TROIS SEMAINES PLUS TARD ») et 14050-fin (photos, carte de fin) : 24 s et 64 s de rendu.
+
+## 02/12/2026 — `fond_sombre_fini.py` v17 : karaoké sur la vidéo finie, couleur sur le flacon
+- `--karaoke plan.json` (plan de `outils/sous-titres-karaoke/mots_dans_fond.py`) : boîte de chaque mot fixée pour toute la phrase.
+- Couleur seulement près du contour noir des lettres de la vidéo d'origine : « EXTRAIT » de l'étiquette, vu à travers le fond serré sur le flacon, sortait en jaune (FB1464 2:48).
+- `--couleur-sur-produit` (jaune 255,212,0 par défaut) : une phrase posée en partie sur le flacon rose prend le jaune (le rose ne s'y lit pas), **une seule couleur par phrase** (1er essai : « avec » rose puis « et vitamine » jaune).
+- Essai écarté : assombrir les lettres de l'étiquette sous le fond (lettres sans contour noir) : elles touchent les lettres du sous-titre dans la v08, qui perdaient des morceaux (« p..oûr, »). Le flacon garde le rendu de la v17.
+- Reste connu : 1 image (1/24 s) au début de certaines phrases sans fond, et 1 image de fond vide à la fin (déjà dans la v17).

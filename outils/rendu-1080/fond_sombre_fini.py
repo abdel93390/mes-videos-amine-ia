@@ -21,7 +21,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 from scipy import ndimage as ndi
 
-VERSION = 16
+VERSION = 17
 p = argparse.ArgumentParser()
 p.add_argument('finie'); p.add_argument('sortie')
 p.add_argument('--origine', help="vidéo de la pub d'origine (même nombre d'images)")
@@ -49,6 +49,7 @@ p.add_argument('--larges', default='',
 p.add_argument('--karaoke', default='',
                help="transcription de la voix avec l'heure de chaque mot (Groq verbose_json, clé 'words') : le mot dit passe en couleur")
 p.add_argument('--couleur-karaoke', default='216,27,96', help='couleur du mot dit (rose Betalia par défaut ; jaune : 255,212,0)')
+p.add_argument('--couleur-sur-produit', default='255,212,0', help="couleur du mot dit posé sur le produit rose (le rose ne s'y lit pas)")
 A = p.parse_args()
 B0, B1 = (int(v) for v in A.bande.split(','))
 W, H = 1080, 1920
@@ -56,10 +57,19 @@ BH = B1 - B0
 COUL = [tuple(int(v) for v in c.split(',')) for c in A.couleurs_mots.split(';') if c.strip()]
 LARGES = [tuple(int(v) for v in r.split('-')) for r in A.larges.split(',') if r.strip()]
 KCOUL = np.array([int(v) for v in A.couleur_karaoke.split(',')], np.float32)
-VOIX = []
-if A.karaoke:  # mots de la voix (heure de début / fin), sans les signes seuls
-    for _w in json.load(open(A.karaoke)).get('words', []):
-        if any(ch.isalnum() for ch in _w.get('word', '')): VOIX.append((float(_w['start']), float(_w['end'])))
+KCOUL2 = np.array([int(v) for v in A.couleur_sur_produit.split(',')], np.float32)
+VOIX = []; KAR = {}
+if A.karaoke:
+    _kj = json.load(open(A.karaoke))
+    if 'sous_titres' in _kj:  # plan (mots_dans_fond.py / karaoke_fini.py) : image -> boîte du mot dit (pixels de l'image)
+        _kf = float(_kj.get('fps', 24))
+        for _st in _kj['sous_titres']:
+            for _m in _st['mots']:
+                for _n in range(int(round(_m['t0'] * _kf)), int(round(_m['t1'] * _kf))):
+                    if _st['debut'] <= _n <= _st['fin']: KAR[_n] = tuple(_m['boite'])
+    else:  # transcription seule : mots de la voix (heure de début / fin), sans les signes seuls
+        for _w in _kj.get('words', []):
+            if any(ch.isalnum() for ch in _w.get('word', '')): VOIX.append((float(_w['start']), float(_w['end'])))
 KS = {'seg': None, 'T': None, 'mots': [], 'j0': 0}
 
 
@@ -79,8 +89,9 @@ def disposition(T):
         else: centres[-1].append(c)
     cl = [float(np.mean(c)) for c in centres]
     lignes = [[] for _ in cl]
-    for c in comp:
-        lignes[int(np.argmin([abs((c[0] + c[1]) / 2 - y) for y in cl]))].append(c)
+    for c in comp:  # loin de toute ligne (bas du flacon, trait de craie sous le fond) : pas une lettre
+        d = [abs((c[0] + c[1]) / 2 - y) for y in cl]
+        if min(d) <= 30 and c[1] - c[0] + 1 <= 60: lignes[int(np.argmin(d))].append(c)
     out = []
     for lg in lignes:
         lg.sort(key=lambda c: c[2]); mots = []
@@ -92,7 +103,7 @@ def disposition(T):
     return out
 
 
-def karaoke(img, n, i, T, zone):
+def karaoke(img, n, i, T, zone, bnd):
     """Le mot dit passe en couleur (v16). Un sous-titre = les mots qu'il montre, pris dans l'ordre dans la voix
     à partir du premier mot encore en cours quand il apparaît."""
     t = n / FPS
@@ -100,6 +111,7 @@ def karaoke(img, n, i, T, zone):
         mots = disposition(T)
         j0 = next((j for j, (a, e) in enumerate(VOIX) if e > t - 0.1), len(VOIX))
         KS.update(seg=i, T=T.copy(), mots=mots, j0=j0)
+        if os.environ.get('FS_DEBUG'): print('karaoké', n, round(t, 2), 'mots', mots, 'voix', VOIX[j0:j0 + len(mots)], flush=True)
     elif T.sum() > 1.05 * KS['T'].sum():  # image plus complète (main ou craie partie) : mots refaits
         mots = disposition(T)
         if len(mots) >= len(KS['mots']): KS.update(T=T.copy(), mots=mots)
@@ -109,12 +121,23 @@ def karaoke(img, n, i, T, zone):
     actif = 0
     for j, (a, e) in enumerate(vs):
         if a <= t + 0.02: actif = j
-    wx0, wy0, wx1, wy1 = mots[min(actif, len(mots) - 1)]
+    return colorie(img, mots[min(actif, len(mots) - 1)], zone, bnd)
+
+
+def colorie(img, mot, zone, bnd):
+    """Lettres du mot (boîte x0,y0,x1,y1 dans la bande) passées dans la couleur du karaoké ;
+    sur le produit rose (étiquette Betalia sous le mot, image d'origine), dans la couleur sur produit (jaune)."""
+    wx0, wy0, wx1, wy1 = mot
     ry0, ry1 = max(0, wy0 - 6), min(BH, wy1 + 7); rx0, rx1 = max(0, wx0 - 4), min(W, wx1 + 5)
+    coul = KS['coul']
     o = img[B0 + ry0:B0 + ry1, rx0:rx1].astype(np.float32)
     l = o @ np.array([0.299, 0.587, 0.114], np.float32)
     wgt = np.clip((l - 60) / 170, 0, 1) * zone[ry0:ry1, rx0:rx1]
-    o -= wgt[..., None] * (255.0 - KCOUL)
+    # seulement près du contour noir des lettres (image d'origine) : les lettres blanches de l'étiquette du flacon,
+    # vues à travers le fond, ne prennent pas la couleur (« EXTRAIT » en jaune, FB1464 2:48, v16)
+    lo = bnd[ry0:ry1, rx0:rx1].astype(np.float32) @ np.array([0.299, 0.587, 0.114], np.float32)
+    wgt *= ndi.maximum_filter((lo < 45).astype(np.uint8), size=11) > 0
+    o -= wgt[..., None] * (255.0 - coul)
     img[B0 + ry0:B0 + ry1, rx0:rx1] = np.clip(o + 0.5, 0, 255).astype(np.uint8)
     return img
 
@@ -488,7 +511,7 @@ for i, s in enumerate(segs):
         # mais jamais sur un bandeau blanc posé au-dessus (v14, MB1470 2:45 : le fond mordait le bas de « 2 ACHETÉES… »)
         haut = max(0, t[1] - 8, bw + 4 if bw >= 0 else 0)
         s['boite'] = (max(0, t[0] - 22), haut, min(W - 1, t[2] + 22), min(BH - 1, t[3] + 10))
-        s['produit'] = False; s['plancher'] = bw + 4 if bw >= 0 else 0; s['serre'] = True
+        s['produit'] = False; s['plancher'] = bw + 4 if bw >= 0 else 0; s['serre'] = True; s['sur_flacon'] = True
 sans = [s for s in segs if s['produit']]
 segs = [s for s in segs if not s['produit']]
 # trou entre deux phrases : comblé s'il est très court (0,17 s : 4 images à 24 i/s, 5 à 30 i/s), ou jusqu'à
@@ -630,8 +653,17 @@ def traite(img, n):
     out = reg * (1 - mb) + nouv * mb
     img = img.copy()
     img[B0 + y0:B0 + y1 + 1, x0:x1 + 1] = np.clip(out + 0.5, 0, 255).astype(np.uint8)
-    if VOIX and n <= s['fin_texte'] and T.any():
-        img = karaoke(img, n, i, T, zone)
+    if n <= s['fin_texte'] and T.any():
+        if KS.get('coul_seg') != i:  # une seule couleur par phrase : jaune si une partie est posée sur le produit rose
+            tx0, ty0, tx1, ty1 = s['texte']
+            f = bnd[max(0, ty0 - 10):ty1 + 11, max(0, tx0 - 10):tx1 + 11].astype(np.int32)
+            rose_ = (f[..., 0] - f[..., 1] > 80) & (f[..., 2] - f[..., 1] > 10) & (f[..., 0] > 90)
+            KS.update(coul_seg=i, coul=KCOUL2 if rose_.mean() > 0.04 else KCOUL)
+        if KAR and n in KAR:  # plan : boîte du mot fixée pour toute la phrase (la main qui passe ne la déplace pas)
+            wx0, wy0, wx1, wy1 = KAR[n]
+            img = colorie(img, (wx0, wy0 - B0, wx1, wy1 - B0), zone, bnd)
+        elif VOIX:
+            img = karaoke(img, n, i, T, zone, bnd)
     return img
 
 if A.apercu:
