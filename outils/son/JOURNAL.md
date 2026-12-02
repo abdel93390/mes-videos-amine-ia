@@ -15,3 +15,10 @@
 - L'élève voyait un décalage bouche / voix. Débuts : écart médian 0,03 s (bons). Durées : 30 phrases sur 56 hors de ±15 %.
 - 19 phrases réécrites (671 caractères ElevenLabs ; clones maman et garçon recréés depuis les extraits gardés puis supprimés), 9 ralenties de 10-12 % (atempo).
 - Résultat sur les 25 phrases retouchées : 1 → 18 dans la bonne durée. Restent longues : mots très courts (« Pas chère ? », « Le lien est en dessous. » chez Patrick, voix posée).
+
+## 02/12/2026 — MYBEET (5 min 33) : « Betterave » dit à l'anglaise (`remplacer_mot.py`)
+- L'élève : « au lieu de dire betterave, il le dit en anglais » (2:27, « Betterave ? » Richard / « Betterave. » Michel, eleven_v4, voix Adam et Rafał).
+- Historique ElevenLabs (gratuit) : les prises « Betterave ? » / « Betterave. » sont entendues en anglais par Groq sans langue imposée ; les anciennes prises « La betterave ? » / « La betterave. » sont françaises.
+- Essai gratuit : couper « La » des anciennes prises → « Petrave », « Bête grave », « Détrave » selon le point de coupe : la coupe mange le début du « b ». Écarté.
+- Nouvelle génération avec `language_code: fr` : toujours « Better of? » en anglais. Avec l'orthographe « Bètrave ? » / « Bètrave. » : français (« Bétrave ? », « Bêtrave. ») du premier coup. Environ 27 caractères au total.
+- Remplacement : demucs sur 16 s autour du passage, ancienne voix retirée entre 146,22 et 149,14 s (silences), prises posées au niveau des anciens mots (+14,9 et +6,8 dB), limiteur sur le passage. Groq sur le passage : « Bétrave ? Bêtrave. », français ; ancienne voix retirée sans reste (-51 dB, rien d'entendu).

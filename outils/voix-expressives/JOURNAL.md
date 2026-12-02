@@ -21,3 +21,7 @@
 - Erreur : la femme (« Ton fils a un petit garçon… ») rallongée pour rien, Whisper avait « étiré » le mot suivant « Musisz » sur 3 s ;
   la voix dépassait alors les lèvres de 0,9 s : ancienne prise remise (85 caractères perdus). levres.py ignore maintenant ces mots.
 - Après : 3 alertes restantes, dont 2 fausses (mots de la réplique suivante).
+
+## 02/12/2026 — mot seul lu à l'anglaise (MYBEET, eleven_v4)
+- « Betterave ? » et « Betterave. » seuls : lus « Better of? » / « Betrave? » en anglais, même avec `language_code: fr` dans text-to-dialogue.
+- Remède : écrire le mot à la française, « Bètrave ? » : prononciation française du premier coup (Groq, langue non imposée : French). Vérifier chaque réplique d'un ou deux mots avec `ecoute_langue.py`.

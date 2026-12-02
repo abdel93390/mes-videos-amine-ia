@@ -31,3 +31,16 @@ Quand l'élève voit « un décalage entre la bouche et les paroles » : la plup
 2. Proposer à l'élève (tableau numéroté, coût annoncé) : les COURTES à ralentir (gratuit) ou à réécrire plus longues, les LONGUES à réécrire plus courtes. Personnes visibles d'abord.
 3. Après son accord : réécrire dans la fiche, régénérer seulement ces phrases (clones recréés puis supprimés, voix.reprises 0, voix.vitesse_max 1.0),
    puis `--ralentir L03:0.88,...` ; refaire le mixage (`piece.py`), le karaoké et le rendu.
+
+# Remplacer un mot mal dit dans une vidéo finie : `remplacer_mot.py`
+Quand l'élève entend un mot mal prononcé (dit à l'anglaise, mauvais mot) dans une vidéo déjà livrée, sans avoir le dossier de travail ni le mixage.
+1. Repérer le mot : transcription Groq avec l'heure de chaque mot, puis le contour d'énergie de la voix pour trouver les silences avant et après.
+2. Nouvelle prise : d'abord une ancienne prise déjà payée (historique ElevenLabs, gratuit : `GET /v1/history`, puis `/v1/history/<id>/audio`), sinon une nouvelle génération (coût annoncé). Vérifier la langue avec Groq SANS imposer la langue.
+   Un mot seul (« Betterave ? ») est lu à l'anglaise par eleven_v4, même avec `language_code: fr` : l'écrire à la française (« Bètrave ? »), la prononciation devient française.
+3. `reglages.json` (instants de la finie) puis :
+```bash
+~/.cache/voix-gratuite/sep/bin/python /home/user/mes-videos-amine-ia/outils/son/remplacer_mot.py <finie.mp4> reglages.json nouveau_son.wav --video finie_corrigee.mp4
+```
+- Seul le passage est séparé (demucs sur la machine, 0 €, environ 2 min) ; la musique reste celle de la finie ; hors du passage, le son est identique à l'échantillon près.
+- Chaque prise est mise au niveau de l'ancien mot ; limiteur doux sur le passage (crête d'origine). Niveau du passage vérifié : -14,8 → -14,9 LUFS sur MYBEET.
+- Envoyer à l'élève un court extrait AVANT / APRÈS du passage.
