@@ -121,7 +121,7 @@ for s, ww in zip(segs, par):
     debuts[0] = t0  # le 1er mot s'allume dès que le sous-titre apparaît
     ms = []
     for i, m in enumerate(s['mots']):
-        d = min(max(t0, debuts[i]), t1); f = min(t1, debuts[i + 1] if i + 1 < len(debuts) else max(fin_parole, d + 0.2))
+        d = min(max(t0, debuts[i]), t1); f = min(t1, debuts[i + 1]) if i + 1 < len(debuts) else t1  # le dernier mot reste allumé jusqu'à la fin du sous-titre (comme MB1470)
         ms.append(dict(boite=[int(v) for v in m], t0=round(float(d), 3), t1=round(float(max(f, d)), 3)))
     plan.append(dict(debut=s['debut'], fin=s['fin'], mots=ms, n_mots_image=len(s['mots']), n_mots_voix=len(ww), texte_voix=' '.join(w['word'].strip() for w in ww)))
 titres = {n: round(niv, 3) for (n, nb, sig, niv, ws) in fr if niv > 0}
