@@ -39,7 +39,9 @@ Résultat validé par l'élève le 02/12/2026 sur FB1464 (« c'est parfait ») :
 - Calcul de luminosité en int16 : débordement, aucun sous-titre trouvé. Toujours int32.
 - Le tableau noir est presque aussi sombre que l'ombre des lettres : on reconnaît un sous-titre à son blanc pur dense, pas à son ombre.
 - Sous-titres sur 2 lignes espacées de 25 px : il faut réunir les deux lignes, sinon une ligne passe grisée sous le fond.
-- Un sous-titre posé sur le produit de l'élève (étiquette rose, gélules) est laissé sans fond, pour ne jamais cacher le produit.
+- Un sous-titre posé sur le produit de l'élève (étiquette rose, gélules) est laissé sans fond, pour ne jamais cacher le produit. Le rose se reconnaît à b > g : la peau de la main (b < g) ne doit pas compter, sinon des sous-titres restent flous à tort.
+- Le bâton de craie blanc dans la main ressemble à un sous-titre : un vrai sous-titre a au moins 5 lettres séparées.
+- Lire les lignes « laissés sans fond » de la sortie et regarder ces instants : s'il n'y a pas de produit à l'écran, c'est une erreur.
 - Ne jamais envoyer un essai sans l'avoir regardé soi-même : l'élève veut « aucun raté ».
 
 ## Encore mieux, si possible

@@ -18,7 +18,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 from scipy import ndimage as ndi
 
-VERSION = 3
+VERSION = 4
 p = argparse.ArgumentParser()
 p.add_argument('finie'); p.add_argument('sortie')
 p.add_argument('--origine', help="vidéo de la pub d'origine (même nombre d'images)")
@@ -75,6 +75,9 @@ def texte(band, k=1.0):
         dens = cnt / (h * w)
         cx = (xs.start + xs.stop) / 2
         if h < 22 * k or h > 135 * k or w < 60 * k or not 0.08 <= dens <= 0.35 or abs(cx - band.shape[1] / 2) > 140 * k: continue
+        if cnt <= bc: continue
+        # un sous-titre = plusieurs lettres séparées ; le bâton de craie ou un reflet = 1 ou 2 blocs
+        if ndi.label(C[sl] & (lab[sl] == i + 1))[1] < 5: continue
         if cnt > bc: bc, best = cnt, (xs.start, ys.start, xs.stop - 1, ys.stop - 1)
     if best is None: return vide
     m = np.zeros_like(C); m[best[1]:best[3] + 1, best[0]:best[2] + 1] = True
@@ -85,7 +88,9 @@ def produit(band, bb):
     """Part de pixels du produit (étiquette rose, gélules bordeaux) autour du sous-titre."""
     x0, y0, x1, y1 = max(0, bb[0] - 40), max(0, bb[1] - 30), bb[2] + 40, bb[3] + 30
     f = band[y0:y1, x0:x1].astype(np.int32)
-    return float(((f[..., 0] - f[..., 1] > 70) & (f[..., 0] > 90)).mean())
+    r, g, b = f[..., 0], f[..., 1], f[..., 2]
+    # rose / bordeaux (b > g) ; la peau de la main a b < g et n'est pas prise
+    return float(((r - g > 80) & (b - g > 10) & (r > 90)).mean())
 
 
 def compatible(a, b):
