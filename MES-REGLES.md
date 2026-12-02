@@ -45,6 +45,7 @@ Lire le `LISEZMOI.md` d'un outil avant de l'utiliser ; noter chaque essai dans s
 | Pubs « tableau noir » : mots à la craie et étiquette du flacon refaits | `outils/craie-tableau/` |
 | Fond fixe : effacer les sous-titres avec le vrai fond des images voisines ; recaler une sortie Vmake qui a perdu des images | `outils/fond-temporel/` |
 | Son au niveau des réseaux (-14 LUFS), sans toucher à l'image ; voix « dans la pièce » (écho du lieu) | `outils/son/` |
+| Sous-titres au style de la pub d'origine (blanc, ombre décalée, sans fond) sur une base HD effacée | `outils/sous-titres-original/` |
 | Sous-titres karaoké sans bandeau (texte blanc à contour, après l'effaceur) | `outils/sous-titres-karaoke/` |
 | Flou qui reste autour des sous-titres d'une vidéo DÉJÀ FINIE (sans dossier de travail) : fond sombre arrondi derrière chaque sous-titre, mêmes mots au même moment (validé par l'élève le 02/12/2026 sur FB1464) | `outils/rendu-1080/fond_sombre_fini.py` (skill `.claude/skills/fond-sombre-sous-titres/`) |
 | Rendu en 1080x1920 et vidéo comparative « concurrent / avant / après » | `outils/rendu-1080/` |

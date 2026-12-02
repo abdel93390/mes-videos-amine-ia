@@ -16,6 +16,8 @@ Faire les lèvres sur la **petite image d'origine** (360x640, visage d'environ 1
 4. **Vérifier** avant d'aller plus loin : `~/.cache/sr/env/bin/python .../verifier_levres.py travaux.json` → refaire les passages « À REFAIRE ».
 5. Mettre les sorties bout à bout, `agrandir.py` (IA de netteté), couleurs de la vidéo, puis
    `python3 .../recoller_levres.py base_1080.mp4 travaux.json levres_1080.mp4 sortie.mp4` : recolle seulement la bouche et remet la texture d'origine de la barbe et de la peau.
+Base déjà en 720x1280 (source HD) : faire MuseTalk directement sur la base 720 (visage d'environ 250 px), puis `recoller_meme_taille.py base_720.mp4 travaux.json sortie_720.mp4` (même recollage, sans agrandir) AVANT l'IA de netteté (MB1470 HD, 02/12/2026).
+Plusieurs visages dans le plan : 4e élément `[x, y]` dans le lot (où est la personne qui parle) ; le visage est ensuite suivi d'une image à l'autre.
 Visage repéré par YuNet (OpenCV, MIT), le **plus sûr** et non le plus grand (une cheminée a été prise pour un visage) ; pas de mmpose ni d'analyse du visage (impossibles à installer ici) : le bas du visage est recollé dans une ellipse adoucie.
 
 ## LatentSync (démo en ligne)
