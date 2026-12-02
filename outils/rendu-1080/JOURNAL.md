@@ -134,3 +134,8 @@ Le karaoké de `bandeau.py` écrit dans un bandeau blanc. Sur MYB3, les sous-tit
 - Source HD 720x1280 reçue après la livraison de la v04 (faite depuis 360x640). Même image que la source SD, 118 images coupées au début de la finie.
 - Essai 30 s : visages et objets nets (HD + IA), sous-titres, fonds sombres, mention IA en haut gardés de la finie. Les lettres fines de « Wygenerowane przez AI » ressortaient à côté de « Généré par IA » : textes des bords repris en rectangle entier (marge 30 px). Petites taches d'écart entre les deux IA ignorées (on garde la HD).
 - Fond sombre arrondi derrière « JOUR 14/30/60 » (demande de l'élève) : rectangle 300-780 x 1110-1250, opacité 0,8 qui suit le fondu du titre ; lettres reprises de l'image la plus blanche du titre.
+
+## 02/12/2026 — karaoke_fond_sombre.py (MYBEET 8 min 23 « escalier », refait sur la source HD 720x1280)
+- La version 1080 du 28/11 n'était gardée nulle part (plus de 100 Mo, envoyée seulement dans la conversation) ; restaient la v01 (360x640, bandeau blanc) et sa fiche. La source HD tombe image pour image sur la v01 (décalage 0, vérifié au début, au milieu et à la fin).
+- Sous-titres repris des 265 patchs du bandeau de la v01 (images exactes), mots de la voix par Groq (1 082 mots) : 965 mots sur 1 282 calés sur la voix (75 %), les autres à l'horloge par lettres.
+- Essai 10 s (effaceur v5 --jaune, IA de netteté int8 0,75 s/image, karaoké fond sombre) : 13 s de rendu pour 300 images ; sous-titres nets, fond qui couvre toute l'ancienne zone.

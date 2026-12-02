@@ -96,3 +96,13 @@ python3 outils/rendu-1080/repasser_en_hd.py <morceau_ia.mp4> finie.mp4 segment.m
 - `--plans-finie a-b` : plans pris en entier dans la finie (si un texte refait n'est pas tout repris).
 - `--apercu i,j --dossier-apercu dir` : images finie | sortie pour vérifier.
 - Vitesse : environ 3 images/s (pendant que l'IA tourne). Part de la finie gardée : 4 à 8 % de l'image.
+
+## Karaoké sur fond sombre à partir d'une liste de sous-titres : `karaoke_fond_sombre.py`
+Quand on refait une vidéo déjà livrée (nouvelle source HD) sans son dossier de travail : les sous-titres datés en images viennent de l'ancienne fiche (ex. les patchs du bandeau blanc de la v01), le moment de chaque mot vient d'une transcription Groq de la voix finale.
+```bash
+python3 outils/effaceur/zones_effacees.py src_hd.mp4 clean.mp4 zones.json --bande 840 1020 --echelle 1.5
+python3 outils/rendu-1080/karaoke_fond_sombre.py base_ia.mp4 cues.json mots.json sortie.mp4 --audio voix.m4a --zones zones.json [--debut A --fin B]
+```
+- Style FB1464 v09 / MB1470 v11 : blanc, contour noir franc 4 px, ombre nette (2,3), mot dit en rose Betalia, fond noir arrondi à 80 % qui couvre aussi la zone de l'ancien sous-titre effacé.
+- Mots alignés sur la voix (difflib) ; mots non retrouvés (chiffres dits en lettres…) : horloge par lettres entre leurs voisins.
+- Une seule compression (crf 20), ou `--sans-perte` pour une étape intermédiaire. Écrit `<sortie>_cues.json` (sous-titres affichés).
