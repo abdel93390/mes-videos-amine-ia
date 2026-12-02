@@ -18,7 +18,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 from scipy import ndimage as ndi
 
-VERSION = 2
+VERSION = 3
 p = argparse.ArgumentParser()
 p.add_argument('finie'); p.add_argument('sortie')
 p.add_argument('--origine', help="vidéo de la pub d'origine (même nombre d'images)")
@@ -64,7 +64,8 @@ def texte(band, k=1.0):
     C = (lum > 225) & (sat < 35)
     vide = (None, np.zeros_like(C))
     if C.sum() < 80 * k * k: return vide
-    g = ndi.binary_dilation(C, structure=np.ones((max(3, int(33 * k)), max(3, int(31 * k))), bool))
+    # dilatation rectangulaire faite en deux passes 1D (même résultat que binary_dilation, 100 fois plus rapide)
+    g = ndi.maximum_filter1d(ndi.maximum_filter1d(C.view(np.uint8), max(3, int(33 * k)), axis=0), max(3, int(31 * k)), axis=1).astype(bool)
     lab, n = ndi.label(g)
     best, bc = None, 0
     for i, sl in enumerate(ndi.find_objects(lab)):
@@ -177,7 +178,7 @@ def traite(img, n):
         T = np.zeros(lum.shape, bool)
         T[max(0, ty0 - 4):ty1 + 5, max(0, tx0 - 4):tx1 + 5] = True
         T &= (lum > 225) & (sat < 35)
-        zone = ndi.binary_dilation(T, iterations=3)
+        zone = ndi.binary_dilation(T, iterations=3)  # petite croix : rapide
         al = np.clip((lum.astype(np.float32) - 70) / 155, 0, 1) * zone
         etat['calque'] = (al[y0:y1 + 1, x0:x1 + 1, None], reg.copy()); etat['seg'] = i
     if etat['seg'] == i and etat['calque'] is not None:

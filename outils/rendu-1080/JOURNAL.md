@@ -50,3 +50,4 @@ Le karaoké de `bandeau.py` écrit dans un bandeau blanc. Sur MYB3, les sous-tit
 - Les anciens sous-titres polonais sont repérés dans la moitié gauche de FB1464_comparaison (540x960, 4 987 images contre 4 988 : calées).
 - À 2:50, un sous-titre passe sur le flacon Betalia : laissé sans fond (le flacon collé n'a pas de flou d'effacement dessous).
 - v2 (même jour, après l'extrait de 30 s) : 1) sous-titres de 2 lignes espacées de 25 px : l'outil ne gardait qu'une ligne, l'autre passait grisée sous le fond → lignes réunies (dilatation verticale 33) et texte pris dans tout le cadre du sous-titre ; 2) le dernier texte restait affiché 2 s de trop (vieux texte sans voix) → prolongation coupée par défaut (`--prolonge 0`).
+- v3 : repérage 13 fois plus rapide (0,39 s → 0,03 s par image) : la dilatation rectangulaire 33x31 de scipy (binary_dilation) remplacée par deux maximum_filter1d, même résultat. Avant : plus de 30 min de repérage pour 3 min 28.
