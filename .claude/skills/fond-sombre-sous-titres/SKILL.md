@@ -40,6 +40,8 @@ Résultat validé par l'élève le 02/12/2026 sur FB1464 (« c'est parfait ») :
 - `--opacite 0.8` (défaut, choisi par l'élève) ; `--bande 1180,1560` = zone des sous-titres en 1080x1920 ; `--crf 18` (une seule compression).
 - `--fond-sur-produit` : fond serré autour du texte même quand le sous-titre est écrit sur le produit (choix de l'élève sur FB1464 le 02/12/2026 : il préfère un fond qui ne disparaît jamais).
 - `--prolonge 0` (défaut) : ne pas laisser un vieux texte affiché après la voix.
+- `--combler 0.5` : pour une vidéo dont les anciens sous-titres ont été effacés par l'IA (MYBEET) : entre deux phrases, le fond reste (vide) au lieu de clignoter. Pas sur un tableau à la craie (FB1464) : le fond vide cacherait le dessin.
+- La cadence (24 ou 30 images/s) est lue dans la vidéo (v10) : vérifier quand même que la sortie a la même durée que la vidéo finie.
 - `--apercu 2,26,150 --dossier-apercu dir` : images avant | après sans rendre la vidéo (lent : il lit toute la vidéo jusqu'au dernier instant demandé).
 
 ## Pièges déjà rencontrés (ne pas les refaire)
@@ -54,6 +56,8 @@ Résultat validé par l'élève le 02/12/2026 sur FB1464 (« c'est parfait ») :
 - Vérifier aussi qu'il n'y a pas de clignotement du fond entre deux phrases (trous de 1 à 4 images comblés, v7).
 - Lire les lignes « laissés sans fond » de la sortie et regarder ces instants : s'il n'y a pas de produit à l'écran, c'est une erreur.
 - Ne jamais envoyer un essai sans l'avoir regardé soi-même : l'élève veut « aucun raté ».
+- Cadence supposée à 24 images/s (avant v10) : sur une vidéo en 30 i/s, la sortie dure plus longtemps et se décale du son.
+- Police grasse (MYBEET) : le croisement du « t » était pris pour de la craie et sa barre passait sous le fond. Zoomer à 100 % sur un « t » avant d'envoyer.
 
 ## Encore mieux, si possible
 Une version de la pub d'origine SANS sous-titres (bibliothèque Meta) donne le vrai zéro flou sans fond. La demander d'abord à l'élève ; le fond sombre est la solution quand on ne l'a pas.

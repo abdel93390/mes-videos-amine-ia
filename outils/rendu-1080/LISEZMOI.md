@@ -63,7 +63,9 @@ Choix de l'élève (29/11/2026, FB1464) : un fond sombre arrondi derrière chaqu
 Quand le dossier `travail/` a disparu et qu'il ne reste que la vidéo livrée (sous-titres français déjà incrustés, avec le flou de l'effacement autour) :
 `python3 outils/rendu-1080/fond_sombre_fini.py finie.mp4 sortie.mp4 --origine comparaison.mp4 --origine-crop 540:960:0:0`
 - Garde les mots de la vidéo tels quels (mêmes mots, même moment) : seuls leurs pixels blancs restent, l'ombre floue et le fond baveux passent sous un fond sombre arrondi (opacité 0,8, comme `rendu_karaoke.py --fond-sombre`).
-- `--origine` : la pub d'origine (ici la moitié gauche d'une vidéo de comparaison, même nombre d'images) pour que le fond couvre aussi la zone de l'ancien sous-titre ; le fond reste 2 s au plus après le sous-titre français si l'ancien est encore là.
+- `--origine` : la pub d'origine (ici la moitié gauche d'une vidéo de comparaison, même nombre d'images) pour que le fond couvre aussi la zone de l'ancien sous-titre. Le fond s'arrête avec le sous-titre français (`--prolonge 0`, défaut).
+- Cadence lue dans la vidéo (24 ou 30 images/s), jamais supposée : sinon l'image se décale du son (v10).
+- `--combler 0.5` : entre deux phrases, si l'ancien sous-titre était encore là, le fond (vide) reste jusqu'à 0,5 s au lieu de clignoter. Pour les vidéos dont les anciens sous-titres ont été effacés par l'IA (MYBEET) ; pas sur un tableau à la craie (le fond vide cacherait le dessin, FB1464). Défaut : 0.
 - Un sous-titre posé sur le produit de l'élève (étiquette rose, gélules bordeaux) est laissé sans fond, pour ne jamais cacher le produit.
 - Écrit `sortie_zones.json` (sous-titres trouvés, images d'anciens sous-titres restées sans fond). Une seule compression (crf 18), son copié ; passer ensuite `outils/son/niveau.sh`.
 - Pour vérifier avant d'envoyer : `--apercu 2,26,150 --dossier-apercu dir` (images avant | après, sans rendre la vidéo).
