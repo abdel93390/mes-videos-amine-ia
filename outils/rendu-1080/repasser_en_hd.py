@@ -19,6 +19,7 @@ P.add_argument('--zones', default='1050,1650,180,1780', help='bande des textes y
 P.add_argument('--karaoke', default='', help='plan.json de karaoke_plan.py : mot dit en couleur, fond sombre derrière les titres')
 P.add_argument('--couleur', default='216,27,96'); P.add_argument('--titre-boite', default='300,1110,780,1250'); P.add_argument('--titre-rayon', type=int, default=28)
 P.add_argument('--titre-opacite', type=float, default=0.8); P.add_argument('--titre-marge-s', type=float, default=1.0)
+P.add_argument('--remplacer-finie', default='', help='dossier de fNNNNN.png : images de la finie corrigées (ex. fondus où l\'ancien texte se voyait)')
 P.add_argument('--muet', action='store_true', help='image seule (morceaux assemblés ensuite)'); P.add_argument('--audio', default='', help='piste son corrigée (même minutage que la finie) à la place du son de la finie')
 A = P.parse_args()
 W, H = 1080, 1920; w, h = 270, 480; FS = W * H * 3
@@ -83,6 +84,18 @@ if A.karaoke:
             L = cv2.GaussianBlur(L.astype(np.float32), (0, 0), 1)
             for k in range(run[0] - mg, run[-1] + mg + 1): LETTRES[k] = L
             print(f'titre images {run[0]}-{run[-1]} (le plus blanc : {kmax}, {int((L > 0.5).sum())} px de lettres)')
+def dans_fond(out, x0, y0, x1, y1, m=40):
+    """1 dans le fond sombre du sous-titre (lettres comprises), 0 ailleurs : le fond = grande zone sombre, les lettres = ses trous."""
+    X0, Y0, X1, Y1 = max(0, x0 - m), max(0, y0 - m), min(W, x1 + m), min(H, y1 + m)
+    sombre = ((out[Y0:Y1, X0:X1].astype(np.float32) @ LUM) < 75).astype(np.uint8)
+    k, lab, st, _ = cv2.connectedComponentsWithStats(sombre, connectivity=8)
+    grands = [i for i in range(1, k) if st[i, 4] >= 3000]
+    if not grands: return np.zeros((y1 - y0, x1 - x0), np.float32)
+    fond = np.isin(lab, grands)
+    k2, lab2, _, _ = cv2.connectedComponentsWithStats((~fond).astype(np.uint8), connectivity=4)
+    bord = np.unique(np.concatenate([lab2[0], lab2[-1], lab2[:, 0], lab2[:, -1]]))
+    dedans = fond | ((lab2 > 0) & ~np.isin(lab2, bord))
+    return dedans[y0 - Y0:y1 - Y0, x0 - X0:x1 - X0].astype(np.float32)
 def habiller(out, n):
     lv = TIT.get(n, 0)
     if lv > 0:  # fond sombre arrondi derrière le titre, qui suit son fondu ; les lettres restent dessus
@@ -96,6 +109,7 @@ def habiller(out, n):
             if m['t0'] <= t < m['t1']:
                 x0, y0, x1, y1 = m['boite']; x0, y0, x1, y1 = max(0, x0 - 3), max(0, y0 - 4), min(W, x1 + 5), min(H, y1 + 6)
                 reg = out[y0:y1, x0:x1].astype(np.float32); tt = np.clip((reg @ LUM - 80) / 120, 0, 1)[..., None]
+                tt = tt * dans_fond(out, x0, y0, x1, y1)[..., None]   # jamais hors du fond sombre (blouse blanche à côté…)
                 out[y0:y1, x0:x1] = (reg * (1 - tt) + reg * COUL / 255 * tt + 0.5).astype(np.uint8)
                 break
     return out
@@ -160,6 +174,8 @@ items = {}  # n -> (n, finie, base, masque bas) ; une image sort quand ses 2 voi
 def voisins(k): return [items[j] for j in range(k - 2, k + 3) if j in items]
 n = A.debut_finie
 for b, a in zip(lecteur(A.base), lecteur(A.finie, A.debut_finie)):
+    if A.remplacer_finie and os.path.exists(f_ := os.path.join(A.remplacer_finie, f'f{n:05d}.png')):
+        a = cv2.cvtColor(cv2.imread(f_), cv2.COLOR_BGR2RGB)
     items[n] = (n, a, b, masque_bas(a, b))
     k = n - 2
     if k in items:

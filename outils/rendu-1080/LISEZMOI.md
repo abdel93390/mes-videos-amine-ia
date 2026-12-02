@@ -94,6 +94,10 @@ python3 outils/rendu-1080/repasser_en_hd.py <morceau_ia.mp4> finie.mp4 segment.m
 - Petites taches ailleurs = écarts entre les deux IA : on garde la HD. Textes des bords (mention IA en haut, bas) : rectangle entier, sinon les lettres fines de l'ancien texte ressortent.
 - `--karaoke` : mot dit en rose (216,27,96) ; fond sombre arrondi derrière les titres (« JOUR 14 »), qui suit leur fondu, lettres gardées dessus ; autour des titres, la zone du titre vient toujours de la finie (l'ancien titre de la HD ne revient jamais).
 - `--plans-finie a-b` : plans pris en entier dans la finie (si un texte refait n'est pas tout repris).
+- `--remplacer-finie dossier` : images de la finie corrigées (fNNNNN.png), prises à la place des images d'origine. Sert aux fondus où l'ancien texte se voit encore 1 à 4 images (cartes qui apparaissent, barre de recherche qui disparaît) :
+  `python3 outils/rendu-1080/fondus_ancien_texte.py finie.mp4 dossier --carte 2567:2570:2566 --barre 2660-2663:2659:2665 --barre-y 900,1040` (voir l'aide en tête du fichier ; regarder `apercu.jpg`).
+  Pour trouver ces images : planche finie | HD image par image sur les plans de cartes et d'écrans (l'ancien texte n'est visible qu'1/30 s).
+- Le mot dit en rose n'est coloré qu'à l'intérieur du fond sombre du sous-titre (lettres comprises) : une boîte de mot qui déborde sur une blouse blanche ou un stéthoscope ne le colore plus.
 - `--apercu i,j --dossier-apercu dir` : images finie | sortie pour vérifier.
 - Vitesse : environ 3 images/s (pendant que l'IA tourne). Part de la finie gardée : 4 à 8 % de l'image.
 

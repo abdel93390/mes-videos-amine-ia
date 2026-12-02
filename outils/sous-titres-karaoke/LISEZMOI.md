@@ -27,3 +27,4 @@ python3 outils/sous-titres-karaoke/karaoke_fini.py finie.mp4 mots.json plan.json
 - Écart lettres / mots : lettres 1 à 6 px, espaces 10 à 14 px (police DM Sans 49,5) : coupure à 8 px. « ? », « ! » séparés par une espace : collés au mot d'avant (le bas du signe est un petit point).
 - Instants : mots Whisper rangés dans le sous-titre avec lequel ils se chevauchent le plus ; un mot étiré sur un silence est raccourci ; le 1er mot s'allume dès l'arrivée du sous-titre. Si le nombre de mots diffère, horloge par lettres.
 - Toujours regarder 4 ou 5 images en gros plan (dont un sous-titre sur 2 lignes) avant le rendu complet.
+- Contrôle avant le rendu : `python3 outils/sous-titres-karaoke/controle_debord.py finie.mp4 plan.json 0 <nb d'images>` liste les mots dont la boîte déborde du fond sombre (bout de blouse, stéthoscope pris pour un mot). `repasser_en_hd.py` ne colore plus que l'intérieur du fond sombre ; regarder quand même ces instants.
