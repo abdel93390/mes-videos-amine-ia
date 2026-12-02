@@ -59,6 +59,15 @@ Quand les sous-titres d'origine ont été effacés (effaceur, fond réel) et que
 ## Sous-titres sur fond sombre (zéro flou visible) : `rendu_karaoke.py ... --fond-sombre vmake_zones.json`
 Choix de l'élève (29/11/2026, FB1464) : un fond sombre arrondi derrière chaque sous-titre (opacité 0,8), assez grand pour couvrir AUSSI toute la zone de l'ancien sous-titre effacé, avec le karaoké par-dessus. Quand un ancien sous-titre reste sans sous-titre français, le sous-titre d'avant est prolongé (2 s au plus) pour garder le fond. C'est la seule façon sûre à 100 % de ne jamais voir le flou de l'effacement, sauf si on trouve une version de la pub sans sous-titres.
 
+## Fond sombre sur une vidéo DÉJÀ FINIE, sans dossier de travail : `fond_sombre_fini.py`
+Quand le dossier `travail/` a disparu et qu'il ne reste que la vidéo livrée (sous-titres français déjà incrustés, avec le flou de l'effacement autour) :
+`python3 outils/rendu-1080/fond_sombre_fini.py finie.mp4 sortie.mp4 --origine comparaison.mp4 --origine-crop 540:960:0:0`
+- Garde les mots de la vidéo tels quels (mêmes mots, même moment) : seuls leurs pixels blancs restent, l'ombre floue et le fond baveux passent sous un fond sombre arrondi (opacité 0,8, comme `rendu_karaoke.py --fond-sombre`).
+- `--origine` : la pub d'origine (ici la moitié gauche d'une vidéo de comparaison, même nombre d'images) pour que le fond couvre aussi la zone de l'ancien sous-titre ; le fond reste 2 s au plus après le sous-titre français si l'ancien est encore là.
+- Un sous-titre posé sur le produit de l'élève (étiquette rose, gélules bordeaux) est laissé sans fond, pour ne jamais cacher le produit.
+- Écrit `sortie_zones.json` (sous-titres trouvés, images d'anciens sous-titres restées sans fond). Une seule compression (crf 18), son copié ; passer ensuite `outils/son/niveau.sh`.
+- Pour vérifier avant d'envoyer : `--apercu 2,26,150 --dossier-apercu dir` (images avant | après, sans rendre la vidéo).
+
 ## Couverture « produit + offre » (photo du produit de l'élève)
 `python3 /home/user/mes-videos-amine-ia/outils/rendu-1080/couverture_produit.py photo.jpg couverture.jpg --format 9x16` (ou `4x5`).
 Pour une image faite avec ChatGPT : vérifier avant qu'elle porte SA marque et SES vrais badges, sans texte inventé (« RICIE EN… »),

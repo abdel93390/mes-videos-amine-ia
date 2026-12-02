@@ -42,3 +42,10 @@ Le karaoké de `bandeau.py` écrit dans un bandeau blanc. Sur MYB3, les sous-tit
 - Nouveau style « net » : `"contour": 4` (contour noir franc), `"decalage": [2, 3]` (petite ombre nette), `"flou": 0`, `"espace_mots": 6`
   (mots dessinés un par un : sans écart, le contour collait les mots, « C'estle signal »). Accroche : `flou 0, decalage [0,0], trait 4`, doubles espaces.
 - Essais sur fond sombre, mains, pull rouge : plus aucun halo, lisible partout.
+
+## fond_sombre_fini.py v1 — 02/12/2026 (FB1464, à partir de la v08 livrée)
+- Besoin : l'élève voyait toujours le flou à côté des sous-titres dans les v01 à v08 ; les v09 à v12 (déjà corrigées) n'étaient que dans une ancienne conversation (160 Mo, pas dans le dépôt) et le dossier de travail avait disparu.
+- Repérage : le tableau noir est presque aussi sombre que l'ombre des lettres (médiane 44), donc l'ombre ne suffit pas ; un sous-titre = bloc de blanc pur (lum > 225, peu saturé), densité 0,08 à 0,35, centré, 1 ou 2 lignes. La craie reste sous 215 sur ce tableau.
+- Piège : calcul de luminosité en int16 → débordement, aucun sous-titre trouvé. Toujours int32.
+- Les anciens sous-titres polonais sont repérés dans la moitié gauche de FB1464_comparaison (540x960, 4 987 images contre 4 988 : calées).
+- À 2:50, un sous-titre passe sur le flacon Betalia : laissé sans fond (le flacon collé n'a pas de flou d'effacement dessous).

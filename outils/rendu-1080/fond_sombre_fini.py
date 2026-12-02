@@ -1,0 +1,210 @@
+"""Fond sombre arrondi derrière les sous-titres d'une vidéo DÉJÀ FINIE (sous-titres français incrustés),
+pour cacher le flou laissé par l'effacement des anciens sous-titres, sans le dossier de travail.
+
+- Les sous-titres français de la vidéo finie restent tels quels (mêmes mots, même moment) : seuls leurs
+  pixels blancs sont gardés ; leur ombre floue et le fond baveux passent sous le fond sombre.
+  Un sous-titre est reconnu à son ombre noire décalée en bas à droite (la craie n'en a pas).
+- Avec --origine (la pub d'origine, par ex. la moitié gauche d'une vidéo de comparaison, même nombre
+  d'images), les anciens sous-titres sont repérés pour que le fond couvre aussi leur zone effacée ;
+  un ancien sous-titre qui reste affiché après le français (2 s au plus) garde le fond et le dernier texte.
+- Une seule compression (crf 18), le son est copié.
+
+Usage :
+  python3 fond_sombre_fini.py finie.mp4 sortie.mp4 [--origine comp.mp4 --origine-crop 540:960:0:0]
+                              [--bande 1180,1560] [--opacite 0.8] [--apercu 30,150 --dossier-apercu dir]
+"""
+import sys, os, json, argparse, subprocess
+import numpy as np
+from PIL import Image, ImageDraw
+from scipy import ndimage as ndi
+
+VERSION = 1
+p = argparse.ArgumentParser()
+p.add_argument('finie'); p.add_argument('sortie')
+p.add_argument('--origine', help="vidéo de la pub d'origine (même nombre d'images)")
+p.add_argument('--origine-crop', default=None, help='w:h:x:y de la pub d\'origine dans cette vidéo (ex. 540:960:0:0)')
+p.add_argument('--bande', default='1180,1560', help='y0,y1 (en 1080x1920) de la bande des sous-titres')
+p.add_argument('--opacite', type=float, default=0.8)
+p.add_argument('--prolonge', type=int, default=48, help="images au plus où le fond reste après le sous-titre français")
+p.add_argument('--apercu', help='secondes séparées par des virgules : images avant | après, sans rendre la vidéo')
+p.add_argument('--dossier-apercu', default='.')
+p.add_argument('--crf', type=int, default=18)
+A = p.parse_args()
+B0, B1 = (int(v) for v in A.bande.split(','))
+W, H = 1080, 1920
+BH = B1 - B0
+
+
+def sonde(path):
+    r = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height,r_frame_rate',
+                        '-of', 'csv=p=0', path], capture_output=True, text=True).stdout.strip().split(',')
+    return int(r[0]), int(r[1]), r[2]
+
+
+def images(path, vf, w, h):
+    pr = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', path, '-vf', vf, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'],
+                          stdout=subprocess.PIPE, bufsize=w * h * 3 * 4)
+    n = w * h * 3
+    while True:
+        b = pr.stdout.read(n)
+        if len(b) < n: break
+        yield np.frombuffer(b, np.uint8).reshape(h, w, 3)
+    pr.wait()
+
+
+def lum_sat(a):
+    f = a.astype(np.int32)
+    return (299 * f[..., 0] + 587 * f[..., 1] + 114 * f[..., 2]) // 1000, f.max(-1) - f.min(-1)
+
+
+def texte(band, k=1.0):
+    """Sous-titre = bloc de texte blanc pur (bien plus dense que la craie), centré, 1 ou 2 lignes.
+    Rend (cadre x0,y0,x1,y1 ou None, pixels blancs du sous-titre)."""
+    lum, sat = lum_sat(band)
+    C = (lum > 225) & (sat < 35)
+    vide = (None, np.zeros_like(C))
+    if C.sum() < 80 * k * k: return vide
+    g = ndi.binary_dilation(C, structure=np.ones((max(3, int(21 * k)), max(3, int(31 * k))), bool))
+    lab, n = ndi.label(g)
+    best, bc = None, 0
+    for i, sl in enumerate(ndi.find_objects(lab)):
+        ys, xs = sl
+        h, w = ys.stop - ys.start, xs.stop - xs.start
+        cnt = int(C[sl][lab[sl] == i + 1].sum())
+        dens = cnt / (h * w)
+        cx = (xs.start + xs.stop) / 2
+        if h < 22 * k or h > 135 * k or w < 60 * k or not 0.08 <= dens <= 0.35 or abs(cx - band.shape[1] / 2) > 140 * k: continue
+        if cnt > bc: bc, best = cnt, (xs.start, ys.start, xs.stop - 1, ys.stop - 1)
+    if best is None: return vide
+    m = np.zeros_like(C); m[best[1]:best[3] + 1, best[0]:best[2] + 1] = True
+    return best, C & m
+
+
+def produit(band, bb):
+    """Part de pixels du produit (étiquette rose, gélules bordeaux) autour du sous-titre."""
+    x0, y0, x1, y1 = max(0, bb[0] - 40), max(0, bb[1] - 30), bb[2] + 40, bb[3] + 30
+    f = band[y0:y1, x0:x1].astype(np.int32)
+    return float(((f[..., 0] - f[..., 1] > 70) & (f[..., 0] > 90)).mean())
+
+
+def compatible(a, b):
+    return abs(a[0] - b[0]) < 30 and abs(a[2] - b[2]) < 30 and abs(a[1] - b[1]) < 20 and abs(a[3] - b[3]) < 20
+
+
+# ---------- 1) repérage ----------
+print('repérage des sous-titres français…', flush=True)
+fr, prod = [], []
+for b in images(A.finie, f'crop={W}:{BH}:0:{B0}', W, BH):
+    bb = texte(b)[0]; fr.append(bb); prod.append(produit(b, bb) if bb else 0.0)
+N = len(fr)
+pl = [None] * N
+if A.origine:
+    ow, oh, _ = sonde(A.origine)
+    cw, ch, cx, cy = (int(v) for v in (A.origine_crop or f'{ow}:{oh}:0:0').split(':'))
+    k = cw / W
+    yb0, yb1 = int(B0 * k), int(B1 * k)
+    print(f'repérage des anciens sous-titres (échelle {k:.2f})…', flush=True)
+    vf = f'crop={cw}:{yb1 - yb0}:{cx}:{cy + yb0}'
+    for n, b in enumerate(images(A.origine, vf, cw, yb1 - yb0)):
+        if n >= N: break
+        bb = texte(b, k)[0]
+        if bb: pl[n] = (bb[0] / k, bb[1] / k + 0, bb[2] / k, bb[3] / k)
+
+# segments : suites d'images avec le même sous-titre français (trous de 2 images comblés)
+segs = []
+for n, b in enumerate(fr):
+    if b is None: continue
+    if segs and n - segs[-1]['b'] <= 3 and compatible(segs[-1]['ref'], b):
+        segs[-1]['b'] = n; segs[-1]['boxes'].append(b)
+    else:
+        segs.append({'a': n, 'b': n, 'ref': b, 'boxes': [b]})
+segs = [s for s in segs if s['b'] - s['a'] >= 3]
+for i, s in enumerate(segs):
+    s['fin_texte'] = s['b']
+    nxt = segs[i + 1]['a'] if i + 1 < len(segs) else N
+    trou = [n for n in range(s['b'] + 1, nxt) if pl[n] is not None]
+    if trou and trou[-1] - s['b'] <= A.prolonge: s['b'] = min(nxt - 1, trou[-1] + 2)
+    bx = s['boxes']
+    x0, y0 = min(b[0] for b in bx) - 26, min(b[1] for b in bx) - 16
+    x1, y1 = max(b[2] for b in bx) + 26, max(b[3] for b in bx) + 20
+    for n in range(s['a'], s['b'] + 1):
+        if pl[n] is not None:
+            x0, y0 = min(x0, pl[n][0] - 12), min(y0, pl[n][1] - 10)
+            x1, y1 = max(x1, pl[n][2] + 12), max(y1, pl[n][3] + 12)
+    s['boite'] = (max(0, int(x0)), max(0, int(y0)), min(W - 1, int(x1)), min(BH - 1, int(y1)))
+    s['produit'] = max(prod[s['a']:s['fin_texte'] + 1]) > 0.01
+sans = [s for s in segs if s['produit']]
+segs = [s for s in segs if not s['produit']]
+seg_de = [None] * N
+for i, s in enumerate(segs):
+    for n in range(s['a'], s['b'] + 1): seg_de[n] = i
+pl_seul = sum(1 for n in range(N) if pl[n] is not None and seg_de[n] is None)
+print(f'{len(sans)} sous-titres sur le produit laissés sans fond :', [round(s['a'] / 24, 1) for s in sans], flush=True)
+print(f'{N} images, {len(segs)} sous-titres, {sum(1 for n in range(N) if seg_de[n] is not None)} images avec fond ; '
+      f'anciens sous-titres sans fond : {pl_seul} images', flush=True)
+json.dump({'version': VERSION, 'segments': [{k: s[k] for k in ('a', 'b', 'fin_texte', 'boite')} for s in segs],
+           'anciens_sans_fond': [n for n in range(N) if pl[n] is not None and seg_de[n] is None]},
+          open(os.path.splitext(A.sortie)[0] + '_zones.json', 'w'))
+
+
+# ---------- 2) dessin ----------
+def masque_boite(bw, bh, rayon=28):
+    s = 3
+    m = Image.new('L', (bw * s, bh * s), 0)
+    ImageDraw.Draw(m).rounded_rectangle([0, 0, bw * s - 1, bh * s - 1], radius=rayon * s, fill=255)
+    return np.asarray(m.resize((bw, bh), Image.LANCZOS), np.float32)[..., None] / 255.0
+
+
+MASQ = {}
+etat = {'calque': None, 'seg': None}
+
+
+def traite(img, n):
+    i = seg_de[n]
+    if i is None: return img
+    s = segs[i]
+    x0, y0, x1, y1 = s['boite']
+    band = img[B0:B1].astype(np.float32)
+    reg = band[y0:y1 + 1, x0:x1 + 1]
+    if (x1 - x0 + 1, y1 - y0 + 1) not in MASQ: MASQ[(x1 - x0 + 1, y1 - y0 + 1)] = masque_boite(x1 - x0 + 1, y1 - y0 + 1)
+    mb = MASQ[(x1 - x0 + 1, y1 - y0 + 1)]
+    sombre = reg * (1 - A.opacite) + 12.0 * A.opacite
+    if n <= s['fin_texte']:
+        bb, T = texte(img[B0:B1])
+        if bb is not None and compatible(bb, s['ref']):
+            lum, sat = lum_sat(img[B0:B1])
+            zone = ndi.binary_dilation(T, iterations=3)
+            al = np.clip((lum.astype(np.float32) - 70) / 155, 0, 1) * zone
+            etat['calque'] = (al[y0:y1 + 1, x0:x1 + 1, None], reg.copy()); etat['seg'] = i
+    if etat['seg'] == i and etat['calque'] is not None:
+        al, coul = etat['calque']
+    else:
+        al, coul = np.zeros(reg.shape[:2] + (1,), np.float32), reg
+    nouv = al * coul + (1 - al) * sombre
+    out = reg * (1 - mb) + nouv * mb
+    img = img.copy()
+    img[B0 + y0:B0 + y1 + 1, x0:x1 + 1] = np.clip(out + 0.5, 0, 255).astype(np.uint8)
+    return img
+
+
+if A.apercu:
+    voulu = sorted(int(round(float(t) * 24)) for t in A.apercu.split(','))
+    os.makedirs(A.dossier_apercu, exist_ok=True)
+    for n, img in enumerate(images(A.finie, 'null', W, H)):
+        if n > voulu[-1]: break
+        apres = traite(img, n)
+        if n in voulu:
+            a = Image.fromarray(np.concatenate([img[B0 - 220:B1 + 60], apres[B0 - 220:B1 + 60]], 1))
+            a.save(os.path.join(A.dossier_apercu, f'avant_apres_{n / 24:06.1f}s.png'))
+            print('aperçu', n / 24, 's', 'fond' if seg_de[n] is not None else 'sans fond', flush=True)
+    sys.exit(0)
+
+enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', '24', '-i', '-',
+                        '-i', A.finie, '-map', '0:v', '-map', '1:a?', '-c:v', 'libx264', '-preset', 'medium', '-crf', str(A.crf),
+                        '-profile:v', 'high', '-pix_fmt', 'yuv420p', '-c:a', 'copy', '-movflags', '+faststart', A.sortie],
+                       stdin=subprocess.PIPE)
+for n, img in enumerate(images(A.finie, 'null', W, H)):
+    enc.stdin.write(traite(img, n).tobytes())
+    if n % 500 == 0: print(f'{n}/{N}', flush=True)
+enc.stdin.close(); enc.wait()
+print('fini :', A.sortie)
