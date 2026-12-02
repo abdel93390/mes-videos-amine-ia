@@ -19,7 +19,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 from scipy import ndimage as ndi
 
-VERSION = 9
+VERSION = 10
 p = argparse.ArgumentParser()
 p.add_argument('finie'); p.add_argument('sortie')
 p.add_argument('--origine', help="vidéo de la pub d'origine (même nombre d'images)")
@@ -238,6 +238,7 @@ for i, s in enumerate(segs):
     t = s['texte']; s['texte'] = (min(t[0], W - 1 - t[2]), t[1], max(t[2], W - 1 - t[0]), t[3])
     x0, x1 = min(x0, W - 1 - x1), max(x1, W - 1 - x0)
     br = max(basr[s['a']:s['b'] + 1])
+    s['plancher'] = br + 24 if br >= 0 else 0
     if br >= 0: y0 = max(y0, br + 24)
     s['boite'] = (max(0, int(x0)), max(0, int(y0)), min(W - 1, int(x1)), min(BH - 1, int(y1)))
     s['produit'] = max(prod[s['a']:s['fin_texte'] + 1]) > 0.01 or s['boite'][1] > s['texte'][1] - 4
@@ -245,11 +246,25 @@ for i, s in enumerate(segs):
         # sous-titre posé sur le flacon : fond serré autour des lettres seulement (pas la zone des anciens sous-titres)
         t = s['texte']
         s['boite'] = (max(0, t[0] - 22), max(0, t[1] - 8), min(W - 1, t[2] + 22), min(BH - 1, t[3] + 10))
-        s['produit'] = False
+        s['produit'] = False; s['plancher'] = 0; s['serre'] = True
 sans = [s for s in segs if s['produit']]
 segs = [s for s in segs if not s['produit']]
+def comble(s, s2):
+    g = range(s['b'] + 1, s2['a'])
+    if not g: return False
+    if len(g) <= 4: return True
+    if len(g) > 30: return False
+    # l'ancien sous-titre est là (même moment), ou deux phrases écrites sur le flacon de suite (« par jour, » entre les deux)
+    if sum(pl[n] is not None for n in g) < 0.8 * len(g) and not (s.get('serre') and s2.get('serre')): return False
+    t1, t2 = s['texte'], s2['texte']
+    r = np.zeros((BH, W), bool)
+    r[min(t1[1], t2[1]):max(t1[3], t2[3]) + 1, min(t1[0], t2[0]):max(t1[2], t2[2]) + 1] = True
+    ref = min((blancs(s['b']) & r).sum(), (blancs(s2['a']) & r).sum())
+    return ref > 0 and all((blancs(n) & r).sum() >= 0.3 * ref for n in g)
+
+
 for s, s2 in zip(segs, segs[1:]):
-    if 0 < s2['a'] - s['b'] - 1 <= 4:
+    if comble(s, s2):
         s['b'] = s['fin_texte'] = s2['a'] - 1
         t1, t2 = s['texte'], s2['texte']
         s['texte'] = (min(t1[0], t2[0]), min(t1[1], t2[1]), max(t1[2], t2[2]), max(t1[3], t2[3]))
@@ -281,12 +296,6 @@ def traite(img, n):
     i = seg_de[n]
     if i is None: return img
     s = segs[i]
-    x0, y0, x1, y1 = s['boite']
-    band = img[B0:B1].astype(np.float32)
-    reg = band[y0:y1 + 1, x0:x1 + 1]
-    if (x1 - x0 + 1, y1 - y0 + 1) not in MASQ: MASQ[(x1 - x0 + 1, y1 - y0 + 1)] = masque_boite(x1 - x0 + 1, y1 - y0 + 1)
-    mb = MASQ[(x1 - x0 + 1, y1 - y0 + 1)]
-    sombre = reg * (1 - A.opacite) + 12.0 * A.opacite
     if n <= s['fin_texte']:
         # texte vivant : tous les pixels blancs dans le cadre du sous-titre (les 2 lignes), quel que soit le repérage de cette image
         lum, sat = lum_sat(img[B0:B1])
@@ -296,7 +305,7 @@ def traite(img, n):
         blanc = (lum > 225) & (sat < 35)
         T &= blanc
         # ligne voisine du même sous-titre que le repérage a manquée (dessin à la craie collé) : on reprend les lettres
-        # à contour noir au-dessus et au-dessous (la craie n'a pas de contour noir)
+        # entières au-dessus et au-dessous (petites, et déjà en partie dans le texte ou entourées de leur contour noir)
         E = np.zeros(lum.shape, bool)
         E[max(0, ty0 - 64):ty1 + 65, max(0, tx0 - 4):tx1 + 5] = True
         E &= blanc
@@ -308,7 +317,6 @@ def traite(img, n):
             ok = []
             for j, sl in zip(idx, ndi.find_objects(lab)):
                 h, w = sl[0].stop - sl[0].start, sl[1].stop - sl[1].start
-                # une lettre : petite, et soit déjà en partie dans le sous-titre, soit entourée de son contour noir
                 if h <= 60 and w <= 90 and (dedans[j - 1] > 0 or (taille[j - 1] >= 20 and pres[j - 1] >= 0.6 * taille[j - 1])):
                     ok.append(j)
             if ok: T |= np.isin(lab, ok)
@@ -316,10 +324,24 @@ def traite(img, n):
         epais = ndi.binary_opening(T, iterations=5)
         if epais.any():  # seulement la craie et ses bords : une lettre qui la touche reste entière
             T &= ~ndi.binary_dilation(epais, iterations=4)
+        # le fond couvre toujours toutes les lignes du sous-titre (« c'est deux / boîtes achetées, » : 1re ligne retrouvée)
+        if T.any():
+            ys = np.nonzero(T.any(1))[0]
+            x0, y0, x1, y1 = s['boite']
+            ny0 = max(s.get('plancher', 0), min(y0, int(ys[0]) - 14))
+            ny1 = min(BH - 1, max(y1, int(ys[-1]) + 16))
+            if (ny0, ny1) != (y0, y1): s['boite'] = (x0, ny0, x1, ny1)
         zone = ndi.binary_dilation(T, iterations=3)  # petite croix : rapide
-        al = np.clip((lum.astype(np.float32) - 70) / 155, 0, 1) * zone
-        etat['calque'] = (al[y0:y1 + 1, x0:x1 + 1, None], reg.copy()); etat['seg'] = i
-    if etat['seg'] == i and etat['calque'] is not None:
+        al_plein = np.clip((lum.astype(np.float32) - 70) / 155, 0, 1) * zone
+    x0, y0, x1, y1 = s['boite']
+    band = img[B0:B1].astype(np.float32)
+    reg = band[y0:y1 + 1, x0:x1 + 1]
+    if (x1 - x0 + 1, y1 - y0 + 1) not in MASQ: MASQ[(x1 - x0 + 1, y1 - y0 + 1)] = masque_boite(x1 - x0 + 1, y1 - y0 + 1)
+    mb = MASQ[(x1 - x0 + 1, y1 - y0 + 1)]
+    sombre = reg * (1 - A.opacite) + 12.0 * A.opacite
+    if n <= s['fin_texte']:
+        etat['calque'] = (al_plein[y0:y1 + 1, x0:x1 + 1, None], reg.copy()); etat['seg'] = i
+    if etat['seg'] == i and etat['calque'] is not None and etat['calque'][1].shape == reg.shape:
         al, coul = etat['calque']
     else:
         al, coul = np.zeros(reg.shape[:2] + (1,), np.float32), reg
@@ -328,7 +350,6 @@ def traite(img, n):
     img = img.copy()
     img[B0 + y0:B0 + y1 + 1, x0:x1 + 1] = np.clip(out + 0.5, 0, 255).astype(np.uint8)
     return img
-
 
 if A.apercu:
     voulu = sorted(int(round(float(t) * 24)) for t in A.apercu.split(','))
