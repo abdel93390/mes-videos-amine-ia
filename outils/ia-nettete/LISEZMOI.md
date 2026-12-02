@@ -40,3 +40,6 @@ La sortie de Vmake (ou de tout effaceur en ligne) est recompressée : des carré
 - Source (mots traduits compris) partout ; vidéo nettoyée seulement sur les anciens sous-titres de la bande, avec 16 px de marge et un fondu dans l'espace et dans le temps (±6 images, pas de saut quand un sous-titre apparaît).
 - Les zones de l'effaceur hors de la bande sont de fausses détections (des dessins) : la source est gardée.
 - Sortie sans perte (qp 0), environ 4 s par image en 720. Ensuite : `agrandir_rapide.py ia_entree.mp4 base_ia.mp4 --taille 1080x1920 --int8`.
+
+## Sans perte quand la vidéo est encore retouchée ensuite
+Ajouter `--sans-perte` à `agrandir_rapide.py` (morceaux en `-qp 0`, environ 1 Go par 1000 images en 1080) : la seule compression se fait au rendu final.

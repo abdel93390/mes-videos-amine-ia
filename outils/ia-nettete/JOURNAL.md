@@ -20,3 +20,8 @@
 - L'IA a reçu `clean_vmake.mp4` entière (sortie Vmake recompressée) : carrés de 8 px sur tout le tableau, bien visibles après l'IA (par ex. 1:27, en haut à droite). La v07, agrandie depuis la source hors bande, ne les avait pas. Vu en comparant la v07 et la v08, après 3 h 30 d'IA.
 - Rattrapé avec deblocs_1080.py (σ 3, seuil 14, coring 3) : le fond redevient lisse comme la source, et la craie, les mots et le flacon restent nets.
 - 1re version de deblocs_1080 : elle corrigeait aussi la lumière d'ensemble (la base IA était plus sombre que la source de 9 niveaux sur certains plans). Comme la bande des sous-titres n'est pas corrigée, elle ressortait en rectangle plus sombre (effet « repassé »). Vu en vérifiant la comparaison, avant d'envoyer. Désormais, seul le motif des carrés est corrigé (passe-bande σ 3 à 20) : le ton de la base reste le même partout.
+
+## 02/12/2026 — `agrandir_rapide.py --sans-perte` (MYBEET 8 min 23 en HD)
+- Les morceaux sortaient en crf 14 (yuv420p) : une compression de plus avant le rendu final, contre la règle « étapes intermédiaires sans perte » (FB1464). Option `--sans-perte` : morceaux en `-qp 0 -preset ultrafast -pix_fmt yuv444p`, une seule compression au rendu final.
+- Mesuré ce jour (720x1280 -> 1080x1920, int8, 4 cœurs) : calibration int8 12 min (gardée dans `<sortie>_int8.xml`, réutilisée en cas de relance), puis environ 10 min par morceau de 1000 images.
+- Redémarrage du conteneur en plein calcul : les morceaux finis restent, seul le morceau en cours (`.part.mp4`) est à refaire ; relancer la même commande.

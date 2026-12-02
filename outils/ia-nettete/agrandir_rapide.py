@@ -4,13 +4,17 @@ PSNR 45 dB). Mesuré le 28/11/2026 sur une source 720x1280 : torch 3,3 s/image -
 Usage : python3 agrandir_rapide.py <entree.mp4> <sortie.mp4> [--taille 1080x1920] [--int8] [--debut-ia N]
   --debut-ia N : images avant N simplement agrandies (lanczos), par exemple un début qui sera coupé.
   Reprise : morceaux de 1000 images dans <sortie>_morceaux/ ; relancer la même commande reprend où ça s'est arrêté.
+  --sans-perte : morceaux sans perte (environ 1 Go par morceau de 1000 images en 1080), à utiliser quand la vidéo est encore
+  retouchée ensuite (sous-titres, plans) : une seule compression à la fin (FB1464 : 5 réenregistrements = carrés sur le fond sombre).
   --max-morceaux N : s'arrête proprement après N morceaux (environ 20 min chacun en 720->1080) ; utile quand une tâche
   est coupée au bout d'un temps fixe (2 h dans Claude Code cloud) : relancer ensuite pour la suite, puis l'assemblage.
 Installation : bash installer.sh (modèle dans ~/.cache/sr) puis pip install openvino nncf opencv-python-headless."""
 import argparse,os,subprocess,sys,time,json,numpy as np,cv2
 import openvino as ov
 P=argparse.ArgumentParser();P.add_argument('entree');P.add_argument('sortie');P.add_argument('--taille',default='1080x1920')
-P.add_argument('--int8',action='store_true');P.add_argument('--debut-ia',type=int,default=0);P.add_argument('--max-morceaux',type=int,default=0);A=P.parse_args()
+P.add_argument('--int8',action='store_true');P.add_argument('--debut-ia',type=int,default=0);P.add_argument('--max-morceaux',type=int,default=0)
+P.add_argument('--sans-perte',action='store_true',help='morceaux sans perte (-qp 0, yuv444p) : règle « étapes intermédiaires sans perte », une seule compression à la fin')
+A=P.parse_args()
 TW,TH=map(int,A.taille.split('x'));C=os.path.expanduser('~/.cache/sr');os.makedirs(os.path.join(C,'ov'),exist_ok=True)
 pr=json.loads(subprocess.run(['ffprobe','-v','error','-select_streams','v','-count_packets','-show_entries','stream=width,height,r_frame_rate,nb_read_packets','-of','json',A.entree],capture_output=True,text=True).stdout)['streams'][0]
 w,h,N=pr['width'],pr['height'],int(pr['nb_read_packets']);num,den=map(int,pr['r_frame_rate'].split('/'));fps=num/den
@@ -39,7 +43,7 @@ for a in range(0,N,CH):
     b=min(N,a+CH)-1;out=os.path.join(D,f'm{a:06d}.mp4')
     if os.path.exists(out):continue
     tmp=out+'.part.mp4'
-    wr=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{TW}x{TH}','-r',str(fps),'-i','-','-c:v','libx264','-crf','14','-preset','veryfast','-pix_fmt','yuv420p',tmp],stdin=subprocess.PIPE)
+    wr=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{TW}x{TH}','-r',str(fps),'-i','-','-c:v','libx264',*(['-qp','0','-preset','ultrafast','-pix_fmt','yuv444p'] if A.sans_perte else ['-crf','14','-preset','veryfast','-pix_fmt','yuv420p']),tmp],stdin=subprocess.PIPE)
     rd=subprocess.Popen(['ffmpeg','-v','error','-i',A.entree,'-vf',f"select='between(n\\,{a}\\,{b})'",'-vsync','0','-f','rawvideo','-pix_fmt','rgb24','-'],stdout=subprocess.PIPE)
     prets={};suivant=[0]
     def fini(req,i):prets[i]=cv2.resize(np.clip(req.get_output_tensor(0).data[0].transpose(1,2,0)*255+0.5,0,255).astype(np.uint8),(TW,TH),interpolation=cv2.INTER_AREA)
