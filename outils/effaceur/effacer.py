@@ -14,6 +14,7 @@ Usage :
   --masque : enregistre le masque du texte trouvé (pour vérifier le repérage)
   --largeur-max : la zone envoyée à LaMa est réduite à cette largeur au plus (vitesse) ; 0 = taille réelle
   --rectangles : efface tout le rectangle autour du texte (ancien mode, plus flou) au lieu des seules lettres
+  --jaune : prend aussi les lettres JAUNES à contour sombre (sous-titres karaoké : mot dit en jaune, ex. MyBeet)
 La sortie a exactement les mêmes images, la même cadence et le même son que l'entrée :
 avec la méthode, l'écrire en travail/<REF>/clean_vmake.mp4 puis lancer vmake.py <dossier> --existant.
 """
@@ -23,7 +24,7 @@ import cv2
 import torch
 from scipy import ndimage
 
-VERSION = 'v4 (27/11/2026)'
+VERSION = 'v5 (02/12/2026)'
 
 
 def probe(f):
@@ -67,10 +68,14 @@ class Detecteur:
         r = max(2, round(5 * s))  # couvre le contour et l'ombre des lettres
         self.k_serre = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * r + 1, 2 * r + 1))
         self.rectangles = False
+        self.jaune = False  # v5 : lettres jaunes du karaoké aussi
 
     def boites(self, img, y0=0, y1=None):
         a = img[y0:y1].astype(np.int16)
         blanc = (a.min(2) > 215) & ((a.max(2) - a.min(2)) < 30)
+        if self.jaune:  # jaune vif du karaoké : rouge et vert forts, bleu faible
+            R, G, B = a[..., 0], a[..., 1], a[..., 2]
+            blanc = blanc | ((R > 200) & (G > 170) & (R - B > 90) & (G - B > 70))
         if not blanc.any():
             return []
         sombre = a.max(2) < 90
@@ -115,6 +120,8 @@ class Detecteur:
                 continue
             r = img[A:B, C:D].astype(np.int16)
             lettres = (r.min(2) > 170) & ((r.max(2) - r.min(2)) < 40)  # blanc et bords adoucis des lettres
+            if self.jaune:  # jaune et ses bords adoucis
+                lettres |= (r[..., 0] > 150) & (r[..., 1] > 120) & (r[..., 0] - r[..., 2] > 60) & (r[..., 1] - r[..., 2] > 45)
             m[A:B, C:D] |= cv2.dilate(lettres.astype(np.uint8), self.k_serre)
         return m > 0
 
@@ -144,6 +151,7 @@ def main():
     ap.add_argument('--largeur-max', type=int, default=480)
     ap.add_argument('--fils', type=int, default=0, help='threads CPU (0 = tous)')
     ap.add_argument('--rectangles', action='store_true', help='effacer tout le rectangle autour du texte (ancien mode, plus flou)')
+    ap.add_argument('--jaune', action='store_true', help='prendre aussi les lettres jaunes (sous-titres karaoké)')
     o = ap.parse_args()
     t0 = time.time()
     if o.fils:
@@ -153,6 +161,7 @@ def main():
         N = min(N, int(round(o.duree * fps)))
     det = Detecteur(W, H)
     det.rectangles = o.rectangles
+    det.jaune = o.jaune
     print(f'effaceur {VERSION} : {W}x{H}, {N} images, {N / fps:.0f} s', flush=True)
 
     y0, y1 = o.bande if o.bande else (0, H)

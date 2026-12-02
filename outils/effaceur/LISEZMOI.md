@@ -15,7 +15,7 @@ Sur une petite source (360x640) : faire d'abord l'IA de netteté (`outils/ia-net
 ```bash
 bash outils/effaceur/effacer.sh entree.mp4 sortie.mp4 --apercu avant_apres.jpg
 ```
-Options : `--duree 10` (essai sur les 10 premières secondes), `--bande Y0 Y1` (bande des sous-titres en pixels, si elle est mal trouvée), `--masque masque.mp4` (montre le texte repéré), `--largeur-max 0` (qualité maximale, plus lent).
+Options : `--jaune` (prend aussi les mots JAUNES des sous-titres karaoké, v5), `--duree 10` (essai sur les 10 premières secondes), `--bande Y0 Y1` (bande des sous-titres en pixels, si elle est mal trouvée), `--masque masque.mp4` (montre le texte repéré), `--largeur-max 0` (qualité maximale, plus lent).
 Le premier appel de la session installe les outils dans `~/.cache/effaceur` (quelques minutes).
 
 ## Limites (version 1)

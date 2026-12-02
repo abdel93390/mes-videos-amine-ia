@@ -69,3 +69,8 @@ Demande de l'élève : « est-ce que tu peux supprimer les sous-titres ? » (auc
 - Chaîne : IA de netteté en 1080 (`agrandir.py --debut 4 --duree 10`, 140 s pour 300 images), puis `effacer.sh --bande 1380 1770 --largeur-max 0` (texte effacé sur 288 images sur 300, 6,3 min, 38 fois la durée).
 - Gros plans 1:1 : propre sur le décor flou (labo, vaisseau sanguin, fermeture éclair) ; une tache lissée sur la jambe du squelette derrière « sam zamienia » (0:08), là où un objet net passe sous les lettres.
 - Vidéo entière estimée : environ 20 min (netteté) + 55 min (effaceur), 0 €.
+
+## 02/12/2026 — v5 : lettres JAUNES du karaoké (`--jaune`), MYBEET 8 min 23 en HD 720x1280
+- Pub MyBeet « escalier » : sous-titres karaoké polonais, mots blancs et mot dit en jaune, contour sombre. La v4 n'effaçait que le blanc : « Bo », « klatkę », « 41 » restaient en jaune.
+- `--jaune` : une lettre compte aussi si elle est jaune vif (R > 200, V > 170, R-B > 90, V-B > 70) ; le masque serré prend aussi ses bords adoucis. Sans l'option, rien ne change (casques jaunes et gilets ailleurs dans l'image : on garde `--bande`).
+- Test : `effacer.sh src_hd.mp4 clean_10s.mp4 --duree 10 --bande 840 1020 --jaune` : texte effacé sur 300 images sur 300 (226 avec la v4), 3,1 min pour 10 s en 720x1280 ; aperçu : plus aucun reste jaune.
