@@ -1,0 +1,46 @@
+---
+name: fond-sombre-sous-titres
+description: Faire disparaître le flou autour des sous-titres d'une pub traduite DÉJÀ FINIE (sous-titres français incrustés, anciens sous-titres effacés qui laissent une zone baveuse), sans refaire la vidéo ni avoir le dossier de travail. Pose un fond sombre arrondi derrière chaque sous-titre en gardant exactement les mêmes mots au même moment. Utiliser quand l'élève dit « il reste du flou à côté des sous-titres », « enlève les flous », ou veut corriger une ancienne version livrée.
+---
+
+# Fond sombre derrière les sous-titres d'une vidéo déjà finie
+
+Résultat validé par l'élève le 02/12/2026 sur FB1464 (« c'est parfait ») : sous-titres blancs nets sur un fond sombre arrondi (opacité 0,8), plus aucun flou visible autour.
+
+## Ce qu'il faut
+- La vidéo finie (1080x1920, sous-titres français incrustés, blancs).
+- Idéalement la pub d'origine avec ses anciens sous-titres (même nombre d'images) : le fond couvrira aussi la zone où ils ont été effacés. Une vidéo de comparaison « ORIGINAL | NOTRE VERSION » convient : on prend sa moitié gauche avec `--origine-crop`.
+- Python avec numpy, scipy, Pillow, et ffmpeg (déjà dans la session).
+- Le script : `outils/rendu-1080/fond_sombre_fini.py` du dépôt `mes-videos-amine-ia` (version de référence, sur `main`). Si le dépôt n'est pas là, une copie est dans `scripts/` à côté de ce fichier.
+
+## Étapes
+1. Dire à l'élève, en une phrase, ce qui va être fait et le temps prévu (environ 4 à 5 min par minute de vidéo sur 4 cœurs), lire l'heure avec `date` (+1 h pour Paris) avant d'annoncer une heure.
+2. **Extrait de 30 s d'abord**, vérifié puis envoyé dans la conversation :
+   ```
+   ffmpeg -i finie.mp4 -t 30 -c copy finie_30.mp4
+   ffmpeg -i comparaison.mp4 -t 30 -c copy comp_30.mp4
+   python3 outils/rendu-1080/fond_sombre_fini.py finie_30.mp4 extrait_30s.mp4 --origine comp_30.mp4 --origine-crop 540:960:0:0
+   ```
+   Regarder soi-même des images avant | après (dont un sous-titre sur 2 lignes et un moment sans sous-titre) AVANT d'envoyer. Envoyer l'extrait et une image avant/après, attendre son « ok ».
+3. **Vidéo entière** en tâche de fond suivie (jamais avec `&`), un seul gros calcul à la fois :
+   ```
+   python3 outils/rendu-1080/fond_sombre_fini.py finie.mp4 sortie.mp4 --origine comparaison.mp4 --origine-crop 540:960:0:0
+   ```
+   Il écrit aussi `sortie_zones.json` : nombre de sous-titres trouvés, sous-titres laissés sans fond parce qu'ils sont posés sur le produit.
+4. Son au niveau des réseaux, sans toucher à l'image : `bash outils/son/niveau.sh sortie.mp4 finale.mp4` (-14 LUFS).
+5. Vérifier toute la vidéo (une image toutes les quelques secondes, avant | après, zoom sur les sous-titres et le produit), puis l'envoyer DANS la conversation (pas de lien GitHub).
+
+## Réglages
+- `--opacite 0.8` (défaut, choisi par l'élève) ; `--bande 1180,1560` = zone des sous-titres en 1080x1920 ; `--crf 18` (une seule compression).
+- `--prolonge 0` (défaut) : ne pas laisser un vieux texte affiché après la voix.
+- `--apercu 2,26,150 --dossier-apercu dir` : images avant | après sans rendre la vidéo (lent : il lit toute la vidéo jusqu'au dernier instant demandé).
+
+## Pièges déjà rencontrés (ne pas les refaire)
+- Calcul de luminosité en int16 : débordement, aucun sous-titre trouvé. Toujours int32.
+- Le tableau noir est presque aussi sombre que l'ombre des lettres : on reconnaît un sous-titre à son blanc pur dense, pas à son ombre.
+- Sous-titres sur 2 lignes espacées de 25 px : il faut réunir les deux lignes, sinon une ligne passe grisée sous le fond.
+- Un sous-titre posé sur le produit de l'élève (étiquette rose, gélules) est laissé sans fond, pour ne jamais cacher le produit.
+- Ne jamais envoyer un essai sans l'avoir regardé soi-même : l'élève veut « aucun raté ».
+
+## Encore mieux, si possible
+Une version de la pub d'origine SANS sous-titres (bibliothèque Meta) donne le vrai zéro flou sans fond. La demander d'abord à l'élève ; le fond sombre est la solution quand on ne l'a pas.
