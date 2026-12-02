@@ -46,7 +46,8 @@ p.add_argument('--serre', action='store_true',
 p.add_argument('--larges', default='',
                help="avec --serre : images a-b,c-d où le fond reste large (zone effacée des anciens sous-titres floue à côté des mots, "
                     "voir controle_serre.py)")
-p.add_argument('--karaoke', default='', help="plan.json de outils/sous-titres-karaoke/karaoke_fini.py : le mot dit passe en couleur")
+p.add_argument('--karaoke', default='',
+               help="transcription de la voix avec l'heure de chaque mot (Groq verbose_json, clé 'words') : le mot dit passe en couleur")
 p.add_argument('--couleur-karaoke', default='216,27,96', help='couleur du mot dit (rose Betalia par défaut ; jaune : 255,212,0)')
 A = p.parse_args()
 B0, B1 = (int(v) for v in A.bande.split(','))
@@ -55,13 +56,67 @@ BH = B1 - B0
 COUL = [tuple(int(v) for v in c.split(',')) for c in A.couleurs_mots.split(';') if c.strip()]
 LARGES = [tuple(int(v) for v in r.split('-')) for r in A.larges.split(',') if r.strip()]
 KCOUL = np.array([int(v) for v in A.couleur_karaoke.split(',')], np.float32)
-KAR = {}
-if A.karaoke:  # image -> boîte du mot dit (karaoke_fini.py : boîtes en pixels de l'image, instants en secondes)
-    _kp = json.load(open(A.karaoke)); _kf = float(_kp.get('fps', 24))
-    for _st in _kp['sous_titres']:
-        for _m in _st['mots']:
-            for _n in range(int(round(_m['t0'] * _kf)), int(round(_m['t1'] * _kf))):
-                if _st['debut'] <= _n <= _st['fin']: KAR[_n] = tuple(_m['boite'])
+VOIX = []
+if A.karaoke:  # mots de la voix (heure de début / fin), sans les signes seuls
+    for _w in json.load(open(A.karaoke)).get('words', []):
+        if any(ch.isalnum() for ch in _w.get('word', '')): VOIX.append((float(_w['start']), float(_w['end'])))
+KS = {'seg': None, 'T': None, 'mots': [], 'j0': 0}
+
+
+def disposition(T):
+    """Mots d'un sous-titre (boîtes x0,y0,x1,y1 dans la bande), ligne par ligne, de gauche à droite.
+    Lignes : centres des vraies lettres (hauteur >= 18) groupés (écart > 25 px = autre ligne) ; accents et points
+    rattachés à la ligne la plus proche. Mots : écart de plus de 9 px entre lettres."""
+    lab, k = ndi.label(T)
+    if not k: return []
+    sl = ndi.find_objects(lab)
+    comp = [(q[0].start, q[0].stop - 1, q[1].start, q[1].stop - 1) for q in sl if q is not None]
+    coeur = sorted(((c[0] + c[1]) / 2 for c in comp if c[1] - c[0] + 1 >= 18))
+    if not coeur: return []
+    centres = [[coeur[0]]]
+    for c in coeur[1:]:
+        if c - centres[-1][-1] > 25: centres.append([c])
+        else: centres[-1].append(c)
+    cl = [float(np.mean(c)) for c in centres]
+    lignes = [[] for _ in cl]
+    for c in comp:
+        lignes[int(np.argmin([abs((c[0] + c[1]) / 2 - y) for y in cl]))].append(c)
+    out = []
+    for lg in lignes:
+        lg.sort(key=lambda c: c[2]); mots = []
+        for c in lg:
+            if mots and c[2] - mots[-1][2] <= 9:
+                m = mots[-1]; mots[-1] = [min(m[0], c[2]), min(m[1], c[0]), max(m[2], c[3]), max(m[3], c[1])]
+            else: mots.append([c[2], c[0], c[3], c[1]])
+        out += mots
+    return out
+
+
+def karaoke(img, n, i, T, zone):
+    """Le mot dit passe en couleur (v16). Un sous-titre = les mots qu'il montre, pris dans l'ordre dans la voix
+    à partir du premier mot encore en cours quand il apparaît."""
+    t = n / FPS
+    if KS['seg'] != i or KS['T'] is None or (T & KS['T']).sum() < 0.5 * (T | KS['T']).sum():
+        mots = disposition(T)
+        j0 = next((j for j, (a, e) in enumerate(VOIX) if e > t - 0.1), len(VOIX))
+        KS.update(seg=i, T=T.copy(), mots=mots, j0=j0)
+    elif T.sum() > 1.05 * KS['T'].sum():  # image plus complète (main ou craie partie) : mots refaits
+        mots = disposition(T)
+        if len(mots) >= len(KS['mots']): KS.update(T=T.copy(), mots=mots)
+    mots, j0 = KS['mots'], KS['j0']
+    if not mots: return img
+    vs = VOIX[j0:j0 + len(mots)]
+    actif = 0
+    for j, (a, e) in enumerate(vs):
+        if a <= t + 0.02: actif = j
+    wx0, wy0, wx1, wy1 = mots[min(actif, len(mots) - 1)]
+    ry0, ry1 = max(0, wy0 - 6), min(BH, wy1 + 7); rx0, rx1 = max(0, wx0 - 4), min(W, wx1 + 5)
+    o = img[B0 + ry0:B0 + ry1, rx0:rx1].astype(np.float32)
+    l = o @ np.array([0.299, 0.587, 0.114], np.float32)
+    wgt = np.clip((l - 60) / 170, 0, 1) * zone[ry0:ry1, rx0:rx1]
+    o -= wgt[..., None] * (255.0 - KCOUL)
+    img[B0 + ry0:B0 + ry1, rx0:rx1] = np.clip(o + 0.5, 0, 255).astype(np.uint8)
+    return img
 
 
 def sonde(path):
@@ -575,16 +630,8 @@ def traite(img, n):
     out = reg * (1 - mb) + nouv * mb
     img = img.copy()
     img[B0 + y0:B0 + y1 + 1, x0:x1 + 1] = np.clip(out + 0.5, 0, 255).astype(np.uint8)
-    if KAR and n <= s['fin_texte'] and n in KAR:
-        # karaoké (v16) : le mot dit passe en couleur ; seulement les lettres (T élargi), pas le flacon blanc sous le mot
-        wx0, wy0, wx1, wy1 = KAR[n]
-        ry0, ry1 = max(0, wy0 - B0 - 6), min(BH, wy1 - B0 + 7); rx0, rx1 = max(0, wx0 - 4), min(W, wx1 + 5)
-        if ry1 > ry0 and rx1 > rx0:
-            o = img[B0 + ry0:B0 + ry1, rx0:rx1].astype(np.float32)
-            l = o @ np.array([0.299, 0.587, 0.114], np.float32)
-            wgt = np.clip((l - 60) / 170, 0, 1) * zone[ry0:ry1, rx0:rx1]
-            o -= wgt[..., None] * (255.0 - KCOUL)
-            img[B0 + ry0:B0 + ry1, rx0:rx1] = np.clip(o + 0.5, 0, 255).astype(np.uint8)
+    if VOIX and n <= s['fin_texte'] and T.any():
+        img = karaoke(img, n, i, T, zone)
     return img
 
 if A.apercu:
