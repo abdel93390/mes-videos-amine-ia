@@ -128,3 +128,4 @@ Le karaoké de `bandeau.py` écrit dans un bandeau blanc. Sur MYB3, les sous-tit
 - Tests : 3:46-3:58 : 0 sous-titre sans fond ; zoom ×3 sur « Betalia. », « C. », « vrai » (rose) et « complément. » (jaune) : rien autour des lettres.
 ## 02/12/2026 — remplacer_plan.py : lecture des images clés
 - Arrêt « could not convert string to float: '0.000000,' » sur MYBEET (fond sombre) : ffprobe écrit parfois une virgule en trop après l'heure de la 1re image clé. La virgule est retirée avant la lecture. Testé : les 3 titres JOUR 14/30/60 corrigés posés dans la version finale.
+- Les images gardées du morceau réencodé sortaient 1 niveau plus sombres (écart moyen -1,1 sur R, G et B, mesuré sur MYBEET, netteté identique) : elles passaient par le RVB. Le morceau est maintenant lu, modifié et réencodé en yuv420p, le format de la vidéo finie ; seules les images du plan sont converties.
