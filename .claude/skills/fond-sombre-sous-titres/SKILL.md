@@ -41,6 +41,8 @@ Résultat validé par l'élève le 02/12/2026 sur FB1464 (« c'est parfait ») :
 - Sous-titres sur 2 lignes espacées de 25 px : il faut réunir les deux lignes, sinon une ligne passe grisée sous le fond.
 - Un sous-titre posé sur le produit de l'élève (étiquette rose, gélules) est laissé sans fond, pour ne jamais cacher le produit. Le rose se reconnaît à b > g : la peau de la main (b < g) ne doit pas compter, sinon des sous-titres restent flous à tort.
 - Le bâton de craie blanc dans la main ressemble à un sous-titre : un vrai sous-titre a au moins 5 lettres séparées.
+- Le fond ne doit jamais monter sur le produit (flacon, gélules) : son haut reste sous la dernière ligne rose du produit (v6). Regarder les plans produit avant | après avant d'envoyer.
+- Un objet blanc épais (craie, flacon blanc) n'est pas une lettre : il est écarté, sinon le sous-titre voisin n'est pas reconnu et le fond apparaît en cours de phrase (v6).
 - Lire les lignes « laissés sans fond » de la sortie et regarder ces instants : s'il n'y a pas de produit à l'écran, c'est une erreur.
 - Ne jamais envoyer un essai sans l'avoir regardé soi-même : l'élève veut « aucun raté ».
 

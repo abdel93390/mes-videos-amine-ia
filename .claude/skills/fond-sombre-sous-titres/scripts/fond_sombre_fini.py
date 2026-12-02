@@ -18,7 +18,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 from scipy import ndimage as ndi
 
-VERSION = 5
+VERSION = 6
 p = argparse.ArgumentParser()
 p.add_argument('finie'); p.add_argument('sortie')
 p.add_argument('--origine', help="vidéo de la pub d'origine (même nombre d'images)")
@@ -64,6 +64,11 @@ def texte(band, k=1.0):
     C = (lum > 225) & (sat < 35)
     vide = (None, np.zeros_like(C))
     if C.sum() < 80 * k * k: return vide
+    # bâton de craie, flacon blanc : objets blancs épais, pas des lettres (sinon le sous-titre voisin n'est pas reconnu)
+    ep = ndi.binary_opening(C, iterations=max(3, round(5 * k)))
+    if ep.any():
+        lab0, _ = ndi.label(C)
+        C = C & ~np.isin(lab0, np.unique(lab0[ep]))
     # une ligne à la fois (dilatation en deux passes 1D, rapide), puis les lignes voisines du même sous-titre sont réunies
     g = ndi.maximum_filter1d(ndi.maximum_filter1d(C.view(np.uint8), max(3, int(21 * k)), axis=0), max(3, int(31 * k)), axis=1).astype(bool)
     lab, n = ndi.label(g)
@@ -77,6 +82,7 @@ def texte(band, k=1.0):
         if h < 22 * k or h > 135 * k or w < 60 * k or not 0.08 <= dens <= 0.35 or abs(cx - band.shape[1] / 2) > 140 * k: continue
         # un sous-titre = plusieurs lettres séparées ; le bâton de craie ou un reflet = 1 ou 2 blocs
         if ndi.label(C[sl] & (lab[sl] == i + 1))[1] < 5: continue
+        if rose(band, (xs.start, ys.start, xs.stop - 1, ys.stop - 1), int(20 * k)) > 0.01: continue  # le flacon de l'élève, pas du texte
         lignes.append((cnt, [xs.start, ys.start, xs.stop - 1, ys.stop - 1]))
     if not lignes: return vide
     lignes.sort(key=lambda c: -c[0])
@@ -89,6 +95,21 @@ def texte(band, k=1.0):
     if best is None: return vide
     m = np.zeros_like(C); m[best[1]:best[3] + 1, best[0]:best[2] + 1] = True
     return best, C & m
+
+
+def rose(band, bb, marge=0):
+    x0, y0, x1, y1 = max(0, bb[0] - marge), max(0, bb[1] - marge), bb[2] + marge, bb[3] + marge
+    f = band[y0:y1 + 1, x0:x1 + 1].astype(np.int32)
+    r, g, b = f[..., 0], f[..., 1], f[..., 2]
+    return float(((r - g > 80) & (b - g > 10) & (r > 90)).mean()) if f.size else 0.0
+
+
+def bas_rose(band):
+    """Dernière ligne (dans la bande) où l'on voit du rose/bordeaux du produit au centre de l'image, ou -1."""
+    f = band[:, 150:930].astype(np.int32)
+    m = ((f[..., 0] - f[..., 1] > 80) & (f[..., 2] - f[..., 1] > 10) & (f[..., 0] > 90)).sum(1) > 6
+    ys = np.nonzero(m)[0]
+    return int(ys.max()) if len(ys) else -1
 
 
 def produit(band, bb):
@@ -106,9 +127,9 @@ def compatible(a, b):
 
 # ---------- 1) repérage ----------
 print('repérage des sous-titres français…', flush=True)
-fr, prod = [], []
+fr, prod, basr = [], [], []
 for b in images(A.finie, f'crop={W}:{BH}:0:{B0}', W, BH):
-    bb = texte(b)[0]; fr.append(bb); prod.append(produit(b, bb) if bb else 0.0)
+    bb = texte(b)[0]; fr.append(bb); prod.append(produit(b, bb) if bb else 0.0); basr.append(bas_rose(b))
 N = len(fr)
 pl = [None] * N
 if A.origine:
@@ -145,8 +166,10 @@ for i, s in enumerate(segs):
         if pl[n] is not None:
             x0, y0 = min(x0, pl[n][0] - 12), min(y0, pl[n][1] - 10)
             x1, y1 = max(x1, pl[n][2] + 12), max(y1, pl[n][3] + 12)
+    br = max(basr[s['a']:s['b'] + 1])
+    if br >= 0: y0 = max(y0, br + 24)
     s['boite'] = (max(0, int(x0)), max(0, int(y0)), min(W - 1, int(x1)), min(BH - 1, int(y1)))
-    s['produit'] = max(prod[s['a']:s['fin_texte'] + 1]) > 0.01
+    s['produit'] = max(prod[s['a']:s['fin_texte'] + 1]) > 0.01 or s['boite'][1] > s['texte'][1] - 4
 sans = [s for s in segs if s['produit']]
 segs = [s for s in segs if not s['produit']]
 seg_de = [None] * N
@@ -190,6 +213,11 @@ def traite(img, n):
         T = np.zeros(lum.shape, bool)
         T[max(0, ty0 - 4):ty1 + 5, max(0, tx0 - 4):tx1 + 5] = True
         T &= (lum > 225) & (sat < 35)
+        # un objet blanc épais (bâton de craie, flacon) n'est pas une lettre : il passe sous le fond comme le reste
+        epais = ndi.binary_opening(T, iterations=5)
+        if epais.any():
+            lab, _ = ndi.label(T)
+            T &= ~np.isin(lab, np.unique(lab[epais]))
         zone = ndi.binary_dilation(T, iterations=3)  # petite croix : rapide
         al = np.clip((lum.astype(np.float32) - 70) / 155, 0, 1) * zone
         etat['calque'] = (al[y0:y1 + 1, x0:x1 + 1, None], reg.copy()); etat['seg'] = i
