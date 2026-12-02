@@ -21,7 +21,7 @@ def texture(fr,u,M):
     w=nd.gaussian_filter(np.clip(1-(np.abs(lf-lg).max(-1)-9)/16,0,1),3)[...,None]
     o=u.astype(np.float32).copy();o[y0:y1,x0:x1]=g+w*((f-lf)-(g-lg));return o
 debut={}
-for vin,_,vout in tr:
+for vin,_,vout,*_ in tr:
     a,b=map(int,re.search(r'_(\d+)_(\d+)_360\.mp4$',vin).groups());debut[a]=(a,b,vin,vout)
 up=flux(lev,1080,1920);cur=None;nb=0
 w=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s','1080x1920','-r','30','-i','-','-c:v','libx264','-crf','12','-preset','veryfast','-pix_fmt','yuv420p',sortie],stdin=subprocess.PIPE)

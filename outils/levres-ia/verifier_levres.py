@@ -10,7 +10,7 @@ def images(v):
         if not r:break
         yield im
 mauvais=[]
-for k,(vin,_,vout) in enumerate(json.load(open(sys.argv[1]))):
+for k,(vin,_,vout,*_) in enumerate(json.load(open(sys.argv[1]))):
     n=loin=0;ecarts=[]
     for a,b in zip(images(vin),images(vout)):
         if det is None:det=cv2.FaceDetectorYN.create(os.path.expanduser('~/.cache/musetalk/face_detection_yunet_2023mar.onnx'),'',(a.shape[1],a.shape[0]),0.5,0.3,50)

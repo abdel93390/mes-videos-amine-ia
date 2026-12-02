@@ -11,6 +11,9 @@ Faire les lèvres sur la **petite image d'origine** (360x640, visage d'environ 1
 ## MuseTalk
 1. `bash /home/user/mes-videos-amine-ia/outils/levres-ia/installer.sh` (une fois par session, environ 2 min, 3,9 Go de modèles).
 2. Plan à la taille d'origine (`plan_360.mp4`, base effacée et corrigée) + voix française seule, sans écho (`voix.wav`, 16 kHz).
+2b. **Contrôler la liste des passages avant le calcul** (toute une vidéo = des heures) :
+   `python3 /home/user/mes-videos-amine-ia/outils/levres-ia/controle_passages.py base_720.mp4 passages.json --planches dossier`
+   (`passages.json` : `[[plan, perso, x, y, a, b, [lignes]], ...]`). Il faut « 0 à voir », puis regarder les planches en entier : sur chaque passage, la 1re, la dernière et l'image du milieu montrent le personnage qui parle, point rouge sur son visage. Un changement de plan peu visible (même pièce) ou un fondu au noir échappe à une détection simple des coupes : un seul passage mélangeait alors le papi et la femme (MYBEET, 02/12/2026).
 3. `~/.cache/sr/env/bin/python /home/user/mes-videos-amine-ia/outils/levres-ia/levres_musetalk.py plan_360.mp4 voix.wav plan_levres.mp4 --fps 30`
    Toute une vidéo : `--lot travaux.json --bf16` (modèle chargé une fois, 2 fois plus rapide ; environ 2 s par image, 3 100 images = 1 h 50 : au-delà de 2 h, couper en deux lots).
 4. **Vérifier** avant d'aller plus loin : `~/.cache/sr/env/bin/python .../verifier_levres.py travaux.json` → refaire les passages « À REFAIRE ».

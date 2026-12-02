@@ -19,3 +19,11 @@
   Corrigé : un seul visage suivi sur tout le passage (le plus proche du précédent ; départ = 4e élément [x, y] du lot, sinon le plus sûr).
 - Garçon qui se retourne (L07, de dos à la fin) : quand le visage est perdu plus de 5 images, l'image d'origine est gardée (fondu de 4 images), au lieu de coller une bouche sur l'arrière de la tête.
 - Sortie MuseTalk maintenant sans perte (qp 0) : l'ancien crf 10 laissait un bruit de ±6 sur toute l'image, gênant pour repérer la zone changée au recollage.
+
+## 02/12/2026 — MYBEET HD (5 min 33, 6 personnages) : essai sur 26-37 s, liste des passages corrigée avant la vidéo entière
+- Essai regardé avant envoi : entre 32 et 36 s, le plan passait de la femme au papi puis revenait au papi, sans être vu comme 3 plans (écart d'image 24,6 et 24,1, seuil 25). Un seul passage « FEMME » : la bouche du papi bougeait sur la voix de la femme.
+- Recherche dans toute la vidéo : 10 coupes manquées (écart 12 à 25, au moins 4 fois l'écart des images voisines) et 7 fondus au noir pris dans un seul plan. 13 passages avaient été oubliés, parce que l'image du milieu du plan (celle regardée pour savoir qui parle) était noire.
+- Nouvel outil `controle_passages.py` : suit le visage image par image comme MuseTalk et signale coupe, fondu, visage perdu, saut d'une personne à l'autre ; planches 1re / milieu / dernière image de chaque passage. Liste corrigée : 90 passages, 6 872 images, « 0 à voir » (une coupe du même papi au même endroit, coupée quand même en deux).
+- Première version de l'outil : elle gardait en mémoire toutes les images des passages (5,4 Go) et a été arrêtée par manque de mémoire, pendant que l'IA de netteté et MuseTalk tournaient (heureusement intacts). Maintenant, seules les miniatures sont gardées.
+- `recoller_meme_taille.py`, `recoller_levres.py`, `verifier_levres.py` acceptent maintenant le 4e élément `[x, y]` du lot (ils s'arrêtaient sur « too many values to unpack »).
+- Vitesse : MuseTalk à environ 9 s par image quand l'IA de netteté tourne en même temps (2,1 s seul). Lancer la vidéo entière seul.
