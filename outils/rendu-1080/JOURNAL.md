@@ -86,3 +86,26 @@ Le karaoké de `bandeau.py` écrit dans un bandeau blanc. Sur MYB3, les sous-tit
 - Corrections de cette session : le fond s'agrandit pour couvrir toutes les lignes du sous-titre retrouvées dans l'image (jamais au-dessus du produit) ; trou jusqu'à 30 images comblé quand l'ancien sous-titre polonais est là (ou entre deux phrases écrites sur le flacon) et que le texte blanc reste. Testé sur 2:35–3:02 et 3:06–3:28.
 - Leçon : le contrôle automatique ne suffit pas (un mot court sur le flacon passe sous le seuil) ; toujours regarder aussi la planche à 4 images/s sur les passages difficiles (craie, produit, main).
 - v11 = v10 MYBEET (cadence lue, « t » gras entiers, `--combler`) + le fond qui couvre toutes les lignes et les trous jusqu'à 1,25 s quand le texte blanc reste (sans agrandir le fond serré du flacon).
+
+## 02/12/2026 — fond_sombre_fini.py v12 (MB1470 v10, karaoké rose et jaune, 4 min 19 ; ajouté à la v11 FB1464 + MYBEET)
+- Essai de la v7 sur 5 images de MB1470 : 1 seul sous-titre trouvé, et laissé sans fond.
+  - Le mot dit en rose (216,27,96) était pris pour l'étiquette Betalia, qui a le même rose. Et il passait sous le fond, assombri (luminosité 91).
+  - Les pulls et pyjamas rouges de Noël étaient pris pour le produit (test b > g + 10).
+- Lettres = blanc pur OU mot karaoké en couleur (rose, jaune 255,212,0 sur les photos ; `--couleurs-mots`), fin (ouverture carrée 11) et bordé de son contour noir. Le mot en couleur reste entier au-dessus du fond (part de couleur par projection).
+- Produit = rose/bordeaux avec b > g + 30 (`--rose-bg`) et ZONE ÉPAISSE : un mot rose n'est pas le produit. Valeurs de b - g : étiquette 75-90, gélules ~48, pull rouge < 20.
+  - Le produit n'est cherché que dans les colonnes du fond : le petit pot posé sur le côté (4:05-4:13) ne compte plus.
+  - Marge sous le produit : 12 px (24 avant), aussi pour le « plancher » de la v11.
+- Flocons blancs du pull collés au sous-titre (0:16, « Et il est où, » raté) :
+  - une lettre doit avoir du noir (lum < 40) à moins de 12 px, et les poussières de moins de 10 px sont retirées ;
+  - les morceaux d'une même ligne sont réunis même si l'espace entre deux mots dépasse 31 px ;
+  - une 2e ligne courte (« un », « de ») est réunie à la ligne principale.
+- Cette règle du contour noir est choisie toute seule :
+  - FB1464 (ancienne ombre floue, lettres sur la main, 2:16) : 4,7 % du blanc n'a pas de noir autour, donc tout le blanc compte, comme avant ;
+  - MB1470 (contour noir franc) : 0,03 %, donc règle stricte.
+- Bandeau blanc d'offre juste au-dessus du sous-titre (2:44, « BETALIA · 2 ACHETÉES… ») : le fond commence sous lui. Le plancher l'empêche aussi de remonter quand le fond s'agrandit au rendu (v11).
+- Deux morceaux de la même phrase (ou deux phrases de même taille) à 4 images au plus : un seul fond, qui ne saute pas (le suivi de v9 coupait « papi est tout rouge » en deux, avec le haut du fond décalé de 3 px).
+- Tests :
+  - MB1470 0-30 s : 471 images avec sous-titre, toutes avec fond ; images avant | après regardées ; « t » entiers.
+  - FB1464 2:14-2:19 : identique à v11.
+  - FB1464 2:50-2:56 : même phrases couvertes que v11, fond de quelques pixels plus haut sous les gélules (marge 12).
+- Vitesse : 2 min pour 30 s sur 4 cœurs.

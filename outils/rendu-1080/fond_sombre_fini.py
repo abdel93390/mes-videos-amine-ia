@@ -8,6 +8,7 @@ pour cacher le flou laissé par l'effacement des anciens sous-titres, sans le do
   d'images), les anciens sous-titres sont repérés pour que le fond couvre aussi leur zone effacée ;
   un ancien sous-titre qui reste affiché après le français (2 s au plus) garde le fond et le dernier texte.
 - Une seule compression (crf 18), le son est copié.
+- Karaoké : le mot dit en couleur (rose 216,27,96 ou jaune 255,212,0, --couleurs-mots) reste au-dessus du fond comme le blanc (v12).
 
 Usage :
   python3 fond_sombre_fini.py finie.mp4 sortie.mp4 [--origine comp.mp4 --origine-crop 540:960:0:0]
@@ -20,7 +21,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 from scipy import ndimage as ndi
 
-VERSION = 11
+VERSION = 12
 p = argparse.ArgumentParser()
 p.add_argument('finie'); p.add_argument('sortie')
 p.add_argument('--origine', help="vidéo de la pub d'origine (même nombre d'images)")
@@ -35,10 +36,15 @@ p.add_argument('--combler', type=float, default=0,
 p.add_argument('--apercu', help='secondes séparées par des virgules : images avant | après, sans rendre la vidéo')
 p.add_argument('--dossier-apercu', default='.')
 p.add_argument('--crf', type=int, default=18)
+p.add_argument('--couleurs-mots', default='216,27,96;255,212,0',
+               help="couleurs du mot dit en karaoké (r,g,b;r,g,b) : gardées au-dessus du fond comme le blanc")
+p.add_argument('--rose-bg', type=int, default=30,
+               help="produit rose/bordeaux = b - g au-dessus de cette valeur (étiquette Betalia 75-90, gélules ~48 ; pulls rouges de Noël < 20)")
 A = p.parse_args()
 B0, B1 = (int(v) for v in A.bande.split(','))
 W, H = 1080, 1920
 BH = B1 - B0
+COUL = [tuple(int(v) for v in c.split(',')) for c in A.couleurs_mots.split(';') if c.strip()]
 
 
 def sonde(path):
@@ -83,11 +89,57 @@ def epais_objets(C, it, k=1.0):
     return np.isin(lab, 1 + np.nonzero(garde)[0])
 
 
-def texte(band, k=1.0):
+def ouvre(m, n):
+    """Ouverture carrée n x n (rapide, filtres 1D) : ne garde que les zones épaisses (pas les lettres)."""
+    u = m.astype(np.uint8)
+    e = ndi.minimum_filter1d(ndi.minimum_filter1d(u, n, axis=0), n, axis=1)
+    return ndi.maximum_filter1d(ndi.maximum_filter1d(e, n, axis=0), n, axis=1).astype(bool)
+
+
+def pixels_lettres(band, lum=None, sat=None, strict=True):
+    """Pixels des lettres d'un sous-titre : blanc pur, ou mot karaoké en couleur (rose, jaune) FIN et bordé du contour noir
+    (un fond rose, une étiquette ou le texte rose d'un bandeau blanc n'en sont pas).
+    strict=False : tout le blanc pur compte (ancien style à ombre floue décalée : le haut d'une lettre posée sur la main
+    n'a pas de noir autour, FB1464 2:16) ; seul le mot en couleur doit être bordé de noir."""
+    if lum is None: lum, sat = lum_sat(band)
+    blanc = (lum > 225) & (sat < 35)
+    L = blanc.copy()
+    if COUL:
+        f = band.astype(np.int32)
+        col = np.zeros(lum.shape, bool)
+        for c in COUL:
+            col |= ((f[..., 0] - c[0]) ** 2 + (f[..., 1] - c[1]) ** 2 + (f[..., 2] - c[2]) ** 2) < 50 * 50
+        if col.any():
+            L |= col & ~ouvre(col, 11)
+    # une lettre est bordée de son contour (ou de son ombre) noir ; les flocons blancs d'un pull rouge, la neige
+    # sur fond clair ou le texte d'un bandeau n'en ont pas (MB1470, 0:16)
+    # (contour franc : anneau de luminosité ~10 ; ancienne ombre floue décalée : noire à moins de 12 px de chaque pixel de lettre)
+    noir = (lum < 40).astype(np.uint8)
+    noir = ndi.maximum_filter1d(ndi.maximum_filter1d(noir, 25, axis=0), 25, axis=1).astype(bool)
+    L &= noir
+    # poussières de 1 à 9 pixels (bords d'un flocon, reflets) : pas des lettres, et elles collaient des morceaux au sous-titre
+    lab, n = ndi.label(L)
+    if n:
+        taille = np.bincount(lab.ravel())
+        L &= (taille >= 10)[lab]
+    return L if strict else (L | blanc)
+
+
+def alpha_couleur(f):
+    """Part de chaque pixel qui est la couleur d'un mot karaoké (bords adoucis compris), 0 ailleurs."""
+    al = np.zeros(f.shape[:2], np.float32)
+    for c in COUL:
+        c = np.array(c, np.float32)
+        t = (f @ c) / float(c @ c)
+        res = np.sqrt(((f - t[..., None] * c) ** 2).sum(-1))
+        al = np.maximum(al, np.clip(t, 0, 1) * (res < 45))
+    return al
+
+
+def texte(band, k=1.0, C=None):
     """Sous-titre = bloc de texte blanc pur (bien plus dense que la craie), centré, 1 ou 2 lignes.
     Rend (cadre x0,y0,x1,y1 ou None, pixels blancs du sous-titre)."""
-    lum, sat = lum_sat(band)
-    C = (lum > 225) & (sat < 35)
+    if C is None: C = pixels_lettres(band)
     vide = (None, np.zeros_like(C))
     if C.sum() < 80 * k * k: return vide
     # bâton de craie, flacon blanc : objets blancs épais, pas des lettres (sinon le sous-titre voisin n'est pas reconnu)
@@ -123,19 +175,33 @@ def lignes_sous_titre(band, C, k, avec_rose=True):
         cnt = int(C[sl][lab[sl] == i + 1].sum())
         dens = cnt / (h * w)
         cx = (xs.start + xs.stop) / 2
-        if h < 22 * k or h > 135 * k or w < 60 * k or not 0.08 <= dens <= 0.35 or abs(cx - band.shape[1] / 2) > 140 * k: continue
+        if h < 22 * k or h > 135 * k or w < 30 * k or not 0.08 <= dens <= 0.35: continue
         # un sous-titre = plusieurs lettres séparées ; le bâton de craie ou un reflet = 1 ou 2 blocs
-        if ndi.label(C[sl] & (lab[sl] == i + 1))[1] < 5: continue
+        nb = ndi.label(C[sl] & (lab[sl] == i + 1))[1]
+        if nb < 2: continue
         if ys.start < 20 * k: continue  # collé en haut de la bande : le bouchon du flacon, pas un sous-titre
         if avec_rose and rose(band, (xs.start, ys.start, xs.stop - 1, ys.stop - 1), int(20 * k)) > 0.01: continue  # le flacon, pas du texte
-        lignes.append((cnt, [xs.start, ys.start, xs.stop - 1, ys.stop - 1]))
-    if not lignes: return None
-    lignes.sort(key=lambda c: -c[0])
-    best = lignes[0][1]
-    for _, c in lignes[1:]:
-        ecart = max(c[1] - best[3], best[1] - c[3])
-        if c[0] < best[2] and c[2] > best[0] and ecart < 45 * k:
-            best = [min(best[0], c[0]), min(best[1], c[1]), max(best[2], c[2]), max(best[3], c[3])]
+        centre = abs(cx - band.shape[1] / 2) <= 140 * k
+        # le morceau principal : au moins 5 lettres, centré ; les autres (« un », « de », mot karaoké écarté) lui sont réunis
+        lignes.append((cnt, [xs.start, ys.start, xs.stop - 1, ys.stop - 1], nb >= 5 and w >= 60 * k and centre, centre))
+    princ = [c for c in lignes if c[2]]
+    if not princ: return None
+    princ.sort(key=lambda c: -c[0])
+    best = list(princ[0][1])
+    reste = sorted((c for c in lignes if c[1] is not princ[0][1]), key=lambda c: -c[0])
+    change = True
+    while change:
+        change = False
+        for c in list(reste):
+            b = c[1]
+            vov = min(b[3], best[3]) - max(b[1], best[1])
+            hgap = max(b[0] - best[2], best[0] - b[2])
+            ecart = max(b[1] - best[3], best[1] - b[3])
+            meme_ligne = vov >= 0.5 * min(b[3] - b[1], best[3] - best[1]) and hgap < 70 * k
+            autre_ligne = c[3] and b[0] < best[2] and b[2] > best[0] and ecart < 45 * k
+            if meme_ligne or autre_ligne:
+                best = [min(best[0], b[0]), min(best[1], b[1]), max(best[2], b[2]), max(best[3], b[3])]
+                reste.remove(c); change = True
     return tuple(int(v) for v in best)
 
 
@@ -155,28 +221,55 @@ def lettres_contour(band, k=1.0):
     return ok[lab]
 
 
+def rose_epais(f):
+    """Produit rose/bordeaux (étiquette, gélules, fond des photos) : b nettement > g (la peau de la main et les pulls
+    rouges de Noël ont b <= g + 20) et ZONE ÉPAISSE (un mot karaoké rose n'est pas le produit)."""
+    if not f.size: return np.zeros(f.shape[:2], bool)
+    r, g, b = f[..., 0], f[..., 1], f[..., 2]
+    m = (r - g > 80) & (b - g > A.rose_bg) & (r > 90)
+    return ouvre(m, 11) if m.any() else m
+
+
 def rose(band, bb, marge=0):
     x0, y0, x1, y1 = max(0, bb[0] - marge), max(0, bb[1] - marge), bb[2] + marge, bb[3] + marge
     f = band[y0:y1 + 1, x0:x1 + 1].astype(np.int32)
-    r, g, b = f[..., 0], f[..., 1], f[..., 2]
-    return float(((r - g > 80) & (b - g > 10) & (r > 90)).mean()) if f.size else 0.0
+    return float(rose_epais(f).mean()) if f.size else 0.0
 
 
-def bas_rose(band):
-    """Dernière ligne (dans la bande) où l'on voit du rose/bordeaux du produit au centre de l'image, ou -1."""
-    f = band[:, 150:930].astype(np.int32)
-    m = ((f[..., 0] - f[..., 1] > 80) & (f[..., 2] - f[..., 1] > 10) & (f[..., 0] > 90)).sum(1) > 6
+def colonnes(bb, marge=60):
+    """Colonnes du fond d'un sous-titre (rendu symétrique autour du milieu), + marge."""
+    return max(0, min(bb[0], W - 1 - bb[2]) - marge), min(W, max(bb[2], W - 1 - bb[0]) + marge + 1)
+
+
+def bas_bandeau(band, bb):
+    """Bas d'un bandeau blanc (offre, garantie : grand rectangle blanc plein, entier dans la bande) posé au-dessus
+    du sous-titre, ou -1. Le fond reste dessous au lieu de mordre sur le bandeau (MB1470, 2:44)."""
+    lo, hi = colonnes(bb, 0)
+    lum, sat = lum_sat(band[:, lo:hi])
+    m = (lum > 225) & (sat < 35)
+    if m.sum() < 5000: return -1
+    lab, _ = ndi.label(ouvre(m, 11))
+    bas = -1
+    for sl in ndi.find_objects(lab):
+        h, w = sl[0].stop - sl[0].start, sl[1].stop - sl[1].start
+        if w >= 250 and 25 <= h <= 140 and sl[0].start > 0 and sl[0].stop - 1 < bb[1] + 10:
+            bas = max(bas, sl[0].stop - 1)
+    return bas
+
+
+def bas_rose(band, bb):
+    """Dernière ligne (dans la bande) où l'on voit le produit rose/bordeaux AU-DESSUS DU SOUS-TITRE (colonnes du fond,
+    rendues symétriques, + 60 px), ou -1. Un pot posé sur le côté de l'image ne compte pas."""
+    lo, hi = colonnes(bb)
+    m = rose_epais(band[:, lo:hi].astype(np.int32)).sum(1) > 6
     ys = np.nonzero(m)[0]
     return int(ys.max()) if len(ys) else -1
 
 
 def produit(band, bb):
-    """Part de pixels du produit (étiquette rose, gélules bordeaux) autour du sous-titre."""
-    x0, y0, x1, y1 = max(0, bb[0] - 40), max(0, bb[1] - 30), bb[2] + 40, bb[3] + 30
-    f = band[y0:y1, x0:x1].astype(np.int32)
-    r, g, b = f[..., 0], f[..., 1], f[..., 2]
-    # rose / bordeaux (b > g) ; la peau de la main a b < g et n'est pas prise
-    return float(((r - g > 80) & (b - g > 10) & (r > 90)).mean())
+    """Part de pixels du produit (étiquette rose, gélules bordeaux) sur et autour du sous-titre."""
+    x0, y0, x1, y1 = max(0, bb[0] - 40), max(0, bb[1] - 10), bb[2] + 40, bb[3] + 30
+    return float(rose_epais(band[y0:y1, x0:x1].astype(np.int32)).mean())
 
 
 def compatible(a, b):
@@ -185,13 +278,14 @@ def compatible(a, b):
 
 # ---------- 1) repérage ----------
 print('repérage des sous-titres français…', flush=True)
-fr, prod, basr, Cs = [], [], [], []
+fr, prod, basr, basb, Cs = [], [], [], [], []
+blancs_tot = blancs_sans_noir = 0
 # dessin à la craie fixe collé au sous-titre (fin de FB1464) : les pixels blancs présents dans 90 % des 3 s
 # précédentes sont le dessin ; le sous-titre, lui, vient d'apparaître
 hist, somme = deque(), np.zeros((BH, W), np.int16)
 for b in images(A.finie, f'crop={W}:{BH}:0:{B0}', W, BH):
-    bb = texte(b)[0]
-    lum, sat = lum_sat(b); C = (lum > 225) & (sat < 35)
+    C = pixels_lettres(b)
+    bb = texte(b, C=C)[0]
     if bb is None and len(hist) >= round(2 * FPS) and C.sum() > 2000:
         fixe = ndi.binary_dilation(somme >= 0.9 * len(hist), iterations=2)
         bb = lignes_sous_titre(b, C & ~fixe, 1.0)
@@ -199,8 +293,18 @@ for b in images(A.finie, f'crop={W}:{BH}:0:{B0}', W, BH):
         bb = lignes_sous_titre(b, lettres_contour(b), 1.0, avec_rose=False)
     hist.append(np.packbits(C)); somme += C; Cs.append(hist[-1])
     if len(hist) > round(3 * FPS): somme -= np.unpackbits(hist.popleft(), count=C.size).reshape(C.shape)
-    fr.append(bb); prod.append(produit(b, bb) if bb else 0.0); basr.append(bas_rose(b))
+    if bb:  # style des lettres : contour noir franc (karaoké récent) ou ancienne ombre floue
+        cr = b[bb[1]:bb[3] + 1, bb[0]:bb[2] + 1]
+        l_, s_ = lum_sat(cr); w_ = (l_ > 225) & (s_ < 35)
+        blancs_tot += int(w_.sum()); blancs_sans_noir += int((w_ & ~pixels_lettres(cr, l_, s_)).sum())
+    fr.append(bb); prod.append(produit(b, bb) if bb else 0.0)
+    basr.append(bas_rose(b, bb) if bb else -1); basb.append(bas_bandeau(b, bb) if bb else -1)
+
+
 N = len(fr)
+STRICT = blancs_tot == 0 or blancs_sans_noir / blancs_tot < 0.005
+print(f"lettres : {'contour noir franc' if STRICT else 'ombre floue (ancien style)'} "
+      f"({100 * blancs_sans_noir / max(1, blancs_tot):.2f} % du blanc sans noir autour)", flush=True)
 pl = [None] * N
 if A.origine:
     ow, oh, _ = sonde(A.origine)
@@ -245,6 +349,26 @@ for i, s in enumerate(segs):
     M = lettres(s['b']); tot = M.sum(); n = s['b'] + 1
     while tot and n < (segs[i + 1]['a'] if i + 1 < len(segs) else N) and (blancs(n) & M).sum() >= 0.75 * tot: n += 1
     s['b'] = n - 1
+
+
+# deux morceaux de la même phrase (ou deux phrases de même taille) à 4 images au plus : un seul fond, qui ne saute pas
+def union(bx):
+    return (min(b[0] for b in bx), min(b[1] for b in bx), max(b[2] for b in bx), max(b[3] for b in bx))
+
+
+def recouvre(a, b):
+    ix = max(0, min(a[2], b[2]) - max(a[0], b[0]) + 1); iy = max(0, min(a[3], b[3]) - max(a[1], b[1]) + 1)
+    aire = lambda r: (r[2] - r[0] + 1) * (r[3] - r[1] + 1)
+    return ix * iy / float(aire(a) + aire(b) - ix * iy)
+
+
+fus = []
+for s in segs:
+    if fus and s['a'] - fus[-1]['b'] - 1 <= 4 and recouvre(union(fus[-1]['boxes']), union(s['boxes'])) > 0.85:
+        fus[-1]['b'] = max(fus[-1]['b'], s['b']); fus[-1]['boxes'] += s['boxes']
+    else:
+        fus.append(s)
+segs = fus
 for i, s in enumerate(segs):
     s['fin_texte'] = s['b']
     nxt = segs[i + 1]['a'] if i + 1 < len(segs) else N
@@ -262,10 +386,14 @@ for i, s in enumerate(segs):
     t = s['texte']; s['texte'] = (min(t[0], W - 1 - t[2]), t[1], max(t[2], W - 1 - t[0]), t[3])
     x0, x1 = min(x0, W - 1 - x1), max(x1, W - 1 - x0)
     br = max(basr[s['a']:s['b'] + 1])
-    s['plancher'] = br + 24 if br >= 0 else 0
-    if br >= 0: y0 = max(y0, br + 24)
+    if br >= 0: y0 = max(y0, br + 12)
+    # le fond ne peut plus couvrir le haut des lettres sans toucher le produit : sous-titre laissé sans fond
+    s['produit'] = max(prod[s['a']:s['fin_texte'] + 1]) > 0.01 or y0 > s['texte'][1] + 2
+    bw = max(basb[s['a']:s['b'] + 1])
+    if bw >= 0: y0 = max(y0, bw + 4)  # bandeau blanc juste au-dessus : le fond commence sous lui
+    # le fond ne monte jamais au-dessus : ni sur le produit, ni sur un bandeau blanc (même quand il s'agrandit au rendu)
+    s['plancher'] = max(br + 12 if br >= 0 else 0, bw + 4 if bw >= 0 else 0)
     s['boite'] = (max(0, int(x0)), max(0, int(y0)), min(W - 1, int(x1)), min(BH - 1, int(y1)))
-    s['produit'] = max(prod[s['a']:s['fin_texte'] + 1]) > 0.01 or s['boite'][1] > s['texte'][1] - 4
     if s['produit'] and A.fond_sur_produit:
         # sous-titre posé sur le flacon : fond serré autour des lettres seulement (pas la zone des anciens sous-titres)
         t = s['texte']
@@ -301,8 +429,9 @@ for s, s2 in zip(segs, segs[1:]):
                     x0, y0 = min(x0, int(pl[n][0] - 12)), min(y0, int(pl[n][1] - 10))
                     x1, y1 = max(x1, int(pl[n][2] + 12)), max(y1, int(pl[n][3] + 12))
             x0, x1 = min(x0, W - 1 - x1), max(x1, W - 1 - x0)
-            br = max(basr[s['a']:s2['a']])
-            if br >= 0: y0 = max(y0, br + 24)  # jamais sur le produit
+            br = max(basr[s['a']:s2['a']]); bw = max(basb[s['a']:s2['a']])
+            if br >= 0: y0 = max(y0, br + 12)  # jamais sur le produit
+            if bw >= 0: y0 = max(y0, bw + 4)  # ni sur un bandeau blanc
         s['boite'] = (max(0, x0), max(0, y0), min(W - 1, x1), min(BH - 1, y1))
         s['b'] = s['fin_texte'] = s2['a'] - 1
         t1, t2 = s['texte'], s2['texte']
@@ -314,7 +443,7 @@ pl_seul = sum(1 for n in range(N) if pl[n] is not None and seg_de[n] is None)
 print(f'{len(sans)} sous-titres sur le produit laissés sans fond :', [round(s['a'] / FPS, 1) for s in sans], flush=True)
 print(f'{N} images, {len(segs)} sous-titres, {sum(1 for n in range(N) if seg_de[n] is not None)} images avec fond ; '
       f'anciens sous-titres sans fond : {pl_seul} images', flush=True)
-json.dump({'version': VERSION, 'segments': [{k: s[k] for k in ('a', 'b', 'fin_texte', 'boite')} for s in segs],
+json.dump({'version': VERSION, 'fps': FPS, 'contour_franc': STRICT, 'segments': [{k: s[k] for k in ('a', 'b', 'fin_texte', 'boite')} for s in segs],
            'anciens_sans_fond': [n for n in range(N) if pl[n] is not None and seg_de[n] is None]},
           open(os.path.splitext(A.sortie)[0] + '_zones.json', 'w'))
 
@@ -337,11 +466,17 @@ def traite(img, n):
     s = segs[i]
     if n <= s['fin_texte']:
         # texte vivant : tous les pixels blancs dans le cadre du sous-titre (les 2 lignes), quel que soit le repérage de cette image
-        lum, sat = lum_sat(img[B0:B1])
+        bnd = img[B0:B1]
+        lum, sat = lum_sat(bnd)
         tx0, ty0, tx1, ty1 = s['texte']
+        bx0, by0, bx1, by1 = s['boite']
         T = np.zeros(lum.shape, bool)
         T[max(0, ty0 - 4):ty1 + 5, max(0, tx0 - 4):tx1 + 5] = True
-        blanc = (lum > 225) & (sat < 35)
+        # lettres (blanc pur, et mot karaoké en couleur) dans le fond, et jusqu'à 64 px au-dessus et au-dessous
+        cy0, cy1 = max(0, min(ty0 - 64, by0) - 12), min(BH, max(ty1 + 65, by1) + 13)
+        cx0, cx1 = max(0, min(tx0, bx0) - 12), min(W, max(tx1, bx1) + 13)
+        blanc = np.zeros(lum.shape, bool)
+        blanc[cy0:cy1, cx0:cx1] = pixels_lettres(bnd[cy0:cy1, cx0:cx1], lum[cy0:cy1, cx0:cx1], sat[cy0:cy1, cx0:cx1], STRICT)
         T &= blanc
         # ligne voisine du même sous-titre que le repérage a manquée (dessin à la craie collé) : on reprend les lettres
         # entières au-dessus et au-dessous (petites, et déjà en partie dans le texte ou entourées de leur contour noir)
@@ -371,7 +506,10 @@ def traite(img, n):
             ny1 = min(BH - 1, max(y1, int(ys[-1]) + 16))
             if (ny0, ny1) != (y0, y1): s['boite'] = (x0, ny0, x1, ny1)
         zone = ndi.binary_dilation(T, iterations=3)  # petite croix : rapide
-        al_plein = np.clip((lum.astype(np.float32) - 70) / 155, 0, 1) * zone
+        al_plein = np.clip((lum.astype(np.float32) - 70) / 155, 0, 1)
+        if COUL:  # le mot dit en couleur (rose, jaune) reste entier au-dessus du fond
+            al_plein[cy0:cy1, cx0:cx1] = np.maximum(al_plein[cy0:cy1, cx0:cx1], alpha_couleur(bnd[cy0:cy1, cx0:cx1].astype(np.float32)))
+        al_plein = al_plein * zone
     x0, y0, x1, y1 = s['boite']
     band = img[B0:B1].astype(np.float32)
     reg = band[y0:y1 + 1, x0:x1 + 1]
