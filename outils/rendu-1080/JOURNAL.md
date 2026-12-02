@@ -66,3 +66,10 @@ Le karaoké de `bandeau.py` écrit dans un bandeau blanc. Sur MYB3, les sous-tit
 - Le bâton de craie : seul son cœur épais (et 4 px autour) passe sous le fond, plus tout l'objet blanc qui le touche (une lettre collée à la craie restait sinon sous le fond).
 - Repérage : essai de secours sans les grands traits de craie peu remplis, puis sans le dessin fixe des 3 s précédentes. Ne suffit pas encore pour les 3 dernières phrases (3:22 à 3:28, dessin « AJOUTE AU PANIER » qui bouge) : elles restent sans fond, comme dans v08 (pas de flou visible à cet endroit).
 - Test : extraits 3:06–3:28 et 2:25–2:33 rendus, images avant | après regardées.
+
+## 02/12/2026 — fond_sombre_fini.py v8 et v9 (l'élève : « le filtre noir disparaît, réapparaît… vers 2:43–2:53 »)
+- Cause 1 : le repérage image par image perdait le sous-titre quand la main dessinait à la craie à côté (2:52, 2:53, 2:55, 2:59). v8 : SUIVI — une phrase repérée reste suivie (avant et après) tant que 75 % de ses pixels blancs sont encore là (le sous-titre est incrusté par-dessus la main, ses lettres restent blanches).
+- 2:54 « C'est la couleur » : la 1re ligne était coupée en haut (zone du texte = 2e ligne seulement). Rendu : on reprend les lettres entières au-dessus et au-dessous (petites et déjà en partie dans le texte, ou entourées de contour noir).
+- Cause 2 : sous-titres sur un dessin à la craie jamais repérés (2:23, 2:31, 2:33, 3:12, 3:18, 3:22, 3:26). v9 : repérage de secours par le CONTOUR NOIR des lettres (la craie et l'étiquette du flacon n'en ont pas) ; bouchon blanc du flacon refusé (ligne collée en haut de la bande).
+- Cause 3 : sous-titres posés sur le flacon, laissés sans fond exprès. L'élève a choisi (02/12) : fond aussi sur le flacon (`--fond-sur-produit`, fond serré autour des lettres).
+- Contrôle de TOUTE la vidéo (nouveau) : `controle_fond.py avant.mp4 apres.mp4 c.npy` puis `controle_fond_trous.py c.npy 300` liste chaque moment où du texte blanc à contour noir est à l'écran sans fond. Regarder chaque moment listé (certains sont des dessins à la craie, pas des sous-titres). v14 : 24 moments ; v15 (v8) : 10 ; v16 (v9) : voir plus bas.

@@ -28,10 +28,17 @@ Résultat validé par l'élève le 02/12/2026 sur FB1464 (« c'est parfait ») :
    ```
    Il écrit aussi `sortie_zones.json` : nombre de sous-titres trouvés, sous-titres laissés sans fond parce qu'ils sont posés sur le produit.
 4. Son au niveau des réseaux, sans toucher à l'image : `bash outils/son/niveau.sh sortie.mp4 finale.mp4` (-14 LUFS).
-5. Vérifier toute la vidéo (une image toutes les quelques secondes, avant | après, zoom sur les sous-titres et le produit), puis l'envoyer DANS la conversation (pas de lien GitHub).
+5. **Contrôle automatique de toute la vidéo** (demandé par l'élève : le fond ne doit jamais disparaître puis réapparaître) :
+   ```
+   python3 outils/rendu-1080/controle_fond.py finie.mp4 finale.mp4 c.npy
+   python3 outils/rendu-1080/controle_fond_trous.py c.npy 300
+   ```
+   Chaque ligne = un moment avec du texte blanc à contour noir mais sans fond : le regarder (image), corriger si c'est un sous-titre.
+6. Vérifier toute la vidéo (une image toutes les quelques secondes, avant | après, zoom sur les sous-titres et le produit), puis l'envoyer DANS la conversation (pas de lien GitHub).
 
 ## Réglages
 - `--opacite 0.8` (défaut, choisi par l'élève) ; `--bande 1180,1560` = zone des sous-titres en 1080x1920 ; `--crf 18` (une seule compression).
+- `--fond-sur-produit` : fond serré autour du texte même quand le sous-titre est écrit sur le produit (choix de l'élève sur FB1464 le 02/12/2026 : il préfère un fond qui ne disparaît jamais).
 - `--prolonge 0` (défaut) : ne pas laisser un vieux texte affiché après la voix.
 - `--apercu 2,26,150 --dossier-apercu dir` : images avant | après sans rendre la vidéo (lent : il lit toute la vidéo jusqu'au dernier instant demandé).
 

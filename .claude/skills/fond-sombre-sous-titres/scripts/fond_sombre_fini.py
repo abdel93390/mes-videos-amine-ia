@@ -19,7 +19,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 from scipy import ndimage as ndi
 
-VERSION = 7
+VERSION = 9
 p = argparse.ArgumentParser()
 p.add_argument('finie'); p.add_argument('sortie')
 p.add_argument('--origine', help="vidéo de la pub d'origine (même nombre d'images)")
@@ -27,6 +27,7 @@ p.add_argument('--origine-crop', default=None, help='w:h:x:y de la pub d\'origin
 p.add_argument('--bande', default='1180,1560', help='y0,y1 (en 1080x1920) de la bande des sous-titres')
 p.add_argument('--opacite', type=float, default=0.8)
 p.add_argument('--prolonge', type=int, default=0, help="images au plus où le fond (et le dernier texte) restent après le sous-titre français ; 0 conseillé (sinon un vieux texte reste affiché)")
+p.add_argument('--fond-sur-produit', action='store_true', help="fond serré derrière le texte même quand il est posé sur le produit")
 p.add_argument('--apercu', help='secondes séparées par des virgules : images avant | après, sans rendre la vidéo')
 p.add_argument('--dossier-apercu', default='.')
 p.add_argument('--crf', type=int, default=18)
@@ -87,7 +88,7 @@ def texte(band, k=1.0):
     return best, C & m
 
 
-def lignes_sous_titre(band, C, k):
+def lignes_sous_titre(band, C, k, avec_rose=True):
     # une ligne à la fois (dilatation en deux passes 1D, rapide), puis les lignes voisines du même sous-titre sont réunies
     g = ndi.maximum_filter1d(ndi.maximum_filter1d(C.view(np.uint8), max(3, int(21 * k)), axis=0), max(3, int(31 * k)), axis=1).astype(bool)
     lab, n = ndi.label(g)
@@ -101,7 +102,8 @@ def lignes_sous_titre(band, C, k):
         if h < 22 * k or h > 135 * k or w < 60 * k or not 0.08 <= dens <= 0.35 or abs(cx - band.shape[1] / 2) > 140 * k: continue
         # un sous-titre = plusieurs lettres séparées ; le bâton de craie ou un reflet = 1 ou 2 blocs
         if ndi.label(C[sl] & (lab[sl] == i + 1))[1] < 5: continue
-        if rose(band, (xs.start, ys.start, xs.stop - 1, ys.stop - 1), int(20 * k)) > 0.01: continue  # le flacon de l'élève, pas du texte
+        if ys.start < 20 * k: continue  # collé en haut de la bande : le bouchon du flacon, pas un sous-titre
+        if avec_rose and rose(band, (xs.start, ys.start, xs.stop - 1, ys.stop - 1), int(20 * k)) > 0.01: continue  # le flacon, pas du texte
         lignes.append((cnt, [xs.start, ys.start, xs.stop - 1, ys.stop - 1]))
     if not lignes: return None
     lignes.sort(key=lambda c: -c[0])
@@ -111,6 +113,22 @@ def lignes_sous_titre(band, C, k):
         if c[0] < best[2] and c[2] > best[0] and ecart < 45 * k:
             best = [min(best[0], c[0]), min(best[1], c[1]), max(best[2], c[2]), max(best[3], c[3])]
     return tuple(int(v) for v in best)
+
+
+def lettres_contour(band, k=1.0):
+    """Lettres des sous-titres : blanches, petites, entourées de leur contour noir (la craie et l'étiquette du flacon n'en ont pas)."""
+    lum, sat = lum_sat(band)
+    C = (lum > 225) & (sat < 35)
+    lab, nl = ndi.label(C)
+    if not nl: return C
+    idx = np.arange(1, nl + 1)
+    noir = ndi.maximum_filter((lum < 30).astype(np.uint8), size=max(5, int(9 * k))).astype(bool)
+    taille = ndi.sum(C, lab, idx); pres = ndi.sum(noir & C, lab, idx)
+    ok = np.zeros(nl + 1, bool)
+    for j, sl in zip(idx, ndi.find_objects(lab)):
+        h, w = sl[0].stop - sl[0].start, sl[1].stop - sl[1].start
+        ok[j] = h <= 60 * k and w <= 90 * k and taille[j - 1] >= 20 * k * k and pres[j - 1] >= 0.6 * taille[j - 1]
+    return ok[lab]
 
 
 def rose(band, bb, marge=0):
@@ -143,7 +161,7 @@ def compatible(a, b):
 
 # ---------- 1) repérage ----------
 print('repérage des sous-titres français…', flush=True)
-fr, prod, basr = [], [], []
+fr, prod, basr, Cs = [], [], [], []
 # dessin à la craie fixe collé au sous-titre (fin de FB1464) : les pixels blancs présents dans 90 % des 3 s
 # précédentes sont le dessin ; le sous-titre, lui, vient d'apparaître
 hist, somme = deque(), np.zeros((BH, W), np.int16)
@@ -153,7 +171,9 @@ for b in images(A.finie, f'crop={W}:{BH}:0:{B0}', W, BH):
     if bb is None and len(hist) >= 48 and C.sum() > 2000:
         fixe = ndi.binary_dilation(somme >= 0.9 * len(hist), iterations=2)
         bb = lignes_sous_titre(b, C & ~fixe, 1.0)
-    hist.append(np.packbits(C)); somme += C
+    if bb is None and C.sum() > 1000:
+        bb = lignes_sous_titre(b, lettres_contour(b), 1.0, avec_rose=False)
+    hist.append(np.packbits(C)); somme += C; Cs.append(hist[-1])
     if len(hist) > 72: somme -= np.unpackbits(hist.popleft(), count=C.size).reshape(C.shape)
     fr.append(bb); prod.append(produit(b, bb) if bb else 0.0); basr.append(bas_rose(b))
 N = len(fr)
@@ -179,6 +199,28 @@ for n, b in enumerate(fr):
     else:
         segs.append({'a': n, 'b': n, 'ref': b, 'boxes': [b]})
 segs = [s for s in segs if s['b'] - s['a'] >= 3]
+
+
+# suivi : une phrase repérée reste suivie tant que ses lettres sont encore là (le sous-titre est incrusté par-dessus la main
+# et la craie, ses pixels restent blancs), même si le repérage image par image la perd (craie qui dessine à côté)
+def blancs(n):
+    return np.unpackbits(Cs[n], count=BH * W).reshape(BH, W).astype(bool)
+
+
+def lettres(n):
+    bb = fr[n]; r = np.zeros((BH, W), bool)
+    r[max(0, bb[1] - 4):bb[3] + 5, max(0, bb[0] - 4):bb[2] + 5] = True
+    return blancs(n) & r
+
+
+for i, s in enumerate(segs):
+    M = lettres(s['a']); tot = M.sum(); n = s['a'] - 1
+    while tot and n > (segs[i - 1]['b'] if i else -1) and (blancs(n) & M).sum() >= 0.75 * tot: n -= 1
+    s['a'] = n + 1
+for i, s in enumerate(segs):
+    M = lettres(s['b']); tot = M.sum(); n = s['b'] + 1
+    while tot and n < (segs[i + 1]['a'] if i + 1 < len(segs) else N) and (blancs(n) & M).sum() >= 0.75 * tot: n += 1
+    s['b'] = n - 1
 for i, s in enumerate(segs):
     s['fin_texte'] = s['b']
     nxt = segs[i + 1]['a'] if i + 1 < len(segs) else N
@@ -199,6 +241,11 @@ for i, s in enumerate(segs):
     if br >= 0: y0 = max(y0, br + 24)
     s['boite'] = (max(0, int(x0)), max(0, int(y0)), min(W - 1, int(x1)), min(BH - 1, int(y1)))
     s['produit'] = max(prod[s['a']:s['fin_texte'] + 1]) > 0.01 or s['boite'][1] > s['texte'][1] - 4
+    if s['produit'] and A.fond_sur_produit:
+        # sous-titre posé sur le flacon : fond serré autour des lettres seulement (pas la zone des anciens sous-titres)
+        t = s['texte']
+        s['boite'] = (max(0, t[0] - 22), max(0, t[1] - 8), min(W - 1, t[2] + 22), min(BH - 1, t[3] + 10))
+        s['produit'] = False
 sans = [s for s in segs if s['produit']]
 segs = [s for s in segs if not s['produit']]
 for s, s2 in zip(segs, segs[1:]):
@@ -246,7 +293,25 @@ def traite(img, n):
         tx0, ty0, tx1, ty1 = s['texte']
         T = np.zeros(lum.shape, bool)
         T[max(0, ty0 - 4):ty1 + 5, max(0, tx0 - 4):tx1 + 5] = True
-        T &= (lum > 225) & (sat < 35)
+        blanc = (lum > 225) & (sat < 35)
+        T &= blanc
+        # ligne voisine du même sous-titre que le repérage a manquée (dessin à la craie collé) : on reprend les lettres
+        # à contour noir au-dessus et au-dessous (la craie n'a pas de contour noir)
+        E = np.zeros(lum.shape, bool)
+        E[max(0, ty0 - 64):ty1 + 65, max(0, tx0 - 4):tx1 + 5] = True
+        E &= blanc
+        lab, nl = ndi.label(E)
+        if nl:
+            idx = np.arange(1, nl + 1)
+            noir = ndi.maximum_filter((lum < 30).astype(np.uint8), size=9).astype(bool)
+            taille = ndi.sum(E, lab, idx); pres = ndi.sum(noir & E, lab, idx); dedans = ndi.sum(T, lab, idx)
+            ok = []
+            for j, sl in zip(idx, ndi.find_objects(lab)):
+                h, w = sl[0].stop - sl[0].start, sl[1].stop - sl[1].start
+                # une lettre : petite, et soit déjà en partie dans le sous-titre, soit entourée de son contour noir
+                if h <= 60 and w <= 90 and (dedans[j - 1] > 0 or (taille[j - 1] >= 20 and pres[j - 1] >= 0.6 * taille[j - 1])):
+                    ok.append(j)
+            if ok: T |= np.isin(lab, ok)
         # un objet blanc épais (bâton de craie, flacon) n'est pas une lettre : il passe sous le fond comme le reste
         epais = ndi.binary_opening(T, iterations=5)
         if epais.any():  # seulement la craie et ses bords : une lettre qui la touche reste entière
