@@ -16,6 +16,7 @@ p.add_argument('--ratio', type=float, default=1.405, help='hauteur / largeur de 
 p.add_argument('--bande-st', default='1300,1420', help='lignes y des sous-titres incrustés')
 p.add_argument('--apercu', default=None)
 p.add_argument('--maxrate', default='3400k', help='débit vidéo maximal (fichier sous 100 Mo pour GitHub)')
+p.add_argument('--segment', action='store_true', help='écrit seulement les images des plans, sans perte (à recoller dans la vidéo)')
 p.add_argument('--images', default='', help='avec --apercu : liste d images à montrer (sinon début / milieu / fin)')
 p.add_argument('--rendu', default='/home/user/amine-monteur-video-ia/amine/scripts', help='dossier de rendu.py (pour redessiner les sous-titres)')
 A = p.parse_args()
@@ -159,6 +160,8 @@ def poser(f, k, top, L, R, fond_propre=None, flou=0):
         hs = cv2.cvtColor(f[y0:y1, x0:x1], cv2.COLOR_BGR2HSV).astype(np.int16)
         etq = (((hs[..., 0] > 150) | (hs[..., 0] < 5)) & (hs[..., 1] > 70) & (hs[..., 2] > 60)) | ((hs[..., 1] < 45) & (hs[..., 2] > 140))
         etq = cv2.morphologyEx(etq.astype(np.uint8), cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8))
+        # trous fermés (texte pâle et flou de l'ancienne étiquette, ni rose ni blanc) : rebouchés ; les doigts viennent du bord, ils restent
+        x_ = cv2.copyMakeBorder(etq * 255, 1, 1, 1, 1, cv2.BORDER_CONSTANT, 0); cv2.floodFill(x_, None, (0, 0), 128); etq = (x_[1:-1, 1:-1] != 128).astype(np.uint8)
         occ = 1 - cv2.morphologyEx(etq, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8)).astype(np.float32)
     elif fond_propre is not None:  # main, craie : écart avec le pot sans rien devant (médiane du plan)
         # ce qui passe devant : la main repérée à sa couleur (peau en YCrCb, nettement à part du rose et du blanc de l'étiquette),
@@ -207,7 +210,7 @@ for n, pl in enumerate(PL):
         kk = sorted(M_); arr = np.array([M_[k] for k in kk])
         tt = np.stack([np.interp(range(a, b + 1), kk, arr[:, i]) for i in range(3)], 1)
         lis = pl.get('lissage', 1); tt = np.array([np.median(tt[max(0, i - lis):i + lis + 1], 0) for i in range(len(tt))])
-        G.append(dict(a=a, b=b, mode='suivi', pos=tt)); print(f'plan {n} {a}-{b} suivi : {len(kk)}/{b - a + 1} mesures', flush=True)
+        G.append(dict(a=a, b=b, mode='suivi', pos=tt, masque=pl.get('masque', OPT.get('masque')))); print(f'plan {n} {a}-{b} suivi : {len(kk)}/{b - a + 1} mesures', flush=True)
     elif pl.get('mode') == 'glisse':
         L, R = pl['gauche_droite']; tops = {}
         for k in range(a, b + 1):
@@ -252,7 +255,9 @@ def corrige(f, k):
             if g['mode'] == 'suivi':
                 P_ = g['pos']; i = k - g['a']; t_, L_, R_ = P_[i]; j0, j1 = max(i - 1, 0), min(i + 1, len(P_) - 1)
                 v = np.abs(P_[j1] - P_[j0]) / max(j1 - j0, 1)
-                return poser(f, k, t_, L_, R_, None, flou=(0.8 * v[1], 0.8 * v[0])), None
+                m0 = OPT.get('masque'); OPT['masque'] = g['masque']  # masque propre à chaque plan (« couleur » quand une main passe devant, « aucun » sinon)
+                r_ = poser(f, k, t_, L_, R_, None, flou=(0.8 * v[1], 0.8 * v[0])); OPT['masque'] = m0
+                return r_, None
             i = k - g['a']; tt = g['tops']; v = abs(tt[min(i + 1, len(tt) - 1)] - tt[max(i - 1, 0)]) / 2
             return poser(f, k, tt[i], g['L'], g['R'], None), None  # pas de flou : l'original est net
     return f, None
@@ -269,8 +274,15 @@ if A.apercu:
     sys.exit()
 
 # ------------------------------------------------------------------ 2) toute la vidéo, son copié
+if A.segment:  # seulement les images des plans, sans perte
+    debut, fin = min(g['a'] for g in G), max(g['b'] for g in G)
+    w = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
+                          '-c:v', 'libx264', '-qp', '0', '-preset', 'ultrafast', '-pix_fmt', 'yuv444p', A.sortie], stdin=subprocess.PIPE)
+    for k in range(debut, fin + 1):
+        f, _ = corrige(lire(k), k); w.stdin.write(np.ascontiguousarray(f).tobytes())
+    w.stdin.close(); w.wait(); print(f'segment {debut}-{fin} sans perte ->', A.sortie); sys.exit()
 w = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-i', A.video,
-                      '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-preset', 'slow', '-crf', '18', '-maxrate', A.maxrate, '-bufsize', str(2 * int(A.maxrate.rstrip('k'))) + 'k',
+                      '-map', '0:v', '-map', '1:a?', '-c:v', 'libx264', '-preset', 'slow', '-crf', '18', '-maxrate', A.maxrate, '-bufsize', str(2 * int(A.maxrate.rstrip('k'))) + 'k',
                       '-profile:v', 'high', '-pix_fmt', 'yuv420p', '-c:a', 'copy', '-movflags', '+faststart', A.sortie], stdin=subprocess.PIPE)
 cap.set(cv2.CAP_PROP_POS_FRAMES, 0); k = 0; modif = 0
 debut, fin = min(g['a'] for g in G), max(g['b'] for g in G)

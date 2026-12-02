@@ -20,6 +20,15 @@ Usage : ~/.cache/sr/env/bin/python etiquette_en_main.py <base.mp4> <sortie.mp4> 
   même grain, même douceur, mêmes lettres « peintes » que le reste du flacon (le petit texte devient aussi flou que celui du concurrent).
 - --chroma : part de la couleur de la scène reprise par le rose (0,8 par défaut : intégré ; 0 = rose exact de la photo, fait « collé »).
 - --controle : écrit des images de contrôle (masque vert = étiquette d'origine, bleu = son bas blanc, rouge = doigts gardés).
+- --coins-ref à 8 valeurs : pot penché ou vu de biais (haut gauche, haut droit, bas droit, bas gauche).
+- --forme coins : la nouvelle étiquette remplit le quadrilatère (+ courbure) au lieu de la forme du rose détecté
+  (lumière chaude : le rose n'était trouvé que sur la moitié de l'étiquette, MB1470 HD 02/12/2026).
+- --courbure haut,bas : bords haut et bas arrondis vers le bas au milieu (part de la hauteur ; ex. 0.01,0.08) ; coins du bas
+  pris au niveau des côtés, sinon des coins carrés dépassent du bas arrondi du pot.
+- --devant masque.png : masque (blanc = devant) d'un objet sur le pot à garder devant l'étiquette (ex. ruban), dessiné sur l'image --ref.
+- --net-flou S : avec --net, le flou est quand même gardé si l'original est flou de mouvement (flou mesuré >= S, ex. 1.1).
+- --segment : n'écrit que les images du plan, sans perte (à recoller dans la vidéo finie).
+Ensuite : teinte_etiquette.py (même rose que la scène) et avant_apres.py (image à montrer à l'élève avant le rendu).
 Méthode (pour chaque image) :
  1. suivi : points SIFT de l'image --ref retrouvés dans l'image (homographie RANSAC), plus un champ de correction lissé
     calculé sur les écarts des points (le flacon est un cylindre : quand il tourne, une étiquette plate ne suit pas) ;
@@ -34,6 +43,7 @@ from PIL import Image
 p=argparse.ArgumentParser();p.add_argument('base');p.add_argument('sortie');p.add_argument('--images',required=True);p.add_argument('--ref',type=int,required=True)
 p.add_argument('--coins-ref',required=True);p.add_argument('--photo',required=True);p.add_argument('--coins-photo',required=True);p.add_argument('--source');p.add_argument('--ia',action='store_true')
 p.add_argument('--sans-y',default='');p.add_argument('--chroma',type=float,default=0.8);p.add_argument('--controle',default='');p.add_argument('--meme-ia',action='store_true');p.add_argument('--propre',action='store_true');p.add_argument('--zones',default='');p.add_argument('--net',action='store_true')
+p.add_argument('--devant',default='');p.add_argument('--forme',default='rose',choices=['rose','coins']);p.add_argument('--segment',action='store_true');p.add_argument('--courbure',default='');p.add_argument('--net-flou',type=float,default=0)
 A=p.parse_args();a0,b0=map(int,A.images.split('-'))
 def probe(v):
     s=json.loads(subprocess.run(['ffprobe','-v','error','-select_streams','v','-show_entries','stream=width,height,r_frame_rate','-of','json',v],capture_output=True,text=True).stdout)['streams'][0]
@@ -49,7 +59,9 @@ if (sw,sh_)!=(W,H):
         sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','ia-nettete'));from sr import charge,agrandit
         m=charge('general');F=np.stack([agrandit(m,f,(W,H)) for f in F])
     else:F=np.stack([np.asarray(Image.fromarray(f).resize((W,H),Image.LANCZOS)) for f in F])
-N=len(F);x0,y0,x1,y1=map(float,A.coins_ref.split(','));Qref=np.float32([[x0,y0],[x1,y0],[x1,y1],[x0,y1]])
+N=len(F);_c=list(map(float,A.coins_ref.split(',')))
+if len(_c)==8:Qref=np.float32(_c).reshape(4,2)  # pot penché : 4 coins (haut gauche, haut droit, bas droit, bas gauche)
+else:x0,y0,x1,y1=_c;Qref=np.float32([[x0,y0],[x1,y0],[x1,y1],[x0,y1]])
 px0,py0,px1,py1=map(int,A.coins_photo.split(','))
 g=lambda a:cv2.cvtColor(np.ascontiguousarray(a),cv2.COLOR_RGB2GRAY)
 od=lambda n:np.ones((max(1,round(n*K)),)*2,np.uint8)
@@ -81,6 +93,12 @@ Tp[M:-M,M:M+12]=cg[:,None];Tp[M:-M,-M-10:-M]=cd[:,None]  # halo du bord de la ph
 marge=np.ones(Tp.shape[:2],bool);marge[M:-M,M+12:-M-10]=False
 if A.net:marge[-M:]=False  # bas : prolongé net (pas de bande floue sous l'étiquette)
 Tp[marge]=cv2.GaussianBlur(Tp,(0,0),6)[marge]
+MaskT=None
+if A.courbure:  # pot vu d'en haut : les bords haut et bas de l'étiquette s'arrondissent vers le bas au milieu (haut, bas = part de la hauteur)
+    ch,cb=map(float,A.courbure.split(','));Th,Tw=T.shape[:2];Yt,Xt=np.mgrid[0:Tp.shape[0],0:Tp.shape[1]].astype(np.float32)
+    u=np.clip((Xt-M-Tw/2)/(Tw/2),-1,1);v=np.clip((Yt-M)/Th,0,1);dy=Th*(ch+(cb-ch)*v)*(1-u*u)
+    Tp=cv2.remap(Tp,Xt,Yt-dy,cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE)
+    MaskT=((Xt>=M)&(Xt<=M+Tw)&(Yt>=M+Th*ch*(1-u*u)-3)&(Yt<=M+Th+Th*cb*(1-u*u))).astype(np.float32)
 Qtex=np.float32([[M,M],[M+T.shape[1],M],[M+T.shape[1],M+T.shape[0]],[M,M+T.shape[0]]])
 Hpi=np.linalg.inv(cv2.getPerspectiveTransform(Qtex,Qref))
 satT=((Tp.max(2)-Tp.min(2))/np.maximum(Tp.max(2),1)).astype(np.float32)
@@ -129,6 +147,7 @@ def lisser_suivi(SV,W=3):  # animation 3D = mouvement fluide : coins de l'étiqu
         out[t]=(cv2.getPerspectiveTransform(Qref,Qs),Dx,Dy,SV[t][3])
     return out
 yy,xx=np.mgrid[0:H,0:W].astype(np.float32)
+DEV=(np.asarray(Image.open(A.devant).convert('L')).astype(np.float32)/255) if A.devant else None
 
 def rendu(t,fr,sv,par=None):
     f=fr.astype(np.float32);Hm,Dx,Dy=sv[:3];Hi=np.linalg.inv(Hm);qx,qy=persp(Hi,xx,yy)
@@ -149,10 +168,12 @@ def rendu(t,fr,sv,par=None):
         if st_[k,cv2.CC_STAT_AREA]>400*K*K:
             c=lb_==k
             if (c&(msk>0)).sum()>0.5*c.sum():R0|=c
-    if not R0.any():return fr,None
+    if not R0.any() and A.forme!='coins':return fr,None
     pres=cv2.dilate(R0.astype(np.uint8),od(31))>0  # liseré : petits morceaux roses collés à l'étiquette
     for k in range(1,n_):
         if 40*K*K<st_[k,cv2.CC_STAT_AREA]<=400*K*K and pres[lb_==k].mean()>0.5:R0|=lb_==k
+    if DEV is not None:R0&=cv2.dilate(msk,od(21))>0  # objet rouge posé sur le flacon (ruban) : la forme reste celle de l'étiquette
+    if A.forme=='coins':R0=(cv2.remap(MaskT,ux,uy,cv2.INTER_LINEAR,borderValue=0)>0.5) if MaskT is not None else msk>0  # étiquette d'origine mal vue à sa couleur (lumière chaude, ombre) : forme = coins suivis
     R=enveloppe(R0);ys_=np.where(R.any(1))[0];ytop,ybot=ys_.min(),ys_.max()
     bl=blanc_de(f);qb=int(min(H-1,Q[:,1].max()+8*K));ext=np.zeros_like(R)
     xs_=np.where(R[ybot-max(3,(ybot-ytop)//12):ybot+1].any(0))[0];xl,xr=xs_.min(),xs_.max()
@@ -214,21 +235,25 @@ def rendu(t,fr,sv,par=None):
     def regle(im,s):  # s > 0 : flou ; s < 0 : plus net (masque de netteté)
         return cv2.GaussianBlur(im,(0,0),s*K) if s>0 else (im+(-s)*(im-cv2.GaussianBlur(im,(0,0),1.2*K)) if s<0 else im)
     def nettete(im):
-        l=im.mean(2);gm=np.hypot(cv2.Sobel(l,cv2.CV_32F,1,0),cv2.Sobel(l,cv2.CV_32F,0,1))[zt];v=l[zt]
+        l=im.mean(2).astype(np.float32);gm=np.hypot(cv2.Sobel(l,cv2.CV_32F,1,0),cv2.Sobel(l,cv2.CV_32F,0,1))[zt];v=l[zt]
         return np.percentile(gm,99)/max(np.percentile(v,97)-np.percentile(v,3),1)
     if par is None:
         no=nettete(f);sig=min((abs(nettete(regle(new,s))-no),s) for s in (-1.2,-0.8,-0.4,0,0.5,0.8,1.1,1.5,2,2.6,3.4,4.5))[1]
-        if A.net:sig=min(sig,0)
+        if A.net and not (A.net_flou and sig>=A.net_flou):sig=min(sig,0)  # --net-flou : flou gardé quand le pot est flou de mouvement
     else:sig=par['sigma']
     new=regle(new,sig)
     if A.net:  # l'étiquette va jusqu'à son bord du bas, pas plus loin (le bas du flacon reste l'original, net)
-        bas=np.zeros((H,W),np.uint8);cv2.fillConvexPoly(bas,Q.astype(np.int32),1);kd=max(2,round(10*ech/0.5))
+        bas=np.zeros((H,W),np.uint8);cv2.fillConvexPoly(bas,Q.astype(np.int32),1)
+        if MaskT is not None:bas=(cv2.remap(MaskT,ux,uy,cv2.INTER_LINEAR,borderValue=0)>0.5).astype(np.uint8)  # bas arrondi, pas de coins
+        kd=max(2,round(10*ech/0.5))
         noy=np.zeros((2*kd+1,1),np.uint8);noy[:kd+1]=1;bas_=cv2.dilate(bas,noy)>0  # + kd px vers le bas (bord arrondi) ; ancre au centre !
         zb=np.zeros_like(bas_);zb[int(ytop+0.6*(ybot-ytop)):,xl:xr+1]=True  # bas de l'étiquette seulement, sur sa largeur
         colbas=np.where(bas_.any(0),H-1-np.argmax(bas_[::-1],0),H)
         Rin=(Rin|(bas_&zb&~doigts))&(np.arange(H)[:,None]<=colbas[None,:])
     if Zp is not None:Rin=Rin&(cv2.remap(Zp,ux,uy,cv2.INTER_LINEAR,borderValue=0)>0.5)
-    a=cv2.GaussianBlur(Rin.astype(np.float32),(0,0),1.2*K)[...,None];out=np.clip(f*(1-a)+np.clip(new,0,255)*a,0,255).astype(np.uint8)
+    a=cv2.GaussianBlur(Rin.astype(np.float32),(0,0),1.2*K)
+    if DEV is not None:a=a*(1-np.clip(cv2.warpPerspective(DEV,Hm,(W,H),flags=cv2.INTER_LINEAR),0,1))  # ruban gardé devant
+    a=a[...,None];out=np.clip(f*(1-a)+np.clip(new,0,255)*a,0,255).astype(np.uint8)
     if A.controle and par is not None and t%10==0:
         c=f.copy();c[R0]=c[R0]*0.5+np.array([0,255,0])*0.5;c[ext]=c[ext]*0.5+np.array([0,0,255])*0.5;c[doigts]=c[doigts]*0.5+np.array([255,0,0])*0.5
         Image.fromarray(np.concatenate([c.astype(np.uint8),out],1)).save(os.path.join(A.controle,f'controle_{a0+t}.jpg'),quality=85)
@@ -253,6 +278,10 @@ if A.meme_ia:  # même chemin que la vidéo : étiquette posée sur l'image d'or
         r=agrandit(m,np.clip(F0[t].astype(np.float32)*(1-a3)+e3*a3,0,255).round().astype(np.uint8),(W,H)).astype(np.float32)
         Aa=cv2.GaussianBlur(cv2.dilate((a>0.01).astype(np.uint8),np.ones((25,25),np.uint8)).astype(np.float32),(0,0),6)[...,None]
         OUT[t]=np.clip(u*(1-Aa)+r*Aa,0,255).astype(np.uint8)
+if A.segment:  # seulement les images du plan, sans perte (à recoller ensuite dans la vidéo)
+    wr=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(fps),'-i','-','-c:v','libx264','-qp','0','-preset','ultrafast','-pix_fmt','yuv444p',A.sortie],stdin=subprocess.PIPE)
+    for o in OUT:wr.stdin.write(np.ascontiguousarray(o).tobytes())
+    wr.stdin.close();wr.wait();print(f"écrit : {A.sortie} ; segment {a0}-{b0} seul"+(f" ; suivi trop faible : {faibles}" if faibles else ""));sys.exit()
 wr=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(fps),'-i','-','-i',A.base,'-map','0:v','-map','1:a?','-c:v','libx264','-crf','12','-preset','veryfast','-pix_fmt','yuv420p','-c:a','copy',A.sortie],stdin=subprocess.PIPE)
 rd=subprocess.Popen(['ffmpeg','-v','error','-i',A.base,'-f','rawvideo','-pix_fmt','rgb24','-'],stdout=subprocess.PIPE);n=0;fs=W*H*3
 while len(raw:=rd.stdout.read(fs))==fs:

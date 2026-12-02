@@ -126,3 +126,20 @@ Capture de l'élève (5:33, concurrent | nous) : chez le concurrent l'étiquette
   la VRAIE boîte de la photo (texte exact), aux proportions de la photo (le flacon de la vidéo est plus allongé : ne jamais étirer
   l'étiquette), calée image par image sur l'étiquette rose du flacon de la vidéo (centre, largeur ×1,10, bas), lumière prise sur le
   blanc du bouchon de la vidéo, ce qui dépasse de l'ancien flacon effacé avec LaMa (`exemples/boite_reelle_sur_plan.py`).
+
+## 02/12/2026 — MB1470 en HD (720x1280 agrandi en 1080) : pot MyBeet remplacé par Betalia, plan par plan
+- `allonger_etiquette.py` (nouveau) : la photo Betalia a une étiquette plus courte (hauteur/largeur 1,25) que MyBeet (1,40). On rallonge
+  SANS étirer les lettres : seules des bandes unies (rose, blanc du panneau) grandissent ; `--fixe` garde la pastille « 100 % Végane »
+  entière (elle descend d'un bloc). v1 (rangées répétées) laissait des bandes visibles.
+- `etiquette_en_main.py` : `--coins-ref` à 8 valeurs (pot penché), `--forme coins` (le rose sous une lumière chaude n'était trouvé
+  qu'à moitié), `--courbure haut,bas` (bas arrondi : sinon coins carrés qui dépassent du pot), `--devant` (ruban gardé devant),
+  `--net-flou 1.1` (pot flou de mouvement : étiquette floue aussi, sinon elle « saute »), `--segment` ; Sobel en float32 (OpenCV 5).
+- `teinte_etiquette.py` (nouveau) : l'étiquette refaite prend le rose de l'étiquette d'origine (clarté, teinte, saturation en Lab,
+  lissés dans le temps), le blanc des lettres reste blanc. Sur un petit pot doux, l'étiquette Betalia nette et plus foncée faisait
+  « collée » (critique de l'élève sur la v10) : avec le flou mesuré (sans `--net`) + ce rose, elle se fond dans l'image.
+- `avant_apres.py` (nouveau) : image AVANT | APRÈS de quelques images d'un plan, à envoyer à l'élève avant le rendu.
+- `reetiqueter_pot.py` : `--segment` ; trous du masque rebouchés (texte pâle de l'ancienne étiquette) ; `masque` par plan
+  (« aucun » quand la main est partie).
+- Recette du plan (ex. pot tenu devant lui, 1080) : `etiquette_en_main.py base.mp4 seg.mp4 --images a-b --ref k --coins-ref <8 valeurs>
+  --courbure 0.01,0.06 --photo betalia_r140.png --coins-photo 220,805,850,1687 --chroma 1.0 --forme coins --segment`, puis
+  `teinte_etiquette.py base_du_plan.mp4 seg.mp4 seg_teinte.mp4`, puis `avant_apres.py`.
