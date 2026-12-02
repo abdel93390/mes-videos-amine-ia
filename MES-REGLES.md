@@ -25,6 +25,7 @@ Règle de l'élève (28/11/2026) : chaque amélioration trouvée doit être gard
 - Ne pas attendre la fin de la vidéo : ranger au fur et à mesure, pour qu'une coupure de session ne fasse rien perdre.
 - Vérifier toujours que la licence autorise l'usage commercial (les pubs).
 - Avant de créer un fichier d'outil, vérifier que son nom n'existe pas déjà (`ls outils/*/`) : plusieurs agents rangent dans ce dépôt, un même nom écrase l'outil d'un autre (arrivé le 28/11 avec `etiquette_flacon.py`).
+- Avant de pousser un outil modifié : `git fetch origin main` et regarder si une autre conversation l'a changé entre-temps. Si oui, repartir de SA dernière version et y remettre seulement ses propres changements (jamais écraser, jamais forcer), retester les deux vidéos, monter le numéro de version, puis pousser. Arrivé le 02/12/2026 : `fond_sombre_fini.py` changé par 3 conversations en 30 min (FB1464, MYBEET, MB1470), v8 à v12.
 
 ## Boîte à outils de l'élève (`outils/`, tous gratuits, licences compatibles avec les pubs)
 Lire le `LISEZMOI.md` d'un outil avant de l'utiliser ; noter chaque essai dans son `JOURNAL.md`.
