@@ -18,7 +18,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 from scipy import ndimage as ndi
 
-VERSION = 4
+VERSION = 5
 p = argparse.ArgumentParser()
 p.add_argument('finie'); p.add_argument('sortie')
 p.add_argument('--origine', help="vidéo de la pub d'origine (même nombre d'images)")
@@ -64,10 +64,10 @@ def texte(band, k=1.0):
     C = (lum > 225) & (sat < 35)
     vide = (None, np.zeros_like(C))
     if C.sum() < 80 * k * k: return vide
-    # dilatation rectangulaire faite en deux passes 1D (même résultat que binary_dilation, 100 fois plus rapide)
-    g = ndi.maximum_filter1d(ndi.maximum_filter1d(C.view(np.uint8), max(3, int(33 * k)), axis=0), max(3, int(31 * k)), axis=1).astype(bool)
+    # une ligne à la fois (dilatation en deux passes 1D, rapide), puis les lignes voisines du même sous-titre sont réunies
+    g = ndi.maximum_filter1d(ndi.maximum_filter1d(C.view(np.uint8), max(3, int(21 * k)), axis=0), max(3, int(31 * k)), axis=1).astype(bool)
     lab, n = ndi.label(g)
-    best, bc = None, 0
+    lignes = []
     for i, sl in enumerate(ndi.find_objects(lab)):
         ys, xs = sl
         h, w = ys.stop - ys.start, xs.stop - xs.start
@@ -75,10 +75,17 @@ def texte(band, k=1.0):
         dens = cnt / (h * w)
         cx = (xs.start + xs.stop) / 2
         if h < 22 * k or h > 135 * k or w < 60 * k or not 0.08 <= dens <= 0.35 or abs(cx - band.shape[1] / 2) > 140 * k: continue
-        if cnt <= bc: continue
         # un sous-titre = plusieurs lettres séparées ; le bâton de craie ou un reflet = 1 ou 2 blocs
         if ndi.label(C[sl] & (lab[sl] == i + 1))[1] < 5: continue
-        if cnt > bc: bc, best = cnt, (xs.start, ys.start, xs.stop - 1, ys.stop - 1)
+        lignes.append((cnt, [xs.start, ys.start, xs.stop - 1, ys.stop - 1]))
+    if not lignes: return vide
+    lignes.sort(key=lambda c: -c[0])
+    best = lignes[0][1]
+    for _, c in lignes[1:]:
+        ecart = max(c[1] - best[3], best[1] - c[3])
+        if c[0] < best[2] and c[2] > best[0] and ecart < 45 * k:
+            best = [min(best[0], c[0]), min(best[1], c[1]), max(best[2], c[2]), max(best[3], c[3])]
+    best = tuple(int(v) for v in best)
     if best is None: return vide
     m = np.zeros_like(C); m[best[1]:best[3] + 1, best[0]:best[2] + 1] = True
     return best, C & m
