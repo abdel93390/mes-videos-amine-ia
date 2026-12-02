@@ -56,6 +56,9 @@ Résultat validé par l'élève le 02/12/2026 sur FB1464 (« c'est parfait ») :
 - Vérifier aussi qu'il n'y a pas de clignotement du fond entre deux phrases (trous de 1 à 4 images comblés, v7).
 - Lire les lignes « laissés sans fond » de la sortie et regarder ces instants : s'il n'y a pas de produit à l'écran, c'est une erreur.
 - Ne jamais envoyer un essai sans l'avoir regardé soi-même : l'élève veut « aucun raté ».
+- Sous-titres karaoké avec le mot dit en couleur (MB1470 : rose 216,27,96, jaune 255,212,0 sur les photos) : v11 les garde au-dessus du fond. Autre couleur : `--couleurs-mots "r,g,b;r,g,b"`. Le rose d'un mot n'est pas le produit (produit = zone rose ÉPAISSE, b - g > 30).
+- Pulls rouges de Noël : pas le produit (b - g < 20, `--rose-bg`). Flocons blancs collés aux lettres : écartés, une lettre a son contour noir (règle gardée seulement si les lettres ont un vrai contour noir ; ancien style à ombre floue = tout le blanc compte).
+- Quand la fiche de la vidéo existe (textes `karaoke` de `rendu.textes`), comparer les images avec sous-titre et les images avec fond sur toute la vidéo : aucun sous-titre sans fond hors des photos du produit.
 - Cadence supposée à 24 images/s (avant v10) : sur une vidéo en 30 i/s, la sortie dure plus longtemps et se décale du son.
 - Police grasse (MYBEET) : le croisement du « t » était pris pour de la craie et sa barre passait sous le fond. Zoomer à 100 % sur un « t » avant d'envoyer.
 
