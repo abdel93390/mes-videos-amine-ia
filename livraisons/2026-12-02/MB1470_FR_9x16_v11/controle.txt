@@ -1,0 +1,13 @@
+Contrôle MB1470_FR_9x16_v11 (02/12/2026)
+Source : MB1470_FR_9x16_v10.mp4 (1080x1920, 30 i/s, 7782 images, 259,4 s)
+Sortie : MB1470_FR_9x16_v11.mp4 (1080x1920, 30 i/s, 7782 images, 259,4 s, h264 high crf 18, son copié)
+
+1) Couverture d'après la fiche (textes karaoké de rendu.textes) :
+   images avec sous-titre : 4258 ; avec fond : 4353
+   sous-titre SANS fond : aucun
+   fond SANS sous-titre : 82 moments de 1 à 5 images, tous entre deux phrases (trou comblé pour éviter le clignotement)
+2) controle_fond.py + controle_fond_trous.py (seuil 300, 30 i/s) : 0 moment
+3) Repérage : lettres à contour noir franc (0,09 % du blanc sans noir autour) ; 112 sous-titres ; 0 sous-titre laissé sans fond sur le produit
+4) Planches seconde par seconde avant | après (259 s) regardées : rien à corriger.
+   Zooms à 100 % : 0:16 (flocons), 1:28 (« ans. »), 2:12 et 2:23-2:25 (globules rouges), 2:45 (bandeau d'offre), 3:48 et 3:55 (« Betalia. », « C. » sur photo rose), 4:08-4:10 (petit pot) : lettres entières, aucune tache.
+5) Son : identique à la v10 (même empreinte md5 de la piste audio), -14,4 LUFS.
