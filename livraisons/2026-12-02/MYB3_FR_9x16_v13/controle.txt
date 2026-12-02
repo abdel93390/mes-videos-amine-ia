@@ -1,0 +1,14 @@
+Contrôle MYB3_FR_9x16_v13 (02/12/2026) : remplacement du pot concurrent par le pot Betalia, mêmes mouvements que la source.
+controle.py n'a pas pu tourner : analyse.json n'est pas dans ce dossier (refait à partir de la v11 finie). Contrôle fait à la main :
+
+- 2610 images, 87,0 s, 1080x1920, h264 + aac.
+- Hors plans remplacés (1926 images) : identique à la v11 (écart 0,0).
+- Son : identique à la v11 au bit près (même empreinte md5 de la piste audio).
+- Plans remplacés (images de la source) : A 0-43, plan2 1534-1619, B 1720-1850, F 1889-1918, C 1919-1975, D1 2020-2169, D2 2170-2296, E 2297-2355.
+  Chacun à sa place exacte (écart moyen 0,4-0,5 au clip fini, contre 2,6-8,9 décalé d'une image).
+- Mouvements : comparés image par image à la source (planche « concurrent | ta version »), mêmes gestes, clins d'oeil, pots en l'air, 3 pots sur le canapé.
+- Rose de la marque recalé sur les pots (Lab a=62, b=14), sous-titres polonais effacés, sous-titres français karaoké de la v11 reposés.
+- Gros plans vérifiés en pleine résolution : « Betalia EXTRAIT DE BETTERAVE » lisible sur 0:58, 1:00, 1:08, 1:15, 1:16.
+- À vérifier par l'élève : petit texte du pot un peu déformé à 1:17 (texte de l'IA gardé, 2 essais d'effacement ratés),
+  3 petits pots à 1:13 (lettres approximatives), petits restes possibles sur le pot de la 1re image (0:00).
+- Version GitHub : plans remplacés en crf 19 pour tenir sous 100 Mo (94,7 Mo) ; version de la conversation en crf 16 (104,8 Mo).
