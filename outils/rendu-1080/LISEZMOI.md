@@ -106,6 +106,8 @@ Quand on refait une vidéo déjà livrée (nouvelle source HD) sans son dossier 
 ```bash
 python3 outils/effaceur/zones_effacees.py src_hd.mp4 clean.mp4 zones.json --bande 840 1020 --echelle 1.5
 python3 outils/rendu-1080/karaoke_fond_sombre.py base_ia.mp4 cues.json mots.json sortie.mp4 --audio voix.m4a --zones zones.json [--debut A --fin B]
+   [--inserer photos.mp4:14126:14126-14413,14526-14668] [--inserer postit.mp4:12000:12036-12050,12114-12126]
+   [--remplacements remplacements.json] [--patches patchs.json --echelle-patches 3] [--positions 14126-14340:1800,14591-14668:1640]
 ```
 - Style FB1464 v09 / MB1470 v11 : blanc, contour noir franc 4 px, ombre nette (2,3), mot dit en rose Betalia, fond noir arrondi à 80 % qui couvre aussi la zone de l'ancien sous-titre effacé.
 - Mots alignés sur la voix (difflib) ; mots non retrouvés (chiffres dits en lettres…) : horloge par lettres entre leurs voisins.

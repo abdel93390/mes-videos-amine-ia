@@ -40,3 +40,11 @@ sous-titres plus bas (`rendu.sous_titres.positions`). Insérée en 1080 avec `fi
 ## Titre en fondu de SORTIE (`titre_fondu_sortie.py`)
 Quand le titre étranger revient pendant le fondu au noir APRÈS le titre français (MYBEET v03 : « DZIEŃ 14 » 0,3 s après « JOUR 14 ») :
 `python3 outils/textes-ecran/titre_fondu_sortie.py finie.mp4 titres.json --apercu dossier` (regarder chaque image), puis `--plans dossier` ; recoller la zone du titre de ces images dans la vidéo finie et passer `outils/rendu-1080/remplacer_plan.py`. Exemple : `exemple_titres_sortie_MYBEET.json`. Besoin d'OpenCV : `pip install --user opencv-python-headless`.
+
+## Textes qui suivent le fondu au noir de fin : `patchs_fondu.py`
+Quand des patchs (pastilles, badges) suivis image par image se perdent pendant le fondu au noir final et que le texte d'origine revient :
+```bash
+python3 outils/textes-ecran/patchs_fondu.py patchs.json source.mp4 sortie.json            # montre la lumière des 120 dernières images
+python3 outils/textes-ecran/patchs_fondu.py patchs.json source.mp4 sortie.json --debut 15044 --apres 14669
+```
+Le dernier patch de chaque texte avant `--debut` est reposé sur chaque image du fondu, assombri comme l'image.

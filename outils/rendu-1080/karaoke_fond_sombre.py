@@ -10,6 +10,13 @@ Usage :
             (même calcul que rendu_karaoke.py --fond-sombre : union des zones pendant le sous-titre ; un ancien sous-titre resté
             sans sous-titre français prolonge le sous-titre d'avant, 2 s au plus).
   --debut/--fin : essai sur un passage ; la base commence à l'image --base-debut (0 par défaut).
+  --inserer clip.mp4:debut[:a-b,c-d] (répétable) : plans déjà faits (photos du produit, post-it…) posés à la place de la base
+            à partir de l'image « debut » ; seulement sur les plages a-b (images de la vidéo) si elles sont données.
+  --remplacements r.json : liste comme rendu.remplacements de la fiche ([{"images": [a, b], "depuis": [[x, y]], "mode": "aller_retour"}]),
+            prise dans la base déjà retouchée (plans insérés compris).
+  --patches p.json [--echelle-patches 3] : patches de la fiche (rect + remplir + lignes, coins arrondis avec « rayon ») tracés comme
+            rendu.py ; les coordonnées sont multipliées par l'échelle (fiche en 360x640 -> 3 pour du 1080).
+  --positions a-b:y,c-d:y : hauteur des sous-titres sur certains passages (ex. plus bas sur les photos du produit).
 Style (choix de l'élève, FB1464 v09 / MB1470 v11) : texte blanc, contour noir franc (4 px), petite ombre nette (2,3), aucun flou ;
 mot dit en rose Betalia ; fond noir arrondi à 80 %. Une seule compression (crf 20), son copié depuis --audio.
 Écrit aussi <sortie>_cues.json (sous-titres réellement affichés, pour le contrôle). Écrit pour MYBEET 8 min 23 en HD (02/12/2026)."""
@@ -29,6 +36,8 @@ P.add_argument('--interligne', type=float, default=1.18); P.add_argument('--cont
 P.add_argument('--couleur', default='216,27,96'); P.add_argument('--autre', default='255,214,0'); P.add_argument('--plans-autre', default='')
 P.add_argument('--opacite', type=float, default=0.8); P.add_argument('--rayon', type=int, default=26); P.add_argument('--marge', default='30,16')
 P.add_argument('--prolonge', type=int, default=60, help='images max pour prolonger un sous-titre sur un ancien sous-titre resté seul')
+P.add_argument('--inserer', action='append', default=[]); P.add_argument('--remplacements', default='')
+P.add_argument('--patches', default=''); P.add_argument('--echelle-patches', type=float, default=1); P.add_argument('--positions', default='')
 P.add_argument('--crf', type=int, default=20); P.add_argument('--preset', default='slow'); P.add_argument('--sans-perte', action='store_true')
 A = P.parse_args()
 KA = tuple(int(v) for v in A.couleur.split(',')); KB = tuple(int(v) for v in A.autre.split(','))
@@ -44,7 +53,10 @@ def plages(s):
 AUTRE = plages(A.plans_autre)
 
 # 1. sous-titres, et prolongation sur les anciens sous-titres restés seuls (pour garder le fond)
-cues = sorted([[int(a), int(b), t] for a, b, t in json.load(open(A.cues))])
+cues = []
+for a, b, t in sorted([[int(a), int(b), t] for a, b, t in json.load(open(A.cues))]):
+    if cues and cues[-1][2] == t and a <= cues[-1][1] + 2: cues[-1][1] = max(cues[-1][1], b)  # même texte coupé en deux : un seul sous-titre
+    else: cues.append([a, b, t])
 Z = {int(k): v for k, v in json.load(open(A.zones)).items()} if A.zones else {}
 for i in range(len(cues)):
     a, b, t = cues[i]; nxt = cues[i + 1][0] if i + 1 < len(cues) else 10 ** 9
@@ -89,18 +101,21 @@ def boite_zone(k):
     if not rs: return None
     return (min(r[0] for r in rs) - 8, min(r[1] for r in rs) - 6, max(r[2] for r in rs) + 8, max(r[3] for r in rs) + 6)
 cache = {}
-def calque(k, act, autre):
-    cle = (k, act, autre)
+POS = [(tuple(int(v) for v in p.split(':')[0].split('-')), int(p.split(':')[1])) for p in A.positions.split(',') if p]
+def hauteur(o):
+    return next((y for (a, b), y in POS if a <= o <= b), A.y)
+def calque(k, act, autre, yc):
+    cle = (k, act, autre, yc)
     if cle in cache: return cache[cle]
     if len(cache) > 300: cache.clear()
     t = cues[k][2]; lignes = rendu.coupe(t, A.max_car_ligne)
     fnt, taille = rendu.ajuste(max(lignes, key=len), A.largeur, A.taille, A.graisse, nom=A.police)
     esp = fnt.getlength(' '); lh = round(taille * A.interligne)
     larg = [sum(fnt.getlength(w) for w in l.split()) + esp * (len(l.split()) - 1) for l in lignes]
-    h_txt = lh * len(lignes); y0 = A.y - h_txt / 2
+    h_txt = lh * len(lignes); y0 = yc - h_txt / 2
     bx = [W / 2 - max(larg) / 2 - MX, y0 - MY + taille * 0.08, W / 2 + max(larg) / 2 + MX, y0 + h_txt + MY - taille * 0.05]
     z = boite_zone(k)
-    if z: bx = [min(bx[0], z[0]), min(bx[1], z[1]), max(bx[2], z[2]), max(bx[3], z[3])]
+    if z and yc == A.y: bx = [min(bx[0], z[0]), min(bx[1], z[1]), max(bx[2], z[2]), max(bx[3], z[3])]
     bx = [max(0, int(bx[0])), max(0, int(bx[1])), min(W, int(bx[2]) + 1), min(H, int(bx[3]) + 1)]
     im = Image.new('RGBA', (bx[2] - bx[0], bx[3] - bx[1]), (0, 0, 0, 0)); dr = ImageDraw.Draw(im)
     dr.rounded_rectangle([0, 0, im.width - 1, im.height - 1], radius=A.rayon, fill=(0, 0, 0, round(255 * A.opacite)))
@@ -115,7 +130,69 @@ def calque(k, act, autre):
     arr = np.asarray(im, np.float32); res = (bx, arr[..., :3], arr[..., 3:] / 255)
     cache[cle] = res; return res
 
-# 4. rendu image par image, une seule compression
+# 4. plans insérés, remplacements, patches
+def probe_n(f):
+    q = json.loads(subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-count_packets', '-show_entries',
+                                  'stream=width,height,nb_read_packets', '-of', 'json', f], capture_output=True, text=True).stdout)['streams'][0]
+    return int(q['nb_read_packets']), (q['width'], q['height'])
+def lecteur(f, depuis=0, nb=None, taille=(0, 0)):
+    vf = f"select='gte(n\\,{depuis})'" + ('' if tuple(taille) == (W, H) else f',scale={W}:{H}:flags=lanczos')
+    return subprocess.Popen(['ffmpeg', '-v', 'error', '-i', f, '-vf', vf, '-vsync', '0', *(['-frames:v', str(nb)] if nb else []),
+                             '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, bufsize=W * H * 3 * 4)
+def lire_images(f, idx, taille=(W, H)):
+    idx = sorted(set(idx)); out = {}
+    if not idx: return out
+    vf = "select='" + '+'.join(f'eq(n\\,{i})' for i in idx) + "'" + ('' if tuple(taille) == (W, H) else f',scale={W}:{H}:flags=lanczos')
+    r = subprocess.run(['ffmpeg', '-v', 'error', '-i', f, '-vf', vf, '-vsync', '0', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], capture_output=True).stdout
+    for u, i in enumerate(idx): out[i] = np.frombuffer(r[u * W * H * 3:(u + 1) * W * H * 3], np.uint8).reshape(H, W, 3)
+    return out
+CLIPS = []
+for spec in A.inserer:
+    morceaux_ = spec.split(':'); f = morceaux_[0]; deb = int(morceaux_[1]); nb, taille = probe_n(f)
+    pl = plages(morceaux_[2]) if len(morceaux_) > 2 else [(deb, deb + nb - 1)]
+    CLIPS.append({'f': f, 'deb': deb, 'nb': nb, 'taille': taille, 'plages': pl, 'lect': None})
+    print(f'plan inséré {os.path.basename(f)} : images {deb}-{deb + nb - 1}, posé sur {pl}', flush=True)
+def clip_de(o):
+    return next((c for c in CLIPS if c['deb'] <= o < c['deb'] + c['nb'] and any(a <= o <= b for a, b in c['plages'])), None)
+CARTE = {}
+if A.remplacements:
+    import common  # méthode du formateur, lecture seule : même correspondance que rendu.py
+    CARTE, _ = common.carte_remplacements({'remplacements': json.load(open(A.remplacements))})
+    CARTE = {o: s for o, s in CARTE.items() if D0 <= o < D1}
+DONS = {}
+if CARTE:
+    besoin = sorted(set(CARTE.values()))
+    DONS = lire_images(A.base, [n - A.base_debut for n in besoin if not clip_de(n)])
+    DONS = {n + A.base_debut: v for n, v in DONS.items()}
+    for c in CLIPS:
+        ici = [n for n in besoin if clip_de(n) is c]
+        for n, v in lire_images(c['f'], [n - c['deb'] for n in ici], c['taille']).items(): DONS[n + c['deb']] = v
+    print(f'{len(CARTE)} images remplacées par {len(DONS)} images voisines', flush=True)
+PATCHES = []
+if A.patches:
+    e = A.echelle_patches
+    for p in json.load(open(A.patches)):
+        q = dict(p); q['rect'] = [round(v * e) for v in p['rect']]
+        if 'rayon' in p: q['rayon'] = round(p['rayon'] * e)
+        q['lignes'] = [dict(l, **{k: l[k] * e for k in ('x', 'y', 'taille', 'largeur') if k in l}) for l in p.get('lignes', [])]
+        for l in q['lignes']: l['taille'] = round(l['taille'])
+        if q['images'][1] >= D0 and q['images'][0] < D1: PATCHES.append(q)
+    print(f'{len(PATCHES)} patches', flush=True)
+cpatch = {}
+def pose_patch(img, k, p):
+    a = img.astype(np.float32); x0, y0, x1, y1 = p['rect']; rem = p.get('remplir', [0, 0, 0])
+    if rem == 'median': rem = list(np.median(a[y0:y0 + 10, x0:x1].reshape(-1, 3), axis=0))
+    if p.get('rayon'):
+        if ('m', k) not in cpatch:
+            mk = Image.new('L', (x1 - x0, y1 - y0), 0); ImageDraw.Draw(mk).rounded_rectangle([0, 0, x1 - x0 - 1, y1 - y0 - 1], radius=p['rayon'], fill=255)
+            cpatch[('m', k)] = (np.asarray(mk, np.float32) / 255)[..., None]
+        m = cpatch[('m', k)]; a[y0:y1, x0:x1] = a[y0:y1, x0:x1] * (1 - m) + np.array(rem, np.float32) * m
+    else: a[y0:y1, x0:x1] = np.array(rem, np.float32)
+    if k not in cpatch: cpatch[k] = rendu.patch_calque(W, H, p)
+    cpatch[k].pose(a)
+    return np.clip(a + 0.5, 0, 255).astype(np.uint8)
+
+# 5. rendu image par image, une seule compression
 ia = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', A.base, '-vf', f"select='gte(n\\,{D0 - A.base_debut})'", '-vsync', '0',
                        '-frames:v', str(D1 - D0), '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE, bufsize=W * H * 3 * 4)
 enc = (['-c:v', 'libx264', '-qp', '0', '-preset', 'ultrafast', '-pix_fmt', 'yuv444p'] if A.sans_perte else
@@ -129,10 +206,19 @@ for o in range(D0, D1):
     raw = ia.stdout.read(W * H * 3)
     if len(raw) < W * H * 3: print('base plus courte que prévu, arrêt à l’image', o); break
     img = np.frombuffer(raw, np.uint8).reshape(H, W, 3)
+    c = clip_de(o)
+    for c2 in CLIPS:  # chaque plan inséré est lu dans l'ordre, image par image, pendant toute sa durée
+        if c2['deb'] <= o < c2['deb'] + c2['nb']:
+            if c2['lect'] is None: c2['lect'] = lecteur(c2['f'], o - c2['deb'], c2['deb'] + c2['nb'] - o, c2['taille'])
+            r2 = c2['lect'].stdout.read(W * H * 3)
+            if c2 is c and len(r2) == W * H * 3: img = np.frombuffer(r2, np.uint8).reshape(H, W, 3)
+    if o in CARTE: img = DONS[CARTE[o]]
+    for k, p in enumerate(PATCHES):
+        if p['images'][0] <= o <= p['images'][1]: img = pose_patch(img, k, p)
     while ki < len(cues) and cues[ki][1] < o: ki += 1
     if ki < len(cues) and cues[ki][0] <= o <= cues[ki][1]:
         st = T[ki]; act = max(j for j in range(len(st)) if st[j] <= o)
-        bx, rgb, al = calque(ki, act, any(a <= o <= b for a, b in AUTRE))
+        bx, rgb, al = calque(ki, act, any(a <= o <= b for a, b in AUTRE), hauteur(o))
         img = img.copy(); zone = img[bx[1]:bx[3], bx[0]:bx[2]].astype(np.float32)
         img[bx[1]:bx[3], bx[0]:bx[2]] = np.clip(zone * (1 - al) + rgb * al + 0.5, 0, 255).astype(np.uint8)
         if not affiches or affiches[-1][2] != cues[ki][2] or affiches[-1][1] != o - 1: affiches.append([o, o, cues[ki][2]])

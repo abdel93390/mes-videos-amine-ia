@@ -22,3 +22,7 @@
 - `titre_fondu_sortie.py` : même méthode côté fin (titre polonais effacé, titre français reposé au même niveau de lumière, 0,5 → 0,03).
 - Piège : quand l'image s'assombrit, le seuil ne voit plus qu'une partie des lettres polonaises et des restes passaient sur les 2 dernières images. Corrigé : la forme du titre polonais vue sur la 1re image du fondu est effacée sur toutes les suivantes (le titre ne bouge pas).
 - Test : `--apercu` sur les 3 titres, 27 images regardées une à une, plus aucune trace de DZIEŃ jusqu'au noir.
+
+## 02/12/2026 — MYBEET 8 min 23 refait en HD (1080) : post-it du gros plan et carte de fin
+- Post-it en 1080 : mêmes réglages que la v1 avec les zones x3. Gros plan : zone élargie jusqu'au bord droit (1080) — un trait de « ZADZWONIĆ » restait à 12124 ; et les 2 images où le post-it sort du cadre (12125-12126, flou de mouvement) passent en `effacer_seul` : le polonais flou s'y voyait aussi dans la v01.
+- `patchs_fondu.py` (nouveau) : dans la v01, pendant le fondu au noir final (15044-15085), le suivi des pastilles rapetissait les patchs et « 2+1 GRATIS / 90 DNI GWARANCJI / Link poniżej » revenaient sur la dernière seconde. Le dernier patch de chaque texte est repris sur chaque image du fondu, couleurs multipliées par la lumière de l'image. Testé : pastilles françaises jusqu'au noir, plus aucune lettre polonaise.
