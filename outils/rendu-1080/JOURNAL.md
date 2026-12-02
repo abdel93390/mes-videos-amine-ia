@@ -129,3 +129,8 @@ Le karaoké de `bandeau.py` écrit dans un bandeau blanc. Sur MYB3, les sous-tit
 ## 02/12/2026 — remplacer_plan.py : lecture des images clés
 - Arrêt « could not convert string to float: '0.000000,' » sur MYBEET (fond sombre) : ffprobe écrit parfois une virgule en trop après l'heure de la 1re image clé. La virgule est retirée avant la lecture. Testé : les 3 titres JOUR 14/30/60 corrigés posés dans la version finale.
 - Les images gardées du morceau réencodé sortaient 1 niveau plus sombres (écart moyen -1,1 sur R, G et B, mesuré sur MYBEET, netteté identique) : elles passaient par le RVB. Le morceau est maintenant lu, modifié et réencodé en yuv420p, le format de la vidéo finie ; seules les images du plan sont converties.
+
+## 02/12/2026 — MYBEET : vidéo finie repassée en HD (`repasser_en_hd.py`)
+- Source HD 720x1280 reçue après la livraison de la v04 (faite depuis 360x640). Même image que la source SD, 118 images coupées au début de la finie.
+- Essai 30 s : visages et objets nets (HD + IA), sous-titres, fonds sombres, mention IA en haut gardés de la finie. Les lettres fines de « Wygenerowane przez AI » ressortaient à côté de « Généré par IA » : textes des bords repris en rectangle entier (marge 30 px). Petites taches d'écart entre les deux IA ignorées (on garde la HD).
+- Fond sombre arrondi derrière « JOUR 14/30/60 » (demande de l'élève) : rectangle 300-780 x 1110-1250, opacité 0,8 qui suit le fondu du titre ; lettres reprises de l'image la plus blanche du titre.

@@ -79,3 +79,20 @@ sans logo ni drapeau du concurrent, flacon entier (29/11/2026 : 2 essais refusé
 Style choisi par l'élève le 29/11/2026 (MB1470) : photo de son produit avec zoom lent, offre en bandeau rose, garantie en blanc, « Lien ci-dessous » en jaune avec une flèche rose.
 `python3 outils/rendu-1080/ecran_fin.py <photo_produit> travail/<REF>/ecran_fin.mp4 --offre "2 ACHETÉS + 1 OFFERT" --garantie "GARANTIE 90 JOURS"` (99 images = 3,3 s).
 Le recoller sur les dernières secondes de la base (sans parole), avec un fondu de 10 images, et arrêter avant les bulles de fin de la fiche. Vérifier l'offre et la garantie sur la page produit.
+
+## Repasser une vidéo FINIE en vraie HD : `repasser_en_hd.py`
+Quand l'élève envoie la version HD (720x1280) d'une pub déjà livrée à partir de la petite source (360x640), sans tout refaire :
+1. Couper la source HD pour qu'elle commence à la même image que la finie (comparer quelques images : MYBEET, 118 images coupées au début), sans perte (`-qp 0`).
+2. IA de netteté sur cette source HD (`outils/ia-nettete/agrandir_rapide.py ... --int8`, environ 0,7 s par image, morceaux de 1000 images).
+3. Karaoké (si voulu) : `python3 outils/sous-titres-karaoke/karaoke_fini.py finie.mp4 transcription_mots.json plan.json` (voir son LISEZMOI).
+4. Assemblage, morceau par morceau dès que l'IA a fini un morceau :
+```bash
+python3 outils/rendu-1080/repasser_en_hd.py <morceau_ia.mp4> finie.mp4 segment.mp4 --debut-finie 0 --images 1000 --karaoke plan.json --crf 16 --muet
+```
+   puis les segments mis bout à bout (`-f concat -c copy`) avec le son (`--audio` ou celui de la finie).
+- Partout où la finie diffère VRAIMENT de la HD (sous-titres, fonds sombres, textes refaits, produit, fin), on garde la finie ; ailleurs, l'image HD passée à l'IA. Ton de la finie ajusté sur la HD (la finie était 6 niveaux plus sombre).
+- Petites taches ailleurs = écarts entre les deux IA : on garde la HD. Textes des bords (mention IA en haut, bas) : rectangle entier, sinon les lettres fines de l'ancien texte ressortent.
+- `--karaoke` : mot dit en rose (216,27,96) ; fond sombre arrondi derrière les titres (« JOUR 14 »), qui suit leur fondu, lettres gardées dessus ; autour des titres, la zone du titre vient toujours de la finie (l'ancien titre de la HD ne revient jamais).
+- `--plans-finie a-b` : plans pris en entier dans la finie (si un texte refait n'est pas tout repris).
+- `--apercu i,j --dossier-apercu dir` : images finie | sortie pour vérifier.
+- Vitesse : environ 3 images/s (pendant que l'IA tourne). Part de la finie gardée : 4 à 8 % de l'image.
