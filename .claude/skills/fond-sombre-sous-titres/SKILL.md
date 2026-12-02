@@ -43,6 +43,8 @@ Résultat validé par l'élève le 02/12/2026 sur FB1464 (« c'est parfait ») :
 - Le bâton de craie blanc dans la main ressemble à un sous-titre : un vrai sous-titre a au moins 5 lettres séparées.
 - Le fond ne doit jamais monter sur le produit (flacon, gélules) : son haut reste sous la dernière ligne rose du produit (v6). Regarder les plans produit avant | après avant d'envoyer.
 - Un objet blanc épais (craie, flacon blanc) n'est pas une lettre : il est écarté, sinon le sous-titre voisin n'est pas reconnu et le fond apparaît en cours de phrase (v6).
+- Une main ou la craie qui touche la fin d'une phrase : la zone du texte doit rester symétrique autour du centre, sinon un mot passe sous le fond (« u » de « un an », v7). Regarder chaque moment où la main passe sur un sous-titre.
+- Vérifier aussi qu'il n'y a pas de clignotement du fond entre deux phrases (trous de 1 à 4 images comblés, v7).
 - Lire les lignes « laissés sans fond » de la sortie et regarder ces instants : s'il n'y a pas de produit à l'écran, c'est une erreur.
 - Ne jamais envoyer un essai sans l'avoir regardé soi-même : l'élève veut « aucun raté ».
 

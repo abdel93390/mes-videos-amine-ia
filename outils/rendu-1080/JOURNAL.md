@@ -59,3 +59,10 @@ Le karaoké de `bandeau.py` écrit dans un bandeau blanc. Sur MYB3, les sous-tit
 - Correction : on repère sur chaque image la dernière ligne rose/bordeaux du produit au centre ; le haut du fond reste 24 px dessous. Si le fond ne peut plus couvrir le sous-titre sans toucher le produit, le sous-titre est laissé sans fond (comme avant pour un sous-titre posé sur le produit).
 - Bâton de craie dans la main qui passe sur le sous-titre (2:51) : le sous-titre n'était plus reconnu au début (le fond apparaissait en cours de phrase) et un bout de craie restait blanc par-dessus le fond. Les objets blancs ÉPAIS (craie, flacon blanc) sont maintenant écartés : une lettre est fine, eux non (ouverture de 11 px). Le fond est là du début à la fin de la phrase, la craie passe dessous.
 - Test : extrait 2:38–2:54 rendu, images avant | après à 2:45.8, 2:50.9, 2:51.1, 2:51.3, 2:51.5 : flacon et gélules intacts, fond continu.
+
+## 02/12/2026 — fond_sombre_fini.py v7 (vérification de toute la vidéo FB1464 avant envoi)
+- Raté vu à 3:20 : « il faudra attendre un an », la craie touchait « un an » ; ce bout de phrase n'était pas dans la zone du texte et le « u » passait sous le fond. Correction : les sous-titres sont centrés, la zone du texte et le fond sont rendus symétriques autour du milieu de l'image (une main ou la craie qui cache un bout de phrase ne la coupe plus). Même cas réglé à 2:29 (« omme la pasteurisatior »).
+- Fond qui disparaissait 1 à 3 images entre deux phrases (clignotement, ex. 2:29.96 → 2:30.08) : les trous de 4 images au plus entre deux sous-titres sont comblés.
+- Le bâton de craie : seul son cœur épais (et 4 px autour) passe sous le fond, plus tout l'objet blanc qui le touche (une lettre collée à la craie restait sinon sous le fond).
+- Repérage : essai de secours sans les grands traits de craie peu remplis, puis sans le dessin fixe des 3 s précédentes. Ne suffit pas encore pour les 3 dernières phrases (3:22 à 3:28, dessin « AJOUTE AU PANIER » qui bouge) : elles restent sans fond, comme dans v08 (pas de flou visible à cet endroit).
+- Test : extraits 3:06–3:28 et 2:25–2:33 rendus, images avant | après regardées.
