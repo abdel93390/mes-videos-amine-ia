@@ -49,3 +49,4 @@ Le karaoké de `bandeau.py` écrit dans un bandeau blanc. Sur MYB3, les sous-tit
 - Piège : calcul de luminosité en int16 → débordement, aucun sous-titre trouvé. Toujours int32.
 - Les anciens sous-titres polonais sont repérés dans la moitié gauche de FB1464_comparaison (540x960, 4 987 images contre 4 988 : calées).
 - À 2:50, un sous-titre passe sur le flacon Betalia : laissé sans fond (le flacon collé n'a pas de flou d'effacement dessous).
+- v2 (même jour, après l'extrait de 30 s) : 1) sous-titres de 2 lignes espacées de 25 px : l'outil ne gardait qu'une ligne, l'autre passait grisée sous le fond → lignes réunies (dilatation verticale 33) et texte pris dans tout le cadre du sous-titre ; 2) le dernier texte restait affiché 2 s de trop (vieux texte sans voix) → prolongation coupée par défaut (`--prolonge 0`).

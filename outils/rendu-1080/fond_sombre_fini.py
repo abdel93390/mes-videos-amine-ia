@@ -18,14 +18,14 @@ import numpy as np
 from PIL import Image, ImageDraw
 from scipy import ndimage as ndi
 
-VERSION = 1
+VERSION = 2
 p = argparse.ArgumentParser()
 p.add_argument('finie'); p.add_argument('sortie')
 p.add_argument('--origine', help="vidéo de la pub d'origine (même nombre d'images)")
 p.add_argument('--origine-crop', default=None, help='w:h:x:y de la pub d\'origine dans cette vidéo (ex. 540:960:0:0)')
 p.add_argument('--bande', default='1180,1560', help='y0,y1 (en 1080x1920) de la bande des sous-titres')
 p.add_argument('--opacite', type=float, default=0.8)
-p.add_argument('--prolonge', type=int, default=48, help="images au plus où le fond reste après le sous-titre français")
+p.add_argument('--prolonge', type=int, default=0, help="images au plus où le fond (et le dernier texte) restent après le sous-titre français ; 0 conseillé (sinon un vieux texte reste affiché)")
 p.add_argument('--apercu', help='secondes séparées par des virgules : images avant | après, sans rendre la vidéo')
 p.add_argument('--dossier-apercu', default='.')
 p.add_argument('--crf', type=int, default=18)
@@ -64,7 +64,7 @@ def texte(band, k=1.0):
     C = (lum > 225) & (sat < 35)
     vide = (None, np.zeros_like(C))
     if C.sum() < 80 * k * k: return vide
-    g = ndi.binary_dilation(C, structure=np.ones((max(3, int(21 * k)), max(3, int(31 * k))), bool))
+    g = ndi.binary_dilation(C, structure=np.ones((max(3, int(33 * k)), max(3, int(31 * k))), bool))
     lab, n = ndi.label(g)
     best, bc = None, 0
     for i, sl in enumerate(ndi.find_objects(lab)):
@@ -125,6 +125,7 @@ for i, s in enumerate(segs):
     trou = [n for n in range(s['b'] + 1, nxt) if pl[n] is not None]
     if trou and trou[-1] - s['b'] <= A.prolonge: s['b'] = min(nxt - 1, trou[-1] + 2)
     bx = s['boxes']
+    s['texte'] = (min(b[0] for b in bx), min(b[1] for b in bx), max(b[2] for b in bx), max(b[3] for b in bx))
     x0, y0 = min(b[0] for b in bx) - 26, min(b[1] for b in bx) - 16
     x1, y1 = max(b[2] for b in bx) + 26, max(b[3] for b in bx) + 20
     for n in range(s['a'], s['b'] + 1):
@@ -170,12 +171,15 @@ def traite(img, n):
     mb = MASQ[(x1 - x0 + 1, y1 - y0 + 1)]
     sombre = reg * (1 - A.opacite) + 12.0 * A.opacite
     if n <= s['fin_texte']:
-        bb, T = texte(img[B0:B1])
-        if bb is not None and compatible(bb, s['ref']):
-            lum, sat = lum_sat(img[B0:B1])
-            zone = ndi.binary_dilation(T, iterations=3)
-            al = np.clip((lum.astype(np.float32) - 70) / 155, 0, 1) * zone
-            etat['calque'] = (al[y0:y1 + 1, x0:x1 + 1, None], reg.copy()); etat['seg'] = i
+        # texte vivant : tous les pixels blancs dans le cadre du sous-titre (les 2 lignes), quel que soit le repérage de cette image
+        lum, sat = lum_sat(img[B0:B1])
+        tx0, ty0, tx1, ty1 = s['texte']
+        T = np.zeros(lum.shape, bool)
+        T[max(0, ty0 - 4):ty1 + 5, max(0, tx0 - 4):tx1 + 5] = True
+        T &= (lum > 225) & (sat < 35)
+        zone = ndi.binary_dilation(T, iterations=3)
+        al = np.clip((lum.astype(np.float32) - 70) / 155, 0, 1) * zone
+        etat['calque'] = (al[y0:y1 + 1, x0:x1 + 1, None], reg.copy()); etat['seg'] = i
     if etat['seg'] == i and etat['calque'] is not None:
         al, coul = etat['calque']
     else:
