@@ -6,3 +6,4 @@
 - IA de netteté : `agrandir_rapide.py --int8` 720 → 1080, 1038 images en 12 min (0,7 s par image).
 - Sous-titres : ce script, crf 20 final, son de la v10 (-13,9 LUFS). 20 Mo pour 35 s.
 - Piège : tâche de fond lancée sans `timeout` → coupée au bout de 30 min, en pleine IA de netteté. Toujours donner 2 h.
+- Karaoké demandé par l'élève après l'extrait (« c'est déjà bien ») : mot dit en couleur de la fiche, reste blanc, même ombre ; testé images 140, 300, 900, 990 : lisible sur pyjama clair et veste sombre.

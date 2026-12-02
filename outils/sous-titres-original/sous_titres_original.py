@@ -6,6 +6,8 @@ Usage : python3 sous_titres_original.py <base_1080.mp4> <fiche.json> <sortie.mp4
   trous de 4 images ou moins comblés (pas de clignotement) ; liste écrite dans <sortie>_cartes.json.
   Style mesuré sur MB1470 (pub MyBeet, 720x1280) : Montserrat SemiBold 60 px en 1080, 69 px entre lignes, centre du bloc y 1364,
   ombre décalée 3,4 px, flou 1,4, opacité 0,9 (réglables : --taille --pas --y --ombre --flou --opacite --police).
+Karaoké par défaut (demande de l'élève, 02/12/2026) : le mot dit prend sa couleur de la fiche (rose, jaune), le reste en blanc,
+  même ombre ; --sans-karaoke : tout en blanc.
 Pourquoi : l'élève a refusé le fond sombre derrière les sous-titres (MB1470 v11, 02/12/2026) et voulait le style de l'original."""
 import sys,os,json,argparse,subprocess,numpy as np
 from PIL import Image,ImageDraw,ImageFont,ImageFilter
@@ -16,7 +18,7 @@ A.add_argument('--debut',type=int,default=0);A.add_argument('--fin',type=int,def
 A.add_argument('--crf',type=int,default=20);A.add_argument('--sans-perte',action='store_true')
 A.add_argument('--police',default='/home/user/mes-videos-amine-ia/outils/polices/Montserrat-SemiBold.ttf')
 A.add_argument('--taille',type=int,default=60);A.add_argument('--pas',type=int,default=69);A.add_argument('--y',type=float,default=1364)
-A.add_argument('--ombre',default='3,4');A.add_argument('--flou',type=float,default=1.4);A.add_argument('--opacite',type=float,default=0.9)
+A.add_argument('--sans-karaoke',dest='karaoke',action='store_false');A.add_argument('--ombre',default='3,4');A.add_argument('--flou',type=float,default=1.4);A.add_argument('--opacite',type=float,default=0.9)
 a=A.parse_args();W,H=1080,1920
 R=json.load(open(a.fiche))['rendu']
 # --- cartes de sous-titres : entrées karaoké regroupées par fenêtre, puis fenêtres consécutives au même texte fusionnées
@@ -24,30 +26,31 @@ fen={}
 for t in R['textes']:
     if not t.get('karaoke'):continue
     fen.setdefault(tuple(t['images']),[]).append(t)
-cartes=[]
+cartes=[]  # [début, fin, lignes = ((texte, couleur), ...) par ligne]
 for (i0,i1),L in sorted(fen.items()):
     ys=sorted({round(t['y'],1) for t in L})
-    lignes=tuple(' '.join(w['lignes'][0] for w in sorted([t for t in L if round(t['y'],1)==y],key=lambda t:t['x'])) for y in ys)
+    lignes=tuple(tuple((w['lignes'][0],tuple(w.get('couleur',[255,255,255])) if a.karaoke else (255,255,255)) for w in sorted([t for t in L if round(t['y'],1)==y],key=lambda t:t['x'])) for y in ys)
     if cartes and cartes[-1][2]==lignes and i0-cartes[-1][1]<=3:cartes[-1][1]=i1
     else:cartes.append([i0,i1,lignes])
-for c in cartes:  # combler les petits trous entre deux cartes (pas de clignotement)
-    pass
-for k in range(len(cartes)-1):
+for k in range(len(cartes)-1):  # combler les petits trous entre deux cartes (pas de clignotement)
     if 0<cartes[k+1][0]-cartes[k][1]<=4:cartes[k][1]=cartes[k+1][0]-1
-json.dump(cartes,open(os.path.splitext(a.sortie)[0]+'_cartes.json','w'),ensure_ascii=False,indent=0)
+json.dump([[c[0],c[1],[' '.join(m for m,_ in l) for l in c[2]]] for c in cartes],open(os.path.splitext(a.sortie)[0]+'_cartes.json','w'),ensure_ascii=False,indent=0)
 F={}
 def police(s):
     if s not in F:F[s]=ImageFont.truetype(a.police,s)
     return F[s]
 dx,dy=map(float,a.ombre.split(','))
 def carte_calque(lignes):
-    s=a.taille
-    while max(police(s).getlength(l) for l in lignes)>1000 and s>36:s-=1
-    f=police(s);pas=a.pas*s/a.taille;y0=a.y-pas*(len(lignes)-1)/2
-    tx=Image.new('RGBA',(W,H),(0,0,0,0));sh=Image.new('RGBA',(W,H),(0,0,0,0))
-    for n,l in enumerate(lignes):
-        ImageDraw.Draw(sh).text((W/2+dx,y0+n*pas+dy),l,font=f,fill=(0,0,0,int(255*a.opacite)),anchor='mm')
-        ImageDraw.Draw(tx).text((W/2,y0+n*pas),l,font=f,fill=(255,255,255,255),anchor='mm')
+    """lignes : ((texte, couleur), ...) ; karaoké : le mot dit en couleur (fiche), le reste en blanc, même ombre décalée."""
+    s=a.taille;txt=[' '.join(m for m,_ in l) for l in lignes]
+    while max(police(s).getlength(l) for l in txt)>1000 and s>36:s-=1
+    f=police(s);pas=a.pas*s/a.taille;y0=a.y-pas*(len(lignes)-1)/2;esp=f.getlength(' ')
+    tx=Image.new('RGBA',(W,H),(0,0,0,0));sh=Image.new('RGBA',(W,H),(0,0,0,0));dt,ds=ImageDraw.Draw(tx),ImageDraw.Draw(sh)
+    for n,(l,t) in enumerate(zip(lignes,txt)):
+        x=W/2-f.getlength(t)/2;y=y0+n*pas
+        for m,c in l:
+            ds.text((x+dx,y+dy),m,font=f,fill=(0,0,0,int(255*a.opacite)),anchor='lm')
+            dt.text((x,y),m,font=f,fill=(*c,255),anchor='lm');x+=f.getlength(m)+esp
     sh=sh.filter(ImageFilter.GaussianBlur(a.flou))
     return Calque(Image.alpha_composite(sh,tx))
 acc=[t for t in R['textes'] if not t.get('karaoke')]

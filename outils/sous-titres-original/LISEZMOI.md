@@ -1,6 +1,6 @@
 # Sous-titres au style de la pub d'origine (gratuit)
 
-L'élève veut des sous-titres français **comme ceux de la pub d'origine** : texte blanc, petite ombre noire décalée, sans cadre ni fond, sans mots en couleur (MB1470, 02/12/2026 : la v11 « fond sombre » refusée).
+L'élève veut des sous-titres français **comme ceux de la pub d'origine** : texte blanc, petite ombre noire décalée, sans cadre ni fond, **en karaoké** : le mot dit s'allume en couleur (rose de la fiche), le reste en blanc (MB1470, 02/12/2026 : la v11 « fond sombre » refusée).
 Pour que ce soit possible sans fond, il faut une base où les anciens sous-titres sont vraiment effacés sans flou : partir de la **vidéo HD** d'origine, effacer avec `outils/fond-reel/` (vrai fond des images voisines, LaMa seulement où ça bouge), lèvres (`outils/levres-ia/`), puis IA de netteté en 1080.
 
 ## Utilisation
