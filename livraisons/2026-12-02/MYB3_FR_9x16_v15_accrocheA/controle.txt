@@ -1,0 +1,25 @@
+Contrôle MYB3_FR_9x16_v15 (accroches A, B, C) du 02/12/2026 : pot Betalia aux mêmes mouvements que la source, « Commander » corrigé, accroches, bandeau d offre, passage 0:28-0:31 refait.
+controle.py n'a pas pu tourner : analyse.json n'est pas dans ce dossier (refait à partir de la v11 finie). Contrôle fait à la main :
+
+- 2610 images, 87,0 s, 1080x1920, h264 + aac.
+- Hors plans remplacés (1926 images) : identique à la v11 (écart 0,0).
+- Son : identique à la v11 au bit près (même empreinte md5 de la piste audio).
+- Plans remplacés (images de la source) : A 0-43, plan2 1534-1619, B 1720-1850, F 1889-1918, C 1919-1975, D1 2020-2169, D2 2170-2296, E 2297-2355.
+  Chacun à sa place exacte (écart moyen 0,4-0,5 au clip fini, contre 2,6-8,9 décalé d'une image).
+- Mouvements : comparés image par image à la source (planche « concurrent | ta version »), mêmes gestes, clins d'oeil, pots en l'air, 3 pots sur le canapé.
+- Rose de la marque recalé sur les pots (Lab a=62, b=14), sous-titres polonais effacés, sous-titres français karaoké de la v11 reposés.
+- Gros plans vérifiés en pleine résolution : « Betalia EXTRAIT DE BETTERAVE » lisible sur 0:58, 1:00, 1:08, 1:15, 1:16.
+- À vérifier par l'élève : petit texte du pot un peu déformé à 1:17 (texte de l'IA gardé, 2 essais d'effacement ratés),
+  3 petits pots à 1:13 (lettres approximatives), petits restes possibles sur le pot de la 1re image (0:00).
+- Version GitHub : plans remplacés en crf 19 pour tenir sous 100 Mo (94,7 Mo) ; version de la conversation en crf 16 (104,8 Mo).
+- v14 : la voix lisait « Commander » à l'anglaise (« commendaire », signalé par l'élève) à 1:19 (79,55-80,11 s) et 1:26 (85,97-86,50 s).
+  Remplacé par le son de « commandées » de 1:11 (71,43-71,93 s, même prononciation en français), volume égalisé (+4,4 et +2,5 dB), fondus de 8 ms dans les silences.
+  Vérifié : transcription Whisper de la fin dans l'ordre, sans mot doublé ; reste du son aligné à l'échantillon près (écart = seulement la recompression AAC, 34,7 dB) ; image inchangée (copiée).
+- v15 : 3 versions, une par accroche (0:00-0:03.5, carte blanche en haut, visible dès la 1re image) :
+  A « 2 gélules le matin… / regarde ce qui se passe », B « Après 40 ans, / regarde ça », C « Ce que la betterave / fait à ton corps ».
+  Bandeau rose « 2 achetées + 1 offerte » de 0:27.2 à 0:31.2 et de 0:44.7 à 0:47.8 (« pop » d'entrée, fondu de sortie, haut de l'image libre).
+  0:28.27-0:31.0 : l'ancien plan du canapé joué à l'endroit puis à l'envers (« mouvements bizarres », signalé par l'élève) remplacé par 2 vrais plans de la vidéo :
+  main sur le cœur et sourire (images 105-144, « enfin bien ») et squelette plein d'énergie (images 1251-1292, « léger et en forme ») ; leurs sous-titres
+  d'origine effacés (masque exact + LaMa), sous-titres du moment reposés. Ces 2 plans se voient aussi à 0:03.5 et 0:41.7.
+  Vérifié sur les 6 fichiers : 2610 images, pas d'images régulier, son identique à la v14 (md5), plans posés à leur place (écart 0,3-0,5),
+  hors plans identique à la v14 sauf 34 images réencodées (0:31.2-0:32.3, écart moyen 1,1 sur 255, invisible).
