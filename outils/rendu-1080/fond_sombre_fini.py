@@ -21,7 +21,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 from scipy import ndimage as ndi
 
-VERSION = 15
+VERSION = 16
 p = argparse.ArgumentParser()
 p.add_argument('finie'); p.add_argument('sortie')
 p.add_argument('--origine', help="vidéo de la pub d'origine (même nombre d'images)")
@@ -40,11 +40,28 @@ p.add_argument('--couleurs-mots', default='216,27,96;255,212,0',
                help="couleurs du mot dit en karaoké (r,g,b;r,g,b) : gardées au-dessus du fond comme le blanc")
 p.add_argument('--rose-bg', type=int, default=30,
                help="produit rose/bordeaux = b - g au-dessus de cette valeur (étiquette Betalia 75-90, gélules ~48 ; pulls rouges de Noël < 20)")
+p.add_argument('--serre', action='store_true',
+               help="fond serré autour des mots français partout (pas toute la zone des anciens sous-titres), v16 FB1464 : "
+                    "« les sous-titres prennent beaucoup de place »")
+p.add_argument('--larges', default='',
+               help="avec --serre : images a-b,c-d où le fond reste large (zone effacée des anciens sous-titres floue à côté des mots, "
+                    "voir controle_serre.py)")
+p.add_argument('--karaoke', default='', help="plan.json de outils/sous-titres-karaoke/karaoke_fini.py : le mot dit passe en couleur")
+p.add_argument('--couleur-karaoke', default='216,27,96', help='couleur du mot dit (rose Betalia par défaut ; jaune : 255,212,0)')
 A = p.parse_args()
 B0, B1 = (int(v) for v in A.bande.split(','))
 W, H = 1080, 1920
 BH = B1 - B0
 COUL = [tuple(int(v) for v in c.split(',')) for c in A.couleurs_mots.split(';') if c.strip()]
+LARGES = [tuple(int(v) for v in r.split('-')) for r in A.larges.split(',') if r.strip()]
+KCOUL = np.array([int(v) for v in A.couleur_karaoke.split(',')], np.float32)
+KAR = {}
+if A.karaoke:  # image -> boîte du mot dit (karaoke_fini.py : boîtes en pixels de l'image, instants en secondes)
+    _kp = json.load(open(A.karaoke)); _kf = float(_kp.get('fps', 24))
+    for _st in _kp['sous_titres']:
+        for _m in _st['mots']:
+            for _n in range(int(round(_m['t0'] * _kf)), int(round(_m['t1'] * _kf))):
+                if _st['debut'] <= _n <= _st['fin']: KAR[_n] = tuple(_m['boite'])
 
 
 def sonde(path):
@@ -404,6 +421,12 @@ for i, s in enumerate(segs):
     # le fond ne monte jamais au-dessus : ni sur le produit, ni sur un bandeau blanc (même quand il s'agrandit au rendu)
     s['plancher'] = max(br + 12 if br >= 0 else 0, bw + 4 if bw >= 0 else 0)
     s['boite'] = (max(0, int(x0)), max(0, int(y0)), min(W - 1, int(x1)), min(BH - 1, int(y1)))
+    s['boite_large'] = s['boite']
+    if A.serre and not s['produit'] and not any(a <= s['b'] and s['a'] <= b for a, b in LARGES):
+        # fond serré : la boîte colle aux mots (mêmes marges qu'avant, sans la zone des anciens sous-titres)
+        t = s['texte']
+        s['boite'] = (max(0, t[0] - 26), max(0, s['plancher'], t[1] - 16), min(W - 1, t[2] + 26), min(BH - 1, t[3] + 20))
+        s['serre'] = True
     if s['produit'] and A.fond_sur_produit:
         # sous-titre posé sur le flacon : fond serré autour des lettres seulement (pas la zone des anciens sous-titres)
         t = s['texte']
@@ -457,7 +480,8 @@ pl_seul = sum(1 for n in range(N) if pl[n] is not None and seg_de[n] is None)
 print(f'{len(sans)} sous-titres sur le produit laissés sans fond :', [round(s['a'] / FPS, 1) for s in sans], flush=True)
 print(f'{N} images, {len(segs)} sous-titres, {sum(1 for n in range(N) if seg_de[n] is not None)} images avec fond ; '
       f'anciens sous-titres sans fond : {pl_seul} images', flush=True)
-json.dump({'version': VERSION, 'fps': FPS, 'contour_franc': STRICT, 'segments': [{k: s[k] for k in ('a', 'b', 'fin_texte', 'boite')} for s in segs],
+json.dump({'version': VERSION, 'fps': FPS, 'contour_franc': STRICT,
+           'segments': [{k: s[k] for k in ('a', 'b', 'fin_texte', 'boite', 'boite_large', 'texte', 'serre') if k in s} for s in segs],
            'anciens_sans_fond': [n for n in range(N) if pl[n] is not None and seg_de[n] is None]},
           open(os.path.splitext(A.sortie)[0] + '_zones.json', 'w'))
 
@@ -551,6 +575,16 @@ def traite(img, n):
     out = reg * (1 - mb) + nouv * mb
     img = img.copy()
     img[B0 + y0:B0 + y1 + 1, x0:x1 + 1] = np.clip(out + 0.5, 0, 255).astype(np.uint8)
+    if KAR and n <= s['fin_texte'] and n in KAR:
+        # karaoké (v16) : le mot dit passe en couleur ; seulement les lettres (T élargi), pas le flacon blanc sous le mot
+        wx0, wy0, wx1, wy1 = KAR[n]
+        ry0, ry1 = max(0, wy0 - B0 - 6), min(BH, wy1 - B0 + 7); rx0, rx1 = max(0, wx0 - 4), min(W, wx1 + 5)
+        if ry1 > ry0 and rx1 > rx0:
+            o = img[B0 + ry0:B0 + ry1, rx0:rx1].astype(np.float32)
+            l = o @ np.array([0.299, 0.587, 0.114], np.float32)
+            wgt = np.clip((l - 60) / 170, 0, 1) * zone[ry0:ry1, rx0:rx1]
+            o -= wgt[..., None] * (255.0 - KCOUL)
+            img[B0 + ry0:B0 + ry1, rx0:rx1] = np.clip(o + 0.5, 0, 255).astype(np.uint8)
     return img
 
 if A.apercu:
