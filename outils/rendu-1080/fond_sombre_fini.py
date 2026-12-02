@@ -21,7 +21,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 from scipy import ndimage as ndi
 
-VERSION = 12
+VERSION = 13
 p = argparse.ArgumentParser()
 p.add_argument('finie'); p.add_argument('sortie')
 p.add_argument('--origine', help="vidéo de la pub d'origine (même nombre d'images)")
@@ -164,7 +164,7 @@ def texte(band, k=1.0, C=None):
     return best, C & m
 
 
-def lignes_sous_titre(band, C, k, avec_rose=True):
+def lignes_sous_titre(band, C, k, avec_rose=True, min_lettres=5):
     # une ligne à la fois (dilatation en deux passes 1D, rapide), puis les lignes voisines du même sous-titre sont réunies
     g = ndi.maximum_filter1d(ndi.maximum_filter1d(C.view(np.uint8), max(3, int(21 * k)), axis=0), max(3, int(31 * k)), axis=1).astype(bool)
     lab, n = ndi.label(g)
@@ -183,7 +183,7 @@ def lignes_sous_titre(band, C, k, avec_rose=True):
         if avec_rose and rose(band, (xs.start, ys.start, xs.stop - 1, ys.stop - 1), int(20 * k)) > 0.01: continue  # le flacon, pas du texte
         centre = abs(cx - band.shape[1] / 2) <= 140 * k
         # le morceau principal : au moins 5 lettres, centré ; les autres (« un », « de », mot karaoké écarté) lui sont réunis
-        lignes.append((cnt, [xs.start, ys.start, xs.stop - 1, ys.stop - 1], nb >= 5 and w >= 60 * k and centre, centre))
+        lignes.append((cnt, [xs.start, ys.start, xs.stop - 1, ys.stop - 1], nb >= min_lettres and w >= 60 * k and centre, centre))
     princ = [c for c in lignes if c[2]]
     if not princ: return None
     princ.sort(key=lambda c: -c[0])
@@ -289,8 +289,9 @@ for b in images(A.finie, f'crop={W}:{BH}:0:{B0}', W, BH):
     if bb is None and len(hist) >= round(2 * FPS) and C.sum() > 2000:
         fixe = ndi.binary_dilation(somme >= 0.9 * len(hist), iterations=2)
         bb = lignes_sous_titre(b, C & ~fixe, 1.0)
-    if bb is None and C.sum() > 1000:
-        bb = lignes_sous_titre(b, lettres_contour(b), 1.0, avec_rose=False)
+    if bb is None and C.sum() > 300:
+        # phrases courtes (« Non. », « Oui. » : 4 signes) : à 3 lettres si elles ont leur contour noir (la craie n'en a pas, v13)
+        bb = lignes_sous_titre(b, lettres_contour(b), 1.0, avec_rose=False, min_lettres=3 if C.sum() < 2500 else 5)
     hist.append(np.packbits(C)); somme += C; Cs.append(hist[-1])
     if len(hist) > round(3 * FPS): somme -= np.unpackbits(hist.popleft(), count=C.size).reshape(C.shape)
     if bb:  # style des lettres : contour noir franc (karaoké récent) ou ancienne ombre floue
@@ -432,6 +433,8 @@ for s, s2 in zip(segs, segs[1:]):
             br = max(basr[s['a']:s2['a']]); bw = max(basb[s['a']:s2['a']])
             if br >= 0: y0 = max(y0, br + 12)  # jamais sur le produit
             if bw >= 0: y0 = max(y0, bw + 4)  # ni sur un bandeau blanc
+            # produit plus bas pendant le trou : fond de hauteur négative (arrêt MYBEET 3:44, v13) → fond de la phrase gardé
+            if y1 - y0 < 30: x0, y0, x1, y1 = s['boite']
         s['boite'] = (max(0, x0), max(0, y0), min(W - 1, x1), min(BH - 1, y1))
         s['b'] = s['fin_texte'] = s2['a'] - 1
         t1, t2 = s['texte'], s2['texte']

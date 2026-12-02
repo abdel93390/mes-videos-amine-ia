@@ -36,3 +36,7 @@ Quand le flacon du concurrent est trop petit ou flou pour une belle étiquette, 
 ChatGPT à partir de sa photo, vérifiée : sa marque, ses vrais badges, pas de texte inventé). Tout le dernier plan (8 s) : photo sur
 fond flou, zoom lent de 6 %, CHAQUE image refaite depuis la photo d'origine (Lanczos) pour rester nette, pastilles de l'offre,
 sous-titres plus bas (`rendu.sous_titres.positions`). Insérée en 1080 avec `finir_karaoke.py --inserer` (pas d'IA nécessaire).
+
+## Titre en fondu de SORTIE (`titre_fondu_sortie.py`)
+Quand le titre étranger revient pendant le fondu au noir APRÈS le titre français (MYBEET v03 : « DZIEŃ 14 » 0,3 s après « JOUR 14 ») :
+`python3 outils/textes-ecran/titre_fondu_sortie.py finie.mp4 titres.json --apercu dossier` (regarder chaque image), puis `--plans dossier` ; recoller la zone du titre de ces images dans la vidéo finie et passer `outils/rendu-1080/remplacer_plan.py`. Exemple : `exemple_titres_sortie_MYBEET.json`. Besoin d'OpenCV : `pip install --user opencv-python-headless`.

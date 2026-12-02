@@ -109,3 +109,7 @@ Le karaoké de `bandeau.py` écrit dans un bandeau blanc. Sur MYB3, les sous-tit
   - FB1464 2:14-2:19 : identique à v11.
   - FB1464 2:50-2:56 : même phrases couvertes que v11, fond de quelques pixels plus haut sous les gélules (marge 12).
 - Vitesse : 2 min pour 30 s sur 4 cœurs.
+
+## 02/12/2026 — fond_sombre_fini.py v13 (MYBEET v03, vidéo entière)
+- Phrases très courtes jamais reconnues (« Non. » à 0:36 : 4 signes, il en fallait 5 à cause du bâton de craie) : reconnues à 3 lettres si elles ont leur contour noir (la craie n'en a pas). Testé sur 0:34–0:40 : « Non. » a son fond.
+- Arrêt à 3:44 (« Width and height must be >= 0 ») avec `--fond-sur-produit` + `--combler` (téléphone rose) : fond agrandi dans un trou entre deux phrases, remonté sous le produit, hauteur négative. Garde-fou : si le fond agrandi ferait moins de 30 px de haut, le fond de la phrase est gardé tel quel (la v12 ne l'agrandit déjà plus quand il est serré sur le flacon).

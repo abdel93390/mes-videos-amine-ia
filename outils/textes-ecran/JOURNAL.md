@@ -16,3 +16,9 @@
 - Fin du plan (feuille qui part vite, flou) : suivi aussi d'image en image + affinage ECC + choix de la meilleure ressemblance ; le flou
   de bougé ajouté ne doit faire que 0,4 fois le déplacement (avec 1 fois : texte en « code-barres »).
 - Résultat : 58 images, 3 min, titre français à sa place sur tout le plan ; testé depuis le dépôt.
+
+## 02/12/2026 — titre_fondu_sortie.py (MYBEET v03, fondu de SORTIE des titres)
+- Vu en vérifiant la v03 : à la fin de JOUR 14 / 30 / 60, pendant le fondu au noir, « DZIEŃ 14 / 30 / 60 » revient (9 images, 0,3 s, à chaque titre : 7576-7584, 7787-7795, 8039-8047). `titre_fondu.py` ne refait que le fondu d'ENTRÉE.
+- `titre_fondu_sortie.py` : même méthode côté fin (titre polonais effacé, titre français reposé au même niveau de lumière, 0,5 → 0,03).
+- Piège : quand l'image s'assombrit, le seuil ne voit plus qu'une partie des lettres polonaises et des restes passaient sur les 2 dernières images. Corrigé : la forme du titre polonais vue sur la 1re image du fondu est effacée sur toutes les suivantes (le titre ne bouge pas).
+- Test : `--apercu` sur les 3 titres, 27 images regardées une à une, plus aucune trace de DZIEŃ jusqu'au noir.
