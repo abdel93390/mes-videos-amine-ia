@@ -50,6 +50,7 @@ Lire le `LISEZMOI.md` d'un outil avant de l'utiliser ; noter chaque essai dans s
 | Rendu en 1080x1920 et vidéo comparative « concurrent / avant / après » | `outils/rendu-1080/` |
 | Produit concurrent tenu en main (pot qui bouge) : étiquette de l'élève collée sur le pot en suivant ses mouvements ; lettres d'un pot qui tourne effacées ; texte d'un bouton changé (« Kup teraz » → « Commander ») | `outils/etiquette/` |
 | Musique de fond et bruitages faits maison (aucun droit), sous la voix | `outils/habillage-sonore/` |
+| Un mot mal dit (à l'anglaise…) dans une vidéo finie : remplacé sans toucher à la musique ; mot seul lu à l'anglaise par ElevenLabs → l'écrire à la française (« Bètrave ? ») | `outils/son/remplacer_mot.py` |
 
 ## Lien Instagram (Reel) envoyé à la place du fichier
 L'élève préfère que je récupère la vidéo moi-même : le lui proposer, et attendre son accord écrit dans la conversation. Alors : `pip install --user yt-dlp`, puis `python3 -m yt_dlp --no-playlist -f "bv*+ba/b" --merge-output-format mp4 -o "<dossier vide>/reel.%(ext)s" "<lien>"` (marché le 27/11/2026 sans connexion Instagram). Si la vérification de sécurité de la session bloque quand même, ne pas contourner : lui expliquer comment télécharger la vidéo et l'envoyer avec le bouton « + ».
