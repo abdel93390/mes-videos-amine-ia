@@ -10,7 +10,7 @@ s=json.loads(subprocess.run(['ffprobe','-v','error','-select_streams','v','-show
 W,H=s['width'],s['height'];num,den=map(int,s['r_frame_rate'].split('/'));fps=num/den
 raw=subprocess.run(['ffmpeg','-v','error','-i',plan,'-f','rawvideo','-pix_fmt','rgb24','-'],capture_output=True).stdout
 P=np.frombuffer(raw,np.uint8).reshape(-1,H,W,3);b0=a0+len(P)-1
-cles=[round(float(t)*fps) for t in subprocess.run(['ffprobe','-v','error','-select_streams','v','-skip_frame','nokey','-show_entries','frame=pts_time','-of','csv=p=0',fin],capture_output=True,text=True).stdout.split()]
+cles=[round(float(t.strip(',').split(',')[0])*fps) for t in subprocess.run(['ffprobe','-v','error','-select_streams','v','-skip_frame','nokey','-show_entries','frame=pts_time','-of','csv=p=0',fin],capture_output=True,text=True).stdout.split() if t.strip(',')]  # ffprobe écrit parfois « 0.000000, » (virgule en trop) : on la retire
 k1=max(k for k in cles if k<=a0);suiv=[k for k in cles if k>b0];k2=min(suiv) if suiv else None
 print(f'plan {a0}-{b0} ; morceau réencodé {k1}-{(k2 or 0)-1 if k2 else "fin"}')
 T=tempfile.mkdtemp(dir=os.path.dirname(os.path.abspath(sortie)))
