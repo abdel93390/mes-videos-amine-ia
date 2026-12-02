@@ -12,3 +12,10 @@
 - Recollage dans la base 1080 : seule la zone où MuseTalk change l'image (bas du visage), bord adouci, fondu de 4 images en début et fin de passage.
 - Contrôle (verifier_levres.py) : 2 passages sur 32 faux (papi devant la cheminée) : YuNet voyait un 2e « visage » dans le feu, plus grand que le vrai, et le lissage du cadrage mélangeait les deux → motif du pull abîmé. Corrigé : visage au meilleur score. Refaits : 0 image loin de la bouche.
 - Barbe lissée par MuseTalk autour de la bouche : recollage avec remise du grain d'origine là où la forme ne change pas (recoller_levres.py). Testé sur L20 (papi, barbe) : poils de barbe revenus, lèvres MuseTalk gardées.
+
+## 02/12/2026 — MB1470 refait depuis l'original HD (720x1280), extrait 0-34,6 s
+- MuseTalk lancé directement sur la base 720 effacée (visage d'environ 250 px, proche des 256 px du modèle) : pas besoin de passer par 360.
+- Défaut vu sur la fillette (L01) : sur les images où elle est de profil, YuNet ne la trouve pas et prenait la maman, en haut de l'image (score 0,59) ; le lissage mélangeait les deux cadrages et la bouche de la maman bougeait sur la voix de la fillette.
+  Corrigé : un seul visage suivi sur tout le passage (le plus proche du précédent ; départ = 4e élément [x, y] du lot, sinon le plus sûr).
+- Garçon qui se retourne (L07, de dos à la fin) : quand le visage est perdu plus de 5 images, l'image d'origine est gardée (fondu de 4 images), au lieu de coller une bouche sur l'arrière de la tête.
+- Sortie MuseTalk maintenant sans perte (qp 0) : l'ancien crf 10 laissait un bruit de ±6 sur toute l'image, gênant pour repérer la zone changée au recollage.
