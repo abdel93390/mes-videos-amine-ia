@@ -1,0 +1,15 @@
+{
+ "model": "wan/2-7-videoedit",
+ "input": {
+  "prompt": "In every shot of this video, replace each pink MyBeet jar (held in one or both hands, standing on the sofa, or flying in the air; sometimes two or three jars at once) with the Betalia jar shown in the reference image: white jar, white cap, pink label with the 'Betalia' leaf logo, 'EXTRAIT DE BETTERAVE', 'FER | VITAMINE C', 'Complément alimentaire', '60 gélules' and the round badge '100 % Végane'. Each new jar has the same size, position, angle and movement as the original jar it replaces, and the same number of jars as in the input. Remove the white subtitle text at the bottom of the video. Keep everything else exactly identical to the input video: the skeleton, its face, eyes, all its movements and their timing, the capsules, the room, the sofa, the background, every cut between shots, the framing and the camera.",
+  "negative_prompt": "zoom, camera movement, reframing, cropped, changed face, black eyes, distorted label, misspelled text, MyBeet logo, subtitles, extra text, watermark, merged shots, missing jar, extra jar",
+  "video_url": "https://cdn.jsdelivr.net/gh/abdel93390/mes-videos-amine-ia@0d37c50c1e696da029c5c210d608b8bd65ea0053/kie/MYB3_source_D1.mp4",
+  "reference_image": "https://raw.githubusercontent.com/abdel93390/mes-videos-amine-ia/claude/dazzling-albattani-5ix9fj/kie/pot_betalia.png",
+  "resolution": "1080p",
+  "aspect_ratio": "9:16",
+  "duration": 0,
+  "prompt_extend": false,
+  "watermark": false,
+  "seed": 42
+ }
+}
