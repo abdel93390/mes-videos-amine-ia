@@ -9,6 +9,7 @@ Usage :
   --zones : {"image": [x0, y0, x1, y1]} en 1080x1920, zone de l'ancien sous-titre effacé à chaque image : le fond sombre la couvre
             (même calcul que rendu_karaoke.py --fond-sombre : union des zones pendant le sous-titre ; un ancien sous-titre resté
             sans sous-titre français prolonge le sous-titre d'avant, 2 s au plus).
+  base : une vidéo, ou une liste .txt de morceaux (base IA sans perte non recollée, agrandir_rapide.py --sans-assemblage).
   --debut/--fin : essai sur un passage ; la base commence à l'image --base-debut (0 par défaut).
   --inserer clip.mp4:debut[:a-b,c-d] (répétable) : plans déjà faits (photos du produit, post-it…) posés à la place de la base
             à partir de l'image « debut » ; seulement sur les plages a-b (images de la vidéo) si elles sont données.
@@ -43,8 +44,10 @@ A = P.parse_args()
 KA = tuple(int(v) for v in A.couleur.split(',')); KB = tuple(int(v) for v in A.autre.split(','))
 MX, MY = (int(v) for v in A.marge.split(','))
 
+def entree(f):  # une vidéo, ou une liste .txt de morceaux (concat ffmpeg), ex. base IA sans perte non recollée
+    return ['-f', 'concat', '-safe', '0', '-i', f] if f.endswith('.txt') else ['-i', f]
 pr = json.loads(subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-count_packets', '-show_entries',
-                                'stream=width,height,r_frame_rate,nb_read_packets', '-of', 'json', A.base], capture_output=True, text=True).stdout)['streams'][0]
+                                'stream=width,height,r_frame_rate,nb_read_packets', '-of', 'json', *entree(A.base)], capture_output=True, text=True).stdout)['streams'][0]
 W, H = pr['width'], pr['height']; n_, d_ = map(int, pr['r_frame_rate'].split('/')); FPS = n_ / d_
 NB = int(pr['nb_read_packets']); D0 = A.debut; D1 = min(A.fin or (A.base_debut + NB), A.base_debut + NB)
 
@@ -143,7 +146,7 @@ def lire_images(f, idx, taille=(W, H)):
     idx = sorted(set(idx)); out = {}
     if not idx: return out
     vf = "select='" + '+'.join(f'eq(n\\,{i})' for i in idx) + "'" + ('' if tuple(taille) == (W, H) else f',scale={W}:{H}:flags=lanczos')
-    r = subprocess.run(['ffmpeg', '-v', 'error', '-i', f, '-vf', vf, '-vsync', '0', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], capture_output=True).stdout
+    r = subprocess.run(['ffmpeg', '-v', 'error', *entree(f), '-vf', vf, '-vsync', '0', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], capture_output=True).stdout
     for u, i in enumerate(idx): out[i] = np.frombuffer(r[u * W * H * 3:(u + 1) * W * H * 3], np.uint8).reshape(H, W, 3)
     return out
 CLIPS = []
@@ -193,7 +196,7 @@ def pose_patch(img, k, p):
     return np.clip(a + 0.5, 0, 255).astype(np.uint8)
 
 # 5. rendu image par image, une seule compression
-ia = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', A.base, '-vf', f"select='gte(n\\,{D0 - A.base_debut})'", '-vsync', '0',
+ia = subprocess.Popen(['ffmpeg', '-v', 'error', *entree(A.base), '-vf', f"select='gte(n\\,{D0 - A.base_debut})'", '-vsync', '0',
                        '-frames:v', str(D1 - D0), '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE, bufsize=W * H * 3 * 4)
 enc = (['-c:v', 'libx264', '-qp', '0', '-preset', 'ultrafast', '-pix_fmt', 'yuv444p'] if A.sans_perte else
        ['-c:v', 'libx264', '-crf', str(A.crf), '-preset', A.preset, '-profile:v', 'high', '-pix_fmt', 'yuv420p'])

@@ -6,6 +6,8 @@ Usage : python3 agrandir_rapide.py <entree.mp4> <sortie.mp4> [--taille 1080x1920
   Reprise : morceaux de 1000 images dans <sortie>_morceaux/ ; relancer la même commande reprend où ça s'est arrêté.
   --sans-perte : morceaux sans perte (environ 1 Go par morceau de 1000 images en 1080), à utiliser quand la vidéo est encore
   retouchée ensuite (sous-titres, plans) : une seule compression à la fin (FB1464 : 5 réenregistrements = carrés sur le fond sombre).
+  --sans-assemblage : avec --sans-perte (1,5 Go par morceau en 1080), ne pas recoller : <sortie>_morceaux/liste.txt se lit
+  directement (ffmpeg -f concat -safe 0 -i liste.txt, ou karaoke_fond_sombre.py qui accepte une liste .txt comme base).
   --max-morceaux N : s'arrête proprement après N morceaux (environ 20 min chacun en 720->1080) ; utile quand une tâche
   est coupée au bout d'un temps fixe (2 h dans Claude Code cloud) : relancer ensuite pour la suite, puis l'assemblage.
 Installation : bash installer.sh (modèle dans ~/.cache/sr) puis pip install openvino nncf opencv-python-headless."""
@@ -14,6 +16,7 @@ import openvino as ov
 P=argparse.ArgumentParser();P.add_argument('entree');P.add_argument('sortie');P.add_argument('--taille',default='1080x1920')
 P.add_argument('--int8',action='store_true');P.add_argument('--debut-ia',type=int,default=0);P.add_argument('--max-morceaux',type=int,default=0)
 P.add_argument('--sans-perte',action='store_true',help='morceaux sans perte (-qp 0, yuv444p) : règle « étapes intermédiaires sans perte », une seule compression à la fin')
+P.add_argument('--sans-assemblage',action='store_true',help='ne recolle pas les morceaux (liste.txt seulement) : place disque divisée par deux')
 A=P.parse_args()
 TW,TH=map(int,A.taille.split('x'));C=os.path.expanduser('~/.cache/sr');os.makedirs(os.path.join(C,'ov'),exist_ok=True)
 pr=json.loads(subprocess.run(['ffprobe','-v','error','-select_streams','v','-count_packets','-show_entries','stream=width,height,r_frame_rate,nb_read_packets','-of','json',A.entree],capture_output=True,text=True).stdout)['streams'][0]
@@ -61,4 +64,5 @@ for a in range(0,N,CH):
     reste=[k for k in range(0,N,CH) if not os.path.exists(os.path.join(D,f'm{k:06d}.mp4'))]
     if A.max_morceaux and faits>=A.max_morceaux and reste:print(f'arrêt après {faits} morceaux, {len(reste)} restent : relancer la même commande');sys.exit(0)
 L=os.path.join(D,'liste.txt');open(L,'w').write(''.join(f"file 'm{a:06d}.mp4'\n" for a in range(0,N,CH)))
+if A.sans_assemblage:print('fini, morceaux non recollés ->',L,f'{time.time()-t0:.0f} s');sys.exit(0)
 subprocess.run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i',L,'-c','copy',A.sortie],check=True);print('fini ->',A.sortie,f'{time.time()-t0:.0f} s')
