@@ -121,3 +121,8 @@ Le karaoké de `bandeau.py` écrit dans un bandeau blanc. Sur MYB3, les sous-tit
 - Fond serré : il remontait sur le bas du bandeau blanc « 2 ACHETÉES = LA 3e OFFERTE » (2:45, coins blancs visibles). Il reste maintenant sous le bandeau, et le plancher l'empêche d'y remonter au rendu.
 - Petites taches roses près des lettres blanches sur la photo rose (2:45, « complément ») : le fond rose (162,14,79) vu entre une lettre et son contour passait pour le bord d'un mot rose. La couleur n'est gardée qu'autour du cœur des lettres en couleur (à moins de 40 de leur couleur ; ce fond en est à 45-55).
 - Tests : 4 passages MB1470 (1:25, 2:43, 3:58, 4:06) : 0 sous-titre sans fond, comparé à la fiche ; images avant | après zoomées ; v14 = v13 de cette session sur ces 4 passages.
+
+## 02/12/2026 — fond_sombre_fini.py v15 (MB1470, rendu complet v14 contrôlé avec la fiche)
+- Contrôle de la v14 sur toute la vidéo (images avec sous-titre d'après la fiche / images avec fond) : 2 moments sans fond, « Betalia. » (3:48) et « C. » (3:55), mots jaunes seuls sur la photo rose. Le fond rose épais les faisait prendre pour le produit, et le repérage des phrases courtes ne prenait que les lettres blanches : il prend maintenant aussi les mots karaoké en couleur.
+- Liseré rose au-dessus d'un mot jaune sur la photo rose : la couleur rose était gardée autour de toutes les lettres en couleur. Chaque couleur n'est plus gardée qu'autour de ses propres lettres.
+- Tests : 3:46-3:58 : 0 sous-titre sans fond ; zoom ×3 sur « Betalia. », « C. », « vrai » (rose) et « complément. » (jaune) : rien autour des lettres.

@@ -21,7 +21,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 from scipy import ndimage as ndi
 
-VERSION = 14
+VERSION = 15
 p = argparse.ArgumentParser()
 p.add_argument('finie'); p.add_argument('sortie')
 p.add_argument('--origine', help="vidéo de la pub d'origine (même nombre d'images)")
@@ -298,7 +298,9 @@ for b in images(A.finie, f'crop={W}:{BH}:0:{B0}', W, BH):
         bb = lignes_sous_titre(b, C & ~fixe, 1.0)
     if bb is None and C.sum() > 300:
         # phrases courtes (« Non. », « Oui. » : 4 signes) : à 3 lettres si elles ont leur contour noir (la craie n'en a pas, v13)
-        bb = lignes_sous_titre(b, lettres_contour(b), 1.0, avec_rose=False, min_lettres=3 if C.sum() < 2500 else 5)
+        # (v15) avec les mots karaoké en couleur : « Betalia. », « C. » seuls en jaune sur la photo rose (MB1470 3:48, 3:55)
+        bb = lignes_sous_titre(b, lettres_contour(b) | (C & (lum_sat(b)[1] >= 35)), 1.0, avec_rose=False,
+                               min_lettres=3 if C.sum() < 2500 else 5)
     hist.append(np.packbits(C)); somme += C; Cs.append(hist[-1])
     if len(hist) > round(3 * FPS): somme -= np.unpackbits(hist.popleft(), count=C.size).reshape(C.shape)
     if bb:  # style des lettres : contour noir franc (karaoké récent) ou ancienne ombre floue
@@ -522,12 +524,16 @@ def traite(img, n):
         if COUL:  # le mot dit en couleur (rose, jaune) reste entier au-dessus du fond
             # seulement autour des lettres EN COULEUR : un fond rose vu entre une lettre blanche et son contour noir
             # passait pour le bord d'un mot rose (taches roses sur « complément », MB1470 2:45, v14)
-            # (cœur de la lettre : à moins de 40 de la couleur ; ce fond-là en est à 45-55)
-            f = bnd[cy0:cy1, cx0:cx1].astype(np.int32)
-            coeur = np.zeros(f.shape[:2], bool)
-            for c in COUL: coeur |= ((f - np.array(c)) ** 2).sum(-1) < 40 * 40
-            zc = ndi.binary_dilation(T[cy0:cy1, cx0:cx1] & coeur, iterations=3)
-            al_plein[cy0:cy1, cx0:cx1] = np.maximum(al_plein[cy0:cy1, cx0:cx1], alpha_couleur(bnd[cy0:cy1, cx0:cx1].astype(np.float32)) * zc)
+            # (cœur de la lettre : à moins de 40 de la couleur ; ce fond-là en est à 45-55).
+            # Chaque couleur seulement autour de ses lettres : un mot jaune sur la photo rose gardait un liseré rose (v15, 3:48)
+            f = bnd[cy0:cy1, cx0:cx1].astype(np.float32)
+            for c in COUL:
+                cf = np.array(c, np.float32)
+                zc = ndi.binary_dilation(T[cy0:cy1, cx0:cx1] & (((f - cf) ** 2).sum(-1) < 40 * 40), iterations=3)
+                if not zc.any(): continue
+                t = (f @ cf) / float(cf @ cf)
+                a = np.clip(t, 0, 1) * (np.sqrt(((f - t[..., None] * cf) ** 2).sum(-1)) < 45)
+                al_plein[cy0:cy1, cx0:cx1] = np.maximum(al_plein[cy0:cy1, cx0:cx1], a * zc)
         al_plein = al_plein * zone
     x0, y0, x1, y1 = s['boite']
     band = img[B0:B1].astype(np.float32)

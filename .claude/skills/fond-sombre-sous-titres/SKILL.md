@@ -62,7 +62,7 @@ Résultat validé par l'élève le 02/12/2026 sur FB1464 (« c'est parfait ») :
 - Cadence supposée à 24 images/s (avant v10) : sur une vidéo en 30 i/s, la sortie dure plus longtemps et se décale du son.
 - Police grasse (MYBEET) : le croisement du « t » était pris pour de la craie et sa barre passait sous le fond. Zoomer à 100 % sur un « t » avant d'envoyer.
 - Fond collé à une photo rose du produit (MB1470, `--fond-sur-produit`) : zoomer à 100 % autour des lettres BLANCHES. Avant la v14, le fond rose vu entre une lettre blanche et son contour noir restait en petites taches roses ; et le fond serré remontait sur le bandeau blanc d'offre posé au-dessus.
-- Un mot karaoké seul à l'écran (« ans. ») n'était pas reconnu avant la v14 (il fallait 5 lettres) : vérifier les phrases d'un seul mot.
+- Un mot karaoké seul à l'écran (« ans. », et « Betalia. », « C. » en jaune sur une photo rose) n'était pas reconnu avant la v14/v15 : vérifier les phrases d'un seul mot, surtout sur les photos du produit.
 
 ## Encore mieux, si possible
 Une version de la pub d'origine SANS sous-titres (bibliothèque Meta) donne le vrai zéro flou sans fond. La demander d'abord à l'élève ; le fond sombre est la solution quand on ne l'a pas.
