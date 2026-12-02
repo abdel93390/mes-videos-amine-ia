@@ -61,6 +61,8 @@ Résultat validé par l'élève le 02/12/2026 sur FB1464 (« c'est parfait ») :
 - Quand la fiche de la vidéo existe (textes `karaoke` de `rendu.textes`), comparer les images avec sous-titre et les images avec fond sur toute la vidéo : aucun sous-titre sans fond hors des photos du produit.
 - Cadence supposée à 24 images/s (avant v10) : sur une vidéo en 30 i/s, la sortie dure plus longtemps et se décale du son.
 - Police grasse (MYBEET) : le croisement du « t » était pris pour de la craie et sa barre passait sous le fond. Zoomer à 100 % sur un « t » avant d'envoyer.
+- Fond collé à une photo rose du produit (MB1470, `--fond-sur-produit`) : zoomer à 100 % autour des lettres BLANCHES. Avant la v14, le fond rose vu entre une lettre blanche et son contour noir restait en petites taches roses ; et le fond serré remontait sur le bandeau blanc d'offre posé au-dessus.
+- Un mot karaoké seul à l'écran (« ans. ») n'était pas reconnu avant la v14 (il fallait 5 lettres) : vérifier les phrases d'un seul mot.
 
 ## Encore mieux, si possible
 Une version de la pub d'origine SANS sous-titres (bibliothèque Meta) donne le vrai zéro flou sans fond. La demander d'abord à l'élève ; le fond sombre est la solution quand on ne l'a pas.

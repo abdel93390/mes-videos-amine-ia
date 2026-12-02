@@ -21,7 +21,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 from scipy import ndimage as ndi
 
-VERSION = 13
+VERSION = 14
 p = argparse.ArgumentParser()
 p.add_argument('finie'); p.add_argument('sortie')
 p.add_argument('--origine', help="vidéo de la pub d'origine (même nombre d'images)")
@@ -183,7 +183,14 @@ def lignes_sous_titre(band, C, k, avec_rose=True, min_lettres=5):
         if avec_rose and rose(band, (xs.start, ys.start, xs.stop - 1, ys.stop - 1), int(20 * k)) > 0.01: continue  # le flacon, pas du texte
         centre = abs(cx - band.shape[1] / 2) <= 140 * k
         # le morceau principal : au moins 5 lettres, centré ; les autres (« un », « de », mot karaoké écarté) lui sont réunis
-        lignes.append((cnt, [xs.start, ys.start, xs.stop - 1, ys.stop - 1], nb >= min_lettres and w >= 60 * k and centre, centre))
+        # Un mot karaoké seul à l'écran (« ans. », MB1470 1:28) : 2 lettres suffisent s'il est en couleur (la craie est blanche, v14)
+        princ = nb >= min_lettres and w >= 60 * k
+        if not princ and COUL and nb >= 2:
+            px = band[sl][C[sl] & (lab[sl] == i + 1)].astype(np.int32)
+            proche = np.zeros(len(px), bool)
+            for c in COUL: proche |= ((px - np.array(c)) ** 2).sum(-1) < 50 * 50
+            princ = proche.mean() > 0.5
+        lignes.append((cnt, [xs.start, ys.start, xs.stop - 1, ys.stop - 1], princ and centre, centre))
     princ = [c for c in lignes if c[2]]
     if not princ: return None
     princ.sort(key=lambda c: -c[0])
@@ -398,8 +405,10 @@ for i, s in enumerate(segs):
     if s['produit'] and A.fond_sur_produit:
         # sous-titre posé sur le flacon : fond serré autour des lettres seulement (pas la zone des anciens sous-titres)
         t = s['texte']
-        s['boite'] = (max(0, t[0] - 22), max(0, t[1] - 8), min(W - 1, t[2] + 22), min(BH - 1, t[3] + 10))
-        s['produit'] = False; s['plancher'] = 0; s['serre'] = True
+        # mais jamais sur un bandeau blanc posé au-dessus (v14, MB1470 2:45 : le fond mordait le bas de « 2 ACHETÉES… »)
+        haut = max(0, t[1] - 8, bw + 4 if bw >= 0 else 0)
+        s['boite'] = (max(0, t[0] - 22), haut, min(W - 1, t[2] + 22), min(BH - 1, t[3] + 10))
+        s['produit'] = False; s['plancher'] = bw + 4 if bw >= 0 else 0; s['serre'] = True
 sans = [s for s in segs if s['produit']]
 segs = [s for s in segs if not s['produit']]
 # trou entre deux phrases : comblé s'il est très court (0,17 s : 4 images à 24 i/s, 5 à 30 i/s), ou jusqu'à
@@ -511,7 +520,14 @@ def traite(img, n):
         zone = ndi.binary_dilation(T, iterations=3)  # petite croix : rapide
         al_plein = np.clip((lum.astype(np.float32) - 70) / 155, 0, 1)
         if COUL:  # le mot dit en couleur (rose, jaune) reste entier au-dessus du fond
-            al_plein[cy0:cy1, cx0:cx1] = np.maximum(al_plein[cy0:cy1, cx0:cx1], alpha_couleur(bnd[cy0:cy1, cx0:cx1].astype(np.float32)))
+            # seulement autour des lettres EN COULEUR : un fond rose vu entre une lettre blanche et son contour noir
+            # passait pour le bord d'un mot rose (taches roses sur « complément », MB1470 2:45, v14)
+            # (cœur de la lettre : à moins de 40 de la couleur ; ce fond-là en est à 45-55)
+            f = bnd[cy0:cy1, cx0:cx1].astype(np.int32)
+            coeur = np.zeros(f.shape[:2], bool)
+            for c in COUL: coeur |= ((f - np.array(c)) ** 2).sum(-1) < 40 * 40
+            zc = ndi.binary_dilation(T[cy0:cy1, cx0:cx1] & coeur, iterations=3)
+            al_plein[cy0:cy1, cx0:cx1] = np.maximum(al_plein[cy0:cy1, cx0:cx1], alpha_couleur(bnd[cy0:cy1, cx0:cx1].astype(np.float32)) * zc)
         al_plein = al_plein * zone
     x0, y0, x1, y1 = s['boite']
     band = img[B0:B1].astype(np.float32)

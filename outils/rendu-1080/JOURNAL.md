@@ -113,3 +113,11 @@ Le karaoké de `bandeau.py` écrit dans un bandeau blanc. Sur MYB3, les sous-tit
 ## 02/12/2026 — fond_sombre_fini.py v13 (MYBEET v03, vidéo entière)
 - Phrases très courtes jamais reconnues (« Non. » à 0:36 : 4 signes, il en fallait 5 à cause du bâton de craie) : reconnues à 3 lettres si elles ont leur contour noir (la craie n'en a pas). Testé sur 0:34–0:40 : « Non. » a son fond.
 - Arrêt à 3:44 (« Width and height must be >= 0 ») avec `--fond-sur-produit` + `--combler` (téléphone rose) : fond agrandi dans un trou entre deux phrases, remonté sous le produit, hauteur négative. Garde-fou : si le fond agrandi ferait moins de 30 px de haut, le fond de la phrase est gardé tel quel (la v12 ne l'agrandit déjà plus quand il est serré sur le flacon).
+
+## 02/12/2026 — fond_sombre_fini.py v14 (MB1470 v10, vidéo entière, avec `--fond-sur-produit` ; ajouté à la v13 MYBEET)
+- Rendu complet v12 regardé seconde par seconde : 3 moments sans fond.
+  - 1:28, « ans. » seul à l'écran : un mot de 3 lettres n'était pas reconnu. Un mot karaoké en couleur suffit maintenant à 2 lettres (la craie est blanche, elle ne passe pas).
+  - 2:45 (papi, pull bordeaux) et 4:08-4:10 (petit pot Betalia sous la phrase) : pris pour le produit, donc laissés sans fond. Choix de l'élève pour FB1464 appliqué : `--fond-sur-produit` (fond serré autour des lettres).
+- Fond serré : il remontait sur le bas du bandeau blanc « 2 ACHETÉES = LA 3e OFFERTE » (2:45, coins blancs visibles). Il reste maintenant sous le bandeau, et le plancher l'empêche d'y remonter au rendu.
+- Petites taches roses près des lettres blanches sur la photo rose (2:45, « complément ») : le fond rose (162,14,79) vu entre une lettre et son contour passait pour le bord d'un mot rose. La couleur n'est gardée qu'autour du cœur des lettres en couleur (à moins de 40 de leur couleur ; ce fond en est à 45-55).
+- Tests : 4 passages MB1470 (1:25, 2:43, 3:58, 4:06) : 0 sous-titre sans fond, comparé à la fiche ; images avant | après zoomées ; v14 = v13 de cette session sur ces 4 passages.
