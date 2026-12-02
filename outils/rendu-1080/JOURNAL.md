@@ -156,3 +156,9 @@ Le karaoké de `bandeau.py` écrit dans un bandeau blanc. Sur MYB3, les sous-tit
 - `--couleur-sur-produit` (jaune 255,212,0 par défaut) : une phrase posée en partie sur le flacon rose prend le jaune (le rose ne s'y lit pas), **une seule couleur par phrase** (1er essai : « avec » rose puis « et vitamine » jaune).
 - Essai écarté : assombrir les lettres de l'étiquette sous le fond (lettres sans contour noir) : elles touchent les lettres du sous-titre dans la v08, qui perdaient des morceaux (« p..oûr, »). Le flacon garde le rendu de la v17.
 - Reste connu : 1 image (1/24 s) au début de certaines phrases sans fond, et 1 image de fond vide à la fin (déjà dans la v17).
+
+## 02/12/2026 — `sous_titre_sous_produit.py` : sous-titre de fin posé sur le flacon (MYBEET v05 HD)
+- Défaut trouvé à la vérification du dernier morceau (déjà dans la v04 livrée) : 331,6-332,9 s, « si vous n'étiez » écrit en blanc sur le bas du flacon Betalia (le flacon grossit pendant le zoom de fin), lettres collées, illisible ; seul « plus là. » était dans le fond sombre.
+- Effacé avec l'image 9988 (juste après, sans sous-titre) alignée sur chaque image par ECC affine, de la plus proche à la plus lointaine (zoom de 10 % entre 9949 et 9988, alignement 0,97 à 0,9998), gain de couleur mesuré autour de la zone : bas du flacon et dalles refaits sans couture (regardé à 1:1).
+- Réécrit sous le flacon : fond 369,1400-710,1543 (bas du flacon + ombre à 1392 sur la dernière image), 2 lignes, même style que la fiche (DM Sans 600, 49,5). Mot dit en rose par le karaoké : heures des 5 mots prises dans une transcription Groq de la voix finale (« si » 331,63, « vous » 331,74, « n'étiez » 331,88, « plus » 332,10, « là. » 332,36).
+- Testé depuis le dépôt sur la v05 : mêmes images que l'essai (écart moyen 0,006 niveau). 39 images, 1 min 20.

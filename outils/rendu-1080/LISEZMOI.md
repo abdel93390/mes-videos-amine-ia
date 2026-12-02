@@ -97,6 +97,8 @@ python3 outils/rendu-1080/repasser_en_hd.py <morceau_ia.mp4> finie.mp4 segment.m
 - `--remplacer-finie dossier` : images de la finie corrigées (fNNNNN.png), prises à la place des images d'origine. Sert aux fondus où l'ancien texte se voit encore 1 à 4 images (cartes qui apparaissent, barre de recherche qui disparaît) :
   `python3 outils/rendu-1080/fondus_ancien_texte.py finie.mp4 dossier --carte 2567:2570:2566 --barre 2660-2663:2659:2665 --barre-y 900,1040` (voir l'aide en tête du fichier ; regarder `apercu.jpg`).
   Pour trouver ces images : planche finie | HD image par image sur les plans de cartes et d'écrans (l'ancien texte n'est visible qu'1/30 s).
+  Sous-titre qui passe SUR le produit (le flacon grossit pendant un zoom de fin) : `sous_titre_sous_produit.py` l'efface (image voisine sans sous-titre, alignée image par image) et le réécrit sous le produit dans un fond sombre arrondi ; ses `mots.json` vont dans le plan karaoké (heures des mots : transcription Groq de la voix finale, gratuite) :
+  `python3 outils/rendu-1080/sous_titre_sous_produit.py finie.mp4 dossier --images 9949-9987 --propre 9988 --zone 300,1288,780,1472 --lignes "si vous n'étiez|plus là." --haut 1400 --fiche fiche.json`
 - Le mot dit en rose n'est coloré qu'à l'intérieur du fond sombre du sous-titre (lettres comprises) : une boîte de mot qui déborde sur une blouse blanche ou un stéthoscope ne le colore plus.
 - `--apercu i,j --dossier-apercu dir` : images finie | sortie pour vérifier.
 - Vitesse : environ 3 images/s (pendant que l'IA tourne). Part de la finie gardée : 4 à 8 % de l'image.
