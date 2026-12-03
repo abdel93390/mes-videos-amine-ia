@@ -1,7 +1,7 @@
 # Tableau Google Sheet
 
 Un onglet par produit : « Concurrents – <produit> ». Lire l'en-tête existant avant d'écrire ; ne jamais écraser une ligne ; pas de doublon (même domaine = même ligne).
-Seulement des boutiques Shopify (test Shopify passé).
+Seulement des boutiques Shopify (test Shopify passé) avec au moins une pub active pour ce produit le jour du relevé.
 
 ## Bloc 1 : une ligne par boutique concurrente
 | Colonne | Contenu |
@@ -17,7 +17,7 @@ Seulement des boutiques Shopify (test Shopify passé).
 | Prix (devise) | ex. 39,90 USD |
 | Prix (€) | au taux du jour |
 | Offre | lots, promo, cadeau, livraison, garantie |
-| Pubs actives | nombre + source (Meta / TrendTrack) |
+| Pubs actives | nombre (au moins 1) + source (Meta / TrendTrack) |
 | Plus ancienne pub active | date (JJ/MM/AAAA) |
 | Nouvelles pubs 14 j | oui / non |
 | Meilleure pub | lien |
@@ -32,4 +32,4 @@ Seulement des boutiques Shopify (test Shopify passé).
 Une case sans donnée : « pas trouvé » ou « non vérifié », jamais 0.
 
 ## Bloc 2 : une ligne par pays (sous le bloc 1, ou onglet « Pays – <produit> »)
-| Pays | Statut (🟢 libre / 🟠 possible / 🔴 saturé / ⚪ non vérifié) | Boutiques actives | Dont 🆕 | La plus grosse | Prix médian (€) | Remarque |
+| Pays | Statut (🟢 libre / 🟠 possible / 🔴 saturé / ⚪ non vérifié) | Boutiques avec pubs actives | Dont 🆕 | La plus grosse | Prix médian (€) | Remarque |

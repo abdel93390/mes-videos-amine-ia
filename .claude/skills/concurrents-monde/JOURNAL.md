@@ -14,3 +14,7 @@ Une entrée par produit analysé : date, produit, pays, crédits TrendTrack rée
 - Ajouté le filet D « nouveaux » : pubs TrendTrack vues depuis hier (`created_after`, `technologies` shopify), produits Shopify mis en ligne depuis hier (`published_after`), `product_launch_radar` 7 jours, pubs Meta commencées hier ou aujourd'hui, date `published_at` lue sur la boutique. Marque 🆕.
 - Ajouté le mode suivi (seulement les nouveaux depuis le dernier relevé) et la proposition d'une vérification chaque jour.
 - Limite : une boutique sans aucune pub n'apparaît dans aucun outil. Délai d'apparition dans TrendTrack à mesurer au 1er essai.
+
+## 03/12/2026 : pubs actives seulement
+- Demande de l'élève : seulement les produits qui ont déjà leurs pubs actives ; « quelqu'un qui n'est pas actif, ça m'intéresse pas ».
+- Ajouté : test « pub active » à l'étape 3 (pub active pour CE produit le jour du relevé, sinon écartée), `min_active_ads` 1 dans `search_products` et `product_launch_radar`, arrêt de la recherche par photo dès que les résultats n'ont plus de pub active (ils arrivent du plus actif au moins actif : économie de crédits). Rendu : « écartés : N pas Shopify, M sans pub active ».
