@@ -150,3 +150,20 @@ Capture de l'élève (5:33, concurrent | nous) : chez le concurrent l'étiquette
   l'étiquette aussi doux que l'image, pas de découpe nette). Avec `"douceur": 1.6` (au lieu de 0.9) le texte a le même flou que le
   pot d'origine (petit pot dans une image douce, 1080 agrandi par l'IA). Contrôle : gros plan x2 AVANT | v1 | corrigé, image 100.
 
+
+## 03/12/2026 — MB1470 HD, papi de profil (2:57, 3 s) : pot Betalia en main refait par Higgsfield (13,5 crédits, validé par l'élève)
+- Entrée : le plan pris dans la base 1080 (sous-titres effacés, bouche française, netteté IA), coupé à 90 images = 3,0 s
+  (`select='between(n\,a\,b)',setpts=N/30/TB`), + photo du pot Betalia (image du plan photo de la v10, bord blanc coupé).
+- Higgsfield `kling4_0`, `mode` "video-edit", 1080p, 9:16, 3 s, `video_references` = le plan, `image_references` = photo :
+  13,5 crédits, prêt en environ 1 min 30. Consigne : remplacer SEULEMENT le flacon, garder le ruban rouge, même taille, angle,
+  flou et lumière, tout le reste identique image par image (pas de zoom ni de recadrage), aucun texte ajouté. Résultat :
+  « Betalia » et « EXTRAIT DE BETTERAVE » lisibles, ruban gardé, gestes et visage identiques, cadrage identique (ECC : échelle
+  1,000 ± 0,004, décalage < 3 px). L'élève : « c'est parfait ».
+- Envoi : jsDelivr refuse dès que le dépôt dépasse 50 Mo au commit visé (403 « Package size exceeded », cas d'une branche de
+  livraison avec des vidéos). Ce qui marche ici : `media_upload` puis `curl -X PUT` vers upload.higgsfield.ai (200), puis
+  `media_confirm`. Résultat téléchargé depuis d8j0ntlcm91z4.cloudfront.net.
+- Sortie Higgsfield : 24 i/s (73 images), un peu plus sombre (1,5 à 2 niveaux). `hf_integrer.py` (nouveau) : couleurs recalées
+  par une droite a + b.x par canal, mesurée pixel à pixel hors du produit (la correspondance d'histogrammes faisait monter le
+  vert des zones claires : 192 → 205, refusée), puis passage à 30 i/s par flux optique (DIS), sans doublon ni fondu ; sortie
+  sans perte (qp 0, yuv444p), recollée avec `--remplacer seg:image_de_début` comme les autres plans.
+  `python3 hf_integrer.py plan_entree_30ips.mp4 hf_24ips.mp4 seg.mp4 <nb images> --masque_bas <y du haut du produit>`
