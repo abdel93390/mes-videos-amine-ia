@@ -164,6 +164,6 @@ L'élève veut zéro flou là où les anciens sous-titres sont effacés. Par dé
 
 ## Calculs longs : découper et accélérer (03/12/2026)
 L'élève, après des lèvres coupées plusieurs fois dans la nuit (« pourquoi il s'arrête toujours ») : « tu peux découper et accélère ».
-- Une tâche de fond est coupée au bout de 2 h, et la machine redémarre parfois seule. Découper chaque gros calcul en étapes de moins de 2 h, qui reprennent où elles se sont arrêtées ; lancer l'étape suivante dès que la précédente finit. Après une coupure des 2 h, attendre son « relance » ; après un redémarrage de la machine, relancer tout de suite.
+- Une tâche de fond est coupée au bout de 2 h, et la machine redémarre parfois seule. Découper chaque gros calcul en étapes de moins de 2 h, qui reprennent où elles se sont arrêtées ; lancer l'étape suivante dès que la précédente finit. **Relancer automatiquement, à chaque arrêt** (coupure des 2 h ou redémarrage de la machine), sans attendre son « relance » (l'élève, 03/12/2026 : « À chaque fois la machine s'arrête, tu la relances automatiquement. On a perdu beaucoup de temps. »), puis le lui dire en une ligne.
 - Accélérer : ne refaire que ce qui change (IA de netteté sur la bouche seule après les lèvres : `outils/levres-ia/ia_bouche_seule.py`), 2 compositions de segments en même temps, un seul autre gros calcul à la fois.
 - Annoncer l'heure de fin en tenant compte des coupures.

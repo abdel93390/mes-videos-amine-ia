@@ -53,3 +53,14 @@ Pour les plans où le personnage montre ou pose la boîte du concurrent (testé 
    avec un zoom lent vers le produit, fondu de 8 images entre deux images d'un même plan (plan qui avance vers le produit puis
    recule), badge « 2+1 OFFERTE » possible. Sortie sans perte, à recoller dans le rendu comme les autres plans insérés.
 4. Avant de refaire la vidéo livrée : planche avant | après + gros plans des étiquettes + court aperçu côte à côte envoyés à l'élève.
+
+### Animer ces images (l'élève ne veut pas d'images fixes avec zoom)
+1. `kie_taches.py taches.json sorties` : Kling 4.0 « keyframe-to-video » sur Kie (`"model": "kling-4.0/keyframe-to-video"`),
+   avec les images Kie validées comme première image, images clés et dernière image (`first_frame_url`, `keyframe_urls`,
+   `last_frame_url`, cités dans la consigne par @first_frame, @keyframe_1…, @last_frame). 720p suffit (l'IA de netteté passe
+   après) : 28,5 crédits/s (85,5 pour 3 s, 171 pour 6 s) ; 1080p : 42,5/s. Durée 3 à 30 s. Accord de l'élève AVANT, coût annoncé.
+   Consigne : « Continuous single shot, no cut », le mouvement voulu entre les images, et le texte exact de l'étiquette
+   (« stays exactly as in the frames, sharp, readable and unchanged »). Sortie 24 i/s au format de la première image.
+2. `retemps.py k.mp4 k_N.mp4 <N> --taille 720x1280` : le plan IA étalé ou resserré sur les N images du plan (30 i/s) par flux
+   optique, sans doublon. Plan très court (moins de 1,5 s) : couper d'abord la partie utile du plan IA (vitesse naturelle).
+3. IA de netteté (`outils/ia-nettete/agrandir_rapide.py --taille 1080x1920 --sans-perte`), puis recoller à la place des images fixes.

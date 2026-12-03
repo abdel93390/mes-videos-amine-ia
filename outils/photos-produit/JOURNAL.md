@@ -184,3 +184,12 @@ Capture de l'élève (5:33, concurrent | nous) : chez le concurrent l'étiquette
   10 crédits perdus. Mot corrigé à la main, gratuit (`exemples/MYBEET_HD/corriger_betterave.py`). Total Kie : 120 crédits (12 images).
 - Règle : flacon couché ou penché -> donner la photo du produit tournée comme dans la scène ; ne jamais demander à l'IA de
   corriger un mot sur sa propre image, corriger soi-même. Exemples complets : `exemples/MYBEET_HD/` (taches_kie.json, montage.json).
+
+## 03/12/2026 — MYBEET HD : plans boîte ANIMÉS avec Kling 4.0 (`kie_taches.py`, `retemps.py`)
+- L'élève a refusé la v2 (images fixes avec zoom lent) : « il y a des moments où c'est pas animé ». Essai sur le plan 7:51 (7,2 s).
+- Kling 4.0 images clés sur Kie, 6 s en 720p, les 5 images Kie validées (première, 3 clés, dernière) : 171 crédits, environ 4 min.
+  L'homme bouge, la caméra avance jusqu'au gros plan puis recule ; étiquette Betalia juste et stable pendant tout le mouvement
+  (Kling 3.0 la brouillait dès que le flacon bougeait, 60,6 crédits les 3 s).
+- `retemps.py` : 144 images à 24 i/s -> 215 images à 30 i/s (vitesse 0,84, invisible), puis IA de netteté 1080 (2 min).
+  Erreur corrigée : sens du flux optique inversé dans la 1re version (images qui tremblaient) ; même calcul que `hf_integrer.py`.
+- Adresses publiques : jsDelivr refuse (dépôt > 50 Mo au commit) ; raw.githubusercontent.com/<compte>/<dépôt>/<sha>/<chemin> marche.
