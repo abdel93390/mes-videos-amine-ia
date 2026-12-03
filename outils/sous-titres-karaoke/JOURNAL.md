@@ -16,3 +16,9 @@
 - Mot coupé à l'image (« tra|îne » : trait de craie qui le traverse, 3:07) : 1 boîte de trop → recollage de la paire qui fait le mieux coller largeurs et nombres de lettres (écart < 0,06), sinon rien (« froid, » dit plus tard). L'écart entre mots (14-20 px) ne permet pas de les distinguer.
 - Phrase coupée en deux morceaux (main qui passe) : les mots dits dans le morceau d'avant / d'après comptent (« froid, » seul face à 5 mots ; « c'est | c'est Betalia. »).
 - Extrait 2:40-3:10 : 25 sous-titres, 97 mots, 5 écarts image/voix (« 1100 mg » écrit en 3 mots, « par jour, » collés à l'image : horloge par lettres). Vérifié une image par seconde + image par image autour des débuts de phrase. Envoyé à l'élève.
+
+## 03/12/2026 — FB1464 entier : `mots_par_police.py` remplace `mots_dans_fond.py`
+- 1re vidéo entière (v18, plan de `mots_dans_fond.py`) vérifiée 1 image/s : beaucoup de mots colorés à moitié (« lo|urdes », « c|irculation », « re|met », « p|lus ») : boîte du mot prise sur une image où la main en cachait un bout, morceaux de main ou de craie comptés comme des mots (8 boîtes pour 6 mots), et 49 phrases sur 171 où l'image et la voix n'avaient pas le même nombre de mots.
+- Nouvelle idée : les sous-titres de la v08 viennent du rendu de la méthode (Liberation Sans Bold 45, y 1358, interligne 1,28, 26 lettres par ligne, fiche `v08_dazz.json`). On réécrit chaque morceau possible du texte de la fiche avec cette police et on garde le meilleur (F1 entre lettres écrites et lettres vues, ±2 px). Vérifié : la boîte de chaque mot écrite ainsi tombe au pixel près sur l'image (« la sonnette d'alarme. » : 320-759 des deux côtés).
+- Extrait 2:40-3:10 : 27 phrases sur 28 lues mot pour mot (la 28e, « là, » cachée par la main : sans karaoké). Phrase à moitié cachée : reprend le texte de sa voisine si tout ce qu'on voit en fait partie.
+- Défaut de la v08 (déjà dans la v17) : « confiance, » et « c'est Betalia. » se chevauchent 6 images à 2:43.

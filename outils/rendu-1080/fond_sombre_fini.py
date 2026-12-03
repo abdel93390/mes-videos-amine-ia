@@ -21,7 +21,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 from scipy import ndimage as ndi
 
-VERSION = 17
+VERSION = 18
 p = argparse.ArgumentParser()
 p.add_argument('finie'); p.add_argument('sortie')
 p.add_argument('--origine', help="vidéo de la pub d'origine (même nombre d'images)")
@@ -58,9 +58,10 @@ COUL = [tuple(int(v) for v in c.split(',')) for c in A.couleurs_mots.split(';') 
 LARGES = [tuple(int(v) for v in r.split('-')) for r in A.larges.split(',') if r.strip()]
 KCOUL = np.array([int(v) for v in A.couleur_karaoke.split(',')], np.float32)
 KCOUL2 = np.array([int(v) for v in A.couleur_sur_produit.split(',')], np.float32)
-VOIX = []; KAR = {}
+VOIX = []; KAR = {}; PRESENT = set()
 if A.karaoke:
     _kj = json.load(open(A.karaoke))
+    for _a, _b in _kj.get('presents', []): PRESENT.update(range(_a, _b + 1))
     if 'sous_titres' in _kj:  # plan (mots_dans_fond.py / karaoke_fini.py) : image -> boîte du mot dit (pixels de l'image)
         _kf = float(_kj.get('fps', 24))
         for _st in _kj['sous_titres']:
@@ -135,8 +136,11 @@ def colorie(img, mot, zone, bnd):
     wgt = np.clip((l - 60) / 170, 0, 1) * zone[ry0:ry1, rx0:rx1]
     # seulement près du contour noir des lettres (image d'origine) : les lettres blanches de l'étiquette du flacon,
     # vues à travers le fond, ne prennent pas la couleur (« EXTRAIT » en jaune, FB1464 2:48, v16)
-    lo = bnd[ry0:ry1, rx0:rx1].astype(np.float32) @ np.array([0.299, 0.587, 0.114], np.float32)
-    wgt *= ndi.maximum_filter((lo < 45).astype(np.uint8), size=11) > 0
+    # (seulement sur le produit : ailleurs l'ombre décalée à droite laissait le jambage gauche des « l », « t », « c »
+    # en blanc, FB1464 v18)
+    if coul is KCOUL2:
+        lo = bnd[ry0:ry1, rx0:rx1].astype(np.float32) @ np.array([0.299, 0.587, 0.114], np.float32)
+        wgt *= ndi.maximum_filter((lo < 45).astype(np.uint8), size=11) > 0
     o -= wgt[..., None] * (255.0 - coul)
     img[B0 + ry0:B0 + ry1, rx0:rx1] = np.clip(o + 0.5, 0, 255).astype(np.uint8)
     return img
@@ -520,8 +524,10 @@ segs = [s for s in segs if not s['produit']]
 def comble(s, s2):
     g = range(s['b'] + 1, s2['a'])
     if not g: return False
-    if len(g) <= round(0.17 * FPS): return True
-    if len(g) <= round(A.combler * FPS) and any(pl[n] is not None for n in g): return True
+    # fond serré : il ne cache pas l'ancienne zone, un trou sans texte reste sans fond (fond vide 1-2 images, FB1464 v18)
+    serres = s.get('serre') and s2.get('serre')
+    if not serres and len(g) <= round(0.17 * FPS): return True
+    if not serres and len(g) <= round(A.combler * FPS) and any(pl[n] is not None for n in g): return True
     if len(g) > round(1.25 * FPS): return False
     # l'ancien sous-titre est là (même moment), ou deux phrases écrites sur le flacon de suite
     if sum(pl[n] is not None for n in g) < 0.8 * len(g) and not (s.get('serre') and s2.get('serre')): return False
@@ -576,10 +582,18 @@ MASQ = {}
 etat = {'calque': None, 'seg': None}
 
 
+def bord_vide(s, n):
+    """début ou fin d'une phrase à fond serré où le plan ne voit aucun texte (8 images au plus) : pas de fond."""
+    if not (PRESENT and s.get('serre')) or n in PRESENT: return False
+    if n - s['a'] < 8 and not any(m in PRESENT for m in range(s['a'], n + 1)): return True
+    return s['b'] - n < 8 and not any(m in PRESENT for m in range(n, s['b'] + 1))
+
+
 def traite(img, n):
     i = seg_de[n]
     if i is None: return img
     s = segs[i]
+    if bord_vide(s, n): return img
     if n <= s['fin_texte']:
         # texte vivant : tous les pixels blancs dans le cadre du sous-titre (les 2 lignes), quel que soit le repérage de cette image
         bnd = img[B0:B1]

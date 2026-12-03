@@ -28,3 +28,15 @@ python3 outils/sous-titres-karaoke/karaoke_fini.py finie.mp4 mots.json plan.json
 - Instants : mots Whisper rangés dans le sous-titre avec lequel ils se chevauchent le plus ; un mot étiré sur un silence est raccourci ; le 1er mot s'allume dès l'arrivée du sous-titre. Si le nombre de mots diffère, horloge par lettres.
 - Toujours regarder 4 ou 5 images en gros plan (dont un sous-titre sur 2 lignes) avant le rendu complet.
 - Contrôle avant le rendu : `python3 outils/sous-titres-karaoke/controle_debord.py finie.mp4 plan.json 0 <nb d'images>` liste les mots dont la boîte déborde du fond sombre (bout de blouse, stéthoscope pris pour un mot). `repasser_en_hd.py` ne colore plus que l'intérieur du fond sombre ; regarder quand même ces instants.
+
+# Karaoké sur une vidéo finie dont on a la FICHE : `mots_par_police.py` (le plus sûr)
+Quand les sous-titres de la vidéo ont été écrits par le rendu de la méthode (fiche avec `lignes` et `rendu.sous_titres`) :
+pour chaque phrase affichée, l'outil réécrit les morceaux possibles du texte avec la même police et la même mise en page,
+et garde celui qui recouvre le mieux les lettres vues. Boîtes des mots exactes, même si une main ou la craie cache une partie.
+```bash
+python3 outils/sous-titres-karaoke/mots_par_police.py <avec_fond.mp4> <sans_fond.mp4> <fiche.json> <transcription.json> plan.json
+python3 outils/rendu-1080/fond_sombre_fini.py <sans_fond.mp4> sortie.mp4 --origine <pub d'origine> --fond-sur-produit --serre --karaoke plan.json
+```
+- `avec_fond` : même vidéo avec un fond sombre derrière les sous-titres (ex. la v17 de FB1464) ; `transcription` : Groq avec les mots.
+- Heure de chaque mot : mot de la voix apparié au texte ; un mot non entendu (« 1100 mg » écrit « mille cent milligrammes ») prend une heure répartie par lettres.
+- Sans fiche : `mots_dans_fond.py` (mots repérés à l'image, moins sûr : main, craie et flacon le trompent).
