@@ -123,3 +123,12 @@ python3 outils/rendu-1080/revue_passages.py finie.mp4 revue.mp4 --passage "6630-
 ```
 - Passage en images (« 6630-6795 ») ou en heures (« 3:41.0-3:46.5 »), puis « :titre ».
 - Trouver les passages : planche d'images toutes les 2 s de toute la vidéo, puis planche serrée (une image sur 20) autour des plans repérés. Une recherche du rose de l'étiquette seule donne trop de faux (sweat rouge de l'enfant, cartes roses du téléphone).
+
+## Enlever un passage d'une vidéo finie : `couper_passage.py`
+```bash
+python3 outils/rendu-1080/couper_passage.py finie.mp4 2666 2752 sortie.mp4   # images enlevées, de la 1re à la dernière comprises
+```
+- Seul le morceau entre les images clés autour de la coupe est réencodé (rien du tout quand on enlève un plan entier : les coupes de plan sont déjà des images clés), le reste est recopié tel quel.
+- Son coupé aux mêmes instants, fondu enchaîné de 80 ms centré sur la coupe : pas de clic, son toujours calé sur l'image.
+- Couper un plan ENTIER (de coupe à coupe) plutôt que l'heure exacte demandée : un bout de plan de moins d'1 s fait un flash. Le dire à l'élève.
+- Pour la vidéo comparative, enlever les mêmes images du concurrent : `ffmpeg -i concurrent.mp4 -vf "select='not(between(n\,a\,b))',setpts=N/30/TB" -an -crf 14 concurrent_coupe.mp4`, puis `comparer.sh`.

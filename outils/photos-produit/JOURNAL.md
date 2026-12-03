@@ -281,3 +281,16 @@ Capture de l'élève (5:33, concurrent | nous) : chez le concurrent l'étiquette
   fait avec `select` garde ses horodatages : décodé en brut, ffmpeg remplit depuis 0 s (24 Go, disque plein, mémoire tuée).
   Toujours `select=...,setpts=N/30/TB -r 30 -an`, et `-fps_mode passthrough` au décodage.
 - Remis dans la vidéo (v08) avec `remplacer_plan.py ... 7012` : seul 7000-7065 réencodé.
+
+## 03/12/2026 — MB1470 HD, pot posé sur la table (4:06-4:13) : 1 image GPT Image 2 + pot collé sur le vrai plan (10 crédits)
+- Demande de l'élève (exemple MYBEET 3:55) : refaire le pot par ChatGPT et le coller, sans IA vidéo. Image du plan 7476 (base sans
+  sous-titres) + `flacon_betalia.jpg`, `kie_remplacer.py` : 10 crédits, pot très naturel (bouchon strié, plastique brillant).
+- GPT a écrit « Complément olimentaire » : `exemples/MB1470_HD/table_406/corriger_pastille.py` remet la pastille de la vraie photo,
+  couleurs calées (blanc et rose de la pastille GPT). Toujours relire chaque mot de l'étiquette GPT en gros plan.
+- Collage (`coller_pot_table.py`) : masque = GrabCut de l'ancien pot ∪ du nouveau (le masque « là où les images diffèrent » prenait
+  la couverture et la table) ; nouveau pot ramené à la taille de l'ancien (×0,87, pied sur le pied) sinon il « grandit » et les
+  écritures se dédoublent pendant le fondu ; fond sous l'ancien pot bouché (inpaint) ; flou 0,6 (netteté de l'anneau mesurée :
+  GPT 129, plan 58) ; gain de couleur par moyenne ; ombre de contact ; caméra suivie par ECC affine sur le bas gauche (25 px de
+  dérive sur le plan) ; fondu de 6 images quand la main lâche le pot (image 56 du plan).
+- Temps : environ 40 min pour l'essai, trop long pour l'élève (« énorme le temps que tu as pris ») : pour les plans suivants,
+  reprendre directement ce script (GrabCut + mise à l'échelle dès le départ).
