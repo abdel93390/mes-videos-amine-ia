@@ -1,0 +1,13 @@
+Contrôle MB1470 v15 (03/12/2026)
+- Vidéo : 1080x1920, 30 i/s, 7782 images (= original), 259,4 s ; son de la v10, -14,4 LUFS intégrés.
+- Base : la v14 (pots 3:48-4:13 refaits, vraie étiquette), mêmes segments remplacés (1013 images) ; seuls les sous-titres changent.
+- v14 : comparaison v13 / v14 image par image : 295 images changées, toutes dans les plans du pot (3:48-4:13) ; raccord 7347 | 7348 vérifié
+  (même taille d'étiquette, flou qui diminue sur 5 images).
+- v15 : barre sombre (opacité 0,8, marges 26/16 px, rayon 22) = boîte des mots ∪ ancienne zone polonaise ; serrée sur 4955-5055,
+  5285-5400, 6816-7782 (produit) et sur les cartes jaunes.
+- Vérification seconde par seconde v14 / v15 (zone des sous-titres, 9 planches de 30 s) + images entières toutes les 10 s.
+  1er rendu : barre vide moins d'une seconde à 0:32, 2:04 et 2:35 (31 trous de 1 à 13 images où l'ancien sous-titre polonais
+  durait plus longtemps que la carte française). Corrigé : la carte voisine reste affichée (ou arrive plus tôt), 20 images au plus.
+  2e rendu : 0 image avec ancienne zone sans sous-titre, 0 chevauchement de cartes ; images 117, 474, 974, 1490, 2670, 3740, 4663, 6490 regardées.
+- Lettres nettes (rendu direct, pas de reprise d'une vidéo finie), aucune lettre coupée ; carton « LE PREMIER MOIS » (3:00) identique à la v14 ;
+  bandeaux d'offre et « LIEN JUSTE EN DESSOUS » au-dessus de la barre, non couverts.
