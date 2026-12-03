@@ -28,6 +28,8 @@ Usage : ~/.cache/sr/env/bin/python etiquette_en_main.py <base.mp4> <sortie.mp4> 
 - --devant masque.png : masque (blanc = devant) d'un objet sur le pot à garder devant l'étiquette (ex. ruban), dessiné sur l'image --ref.
 - --net-flou S : avec --net, le flou est quand même gardé si l'original est flou de mouvement (flou mesuré >= S, ex. 1.1).
 - --segment : n'écrit que les images du plan, sans perte (à recoller dans la vidéo finie).
+- --coins-images coins.json : {image: [8 coins]} ; pour ces images, l'étiquette est posée sur ces coins au lieu d'être suivie
+  (pot qui bouge vite, flou de mouvement : le suivi SIFT décroche). Coins mesurés sur le rose du pot puis lissés (MB1470 4:04, 03/12/2026).
 Ensuite : teinte_etiquette.py (même rose que la scène) et avant_apres.py (image à montrer à l'élève avant le rendu).
 Méthode (pour chaque image) :
  1. suivi : points SIFT de l'image --ref retrouvés dans l'image (homographie RANSAC), plus un champ de correction lissé
@@ -44,6 +46,7 @@ p=argparse.ArgumentParser();p.add_argument('base');p.add_argument('sortie');p.ad
 p.add_argument('--coins-ref',required=True);p.add_argument('--photo',required=True);p.add_argument('--coins-photo',required=True);p.add_argument('--source');p.add_argument('--ia',action='store_true')
 p.add_argument('--sans-y',default='');p.add_argument('--chroma',type=float,default=0.8);p.add_argument('--controle',default='');p.add_argument('--meme-ia',action='store_true');p.add_argument('--propre',action='store_true');p.add_argument('--zones',default='');p.add_argument('--net',action='store_true')
 p.add_argument('--devant',default='');p.add_argument('--forme',default='rose',choices=['rose','coins']);p.add_argument('--segment',action='store_true');p.add_argument('--courbure',default='');p.add_argument('--net-flou',type=float,default=0)
+p.add_argument('--coins-images',default='',help='JSON {image: 8 coins} : coins donnés image par image (pot trop rapide ou trop flou pour le suivi)')
 A=p.parse_args();a0,b0=map(int,A.images.split('-'))
 def probe(v):
     s=json.loads(subprocess.run(['ffprobe','-v','error','-select_streams','v','-show_entries','stream=width,height,r_frame_rate','-of','json',v],capture_output=True,text=True).stdout)['streams'][0]
@@ -260,7 +263,11 @@ def rendu(t,fr,sv,par=None):
     return out,dict(g_rose=g_rose,g_blanc=g_blanc,sigma=sig)
 
 if A.controle:os.makedirs(A.controle,exist_ok=True)
-SV=[suivi(fr) for fr in F];faibles=[a0+t for t,s in enumerate(SV) if s is None]
+CI={int(k):np.float32(v).reshape(4,2) for k,v in json.load(open(A.coins_images)).items()} if A.coins_images else {}
+def suivi_ou_coins(t,fr):  # --coins-images : la position de l'étiquette est donnée, pas suivie
+    if a0+t in CI:z=np.zeros((H//G+1,W//G+1),np.float32);return cv2.getPerspectiveTransform(Qref,CI[a0+t]),z,z.copy(),100
+    return suivi(fr)
+SV=[suivi_ou_coins(t,fr) for t,fr in enumerate(F)];faibles=[a0+t for t,s in enumerate(SV) if s is None]
 SV=lisser_suivi(SV)
 infos=[rendu(t,F[t],SV[t])[1] if SV[t] is not None else None for t in range(N)]
 def lisse(k,t,w=5):

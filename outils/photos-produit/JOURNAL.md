@@ -224,3 +224,15 @@ Capture de l'élève (5:33, concurrent | nous) : chez le concurrent l'étiquette
   Piège : le masque « ce qui a changé » seul ne prenait que le bas du pot quand les deux pots se ressemblent -> `--rose`.
 - Puis la vraie étiquette est posée sur le pot de Kie avec `etiquette_en_main.py --net --forme coins` : texte exact, pot net.
   Le faire sur un cadre réduit autour du pot (environ 600x650) : sur l'image 1080x1920 entière, 260 images dépassent 28 min.
+- Résultats v14 : pots C et D nets, étiquette exacte ; hors du cadre réduit rien ne change (écart 0) ; tremblement de
+  l'étiquette environ moitié de v13 (médiane 0,1 à 0,65 px contre 0,93).
+- Début du plan 4:04 (7326-7347, 0,7 s : le pot descend vite de la poitrine à la table) : oublié par le premier découpage
+  (pot sans étiquette puis étiquette qui « apparaît » à 7348). Refait par Higgsfield kling4_0 « video-edit » 3 s 1080p
+  (13,5 crédits) + `pot_ia_integrer.py --rose` ; le suivi d'`etiquette_en_main` décroche (pot flou qui tourne) :
+  nouveau `coins_rose.py` (coins mesurés sur le rose du pot, lissés) + `etiquette_en_main.py --coins-images` (+ `--net-flou 1.1`
+  pour garder le flou de mouvement). Raccord à 7348 : même taille d'étiquette (proportions passées de 1,12 à 1,31 sur
+  12 images) et flou de l'étiquette suivante qui diminue sur 5 images (1,8 -> 0,3) jusqu'à l'arrêt du pot.
+  Réglages : `coins_rose.py planD0_compo.mp4 coins.json --images 0-27 --zone 100,950,650,1700 --origine 140,960 --flou 9-13
+  --proportions 0:1.12,12:1.12,21:1.31,27:1.31`, puis `etiquette_en_main.py crop.mp4 ... --ref 0 --coins-ref <coins image 0>
+  --coins-images coins.json --net --net-flou 1.1 --forme coins --segment`. 20 s pour 28 images.
+- À retenir : avant de lancer l'IA, regarder le plan ENTIER image par image (début et fin du mouvement compris).
