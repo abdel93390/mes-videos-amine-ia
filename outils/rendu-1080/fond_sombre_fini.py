@@ -21,7 +21,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 from scipy import ndimage as ndi
 
-VERSION = 18
+VERSION = 19
 p = argparse.ArgumentParser()
 p.add_argument('finie'); p.add_argument('sortie')
 p.add_argument('--origine', help="vidéo de la pub d'origine (même nombre d'images)")
@@ -385,6 +385,7 @@ def compatible(a, b):
 # ---------- 1) repérage ----------
 print('repérage des sous-titres français…', flush=True)
 fr, prod, basr, basb, Cs = [], [], [], [], []
+CN = []  # lettres blanches bordées de noir (le sous-titre ; la craie n'a pas de contour), pour le fond serré
 blancs_tot = blancs_sans_noir = 0
 # dessin à la craie fixe collé au sous-titre (fin de FB1464) : les pixels blancs présents dans 90 % des 3 s
 # précédentes sont le dessin ; le sous-titre, lui, vient d'apparaître
@@ -401,6 +402,9 @@ for b in images(A.finie, f'crop={W}:{BH}:0:{B0}', W, BH):
         bb = lignes_sous_titre(b, lettres_contour(b) | (C & (lum_sat(b)[1] >= 35)), 1.0, avec_rose=False,
                                min_lettres=3 if C.sum() < 2500 else 5)
     hist.append(np.packbits(C)); somme += C; Cs.append(hist[-1])
+    if A.serre:
+        l_, s_ = lum_sat(b)
+        CN.append(np.packbits((l_ > 200) & (s_ < 45) & (ndi.maximum_filter((l_ < 45).astype(np.uint8), size=11) > 0)))
     if len(hist) > round(3 * FPS): somme -= np.unpackbits(hist.popleft(), count=C.size).reshape(C.shape)
     if bb:  # style des lettres : contour noir franc (karaoké récent) ou ancienne ombre floue
         cr = b[bb[1]:bb[3] + 1, bb[0]:bb[2] + 1]
@@ -582,11 +586,22 @@ MASQ = {}
 etat = {'calque': None, 'seg': None}
 
 
+def vide(s, n):
+    """aucune lettre bordée de noir dans le cadre du sous-titre (trou entre deux phrases ; la craie seule ne compte pas)"""
+    if 'vide' not in s: s['vide'] = {}
+    if n not in s['vide']:
+        x0, y0, x1, y1 = s['texte']
+        m = np.unpackbits(CN[n], count=BH * W).reshape(BH, W)[max(0, y0 - 4):y1 + 5, max(0, x0 - 4):x1 + 5]
+        s['vide'][n] = int(m.sum()) < 100
+    return s['vide'][n]
+
+
 def bord_vide(s, n):
-    """début ou fin d'une phrase à fond serré où le plan ne voit aucun texte (8 images au plus) : pas de fond."""
-    if not (PRESENT and s.get('serre')) or n in PRESENT: return False
-    if n - s['a'] < 8 and not any(m in PRESENT for m in range(s['a'], n + 1)): return True
-    return s['b'] - n < 8 and not any(m in PRESENT for m in range(n, s['b'] + 1))
+    """début ou fin d'une phrase à fond serré sans aucune lettre (8 images au plus) : pas de fond vide.
+    (v18 se fiait au plan karaoké, qui ne voit pas les mots courts : « ça, », « pas, » restaient sans fond, v19)"""
+    if not (CN and s.get('serre')): return False
+    if n - s['a'] < 8 and all(vide(s, m) for m in range(s['a'], n + 1)): return True
+    return s['b'] - n < 8 and all(vide(s, m) for m in range(n, s['b'] + 1))
 
 
 def traite(img, n):
