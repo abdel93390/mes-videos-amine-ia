@@ -216,6 +216,16 @@ for p in plan:
     for q, bx in enumerate(p['boites']):
         d = min(max(t0, deb[q]), t1); f = min(t1, deb[q + 1]) if q + 1 < len(deb) else t1
         ms.append(dict(mot=mots[q], boite=bx, t0=round(float(d), 3), t1=round(float(max(f, d)), 3)))
+    # signe seul (« : », « ! », « – ») : collé au mot d'avant (« semaines : » : le « : » clignotait en rose, FB1464 1:50)
+    k = 0
+    while k < len(ms) and len(ms) > 1:
+        if propre(ms[k]['mot']):
+            k += 1; continue
+        m = ms.pop(k); v = ms[k - 1] if k else ms[0]
+        v['boite'] = [min(v['boite'][0], m['boite'][0]), min(v['boite'][1], m['boite'][1]),
+                      max(v['boite'][2], m['boite'][2]), max(v['boite'][3], m['boite'][3])]
+        if k: v['t1'] = m['t1']; v['mot'] += ' ' + m['mot']
+        else: v['t0'] = m['t0']; v['mot'] = m['mot'] + ' ' + v['mot']
     p['mots'] = ms
     for c in ('i', 'j', 'boites'): p.pop(c)
 # presents : toutes les phrases vues à l'image, lues ou non (le fond serré n'est pas posé là où il n'y a aucun texte)
