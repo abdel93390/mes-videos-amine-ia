@@ -672,10 +672,12 @@ def juge(couvre, n, s, couvert):
         rap[q] = (m_[y0:y1 + 1, x0:x1 + 1] & Cd).sum() / tot
     best = max(couvre, key=lambda q: rap[q])
     if C.sum() < 100 and rap[best] < 0.15: return 'rien'
-    if couvert: return PH_AT[n][-1]
+    if couvert: return PH_AT[n][-1], couvre
     # les lettres vues sont dans les phrases voisines (précision) ET la phrase est bien à l'image (rappel) : « pas, » tombe
     # sous « que tu » de « quoi que tu fasses. » (précision 0,78) mais n'en montre que 8 à 13 % ; fondu de 2:43 : 63 à 71 %
-    if C.sum() < 100 or ((C & M).sum() >= 0.6 * C.sum() and rap[best] >= 0.3): return best
+    if C.sum() < 100 or ((C & M).sum() >= 0.6 * C.sum() and rap[best] >= 0.3):
+        # fond sur les phrases vraiment à l'image (les deux pendant un fondu ; « pas, » seul, pas sa voisine plus large)
+        return best, [q for q in couvre if rap[q] >= 0.3] or [best]
     return 'autre'
 
 
@@ -716,7 +718,7 @@ def redessine(img, n):
     j = juge(couvre, n, s, n in PH_AT)
     if j == 'rien': return img
     if j == 'autre': return None
-    k = j
+    k, couvre = j
     x0 = min(PH[q]['cadre'][0] for q in couvre) - 26; y0 = min(PH[q]['cadre'][1] for q in couvre) - 16
     x1 = max(PH[q]['cadre'][2] for q in couvre) + 26; y1 = max(PH[q]['cadre'][3] for q in couvre) + 20
     x0, y0, x1, y1 = max(0, x0), max(0, y0), min(W - 1, x1), min(BH - 1, y1)
