@@ -179,3 +179,19 @@ Le karaoké de `bandeau.py` écrit dans un bandeau blanc. Sur MYB3, les sous-tit
 - Vidéo finie : 267 Mo, envoyée dans la conversation. Elle est aussi gardée en 4 parties de moins de 100 Mo (`ffmpeg -f segment -segment_time 126 -segment_start_number 1 -c copy`) dans `livraisons/2026-12-03/MYBEET_HD_FR_9x16_1080/`, avec un .md qui explique comment recoller les parties.
 - Piège : ne pas renommer après coup les parties numérotées à partir de 0 avec une boucle (chaque nom écrase la partie suivante). Utiliser `-segment_start_number 1`.
 - Piège : `suite_rendu.sh comparer ${@:2}` coupait « NOTRE VERSION » en deux. Il faut appeler `comparer.sh` directement, avec les étiquettes entre guillemets.
+
+## 03/12/2026 — MB1470 v12 : morceau d'images recollé dans le rendu = images figées
+- Un morceau coupé avec `ffmpeg -i finie.mp4 -vf "select='between(n,a,b)'" -vsync 0` GARDE la piste son entière et les horodatages
+  d'origine (la 1re image commence à 176 s). Relu en rawvideo pour être recollé (remplacements de plans), ffmpeg comble le trou du début
+  en répétant la 1re image : 1 500 images figées sur la photo (2:56 à 3:47), vues seulement au débit par tranche (0,5 Mo pour 600 images).
+- Toujours couper un morceau à recoller avec `-an -vf "select='between(n\,a\,b)',setpts=N/30/TB" -r 30`, et vérifier avant le rendu
+  le nombre d'images décodées : `ffmpeg -i morceau.mp4 -f rawvideo -pix_fmt rgb24 - | wc -c` divisé par largeur x hauteur x 3.
+- Après le rendu : comparer le débit par tranche de 300 images avec la version précédente (`ffprobe -show_entries packet=size`) ;
+  une tranche presque vide = images figées.
+
+
+## 03/12/2026 — `fond_sombre_fini.py` v20 : `--redessine`, sous-titre réécrit sur un fond plein (FB1464)
+- 3 défauts restaient dans la v21 karaoké (déjà dans la v17) : lettres blanches de l'étiquette du flacon vues à travers le fond (2:47-2:50), grands fonds à la fin où la craie (« PANIER », le « ! », le trait) passait à travers et au-dessus des mots (3:08-3:28), deux phrases mêlées par un fondu enchaîné à 2:43 (« c'confiance, . »).
+- `--redessine` : le plan de `mots_par_police.py` donne le texte et la boîte de chaque mot écrite avec la police de la vidéo. Fond plein (0,95) serré autour de ces boîtes (marges 26/16/20), puis la phrase réécrite à la même place (LiberationSans-Bold 45, contour noir 3 px), mot dit en rose partout (le fond plein rend le rose lisible sur le flacon : plus de jaune). Fondu entre deux phrases : la plus proche est écrite, le fond couvre les deux.
+- Couleur gardée dans les trous de 1-2 images entre deux morceaux d'une phrase : « confiance, » clignotait rose / blanc / rose à 2:43 (déjà dans la v21).
+- Essai sur 2:40-fin (1 148 images, 4 min) : planche 1 image/s propre ; aucune image avec un sous-titre de la base laissé sans fond (`sans_fond` : 147 alertes, toutes de la craie ou les gélules, regardées).

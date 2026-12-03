@@ -135,8 +135,14 @@ def etiquette_posee(f_ref, top, L, R, flou=0):
             mx, my = np.meshgrid(np.arange(ww, dtype=np.float32), np.arange(hh, dtype=np.float32)); my = my - dy[None, :].astype(np.float32)
             big = cv2.remap(big, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
             yy = np.arange(hh)[:, None] + y0 + 0.5; top_c = top + dy[None, :]; bot_c = top + h + dy[None, :]
+            if OPT.get('arrondi_bas'):  # bas du pot plus arrondi que le haut : coins du bas remontés, étiquette tassée en douceur vers les bords (pas de coins carrés)
+                s = 1 - OPT['arrondi_bas'] * np.clip(u, -1, 1) ** 2; t0 = (top - y0 + dy)[None, :]
+                my0 = np.arange(hh, dtype=np.float32)[:, None] + np.zeros((1, ww), np.float32)
+                big = cv2.remap(big, mx, (t0 + (my0 - t0) / s[None, :]).astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+                bot_c = top_c + h * s[None, :]
             a = np.clip(np.minimum(yy - top_c, bot_c - yy) + 0.5, 0, 1) * np.clip(1.6 * (1 - np.abs(np.clip(u, -1, 1))) * w / 6, 0, 1)[None, :]
         if OPT.get('douceur'): big = cv2.GaussianBlur(big, (0, 0), OPT['douceur'])
+        if OPT.get('bord_doux'): a = cv2.GaussianBlur(np.asarray(a, np.float32), (0, 0), OPT['bord_doux'])  # bords de l'étiquette aussi doux que l'image (pas de découpe nette)
         if isinstance(flou, tuple) and max(flou) > 1.5:  # pot qui bouge vite : même flou de mouvement que l'image
             big = cv2.blur(big, (max(1, int(flou[0]) | 1), max(1, int(flou[1]) | 1)))
         big = teinte_bouchon(big, f_ref, top, L, R) if OPT.get('teinte') == 'bouchon' else teinte(big, f_ref, x0, y0, x1, y1)

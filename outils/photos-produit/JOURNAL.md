@@ -143,3 +143,37 @@ Capture de l'élève (5:33, concurrent | nous) : chez le concurrent l'étiquette
 - Recette du plan (ex. pot tenu devant lui, 1080) : `etiquette_en_main.py base.mp4 seg.mp4 --images a-b --ref k --coins-ref <8 valeurs>
   --courbure 0.01,0.06 --photo betalia_r140.png --coins-photo 220,805,850,1687 --chroma 1.0 --forme coins --segment`, puis
   `teinte_etiquette.py base_du_plan.mp4 seg.mp4 seg_teinte.mp4`, puis `avant_apres.py`.
+
+## 03/12/2026 — MB1470 HD, pot posé sur la table (plan D, 8 s) : étiquette moins « collée »
+- `reetiqueter_pot.py` : nouvelles options de `plans.json` → `"arrondi_bas": 0.07` (coins du bas remontés de 7 % de la hauteur,
+  étiquette tassée en douceur vers les bords : le bas suit l'arrondi du pot, plus de coins carrés) et `"bord_doux": 1.0` (bords de
+  l'étiquette aussi doux que l'image, pas de découpe nette). Avec `"douceur": 1.6` (au lieu de 0.9) le texte a le même flou que le
+  pot d'origine (petit pot dans une image douce, 1080 agrandi par l'IA). Contrôle : gros plan x2 AVANT | v1 | corrigé, image 100.
+
+
+## 03/12/2026 — MB1470 HD, papi de profil (2:57, 3 s) : pot Betalia en main refait par Higgsfield (13,5 crédits, validé par l'élève)
+- Entrée : le plan pris dans la base 1080 (sous-titres effacés, bouche française, netteté IA), coupé à 90 images = 3,0 s
+  (`select='between(n\,a\,b)',setpts=N/30/TB`), + photo du pot Betalia (image du plan photo de la v10, bord blanc coupé).
+- Higgsfield `kling4_0`, `mode` "video-edit", 1080p, 9:16, 3 s, `video_references` = le plan, `image_references` = photo :
+  13,5 crédits, prêt en environ 1 min 30. Consigne : remplacer SEULEMENT le flacon, garder le ruban rouge, même taille, angle,
+  flou et lumière, tout le reste identique image par image (pas de zoom ni de recadrage), aucun texte ajouté. Résultat :
+  « Betalia » et « EXTRAIT DE BETTERAVE » lisibles, ruban gardé, gestes et visage identiques, cadrage identique (ECC : échelle
+  1,000 ± 0,004, décalage < 3 px). L'élève : « c'est parfait ».
+- Envoi : jsDelivr refuse dès que le dépôt dépasse 50 Mo au commit visé (403 « Package size exceeded », cas d'une branche de
+  livraison avec des vidéos). Ce qui marche ici : `media_upload` puis `curl -X PUT` vers upload.higgsfield.ai (200), puis
+  `media_confirm`. Résultat téléchargé depuis d8j0ntlcm91z4.cloudfront.net.
+- Sortie Higgsfield : 24 i/s (73 images), un peu plus sombre (1,5 à 2 niveaux). `hf_integrer.py` (nouveau) : couleurs recalées
+  par une droite a + b.x par canal, mesurée pixel à pixel hors du produit (la correspondance d'histogrammes faisait monter le
+  vert des zones claires : 192 → 205, refusée), puis passage à 30 i/s par flux optique (DIS), sans doublon ni fondu ; sortie
+  sans perte (qp 0, yuv444p), recollée avec `--remplacer seg:image_de_début` comme les autres plans.
+  `python3 hf_integrer.py plan_entree_30ips.mp4 hf_24ips.mp4 seg.mp4 <nb images> --masque_bas <y du haut du produit>`
+
+
+## 03/12/2026 — MYBEET HD : boîte du concurrent refaite par Kie GPT Image 2 (`kie_remplacer.py`, `images_ia_sur_plans.py`)
+- L'élève : « les gélules, tu arrives à les faire ; c'est quand il y a la boîte que tu n'y arrives pas » (les plans boîte étaient
+  remplacés par des photos Betalia en plein écran). Il a choisi 8 images sur la planche des 16 moments où on voit la boîte.
+- GPT Image 2 image vers image sur Kie (2K, 9:16) : 8 images lancées ensemble, prêtes en environ 2 min, 80 crédits (9464,4 → 9384,4).
+  Scène, homme, main, décor et cadrage recopiés ; étiquette Betalia juste sur les 8 images, même petite (« EXTRAIT DE BETTERAVE »,
+  « FER | VITAMINE C », « Complément alimentaire », « 60 gélules », « 100 % végan ») ; sous-titres et badge « 2+1 GRATIS » retirés.
+- Montage : plan 7:51 (7,2 s, la caméra avance jusqu'au gros plan sur l'étiquette puis recule) refait avec 5 images, zooms lents
+  et fondus de 8 images ; 8:04 une image ; 8:06 deux images (zoom 1 → 1,5 puis fondu) + badge « 2+1 OFFERTE ». 30 s de calcul.
