@@ -1,0 +1,13 @@
+Contrôle MB1470 v16 (03/12/2026)
+- Vidéo : 1080x1920, 30 i/s, 7782 images (= original), 259,4 s ; son de la v10, -14,1 LUFS intégrés, crête vraie -1,7 dB.
+- Base : la v15 (barre sombre), même rendu (outils/sous-titres-original/sous_titres_original.py --fond-sombre sub_boxes_ok.json
+  --produit 4955-5055,5285-5400,6816-7782), segments remplacés : 2:45 (4973-5038), 3:47-4:04 (6829-7325), 4:04-4:13 (7326-7585).
+- Comparaison v15 / v16 image par image (toute la vidéo) : 766 images changées, toutes dans les plans du pot :
+  4974-5038, 6829-7325, 7382-7585. Tout le reste identique (sous-titres, barre, bandeaux, son).
+- Images GPT Image 2 relues mot par mot (zoom) : « Betalia », « EXTRAIT DE BETTERAVE », « FER | VITAMINE C »,
+  « Complément alimentaire », « 60 gélules », « 100% végan ». Fautes de GPT corrigées avec la vraie photo :
+  « olimentaire » (table) et « Végant » (2:45).
+- Collage vérifié : image de référence de chaque plan (avant | après | masque), planches toutes les 7 images (2:45) et toutes
+  les 25 images (3:47-4:04) : pot à sa place, doigts devant le pot gardés, pas de reste de l'ancien pot ; 1re image du plan 2:45
+  (pot flou en plein geste) laissée telle quelle. Petit rebord en haut à gauche du bouchon (2:45) : dessiné par GPT, gardé.
+- Bandeaux d'offre « 2 ACHETÉES = LA 3e OFFERTE » et « SATISFAIT OU REMBOURSÉ » toujours par-dessus le pot (comme avant).
