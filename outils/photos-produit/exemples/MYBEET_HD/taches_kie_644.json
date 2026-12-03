@@ -1,0 +1,10 @@
+[
+ {
+  "nom": "kie_12155",
+  "images": [
+   "https://raw.githubusercontent.com/abdel93390/mes-videos-amine-ia/bd3c9861f102687d9aa16f2d91fd106cfa3a9df7/kie/MYBEET_HD/plan_12155.jpg",
+   "https://raw.githubusercontent.com/abdel93390/mes-videos-amine-ia/bd3c9861f102687d9aa16f2d91fd106cfa3a9df7/kie/MYBEET_HD/flacon_betalia_644.jpg"
+  ],
+  "consigne": "Image 1 is a frame from a 3D animated ad. Recreate image 1 exactly: same hands and fingers, same kitchen background with the same blur, same camera framing and crop, same lighting, colors, depth of field and 3D animation style. Replace ONLY the tilted MyBeet supplement bottle with the Betalia bottle of image 2. Image 2 already shows the Betalia bottle tilted like the bottle in image 1: keep it at exactly the same size, position and angle as the bottle in image 1, held by the same fingers. The bottle is open, without its cap: its open white neck points down-left toward the open palm, exactly like in image 1. Copy the label exactly as it looks in image 2, same orientation, letters not mirrored. Every visible word must be spelled exactly: 'Betalia', 'EXTRAIT DE BETTERAVE', 'FER | VITAMINE C', 'Complément alimentaire', '60 gélules', '100% vegan'. Where the fingers or the frame edge hide part of the label, simply hide those letters; never invent, merge or misspell words. No MyBeet text anywhere. Do not add any subtitles, captions, text overlays, stickers or badges. Change nothing else in the picture."
+ }
+]

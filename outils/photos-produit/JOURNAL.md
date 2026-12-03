@@ -193,3 +193,18 @@ Capture de l'élève (5:33, concurrent | nous) : chez le concurrent l'étiquette
 - `retemps.py` : 144 images à 24 i/s -> 215 images à 30 i/s (vitesse 0,84, invisible), puis IA de netteté 1080 (2 min).
   Erreur corrigée : sens du flux optique inversé dans la 1re version (images qui tremblaient) ; même calcul que `hf_integrer.py`.
 - Adresses publiques : jsDelivr refuse (dépôt > 50 Mo au commit) ; raw.githubusercontent.com/<compte>/<dépôt>/<sha>/<chemin> marche.
+- Suite (même jour, accord de l'élève pour environ 440 crédits) : 5 plans de plus animés, tous justes du premier coup.
+  - 6:44 (la main qui verse 2 gélules, 1,3 s) : nouvelle image GPT Image 2 du flacon penché (photo du produit TOURNÉE de 65° comme
+    dans la scène, `flacon_betalia_644.jpg`), 10 crédits ; grands mots justes, petite pastille « Compléentalimertaire » réécrite à la
+    main (`exemples/MYBEET_HD/corriger_pastille.py`, gratuit). Puis Kling : première ET dernière image = vraies images de la vidéo
+    (main vide, paume avec 2 gélules), image Kie au milieu (@keyframe_1) : raccords parfaits avec les plans voisins (écart moyen 5/255).
+  - 7:58 debout (1,6 s) : seulement @first_frame (l'image Kie), le reste décrit dans la consigne ; 7:58 gros plan (0,8 s) : première
+    image Kie, dernière = vraie image suivante (paume sans flacon) ; 8:04 : première = vraie table vide, dernière = image Kie (une main
+    entre et pose le flacon) ; 8:06 : deux images Kie (la caméra avance sur les 3 flacons) + badge « 2+1 OFFERTE » posé par-dessus.
+  - Chaque plan Kling : 3 s en 720p = 85,5 crédits (le minimum, même pour un plan de 0,8 s) ; 5 plans + 1 image = 437,5 crédits,
+    environ 4 min sur Kie (lancés ensemble). Étiquettes vérifiées en gros plan, image par image : « Betalia », « EXTRAIT DE BETTERAVE »,
+    « FER | VITAMINE C » stables ; « DE BETTERAVE » un peu serré pendant que le flacon verse (0,4 s), accepté.
+  - Calage : tout le plan de 3 s ramené à la durée du plan (`retemps.py`) : x1,1 à x3 plus vite, naturel car le geste d'origine
+    est rapide ; puis IA de netteté (environ 0,5 s par image). Montage des clips : `exemples/MYBEET_HD/composer_plans_animes.sh`.
+  - Règle : pour un plan animé qui se raccorde à la vidéo, donner à Kling la vraie image d'avant et/ou d'après comme première ou
+    dernière image : le plan commence et finit exactement comme la vidéo, sans saut.

@@ -1,0 +1,18 @@
+[
+ {
+  "nom": "k751",
+  "model": "kling-4.0/keyframe-to-video",
+  "input": {
+   "prompt": "3D animated commercial, same Pixar-like style, same kitchen, same man, same lighting. Continuous single shot, no cut. In @first_frame the smiling man holds the Betalia supplement bottle up next to his face. The camera slowly and smoothly pushes in (@keyframe_1) until a close-up of the bottle held in his hand (@keyframe_2), the label facing the camera. Then he lowers the bottle a little while the camera pulls back (@keyframe_3) and he looks at the bottle with a satisfied smile (@last_frame). The Betalia label stays exactly as in the frames, sharp, readable and unchanged during the whole shot: pink label, 'Betalia', 'EXTRAIT DE BETTERAVE', 'FER | VITAMINE C'. Slow, natural, gentle movements. No text overlay, no subtitles, no logo.",
+   "duration": 6,
+   "resolution": "720p",
+   "first_frame_url": "https://raw.githubusercontent.com/abdel93390/mes-videos-amine-ia/1fc67427591015790d6e685f58ebc4a67e8db350/kie/MYBEET_HD/kie_14170.jpg",
+   "keyframe_urls": [
+    "https://raw.githubusercontent.com/abdel93390/mes-videos-amine-ia/1fc67427591015790d6e685f58ebc4a67e8db350/kie/MYBEET_HD/kie_14210.jpg",
+    "https://raw.githubusercontent.com/abdel93390/mes-videos-amine-ia/1fc67427591015790d6e685f58ebc4a67e8db350/kie/MYBEET_HD/kie_14250.jpg",
+    "https://raw.githubusercontent.com/abdel93390/mes-videos-amine-ia/1fc67427591015790d6e685f58ebc4a67e8db350/kie/MYBEET_HD/kie_14300.jpg"
+   ],
+   "last_frame_url": "https://raw.githubusercontent.com/abdel93390/mes-videos-amine-ia/1fc67427591015790d6e685f58ebc4a67e8db350/kie/MYBEET_HD/kie_14338.jpg"
+  }
+ }
+]
