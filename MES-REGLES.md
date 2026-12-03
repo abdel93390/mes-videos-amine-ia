@@ -36,6 +36,7 @@ Lire le `LISEZMOI.md` d'un outil avant de l'utiliser ; noter chaque essai dans s
 | Voix française gratuite (à la place d'ElevenLabs) et séparation voix/musique sur la machine | `outils/voix-gratuite/` |
 | Post-it, badges jaunes, écrans titres traduits | `outils/textes-ecran/` (+ `outils/polices/`) |
 | Fiche et photos du produit de l'élève, plans du concurrent remplacés | `outils/photos-produit/` |
+| Plans où le personnage montre la boîte du concurrent : même scène refaite par IA avec le flacon de l'élève (Kie GPT Image 2, 10 crédits l'image, accord avant), puis images montées sur le plan (zoom lent, fondus) | `outils/photos-produit/kie_remplacer.py` + `images_ia_sur_plans.py` |
 | Flacon concurrent tenu à la main : étiquette de l'élève fondue dans le flacon (forme, lumière, flou, même IA que la vidéo) | `outils/photos-produit/etiquette_en_main.py` |
 | Changer un seul plan d'une vidéo finie sans tout recompresser (images clés) | `outils/rendu-1080/remplacer_plan.py` |
 | Étiquette nette pour le flacon en main : photo propre du flacon de l'élève (ex. refaite par ChatGPT dans la disposition du concurrent), posée avec `--net` (aucun flou ajouté) | `outils/photos-produit/` (JOURNAL v6) |

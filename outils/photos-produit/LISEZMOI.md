@@ -37,3 +37,19 @@ Pour un pot posé (immobile dans chaque plan) ou qui entre en glissant, quand la
 2. `plans.json` (exemple `exemples/FB1464/plans.json`) : plans fixes, entrée « glisse », fondus enchaînés, sous-titres à redessiner sur le pot.
 3. `python3 reetiqueter_pot.py entree.mp4 sortie.mp4 plans.json etiquette_enroulee.png --apercu dossier` (début / milieu / fin, avant | après), puis sans `--apercu`.
 Main et craie : écart avec le pot « propre » (médiane du plan). Sous-titres sur le pot : redessinés avec rendu.py (mêmes réglages que la fiche).
+
+
+## Boîte du concurrent refaite par IA (Kie GPT Image 2) puis montée sur les plans
+Pour les plans où le personnage montre ou pose la boîte du concurrent (testé sur MYBEET HD, 03/12/2026 : 8 images, étiquettes toutes justes).
+1. Une image propre par moment du plan (base nettoyée, sans sous-titres), en jpg qualité 95, plus la photo du flacon de l'élève
+   recadrée sur le flacon seul. Les pousser sur la branche de la session (pas sur main) pour avoir une adresse publique :
+   `https://cdn.jsdelivr.net/gh/abdel93390/mes-videos-amine-ia@<sha>/<chemin>` (ou raw.githubusercontent.com si jsDelivr refuse).
+2. `taches.json` : `[{"nom": "kie_14170", "images": [<plan>, <flacon>], "consigne": "..."}]` puis
+   `python3 kie_remplacer.py taches.json sorties` (10 crédits l'image, environ 2 min pour 8 images lancées ensemble).
+   Accord de l'élève AVANT, coût annoncé. Consigne qui marche : « Recreate image 1 exactly (même personnage, pose, main, décor,
+   cadrage, lumière, style 3D). Replace ONLY the MyBeet bottle with the Betalia bottle of image 2 (même taille, position, angle).
+   Copy the label exactly from image 2 » + la liste des textes de l'étiquette + « No subtitles, text overlays, stickers or badges ».
+3. Montage : `python3 images_ia_sur_plans.py entree.mp4 sortie.mp4 montage.json` : chaque image tenue sur sa partie du plan
+   avec un zoom lent vers le produit, fondu de 8 images entre deux images d'un même plan (plan qui avance vers le produit puis
+   recule), badge « 2+1 OFFERTE » possible. Sortie sans perte, à recoller dans le rendu comme les autres plans insérés.
+4. Avant de refaire la vidéo livrée : planche avant | après + gros plans des étiquettes + court aperçu côte à côte envoyés à l'élève.

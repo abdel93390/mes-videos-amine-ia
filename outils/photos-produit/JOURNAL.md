@@ -167,3 +167,13 @@ Capture de l'élève (5:33, concurrent | nous) : chez le concurrent l'étiquette
   vert des zones claires : 192 → 205, refusée), puis passage à 30 i/s par flux optique (DIS), sans doublon ni fondu ; sortie
   sans perte (qp 0, yuv444p), recollée avec `--remplacer seg:image_de_début` comme les autres plans.
   `python3 hf_integrer.py plan_entree_30ips.mp4 hf_24ips.mp4 seg.mp4 <nb images> --masque_bas <y du haut du produit>`
+
+
+## 03/12/2026 — MYBEET HD : boîte du concurrent refaite par Kie GPT Image 2 (`kie_remplacer.py`, `images_ia_sur_plans.py`)
+- L'élève : « les gélules, tu arrives à les faire ; c'est quand il y a la boîte que tu n'y arrives pas » (les plans boîte étaient
+  remplacés par des photos Betalia en plein écran). Il a choisi 8 images sur la planche des 16 moments où on voit la boîte.
+- GPT Image 2 image vers image sur Kie (2K, 9:16) : 8 images lancées ensemble, prêtes en environ 2 min, 80 crédits (9464,4 → 9384,4).
+  Scène, homme, main, décor et cadrage recopiés ; étiquette Betalia juste sur les 8 images, même petite (« EXTRAIT DE BETTERAVE »,
+  « FER | VITAMINE C », « Complément alimentaire », « 60 gélules », « 100 % végan ») ; sous-titres et badge « 2+1 GRATIS » retirés.
+- Montage : plan 7:51 (7,2 s, la caméra avance jusqu'au gros plan sur l'étiquette puis recule) refait avec 5 images, zooms lents
+  et fondus de 8 images ; 8:04 une image ; 8:06 deux images (zoom 1 → 1,5 puis fondu) + badge « 2+1 OFFERTE ». 30 s de calcul.
