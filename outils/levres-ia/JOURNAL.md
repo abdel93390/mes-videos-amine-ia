@@ -27,3 +27,9 @@
 - Première version de l'outil : elle gardait en mémoire toutes les images des passages (5,4 Go) et a été arrêtée par manque de mémoire, pendant que l'IA de netteté et MuseTalk tournaient (heureusement intacts). Maintenant, seules les miniatures sont gardées.
 - `recoller_meme_taille.py`, `recoller_levres.py`, `verifier_levres.py` acceptent maintenant le 4e élément `[x, y]` du lot (ils s'arrêtaient sur « too many values to unpack »).
 - Vitesse : MuseTalk à environ 9 s par image quand l'IA de netteté tourne en même temps (2,1 s seul). Lancer la vidéo entière seul.
+
+## 03/12/2026 — `ia_bouche_seule.py` : l'IA de netteté sur la bouche seule (MYBEET, lèvres sur toute la vidéo)
+- Vidéo entière : 90 passages, 6 872 images. MuseTalk seul : 2,1 à 2,8 s par image (environ 5 h en tout), coupé 2 fois (limite de 2 h des tâches de fond, puis un redémarrage de la machine) : chaque passage fini est gardé, la reprise refait seulement les passages manquants.
+- L'élève : « découpe et accélère ». Au lieu de repasser les 6 872 images entières dans l'IA de netteté (environ 1 h), seule la zone changée par MuseTalk est repassée dans le même modèle int8 (entrée de taille libre), avec 24 px de contexte, calée sur des nombres pairs (x1,5 juste), puis collée sur la base IA déjà faite (masque élargi de 4 px, adouci).
+- Essai sur les 322 images de l'essai lèvres : 64 s pendant que MuseTalk tournait, 6 % de l'image repassée, écart moyen 1,8 niveau avec l'IA sur l'image entière dans la zone (côte à côte : pareil à l'œil), aucun écart ailleurs (± 1 de conversion).
+- Composition des 10 segments : 2 en même temps (le compositeur utilise environ 2 cœurs sur 4).
