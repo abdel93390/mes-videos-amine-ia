@@ -1,6 +1,6 @@
 ---
 name: concurrents-monde
-description: "Analyser en profondeur UN produit et trouver TOUTES les boutiques Shopify concurrentes qui le vendent AVEC DES PUBS ACTIVES en Europe (UE, Royaume-Uni, Suisse, Norvège), aux USA, au Canada et en Australie, y compris celles qui l'ont lancé aujourd'hui ou hier : prix, offres, pubs actives, date de lancement, ventes estimées, accroches, puis carte des pays saturés / libres et tableau Google Sheet. Uniquement des boutiques Shopify (pas d'Amazon, pas de marketplace, pas d'autre site) qui ont au moins une pub active pour ce produit. Utiliser quand l'utilisateur dit « trouve les concurrents », « qui vend ce produit », « qui vient de le lancer », « concurrence en Europe / aux USA / dans le monde », « fais la liste des concurrents », même sans le mot concurrent. Pour un simple verdict « je lance ou pas en France », le skill analyse-produit suffit."
+description: "Analyser en profondeur UN produit et trouver TOUTES les boutiques Shopify concurrentes qui le vendent AVEC DES PUBS ACTIVES en Europe (UE, Royaume-Uni, Suisse, Norvège), aux USA, au Canada et en Australie, y compris celles qui l'ont lancé aujourd'hui ou hier : prix, offres, pubs actives, date de lancement, ventes estimées, accroches, puis carte des pays saturés / libres et tableau Google Sheet. Uniquement des boutiques Shopify (pas d'Amazon, pas de marketplace, pas d'autre site) qui ont des pubs actives pour ce produit ET plus de 3 pubs qui respectent les critères de l'utilisateur (400 000 vues ou plus, ou 60-70 €/jour ou plus depuis au moins 5 jours). Utiliser quand l'utilisateur dit « trouve les concurrents », « qui vend ce produit », « qui vient de le lancer », « concurrence en Europe / aux USA / dans le monde », « fais la liste des concurrents », même sans le mot concurrent. Pour un simple verdict « je lance ou pas en France », le skill analyse-produit suffit."
 ---
 
 # Concurrents Shopify d'un produit : Europe, USA, Canada, Australie
@@ -10,7 +10,11 @@ L'utilisateur vend des produits avec des pubs Meta. Il t'envoie **un** produit. 
 ## Règles de base
 - **Shopify uniquement** (choix de l'utilisateur, 03/12/2026) : Amazon, marketplaces (eBay, Cdiscount, Allegro…) et sites qui ne sont pas sur Shopify ne l'intéressent pas. Ne pas les chercher, ne pas les lister. Chaque concurrent gardé passe le **test Shopify** (étape 3).
 - **Pubs actives seulement** (choix de l'utilisateur, 03/12/2026 : « quelqu'un qui n'est pas actif, ça ne m'intéresse pas ») : une boutique compte seulement si elle a, le jour du relevé, au moins une pub active (Meta, ou TikTok) qui montre ce produit ou mène à sa page. Sans pub active : écartée, comptée dans « écartés », pas de fiche, pas de ligne dans le tableau.
-- **Les nouveaux comptent autant que les gros** : chercher à chaque fois ceux qui ont lancé le produit ou leur 1re pub **aujourd'hui ou hier** (filet D), et les marquer 🆕.
+- **Plus de 3 pubs qui respectent ses critères** (choix de l'utilisateur, 03/12/2026 : « s'il y a des ads actifs et s'il y a plus de 3 ads qui respectent les critères ») : en plus d'une pub active, la boutique doit avoir **plus de 3 pubs (donc au moins 4) pour ce produit qui respectent ses critères**. Ses critères (les mêmes que dans ses skills « analyse-produit » et « recherche-trendtrack-manuel ») :
+  - **Critère 1 (vues / dépense)**, pour chaque pub : soit **400 000 vues (impressions) ou plus** (pub active ou arrêtée), soit **60 à 70 €/jour ou plus** (le seuil qu'il donne) **avec au moins 5 jours de diffusion**.
+  - **Critère 2 (moment)**, à noter sans écarter : le produit a explosé ces 2 derniers mois, ou à la même période les années d'avant (produit saisonnier).
+  - Moins de 4 pubs qui passent : écartée (« moins de 4 pubs qui respectent tes critères »). Comment vérifier : étape 3, « Test critères ».
+- **Les nouveaux comptent autant que les gros** : chercher à chaque fois ceux qui ont lancé le produit ou leur 1re pub **aujourd'hui ou hier** (filet D), et les marquer 🆕. Ils ne peuvent pas encore avoir 5 jours de pub : ils vont dans une liste à part, **« 🆕 à surveiller »** (pas comptés comme concurrents confirmés), et la vérification de chaque jour les fait passer dans la liste quand ils respectent les critères.
 - Français, tutoiement, simple et court. Liens en clair, jamais entre backticks.
 - **Ne jamais inventer un chiffre** : chaque nombre a sa source (Meta, page du site, TrendTrack « estimation »). Pas trouvé = « pas trouvé », jamais « 0 ».
 - **Gratuit d'abord** : bibliothèque de pubs Meta, fiches Shopify `.json`, Chrome. TrendTrack (crédits) ensuite, sans dépasser le plafond.
@@ -86,6 +90,11 @@ Tenir une liste de travail : une ligne par boutique (nom, domaine, pays, où ell
 - **Retrouver l'original** : la boutique dont le produit a la date `published_at` la plus ancienne, avec le symbole ™ ou son logo sur les photos, est souvent la marque. Photos de la marque reprises par d'autres (logo changé ou gardé) = risque de plainte : le dire.
 - **Test Shopify (gratuit), pour chaque domaine** : `curl -s -m 15 -o /dev/null -w "%{http_code}" "https://<domaine>/products.json?limit=1"` répond 200, ou l'en-tête de la page d'accueil contient `powered-by: Shopify` (`curl -sI https://<domaine>/`). Sans terminal : ouvrir `https://<domaine>/products.json` dans Chrome (une liste de produits en JSON = Shopify). Pas Shopify = retiré, compté dans « écartés ».
 - **Test pub active** : au moins une pub active le jour du relevé qui montre ce produit ou mène à sa page. Preuves acceptées : pub trouvée par `ads_library_search` en ACTIVE (ou `page_ids` de sa page Facebook), pub active dans `search_ads`, `min_active_ads` 1 dans `search_products`, ou pubs actives de `get_landing_page` sur sa page produit. Une boutique qui fait de la pub seulement pour d'autres produits ne compte pas. Pas de pub active = écartée.
+- **Test critères (plus de 3 pubs qui respectent ses critères)** :
+  - **Durée, gratuit** : `ads_library_search` avec `page_ids` = la page Facebook de la boutique, `ad_active_status` ACTIVE, limit 50 : chaque pub a sa date de début (`ad_delivery_start_time`). Compter les pubs de CE produit lancées il y a 5 jours ou plus. Le titre du lien suffit souvent à reconnaître le produit ; page qui vend plusieurs produits avec des titres vagues (« Christmas Sale ») : ouvrir les pubs dans Chrome ou passer par TrendTrack, sinon « non vérifiable ».
+  - **Vues et dépense** : publiées par Meta seulement pour les pubs montrées dans l'UE (et en partie au Royaume-Uni). Lire « Reveal EU Spend » carte par carte dans la bibliothèque Meta avec Chrome (gratuit), ou les estimations TrendTrack (`get_landing_page`, `scan_ad`, en crédits, à étiqueter « estimation »). Pubs vues seulement aux USA, au Canada ou en Australie : ces chiffres n'existent nulle part.
+  - **Verdict** : ✅ au moins 4 pubs qui passent, chiffres lus ; 🟡 au moins 4 pubs actives de 5 jours ou plus, mais vues et dépense non publiées ou non lues (gardée, avec « dépense à confirmer ») ; ⏳ à surveiller (pubs trop récentes, ex. une marque qui vient de relancer toutes ses pubs : date où elles auront 5 jours) ; ❌ moins de 4 pubs qui passent (écartée) ; ❔ non vérifiable (dire pourquoi).
+  - « Plus de 3 » = au moins 4. S'il donne un autre seuil (nombre de pubs, €/jour, vues), prendre le sien.
 - Garder une boutique seulement si sa page montre le même produit (signature de l'étape 1). Sinon : « proche », ou retirer.
 - Fusionner les doublons : une marque avec plusieurs boutiques ou pays = une seule ligne, avec la liste des pays.
 - Type : **marque** (fabrique le produit, son logo dessus) ou **revendeur / dropshipper**.
@@ -117,11 +126,11 @@ Le statut se fonde sur des signaux, pas sur une garantie de ventes : le dire ain
 
 ## 7. Rendu dans la conversation (court)
 ```
-**[Produit]** : N boutiques Shopify avec pubs actives (X même produit, Y proches) dans Z pays, dont K 🆕 lancées aujourd'hui ou hier
+**[Produit]** : N boutiques Shopify avec plus de 3 pubs qui respectent tes critères (X même produit, Y proches) dans Z pays, + K 🆕 à surveiller
 
 **Le produit** : ce que c'est, promesse, prix constaté
 
-**🆕 Lancées aujourd'hui ou hier**
+**🆕 À surveiller (lancées aujourd'hui ou hier, ou pubs trop récentes)**
 - Nom (lien) : pays, prix X €, 1re pub le JJ/MM (ou produit mis en ligne le JJ/MM), accroche « … »
 
 **Carte des pays**
@@ -131,13 +140,13 @@ Le statut se fonde sur des signaux, pas sur une garantie de ventes : le dire ain
 ⚪ non vérifié : …
 
 **Les 5 plus gros**
-1. Nom (lien) : pays, prix X €, N pubs actives depuis le JJ/MM, ventes ≈ X $/mois (estimation TrendTrack), accroche « … »
+1. Nom (lien) : pays, prix X €, N pubs actives dont M de 5 jours ou plus, ✅/🟡 critères, ventes ≈ X $/mois (estimation TrendTrack), accroche « … »
 …
 
 **Prix du marché** : de X € à Y € (médian Z €)
 **Accroches qui reviennent** : …
 **Risques** : …
-**Pas vérifié** : …  · **Écartés** : N pas Shopify, M sans pub active
+**Pas vérifié** : …  · **Écartés** : N pas Shopify, M sans pub active, P moins de 4 pubs qui respectent tes critères
 **Tableau** : lien
 **Crédits TrendTrack utilisés** : N (plafond P)
 ```

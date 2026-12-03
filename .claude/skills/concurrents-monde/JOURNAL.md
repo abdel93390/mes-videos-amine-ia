@@ -28,3 +28,9 @@ Une entrée par produit analysé : date, produit, pays, crédits TrendTrack rée
 - Piège évité : en Europe, les « tableaux lumineux » étaient des tableaux LED en plexiglas (autre produit), repérés en regardant les photos (17 boutiques écartées).
 - Résultat : 4 boutiques Shopify confirmées (Bolderglow, Neat Little Finds, Nooka, Magic Puffy), toutes aux USA ou au Canada ; Europe libre pour le vrai produit, sauf Shoppsters (PL/IT, non vérifié).
 - Ajouté au skill : quota membre TrendTrack, bons mots Meta, 2 agents, recherche du domaine, `meta.json`, « même nom ≠ même produit », retrouver l'original, taux BCE, tableau introuvable dans le Drive.
+
+## 03/12/2026 : plus de 3 pubs qui respectent les critères
+- Demande de l'élève : garder une boutique seulement « s'il y a des ads actifs et s'il y a plus de 3 ads qui respectent les critères ». Ses critères (skills « analyse-produit » et « recherche-trendtrack-manuel ») : 400 000 vues ou plus, ou 60-70 €/jour ou plus avec au moins 5 jours de diffusion.
+- Ajouté : règle, « Test critères » à l'étape 3 (durée par les dates de début Meta, gratuit ; vues et dépense par Reveal EU Spend ou TrendTrack), verdicts ✅ / 🟡 / ⏳ / ❌ / ❔, liste « 🆕 à surveiller » pour les nouveaux, colonnes du tableau.
+- Appliqué au Glowscape (requêtes Meta par page, gratuites) : Neat Little Finds 10 pubs de 5 jours ou plus sur 12 (🟡) ; ShopTrovely 41 sur 43 (🟡, boutique pas trouvée) ; Bolderglow 0 sur 17, toutes relancées le 01-02/12 (⏳ jusqu'au 06-07/12) ; Shoppsters 3 pubs du jour (🆕) ; Magic Puffy 272 pubs, plusieurs produits, titres vagues (❔) ; Nooka plus aucune pub active à 13 h 30 (❌).
+- Limite : toutes ces pubs visent les USA ou le Canada, où Meta ne publie ni vues ni dépense. TrendTrack toujours bloqué (quota de membre), revérifié à 13 h 30.
