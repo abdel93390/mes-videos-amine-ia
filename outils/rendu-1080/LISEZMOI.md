@@ -115,3 +115,11 @@ python3 outils/rendu-1080/karaoke_fond_sombre.py base_ia.mp4 cues.json mots.json
 - Style FB1464 v09 / MB1470 v11 : blanc, contour noir franc 4 px, ombre nette (2,3), mot dit en rose Betalia, fond noir arrondi à 80 % qui couvre aussi la zone de l'ancien sous-titre effacé.
 - Mots alignés sur la voix (difflib) ; mots non retrouvés (chiffres dits en lettres…) : horloge par lettres entre leurs voisins.
 - Une seule compression (crf 20), ou `--sans-perte` pour une étape intermédiaire. Écrit `<sortie>_cues.json` (sous-titres affichés).
+
+## Revoir d'un coup les passages produit : `revue_passages.py`
+Quelques passages d'une vidéo finie mis bout à bout, chacun en vitesse normale (avec le son) puis au ralenti x0,5, avec en haut « 1/3 · titre » et le minutage dans la vidéo. L'élève s'en sert pour dire ce qu'il faut améliorer (ex. tous les plans où son produit apparaît).
+```bash
+python3 outils/rendu-1080/revue_passages.py finie.mp4 revue.mp4 --passage "6630-6795:Le téléphone (page produit)" --passage "3:53.5-4:00.8:Flacon, gélules" [--sans-ralenti]
+```
+- Passage en images (« 6630-6795 ») ou en heures (« 3:41.0-3:46.5 »), puis « :titre ».
+- Trouver les passages : planche d'images toutes les 2 s de toute la vidéo, puis planche serrée (une image sur 20) autour des plans repérés. Une recherche du rose de l'étiquette seule donne trop de faux (sweat rouge de l'enfant, cartes roses du téléphone).
