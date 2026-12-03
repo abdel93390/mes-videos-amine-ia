@@ -631,9 +631,10 @@ def phrases_de(n, s):
     """--redessine : phrase du plan à réécrire à l'image n, et phrases que le fond doit couvrir.
     Entre deux phrases (fondu enchaîné : les deux textes mêlés, FB1464 2:43), la plus proche, fond sur les deux."""
     if n in PH_AT: return PH_AT[n][-1], PH_AT[n]
-    if s is None: return None
-    av = [k for k, q in enumerate(PH) if s['a'] - 6 <= q['fin'] < n]
-    ap = [k for k, q in enumerate(PH) if n < q['debut'] <= s['b'] + 6]
+    # hors d'un sous-titre repéré : phrase du plan à 3 images au plus (« pas, » 0:32, « La cuisson, » 2:28 : 2-3 images sans fond)
+    a, b = (s['a'] - 6, s['b'] + 6) if s is not None else (n - 3, n + 3)
+    av = [k for k, q in enumerate(PH) if a <= q['fin'] < n]
+    ap = [k for k, q in enumerate(PH) if n < q['debut'] <= b]
     kv = max(av, key=lambda k: PH[k]['fin']) if av else None
     kp = min(ap, key=lambda k: PH[k]['debut']) if ap else None
     if kv is None and kp is None: return None
@@ -645,18 +646,19 @@ def phrases_de(n, s):
 MASQ_PH = {}
 
 
-def concorde(couvre, n, s):
-    """image hors des phrases du plan : les lettres vues (blanc bordé de noir) sont-elles bien celles des phrases voisines ?
-    (FB1464 v22, 1er rendu : « pas, » (0:32) et « ça, » (1:05), absents du plan, remplacés par la phrase d'à côté)"""
+def juge(couvre, n, s, couvert):
+    """--redessine : que montre l'image n ? (lettres blanches bordées de noir de la vidéo de base)
+    'rien' : aucune lettre (fin de phrase, trou) : pas de fond (FB1464 v22 : une phrase restait 1 image de trop à 7 endroits) ;
+    'autre' : un texte qui n'est pas une phrase voisine du plan : style d'avant (« pas, » et « ça, » remplacés par la voisine) ;
+    sinon la phrase du plan dont on voit le plus de lettres (1:25 : « elle garde tous ses nitrates. » déjà là, pas la précédente)."""
     x0 = min(PH[q]['cadre'][0] for q in couvre) - 6; y0 = min(PH[q]['cadre'][1] for q in couvre) - 6
     x1 = max(PH[q]['cadre'][2] for q in couvre) + 6; y1 = max(PH[q]['cadre'][3] for q in couvre) + 6
     if s is not None:
         t = s['texte']; x0, y0, x1, y1 = min(x0, t[0] - 4), min(y0, t[1] - 4), max(x1, t[2] + 4), max(y1, t[3] + 4)
     x0, y0, x1, y1 = max(0, x0), max(0, y0), min(W - 1, x1), min(BH - 1, y1)
-    CA = np.unpackbits(CN[n], count=BH * W).reshape(BH, W).astype(bool)
-    C = CA[y0:y1 + 1, x0:x1 + 1]
-    if C.sum() < 100: return True  # fondu : lettres mêlées, pas assez blanches pour juger
-    M = np.zeros((BH, W), bool); CAd = ndi.binary_dilation(CA, iterations=2); rap = 0.0
+    C = np.unpackbits(CN[n], count=BH * W).reshape(BH, W)[y0:y1 + 1, x0:x1 + 1].astype(bool)
+    Cd = ndi.binary_dilation(C, iterations=2)
+    M = np.zeros(C.shape, bool); rap = {}
     for q in couvre:
         if q not in MASQ_PH:
             im = Image.new('L', (W, BH)); d = ImageDraw.Draw(im)
@@ -664,12 +666,17 @@ def concorde(couvre, n, s):
                 l, t, _, _ = FONTE.getbbox(mot, anchor='lm')
                 d.text((bx[0] - l, bx[1] - B0 - t), mot, font=FONTE, fill=255, anchor='lm')
             m_ = np.asarray(im) > 100
-            MASQ_PH[q] = (m_, ndi.binary_dilation(m_, iterations=4))
-        M |= MASQ_PH[q][1]
-        rap = max(rap, (MASQ_PH[q][0] & CAd).sum() / max(1, MASQ_PH[q][0].sum()))
-    # les lettres vues sont dans la phrase (précision) ET la phrase est bien à l'image (rappel) : « pas, » tombe sous
-    # « que tu » de « quoi que tu fasses. » (précision 0,78) mais n'en montre que 8 à 13 % ; fondu de 2:43 : 63 à 71 %
-    return (C & M[y0:y1 + 1, x0:x1 + 1]).sum() >= 0.6 * C.sum() and rap >= 0.3
+            MASQ_PH[q] = (m_, ndi.binary_dilation(m_, iterations=4), max(1, int(m_.sum())))
+        m_, md, tot = MASQ_PH[q]
+        M |= md[y0:y1 + 1, x0:x1 + 1]
+        rap[q] = (m_[y0:y1 + 1, x0:x1 + 1] & Cd).sum() / tot
+    best = max(couvre, key=lambda q: rap[q])
+    if C.sum() < 100 and rap[best] < 0.15: return 'rien'
+    if couvert: return PH_AT[n][-1]
+    # les lettres vues sont dans les phrases voisines (précision) ET la phrase est bien à l'image (rappel) : « pas, » tombe
+    # sous « que tu » de « quoi que tu fasses. » (précision 0,78) mais n'en montre que 8 à 13 % ; fondu de 2:43 : 63 à 71 %
+    if C.sum() < 100 or ((C & M).sum() >= 0.6 * C.sum() and rap[best] >= 0.3): return best
+    return 'autre'
 
 
 CALQ = {}
@@ -706,7 +713,10 @@ def redessine(img, n):
     r = phrases_de(n, s)
     if r is None: return None
     k, couvre = r
-    if n not in PH_AT and not concorde(couvre, n, s): return None  # autre texte que les voisines : style d'avant
+    j = juge(couvre, n, s, n in PH_AT)
+    if j == 'rien': return img
+    if j == 'autre': return None
+    k = j
     x0 = min(PH[q]['cadre'][0] for q in couvre) - 26; y0 = min(PH[q]['cadre'][1] for q in couvre) - 16
     x1 = max(PH[q]['cadre'][2] for q in couvre) + 26; y1 = max(PH[q]['cadre'][3] for q in couvre) + 20
     x0, y0, x1, y1 = max(0, x0), max(0, y0), min(W - 1, x1), min(BH - 1, y1)
