@@ -21,7 +21,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 from scipy import ndimage as ndi
 
-VERSION = 19
+VERSION = 20
 p = argparse.ArgumentParser()
 p.add_argument('finie'); p.add_argument('sortie')
 p.add_argument('--origine', help="vidéo de la pub d'origine (même nombre d'images)")
@@ -50,6 +50,15 @@ p.add_argument('--karaoke', default='',
                help="transcription de la voix avec l'heure de chaque mot (Groq verbose_json, clé 'words') : le mot dit passe en couleur")
 p.add_argument('--couleur-karaoke', default='216,27,96', help='couleur du mot dit (rose Betalia par défaut ; jaune : 255,212,0)')
 p.add_argument('--couleur-sur-produit', default='255,212,0', help="couleur du mot dit posé sur le produit rose (le rose ne s'y lit pas)")
+p.add_argument('--redessine', action='store_true',
+               help="avec --karaoke plan.json (mots_par_police.py) : fond sombre plein serré autour des mots, qui cache tout "
+                    "(ancien texte, étiquette du flacon, craie), et sous-titre RÉÉCRIT par-dessus, net, contour noir franc, "
+                    "mot dit en couleur (v20, FB1464 : lettres de l'étiquette et craie vues à travers le fond, 2 phrases mêlées à 2:43)")
+p.add_argument('--opacite-redessin', type=float, default=0.95)
+p.add_argument('--police', default='/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf',
+               help='police des sous-titres de la vidéo de base (rendu.sous_titres.police de la fiche)')
+p.add_argument('--taille', type=int, default=45, help='taille des sous-titres de la vidéo de base (rendu.sous_titres.taille)')
+p.add_argument('--contour', type=int, default=3, help='contour noir des lettres réécrites (px)')
 A = p.parse_args()
 B0, B1 = (int(v) for v in A.bande.split(','))
 W, H = 1080, 1920
@@ -72,6 +81,19 @@ if A.karaoke:
         for _w in _kj.get('words', []):
             if any(ch.isalnum() for ch in _w.get('word', '')): VOIX.append((float(_w['start']), float(_w['end'])))
 KS = {'seg': None, 'T': None, 'mots': [], 'j0': 0}
+# --redessine : phrases du plan (texte, boîte de chaque mot écrite avec la police de la vidéo, images où chaque mot est dit)
+PH, PH_AT = [], {}
+if A.redessine:
+    if not KAR: sys.exit('--redessine demande --karaoke plan.json (outils/sous-titres-karaoke/mots_par_police.py)')
+    from PIL import ImageFont
+    FONTE = ImageFont.truetype(A.police, A.taille)
+    for _st in _kj['sous_titres']:
+        _ms = [(m['mot'], tuple(m['boite']), int(round(m['t0'] * _kf)), int(round(m['t1'] * _kf))) for m in _st['mots']]
+        if not _ms: continue
+        _bx = [m[1] for m in _ms]
+        PH.append({'debut': _st['debut'], 'fin': _st['fin'], 'mots': _ms, 'texte': _st.get('texte', ''),
+                   'cadre': (min(b[0] for b in _bx), min(b[1] for b in _bx) - B0, max(b[2] for b in _bx), max(b[3] for b in _bx) - B0)})
+        for _n in range(_st['debut'], _st['fin'] + 1): PH_AT.setdefault(_n, []).append(len(PH) - 1)
 
 
 def disposition(T):
@@ -402,7 +424,7 @@ for b in images(A.finie, f'crop={W}:{BH}:0:{B0}', W, BH):
         bb = lignes_sous_titre(b, lettres_contour(b) | (C & (lum_sat(b)[1] >= 35)), 1.0, avec_rose=False,
                                min_lettres=3 if C.sum() < 2500 else 5)
     hist.append(np.packbits(C)); somme += C; Cs.append(hist[-1])
-    if A.serre:
+    if A.serre or A.redessine:
         l_, s_ = lum_sat(b)
         CN.append(np.packbits((l_ > 200) & (s_ < 45) & (ndi.maximum_filter((l_ < 45).astype(np.uint8), size=11) > 0)))
     if len(hist) > round(3 * FPS): somme -= np.unpackbits(hist.popleft(), count=C.size).reshape(C.shape)
@@ -604,7 +626,83 @@ def bord_vide(s, n):
     return s['b'] - n < 8 and all(vide(s, m) for m in range(n, s['b'] + 1))
 
 
+def phrases_de(n, s):
+    """--redessine : phrase du plan à réécrire à l'image n, et phrases que le fond doit couvrir.
+    Entre deux phrases (fondu enchaîné : les deux textes mêlés, FB1464 2:43), la plus proche, fond sur les deux."""
+    if n in PH_AT: return PH_AT[n][-1], PH_AT[n]
+    if s is None: return None
+    av = [k for k, q in enumerate(PH) if s['a'] - 6 <= q['fin'] < n]
+    ap = [k for k, q in enumerate(PH) if n < q['debut'] <= s['b'] + 6]
+    kv = max(av, key=lambda k: PH[k]['fin']) if av else None
+    kp = min(ap, key=lambda k: PH[k]['debut']) if ap else None
+    if kv is None and kp is None: return None
+    k = kv if kp is None or (kv is not None and n - PH[kv]['fin'] <= PH[kp]['debut'] - n) else kp
+    proches = [q for q in (kv, kp) if q is not None and (n - PH[q]['fin'] <= 6 if q == kv else PH[q]['debut'] - n <= 6)]
+    return k, proches or [k]
+
+
+CALQ = {}
+
+
+def calque(k, actif):
+    """sous-titre k réécrit (RGBA, dans son cadre + 8 px) : blanc, contour noir franc, mot dit en couleur.
+    Chaque mot à la place qu'il a dans la vidéo de base (boîte du plan = la même police, même mise en page)."""
+    if (k, actif) not in CALQ:
+        x0, y0, x1, y1 = PH[k]['cadre']; m = 8
+        im = Image.new('RGBA', (x1 - x0 + 1 + 2 * m, y1 - y0 + 1 + 2 * m), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+        pos = []
+        for mot, bx, f0, f1 in PH[k]['mots']:
+            l, t, _, _ = FONTE.getbbox(mot, anchor='lm')
+            pos.append([bx[0] - l, bx[1] - B0 - t])
+        # même ligne : même hauteur (les arrondis des boîtes ne font pas sauter un mot d'un pixel)
+        for p_ in pos:
+            meme = [q[1] for q in pos if abs(q[1] - p_[1]) < 12]
+            p_.append(float(np.median(meme)))
+        for j, ((mot, bx, f0, f1), (x, _, y)) in enumerate(zip(PH[k]['mots'], pos)):
+            coul = tuple(int(v) for v in KCOUL) if j == actif else (255, 255, 255)
+            d.text((round(x) - x0 + m, round(y) - y0 + m), mot, font=FONTE, fill=coul + (255,), anchor='lm',
+                   stroke_width=A.contour, stroke_fill=(0, 0, 0, 255))
+        a = np.asarray(im, np.float32)
+        CALQ[(k, actif)] = (a[..., :3], a[..., 3:] / 255.0)
+    return CALQ[(k, actif)]
+
+
+def redessine(img, n):
+    """v20 : fond plein serré autour des mots + sous-titre réécrit. None : pas de phrase du plan ici (style d'avant)."""
+    i = seg_de[n]
+    s = segs[i] if i is not None else None
+    if n not in PH_AT and s is not None and (n > s['fin_texte'] or bord_vide(s, n)): return img
+    r = phrases_de(n, s)
+    if r is None: return None
+    k, couvre = r
+    x0 = min(PH[q]['cadre'][0] for q in couvre) - 26; y0 = min(PH[q]['cadre'][1] for q in couvre) - 16
+    x1 = max(PH[q]['cadre'][2] for q in couvre) + 26; y1 = max(PH[q]['cadre'][3] for q in couvre) + 20
+    x0, y0, x1, y1 = max(0, x0), max(0, y0), min(W - 1, x1), min(BH - 1, y1)
+    band = img[B0:B1].astype(np.float32)
+    reg = band[y0:y1 + 1, x0:x1 + 1]
+    if (x1 - x0 + 1, y1 - y0 + 1) not in MASQ: MASQ[(x1 - x0 + 1, y1 - y0 + 1)] = masque_boite(x1 - x0 + 1, y1 - y0 + 1)
+    mb = MASQ[(x1 - x0 + 1, y1 - y0 + 1)]
+    out = reg * (1 - mb * A.opacite_redessin) + 12.0 * mb * A.opacite_redessin
+    q = PH[k]
+    actif = next((j for j, (_, _, f0, f1) in enumerate(q['mots']) if f0 <= n < f1), None) if q['debut'] <= n <= q['fin'] else None
+    rgb, al = calque(k, actif)
+    cx0, cy0 = q['cadre'][0] - 8, q['cadre'][1] - 8
+    # calque posé dans la boîte (coupé au bord de l'image si besoin)
+    ax0, ay0 = max(cx0, x0), max(cy0, y0)
+    ax1, ay1 = min(cx0 + rgb.shape[1], x1 + 1), min(cy0 + rgb.shape[0], y1 + 1)
+    if ax1 > ax0 and ay1 > ay0:
+        o = out[ay0 - y0:ay1 - y0, ax0 - x0:ax1 - x0]
+        a_ = al[ay0 - cy0:ay1 - cy0, ax0 - cx0:ax1 - cx0]
+        out[ay0 - y0:ay1 - y0, ax0 - x0:ax1 - x0] = rgb[ay0 - cy0:ay1 - cy0, ax0 - cx0:ax1 - cx0] * a_ + o * (1 - a_)
+    img = img.copy()
+    img[B0 + y0:B0 + y1 + 1, x0:x1 + 1] = np.clip(out + 0.5, 0, 255).astype(np.uint8)
+    return img
+
+
 def traite(img, n):
+    if A.redessine:
+        r = redessine(img, n)
+        if r is not None: return r
     i = seg_de[n]
     if i is None: return img
     s = segs[i]
