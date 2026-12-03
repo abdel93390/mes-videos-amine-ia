@@ -294,3 +294,15 @@ Capture de l'élève (5:33, concurrent | nous) : chez le concurrent l'étiquette
   dérive sur le plan) ; fondu de 6 images quand la main lâche le pot (image 56 du plan).
 - Temps : environ 40 min pour l'essai, trop long pour l'élève (« énorme le temps que tu as pris ») : pour les plans suivants,
   reprendre directement ce script (GrabCut + mise à l'échelle dès le départ).
+
+## 03/12/2026 — MB1470 HD, pots TENUS EN MAIN (2:45 pot au ruban posé par la main, 3:47-3:56 et 3:56-4:04 papi qui parle)
+Demande de l'élève : même méthode que le pot sur la table (image GPT Image 2 + collage, sans Kling), pour les 3 plans où le pot bouge avec la main. 30 crédits Kie (3 images), 0 Kling.
+- Image de référence : une image nette du plan (pot bien de face, peu de doigts devant), envoyée à Kie avec la photo du vrai flacon. Consignes : `exemples/MB1470_HD/pots_en_main/taches.json` (« doigts exactement aux mêmes places », « garder le nœud de ruban rouge » pour le plan au ruban).
+- Vérifier chaque mot : GPT a écrit « 100% Végant » sur le badge du plan au ruban → `corriger_badge.py gpt.png photo.jpg 826,1865,960,1990 460,870,610,1025 gpt_corrige.png` (ellipse du badge mesurée, vrai badge de la photo posé dessus, couleurs calées). Les 2 autres images étaient justes.
+- Collage : `python3 pot_en_main.py seg.mp4 debut fin ref gpt.png x0,y0,x1,y1 nom [ruban] [sans=0]` (boîte = zone du pot sur l'image de référence) → `nom_frames.npy` + `nom_ref.jpg` (avant | après | masque). Puis écrire les images sans perte et les remettre avec `--remplacer`.
+  - calage GPT → plan : ECC sur le décor puis similitude SIFT étiquette → étiquette (homographie complète : déformée sur un plan, à éviter) ;
+  - suivi : homographie SIFT de l'étiquette (référence → image n), de proche en proche si l'image est floue ; coins lissés par Savitzky-Golay (une moyenne sur 5 images retardait le geste rapide du début : pot décalé de 20 px) ; images de début mal suivies prolongées depuis les bonnes voisines ;
+  - masque : silhouette du pot (rose de l'étiquette + plastique clair + ruban, reliés, trous bouchés) moins la « peau ». ATTENTION ici la peau a la même teinte que le rose de l'étiquette (rouge 168-179) : c'est la saturation qui les sépare (peau 25-125, étiquette 150-240). Les bords adoucis des lettres (rose → blanc) passent pour de la peau : dilater le rose de 7 px avant. Le plastique blanc tiède très clair (saturation < 45, luminosité > 150) n'est pas de la peau (sinon un morceau du vieux bouchon reste) ;
+  - couleurs : niveaux du blanc et du rose du nouveau pot calés sur ceux de l'ancien pot (le gain pris sur le décor éclaircissait trop le pot de 3:47 : +26 %) ; flou choisi pour avoir la même netteté que le décor.
+  - 1re image du plan au ruban (geste très rapide, flou) laissée telle quelle (`sans=0`) : 1/30 s, invisible.
+- Temps : environ 25 s par plan pour le collage ; le plus long a été de régler les masques (peau/rose) : maintenant réglés pour ce genre d'image.
