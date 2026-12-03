@@ -30,3 +30,9 @@
 ## 03/12/2026 — postit.py après l'IA de netteté (MYBEET 8 min 23, frigo 4591-4696)
 - Sur la base passée à l'IA de netteté, des pointillés de « KARDIOLOG – ZADZWONIĆ » restaient autour du texte français : le bord des lettres devient brun-rouge après l'IA et passait pour l'aimant rouge (protégé, donc pas effacé). Sur la même image agrandie en lanczos, c'était propre.
 - Corrigé : l'aimant et la main ne sont plus que les GRANDES taches (aimant : au moins 0,2 % du post-it et 60 px ; main : 400 px), les petits bords rouges des lettres sont effacés. Testé sur le plan du frigo en 1080 (début, milieu, fin du zoom) : plus aucun reste, aimant intact.
+
+## 03/12/2026 — postit.py : mode `"encre": true` pour le post-it tenu à la main (MYBEET 8 min 23, 12040-12113)
+- Avant : le trou de 2 s pendant lequel le chef de chantier tient le post-it polonais était bouché par 11 images jouées à l'endroit puis à l'envers. L'élève refuse ces allers-retours (« des mouvements bizarres »). On garde donc le vrai geste et on efface seulement le texte du post-it (il est réécrit en gros juste après, sur le frigo).
+- Le mode normal laissait « NIC » collé aux doigts : l'ombre orangée du papier sous les doigts passait pour l'aimant rouge, donc protégée.
+- `"encre": true` (avec `effacer_seul`) : seule l'encre est repeinte avec le papier autour. L'encre, c'est ce qui est plus sombre que 90 % du papier (même floue quand le post-it bouge), pris dans le papier (trous du papier, doigts compris), bord élargi de 4 px pour le halo de l'IA. Ni la peau (claire et en grande tache), ni l'aimant (rouge vif), ni le décor ne sont touchés.
+- Test : 4 images zoomées (post-it bas, en mouvement, à hauteur du torse, collé au pouce) puis une planche de tout le plan (1 image sur 5) : texte parti, main, aimant et bords du papier intacts ; il ne reste qu'une fine ombre le long du pouce, qui ressemble à l'ombre du doigt.

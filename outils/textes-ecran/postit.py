@@ -17,6 +17,24 @@ def gros(m,mini):
     if k==0:return m
     t=ndimage.sum(m,lab,range(1,k+1));garde=np.zeros(k+1,bool);garde[1:]=t>=mini
     return garde[lab]
+SEUIL,ELARGIR=0.9,4  # encre : plus sombre que 90 % du papier, bord des lettres élargi de 4 px (halo laissé par l'IA de netteté)
+def encre(im,A,R,r,g,bl,jaune,z):
+    """Efface seulement l'encre d'un post-it tenu à la main (rien d'autre n'est repeint : doigts, ombres, aimant, décor).
+    Encre = plus sombre que le papier autour (même floue quand le post-it bouge), enfermée par le papier (et les doigts posés dessus),
+    hors de la peau. Après l'IA de netteté, le bord des lettres est brun-rouge : la peau doit donc être claire ET en grande tache."""
+    m=ndimage.binary_closing(jaune,np.ones((7,7)));lab,k=ndimage.label(m)
+    if k==0:return im
+    t=ndimage.sum(m,lab,range(1,k+1));j=int(np.argmax(t))+1
+    if t[j-1]<500:return im
+    comp=lab==j;s_=max(3,0.05*np.ptp(np.where(comp)[1]))
+    peau=ndimage.binary_dilation(gros((r-g>40)&(g-bl<60)&(r>110)&(R.mean(-1)>115),300),iterations=1)  # > 115 : le bord brun des lettres collées au doigt n'est pas de la peau
+    aimant=ndimage.binary_dilation((r>g+90)&(r>bl+90),iterations=3)
+    note=ndimage.binary_fill_holes(ndimage.binary_closing(comp|peau|aimant,np.ones((9,9))))&ndimage.binary_dilation(comp,iterations=6)&~peau&~aimant
+    def lisse(p):return np.stack([ndimage.gaussian_filter(R[...,c]*p,s_) for c in range(3)],-1)/np.maximum(ndimage.gaussian_filter(p,s_)[...,None],1e-3)
+    lum=R.mean(-1);fond=lisse((comp&jaune).astype(np.float32));ink=note&(lum<SEUIL*fond.mean(-1))
+    fond=lisse((comp&jaune&~ndimage.binary_dilation(ink,iterations=ELARGIR+2)).astype(np.float32))  # papier loin de l'encre : pas de gris dans le fond
+    ink=ndimage.binary_dilation(note&(lum<SEUIL*fond.mean(-1)),iterations=ELARGIR)&note
+    R[ink]=fond[ink];out=A.copy();x0,y0,x1,y1=z;out[y0:y1,x0:x1]=R;return np.clip(out,0,255).astype(np.uint8)
 def traite(n,im,R_,lignes,incl):
     for pl in R_:
         a,b=pl['images']
@@ -24,6 +42,7 @@ def traite(n,im,R_,lignes,incl):
     else:return im
     rx0,ry0,rx1,ry1=pl['zone'];A=im.astype(np.float32);R=A[ry0:ry1,rx0:rx1];r,g,bl=R[...,0],R[...,1],R[...,2]
     jaune=(r>165)&(g>135)&(bl<150)&(r-bl>65)&(g-bl>45)
+    if pl.get('encre'):return encre(im,A,R,r,g,bl,jaune,(rx0,ry0,rx1,ry1))
     m=ndimage.binary_closing(jaune,np.ones((7,7)));lab,k=ndimage.label(m)
     if k==0:return im
     tailles=ndimage.sum(m,lab,range(1,k+1));j=int(np.argmax(tailles))+1

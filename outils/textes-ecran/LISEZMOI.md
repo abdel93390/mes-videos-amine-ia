@@ -7,6 +7,7 @@ Polices : `bash /home/user/mes-videos-amine-ia/outils/polices/installer.sh` d'ab
 Suit le post-it jaune image par image (même s'il bouge ou si la caméra zoome), refait le fond du papier, garde l'aimant et la main, et écrit le texte en Permanent Marker.
 À lancer sur la base vidéo (`src.mp4`, en gardant `src_origine.mp4`), avant le rendu. Exemple de réglages dans le haut du script.
 Post-it petit (texte de moins de 8 px) ou très penché : `"effacer_seul": true` (texte effacé, rien de réécrit), ou remplacer le plan par des images voisines.
+Post-it tenu à la main (doigts posés dessus, il bouge) : `"effacer_seul": true, "encre": true` : seule lencre
 
 ## Badges jaunes arrondis — `badges_jaunes.py`
 `python3 .../textes-ecran/badges_jaunes.py travail/<REF> badges.json [--echelle 3]` : repère chaque badge image par image (apparition animée comprise) et le réécrit (patchs dans la fiche).
