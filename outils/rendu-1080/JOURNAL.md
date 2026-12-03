@@ -205,3 +205,9 @@ Le karaoké de `bandeau.py` écrit dans un bandeau blanc. Sur MYB3, les sous-tit
 - Passages trouvés dans la v08 (5:33) : téléphone avec la page produit 3:41.0-3:46.5 (6630-6795), flacon sur le plan de travail puis gélules dans la main 3:53.5-4:00.8 (7005-7225), plan final 5:24.5-5:33 (9735-9991). Vidéo de 64 s (normal + ralenti), 38 Mo.
 - Recherche du rose de l'étiquette (216x384, une image sur 5) : 31 passages candidats, presque tous faux (sweat rouge de l'enfant, cartes roses de recherche sur le téléphone, mots karaoké roses). La planche toutes les 2 s regardée à l'œil a confirmé les 3 seuls passages.
 - Vu au passage : les gélules dans la main (3:56-4:00) sont celles d'origine, petites et un peu floues ; elles passent pour des gélules quelconques. Les changer demanderait une vidéo IA (gélules en mouvement dans la main).
+
+## 03/12/2026 — `couper_passage.py` : passage enlevé d'une vidéo finie (MYBEET v08 -> v09)
+- Demande de l'élève : « supprime le passage entre 1:29 et 1:31 ». C'était le gros plan du téléphone dans la voiture (images 2666-2752, 1:28.9-1:31.7, musique seule, aucune réplique) : plan enlevé en entier (2,9 s) pour ne pas laisser 0,7 s de plan.
+- Les deux coupes tombaient sur des images clés : aucune image réencodée (1er essai planté sur un morceau vide, corrigé).
+- Vérifié : 9 905 images ; empreinte de chaque image identique à la v08 avant et après la coupe ; son calé (décalage 0,0 ms à 60, 120, 200 et 320 s) ; pas de saut de niveau à la coupe ; -14,0 LUFS.
+- Comparatif refait avec les mêmes images enlevées du concurrent : synchronisé jusqu'à la fin.
