@@ -28,6 +28,7 @@ Marche bien quand l'étiquette est assez grande et que les deux étiquettes ont 
 - `inserer_clips.py entree.mp4 sortie.mp4 "clip.mp4:a-b;clip2.mp4:c-d:K;..."` : remplace plusieurs plans par des clips animés en un seul passage (mise en 1080x1920 à 30 i/s). `K` : ne garder que les K premières images (avant un défaut), puis aller-retour.
 - `coller_etiquette.py entree.mp4 sortie.mp4 nb fps x0 y0 x1 y1 [image_nette.png]` (ou `POLY="x,y;x,y;..."` pour une zone penchée) : recolle sur toutes les images l'étiquette nette de l'image d'origine, suivie par ECC affine. Pour un pot qui bouge peu ; si la corrélation tombe sous 0,9 ou si l'étiquette se dédouble sur la planche : ne pas l'utiliser.
 - `verif_zone.py planche.jpg clip.mp4 nb x0 y0 x1 y1` : planche de contrôle (une image sur 3, recadrée sur le pot).
+- Plan d'une vidéo FINIE refait par Kie (images GPT Image 2 validées par l'élève, puis Kling 4.0 `keyframe-to-video` : vraie 1re image, image clé, dernière image) : textes de la finie remis en calques, sans les redessiner. Exemple complet et coûts : `exemples/MYBEET_HD/fin_kling/` et JOURNAL du 03/12/2026.
 
 ## Refaire toute l'étiquette d'un pot vu de face dans une vidéo FINIE — `reetiqueter_pot.py` (01/12/2026, FB1464)
 Pour un pot posé (immobile dans chaque plan) ou qui entre en glissant, quand la source propre n'existe plus :

@@ -1,0 +1,18 @@
+[
+ {
+  "nom": "kie_fin_075",
+  "images": [
+   "https://raw.githubusercontent.com/abdel93390/mes-videos-amine-ia/b1a7368aaded9393af0e679eb8aa3d3a502a349c/kie/MYBEET_fin/plan_075.jpg",
+   "https://raw.githubusercontent.com/abdel93390/mes-videos-amine-ia/1fc67427591015790d6e685f58ebc4a67e8db350/kie/MYBEET_HD/flacon_betalia.jpg"
+  ],
+  "consigne": "Image 1 is a frame from a 3D animated ad. Recreate image 1 exactly: same garden patio, same round stone table, same chairs and cushions, same plants, lavender, trees and house, same camera framing and crop, same sunlight and leaf shadows, colors, depth of field and style. Replace ONLY the MyBeet supplement bottle standing on the table with the Betalia bottle shown in image 2: same size, position, perspective and angle as the original bottle, standing upright on the table, label facing the camera. Copy the Betalia label exactly from image 2: white cap, pink label, 'Betalia' logo with its leaf, 'EXTRAIT DE BETTERAVE', 'FER | VITAMINE C', the white pill 'Complément alimentaire', '60 gélules' and the round '100% végan' badge, all spelled exactly like image 2. No MyBeet text anywhere. Remove every text overlay: no '2+1 GRATIS', no '90 DNI GWARANCJI', no 'Link poniżej', no subtitles, no captions, no stickers, no badges. Change nothing else in the picture."
+ },
+ {
+  "nom": "kie_fin_238",
+  "images": [
+   "https://raw.githubusercontent.com/abdel93390/mes-videos-amine-ia/b1a7368aaded9393af0e679eb8aa3d3a502a349c/kie/MYBEET_fin/plan_238.jpg",
+   "https://raw.githubusercontent.com/abdel93390/mes-videos-amine-ia/1fc67427591015790d6e685f58ebc4a67e8db350/kie/MYBEET_HD/flacon_betalia.jpg"
+  ],
+  "consigne": "Image 1 is a frame from a 3D animated ad: a close-up of a supplement bottle standing on a garden table. Recreate image 1 exactly: same blurred garden background, same table surface, same camera framing and crop, same sunlight, colors, depth of field and style. Replace ONLY the MyBeet supplement bottle with the Betalia bottle shown in image 2: same size, position, perspective and angle as the original bottle, label facing the camera, sharp. Copy the Betalia label exactly from image 2: white cap, pink label, 'Betalia' logo with its leaf, 'EXTRAIT DE BETTERAVE', 'FER | VITAMINE C', the white pill 'Complément alimentaire', '60 gélules' and the round '100% végan' badge, all spelled exactly like image 2. No MyBeet text anywhere. Remove every text overlay: no '2+1 GRATIS', no '90 DNI GWARANCJI', no 'Link poniżej', no subtitles, no captions, no stickers, no badges. Change nothing else in the picture."
+ }
+]
