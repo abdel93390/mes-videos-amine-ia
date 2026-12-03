@@ -1,0 +1,8 @@
+Contrôle MYBEET v08 HD (03/12/2026)
+- 1080x1920, 30 images/s, 9 992 images, 333,07 s ; son identique à la v05 (même empreinte), -14,0 LUFS (LRA 6,3).
+- Parties : 4 morceaux coupés sans recompression ; recollés, image identique à la vidéo entière (même empreinte MD5 de l'image).
+- Plan de fin 9750-9991 (Kling) : 239 images, aucune image manquante ; badges « 2+1 OFFERTE », « GARANTIE 90 JOURS », « Lien ci-dessous » et sous-titres remis à leurs images ; plus de flash polonais ni de case sombre vide sur ce plan.
+- Plan cuisine 7012-7065 : flacon Betalia collé et suivi image par image (écart moyen 0,15 px, max 1,1 px) ; plus d'étiquette polonaise pendant le fondu ; image hors du plan non recompressée (remplacer_plan.py, morceau 7000-7065).
+- Passages produit revus image par image, normal + ralenti (revue_passages.py) : téléphone 3:41-3:46 (page Betalia nette), flacon 3:53-3:55, gélules 3:56-4:00 (celles d'origine), fin 5:25-5:33.
+- Planche d'une image toutes les 2 s sur toute la vidéo : aucun texte polonais vu, aucune image noire hors des fondus d'origine.
+- Reste connu, accepté : cases sombres vides 1 à 8 images entre deux phrases (elles cachent la zone de l'ancien sous-titre effacé) ; à 3:42, « Fait à basse » écrit hors du fond sombre (sur le téléphone).
