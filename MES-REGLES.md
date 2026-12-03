@@ -115,6 +115,7 @@ Avant de générer les voix, envoyer dans la conversation le script français co
 ## Livraison : la vidéo dans la conversation
 Envoyer la vidéo finie directement dans la conversation (outil d'envoi de fichier) : c'est la livraison principale. L'élève ne veut pas passer par le lien GitHub pour la récupérer.
 Et toujours la garder pour de bon (l'élève, 02/12/2026 : « tu étais censé la garder ») : `livrer.sh` avec un .md en premier (il explique comment recoller), la vidéo en parties de moins de 100 Mo (`ffmpeg -i <finie.mp4> -map 0 -c copy -f segment -segment_time 126 -segment_start_number 1 -reset_timestamps 1 <nom>_partie%d.mp4`), `fiche.json` et `controle.txt`. Exemple : `livraisons/2026-12-03/MYBEET_HD_FR_9x16_1080/`.
+Les parties vidéo restent sur la branche de la session, pas sur `main` : chaque nouvelle session télécharge tout `main`, et chaque vidéo de 8 min y ajouterait environ 270 Mo. Après une livraison, une amélioration se pousse sur `main` depuis une copie propre (`git fetch origin main && git checkout -b ranger origin/main`, `git cherry-pick <commit>`, `git push origin HEAD:main`), jamais avec `HEAD:main` depuis la branche de la session. Le 03/12/2026, les 4 parties de MYBEET HD sont parties sur `main` par erreur, de cette façon.
 
 ## Voix : choisir sur un extrait de la vidéo (« bande-annonce »)
 Avec la voix gratuite, l'extrait se fait avec les voix A et B (section « Voix gratuite » plus haut), sans coût. Ce qui suit vaut quand l'élève demande ElevenLabs.
