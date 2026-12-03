@@ -54,7 +54,8 @@ p.add_argument('--redessine', action='store_true',
                help="avec --karaoke plan.json (mots_par_police.py) : fond sombre plein serré autour des mots, qui cache tout "
                     "(ancien texte, étiquette du flacon, craie), et sous-titre RÉÉCRIT par-dessus, net, contour noir franc, "
                     "mot dit en couleur (v20, FB1464 : lettres de l'étiquette et craie vues à travers le fond, 2 phrases mêlées à 2:43)")
-p.add_argument('--opacite-redessin', type=float, default=0.95)
+p.add_argument('--opacite-redessin', type=float, default=0.98,
+               help="0,95 laissait voir l'ancien texte en gris pâle là où il diffère du nouveau (fondu de FB1464 2:43)")
 p.add_argument('--police', default='/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf',
                help='police des sous-titres de la vidéo de base (rendu.sous_titres.police de la fiche)')
 p.add_argument('--taille', type=int, default=45, help='taille des sous-titres de la vidéo de base (rendu.sous_titres.taille)')
