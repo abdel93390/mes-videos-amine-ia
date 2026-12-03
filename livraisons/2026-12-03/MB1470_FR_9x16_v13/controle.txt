@@ -1,0 +1,10 @@
+Contrôle MB1470 v13 (03/12/2026)
+- Vidéo : 1080x1920, 30 i/s, 7782 images (= original), 259,4 s ; son de la v10, -14,4 LUFS intégrés.
+- Seul changement par rapport à la v12 (contrôlée seconde par seconde, voir son controle.txt) : plan de profil 2:57, images 5298-5388.
+  Comparaison v12 / v13 image par image : 91 images changées, toutes dans 5298-5388 ; ailleurs écart moyen max 0,38 (bruit de compression).
+  Aucune image identique à la précédente (aucune image figée) sur toute la vidéo.
+- Plan refait par Higgsfield (kling4_0, video-edit, 1080p, 3 s) : pot Betalia avec le ruban rouge, « Betalia » et « EXTRAIT DE BETTERAVE »
+  lisibles et stables sur les 91 images (planche toutes les 6 images), visage, gestes et cadrage identiques à l'entrée
+  (ECC : échelle 1,000 ± 0,004, décalage < 3 px). Couleurs recalées (droite par canal, hors du pot), 24 -> 30 i/s par flux optique.
+- Raccords 5297 | 5298 et 5388 | 5389 (carton « LE PREMIER MOIS ») propres. Pas de sous-titre dans ce plan.
+- Vidéo « concurrent | notre version » des 5 apparitions du produit refaite avec la v13 et regardée moment par moment.
