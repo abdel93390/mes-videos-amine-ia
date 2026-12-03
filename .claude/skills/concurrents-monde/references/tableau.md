@@ -1,7 +1,7 @@
 # Tableau Google Sheet
 
 Un onglet par produit : « Concurrents – <produit> ». Lire l'en-tête existant avant d'écrire ; ne jamais écraser une ligne ; pas de doublon (même domaine = même ligne).
-Seulement des boutiques Shopify (test Shopify passé) avec au moins une pub active pour ce produit le jour du relevé.
+Seulement des boutiques Shopify (test Shopify passé) avec des pubs actives pour ce produit le jour du relevé ET plus de 3 pubs qui respectent les critères de l'utilisateur (✅ ou 🟡, voir SKILL.md). Les 🆕 et ⏳ à surveiller : dans un bloc à part, sous le bloc 1.
 
 ## Bloc 1 : une ligne par boutique concurrente
 | Colonne | Contenu |
@@ -18,6 +18,9 @@ Seulement des boutiques Shopify (test Shopify passé) avec au moins une pub acti
 | Prix (€) | au taux du jour |
 | Offre | lots, promo, cadeau, livraison, garantie |
 | Pubs actives | nombre (au moins 1) + source (Meta / TrendTrack) |
+| Pubs de 5 jours ou plus | nombre de pubs actives de ce produit lancées il y a 5 jours ou plus (date de début Meta) |
+| Vues / dépense | 400 000 vues ou plus, ou 60-70 €/jour ou plus : nombre de pubs qui passent + source (Meta Reveal EU Spend / TrendTrack estimation), ou « non publiées (hors UE) » |
+| Tes critères | ✅ vérifiés / 🟡 dépense à confirmer / ⏳ à surveiller / ❌ / ❔ |
 | Plus ancienne pub active | date (JJ/MM/AAAA) |
 | Nouvelles pubs 14 j | oui / non |
 | Meilleure pub | lien |

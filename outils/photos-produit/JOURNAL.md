@@ -261,3 +261,7 @@ Capture de l'élève (5:33, concurrent | nous) : chez le concurrent l'étiquette
 - Piège : `-shortest` avec le son de la v05 coupe une image (238 au lieu de 239) : `-af apad -t <durée exacte>`.
 - À retenir : pour un plan Kie qui remplace un plan d'une vidéo finie, garder les textes de la finie en calques plutôt que
   de les redessiner (même police, même place, même minutage, à coup sûr).
+- Remis dans la vidéo entière (v07) avec `outils/rendu-1080/remplacer_plan.py v05.mp4 plan.mp4 9750 v07.mp4` : seul le morceau
+  depuis l'image clé d'avant (9647) est réencodé, 1 min 40 ; 9 992 images, son identique (même md5), écart 0,35 au plus hors du plan.
+  Les 3 images de fond vide juste avant la coupe (9750-9752) : lettres du sous-titre précédent recopiées dessus, le plan
+  « sans perte » commence donc à 9750. Comparatif « CONCURRENT | AVANT | APRÈS » refait avec `comparer.sh` (4 min).

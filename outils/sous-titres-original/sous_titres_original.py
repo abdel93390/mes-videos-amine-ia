@@ -83,6 +83,17 @@ if a.fond_sombre:
     PR=set()
     for p_ in filter(None,a.produit.split(',')):
         u,v=map(int,p_.split('-'));PR.update(range(u,v+1))
+    # ancien sous-titre encore là alors que la carte française est finie (ou pas commencée) : la carte la plus proche
+    # reste affichée (ou arrive plus tôt), 20 images au plus, pour ne jamais montrer une barre vide (MB1470, 03/12/2026)
+    cv=set(o for c in cartes for o in range(c[0],c[1]+1));g=[o for o in sorted(SB) if o not in cv and o not in PR];runs=[]
+    for o in g:
+        if runs and o-runs[-1][1]<=1:runs[-1][1]=o
+        else:runs.append([o,o])
+    for g0,g1 in runs:
+        pv=[c for c in cartes if c[1]<g0];nx=[c for c in cartes if c[0]>g1]
+        dp=g0-pv[-1][1] if pv else 10**6;dn=nx[0][0]-g1 if nx else 10**6
+        if dn<dp and dn<=20:nx[0][0]=g0
+        elif dp<=20:pv[-1][1]=g1
     mx,my=map(int,a.marge.split(','));BC=[]
     for i0,i1,l in cartes:
         b=boite_texte(l);jaune=any(c==(255,212,0) for li in l for _,c in li)
