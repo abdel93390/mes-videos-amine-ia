@@ -26,3 +26,7 @@
 ## 02/12/2026 — MYBEET 8 min 23 refait en HD (1080) : post-it du gros plan et carte de fin
 - Post-it en 1080 : mêmes réglages que la v1 avec les zones x3. Gros plan : zone élargie jusqu'au bord droit (1080) — un trait de « ZADZWONIĆ » restait à 12124 ; et les 2 images où le post-it sort du cadre (12125-12126, flou de mouvement) passent en `effacer_seul` : le polonais flou s'y voyait aussi dans la v01.
 - `patchs_fondu.py` (nouveau) : dans la v01, pendant le fondu au noir final (15044-15085), le suivi des pastilles rapetissait les patchs et « 2+1 GRATIS / 90 DNI GWARANCJI / Link poniżej » revenaient sur la dernière seconde. Le dernier patch de chaque texte est repris sur chaque image du fondu, couleurs multipliées par la lumière de l'image. Testé : pastilles françaises jusqu'au noir, plus aucune lettre polonaise.
+
+## 03/12/2026 — postit.py après l'IA de netteté (MYBEET 8 min 23, frigo 4591-4696)
+- Sur la base passée à l'IA de netteté, des pointillés de « KARDIOLOG – ZADZWONIĆ » restaient autour du texte français : le bord des lettres devient brun-rouge après l'IA et passait pour l'aimant rouge (protégé, donc pas effacé). Sur la même image agrandie en lanczos, c'était propre.
+- Corrigé : l'aimant et la main ne sont plus que les GRANDES taches (aimant : au moins 0,2 % du post-it et 60 px ; main : 400 px), les petits bords rouges des lettres sont effacés. Testé sur le plan du frigo en 1080 (début, milieu, fin du zoom) : plus aucun reste, aimant intact.

@@ -12,6 +12,11 @@ from PIL import Image,ImageDraw,ImageFont
 sys.path.insert(0,'/home/user/amine-monteur-video-ia/amine/scripts')
 from common import lire_images,probe,FF
 FONT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','polices','PermanentMarker-Regular.ttf')
+def gros(m,mini):
+    lab,k=ndimage.label(m)
+    if k==0:return m
+    t=ndimage.sum(m,lab,range(1,k+1));garde=np.zeros(k+1,bool);garde[1:]=t>=mini
+    return garde[lab]
 def traite(n,im,R_,lignes,incl):
     for pl in R_:
         a,b=pl['images']
@@ -29,8 +34,10 @@ def traite(n,im,R_,lignes,incl):
     yy,xx=np.where(comp);pts=np.c_[xx,yy];hu=ConvexHull(pts);mk=Image.new('L',(comp.shape[1],comp.shape[0]),0)
     ImageDraw.Draw(mk).polygon([tuple(map(float,pts[v])) for v in hu.vertices],fill=1);note=np.asarray(mk,bool)|ndimage.binary_fill_holes(comp)
     ys,xs=np.where(note);x0,x1,y0,y1=xs.min(),xs.max(),ys.min(),ys.max();w,h=x1-x0,y1-y0
-    peau=ndimage.binary_dilation(ndimage.binary_opening((r>150)&(r-g>38)&(g-bl<60)&(bl>80),np.ones((5,5))),iterations=2)  # main (le jaune du papier n'est pas de la peau)
-    pin=ndimage.binary_dilation((r>g+50)&(r>bl+50)&(r>80)&~peau,iterations=max(2,int(0.02*np.ptp(xx))))  # aimant rouge
+    peau=ndimage.binary_dilation(gros(ndimage.binary_opening((r>150)&(r-g>38)&(g-bl<60)&(bl>80),np.ones((5,5))),400),iterations=2)  # main (le jaune du papier n'est pas de la peau)
+    pin=ndimage.binary_dilation(gros((r>g+50)&(r>bl+50)&(r>80)&~peau,max(60,int(0.002*w*h))),iterations=max(2,int(0.02*np.ptp(xx))))  # aimant rouge
+    # gros() : seules les grandes taches comptent (l'aimant, la main). Après l'IA de netteté, le bord des lettres devient
+    # brun-rouge : sans ce tri, il passait pour l'aimant, était protégé, et des pointillés du texte d'origine restaient (MYBEET 03/12/2026).
     propre=(jaune&note&~pin&~peau).astype(np.float32);s_=max(3,0.06*w)
     fond=np.stack([ndimage.gaussian_filter(R[...,c]*propre,s_) for c in range(3)],-1)/np.maximum(ndimage.gaussian_filter(propre,s_)[...,None],1e-3)
     zone=note&~peau&~pin&~ndimage.binary_dilation(~note,iterations=2);R[zone]=fond[zone]
