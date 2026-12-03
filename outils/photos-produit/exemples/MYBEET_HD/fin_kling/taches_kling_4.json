@@ -1,0 +1,16 @@
+[
+ {
+  "nom": "kfin",
+  "model": "kling-4.0/keyframe-to-video",
+  "input": {
+   "prompt": "3D animated commercial, same realistic 3D style, same sunny garden patio, same round stone table, same lighting and leaf shadows. Continuous single shot, no cut. In @first_frame the garden table is empty. A man's hand and forearm enter from the right holding the Betalia supplement bottle, place it upright in the center of the table, let go and leave the frame to the right, leaving the Betalia bottle standing alone on the table (@keyframe_1). Then the camera slowly and smoothly pushes in toward the bottle until the close-up of @last_frame. The bottle does not move after it is placed. The Betalia label stays exactly as in the frames, sharp, readable and unchanged during the whole shot: white cap, pink label, 'Betalia', 'EXTRAIT DE BETTERAVE', 'FER | VITAMINE C', 'Complément alimentaire', '60 gélules', '100% végan'. Natural, smooth, gentle movements. No text overlay, no subtitles, no badge, no logo.",
+   "duration": 8,
+   "resolution": "720p",
+   "first_frame_url": "https://raw.githubusercontent.com/abdel93390/mes-videos-amine-ia/66000c2f0a955da82b9796b9b6a620a8794be9b5/kie/MYBEET_fin/premiere_000.jpg",
+   "keyframe_urls": [
+    "https://raw.githubusercontent.com/abdel93390/mes-videos-amine-ia/66000c2f0a955da82b9796b9b6a620a8794be9b5/kie/MYBEET_fin/kie_fin_075.jpg"
+   ],
+   "last_frame_url": "https://raw.githubusercontent.com/abdel93390/mes-videos-amine-ia/66000c2f0a955da82b9796b9b6a620a8794be9b5/kie/MYBEET_fin/kie_fin_238.jpg"
+  }
+ }
+]

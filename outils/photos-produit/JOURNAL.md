@@ -236,3 +236,28 @@ Capture de l'élève (5:33, concurrent | nous) : chez le concurrent l'étiquette
   --proportions 0:1.12,12:1.12,21:1.31,27:1.31`, puis `etiquette_en_main.py crop.mp4 ... --ref 0 --coins-ref <coins image 0>
   --coins-images coins.json --net --net-flou 1.1 --forme coins --segment`. 20 s pour 28 images.
 - À retenir : avant de lancer l'IA, regarder le plan ENTIER image par image (début et fin du mouvement compris).
+
+## 03/12/2026 — MYBEET HD, plan de fin (une main pose le flacon, puis zoom) refait par Kie : GPT Image 2 puis Kling 4.0 (248 crédits)
+- Méthode demandée par l'élève (« l'autre agent m'a gaspillé 1000 crédits ») : d'abord les IMAGES, validées par lui, ensuite seulement l'animation.
+  1. `kie_taches.py` + `gpt-image-2-image-to-image` (9:16, 2K) : image 1 = l'image du plan, image 2 = photo du flacon Betalia.
+     2 images (flacon posé, k=75 ; gros plan, k=238) : 2 x 10 crédits, justes du premier coup (« c'est parfait »).
+  2. `kling-4.0/keyframe-to-video` 8 s 720p : `first_frame_url` = vraie 1re image du plan (table vide), `keyframe_urls` = [image k=75],
+     `last_frame_url` = image k=238. 228 crédits (28,5 par seconde), environ 5 min, bon du premier coup : main naturelle,
+     flacon posé debout, étiquette exacte et stable pendant tout le zoom. Consignes : `exemples/MYBEET_HD/fin_kling/taches_*.json`.
+- 1re image propre (les textes polonais de la source dessus) : LaMa de l'effaceur (`~/.cache/effaceur/env/bin/python`,
+  `torch.jit.load('/root/.cache/effaceur/big-lama.pt')`, cadre multiple de 8, bord fondu). Ratés avant : `cv2.inpaint` (ombre des
+  lettres + tache) ; recoller la zone de l'image Kie alignée par ECC (double contour : parallaxe).
+- Sortie Kling : 193 images à 24 i/s -> `retemps.py ... 239 --taille 720x1280` -> `agrandir_rapide.py --int8 --sans-perte` (125 s).
+- Textes de la v05 remis SANS les refaire (`exemples/MYBEET_HD/fin_kling/calques_fin.py` puis `habiller_fin.py`) :
+  - Badges fixes (« 2+1 OFFERTE », « GARANTIE 90 JOURS », « Lien ci-dessous ») : calque couleur + transparence tiré de la v05,
+    sur les images où le fond bouge (zoom) : transparence = 1 - écart-type du pixel / écart-type du fond voisin ; couleur des bords
+    = (médiane - (1 - a) x fond moyen) / a. Le contour sombre et l'ombre sont gardés. Ils apparaissent aux mêmes images que la v05.
+  - Sous-titres : fond sombre mesuré sur la v05 (rangées et colonnes toujours sombres autour des mots de `karaoke_plan.json`),
+    refait sur le nouveau décor (arrondi 28, noir 12, opacité 0,8) ; lettres (blanc + mot rose du karaoké) recopiées de la v05,
+    élargies de 6 px pour le contour noir. Vérifié : le fond reste sous le flacon pendant le zoom (environ 20 px d'écart à la fin).
+- Défauts de la v05 vus en passant (absents du nouveau plan) : 1 image de texte polonais juste avant chaque badge
+  (9766, 9781, 9796 : « 90 DNI GWARANCJI », « link poniżej ») ; fonds vides 9750-9754, 9785-9789, 9840, 9893.
+  Ici, un trou de 7 images au plus entre deux sous-titres garde le texte précédent (ni fond vide ni clignotement).
+- Piège : `-shortest` avec le son de la v05 coupe une image (238 au lieu de 239) : `-af apad -t <durée exacte>`.
+- À retenir : pour un plan Kie qui remplace un plan d'une vidéo finie, garder les textes de la finie en calques plutôt que
+  de les redessiner (même police, même place, même minutage, à coup sûr).
