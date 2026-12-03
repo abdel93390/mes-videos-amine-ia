@@ -27,6 +27,7 @@ L'utilisateur vend des produits avec des pubs Meta. Il t'envoie **un** produit. 
 
 Lire la date du jour (`date -u +%F` ; hier : `date -u -d yesterday +%F`), puis `check_credits` (TrendTrack). Annoncer en 3 lignes : plan, crédits prévus (au plus le plafond), temps (voir `JOURNAL.md` pour les durées réelles). Attendre « ok ».
 Pas de crédits TrendTrack, ou connecteur absent : tout faire avec Meta et Chrome, et dire ce qui n'a pas pu être vérifié.
+Attention : `check_credits` montre les crédits de tout l'espace, pas la part de l'utilisateur. Si le 1er appel répond « API member quota is exhausted », sa part est épuisée : seul le propriétaire de l'espace peut l'augmenter (sinon, attendre le renouvellement). Le dire, et continuer en gratuit (03/12/2026).
 
 ## 1. Fiche d'identité du produit (gratuit)
 - Fiche Shopify : ajouter `.json` au lien du produit (`…/products/<nom>.json`) : titre, description, prix, variantes (lots), photos. Autre site : lire la page (web-fetch, sinon Chrome).
@@ -57,6 +58,9 @@ Tenir une liste de travail : une ligne par boutique (nom, domaine, pays, où ell
 **B. Pubs Meta, langue par langue (gratuit)**
 - `ads_library_search` : `ad_active_status` ACTIVE, `search_terms` = un nom de recherche dans la langue, `countries` = tous les pays de cette langue (`references/pays.md`), limit 50. 2 ou 3 noms par langue. Puis les noms anglais sur tous les pays européens : beaucoup de boutiques font leurs pubs en anglais partout.
 - Noter pour chaque annonceur : page, lien de la pub, **date de début** (→ jours actifs ; aujourd'hui ou hier = 🆕), pays, **domaine de la page de destination** (pour le test Shopify).
+- **Les bons mots** (essai du 03/12/2026) : les phrases longues et génériques (« glow in the dark drawing board ») ne renvoient que du bruit (pubs de romans). Le **nom de marque du produit** (ex. « Glowscape ») et les termes courts de chaque langue (« dessin lumineux », « Leuchtmaltafel », « pizarra luminosa », « lavagna luminosa », « świecąca tablica », « rita med ljus ») marchent. Les résultats arrivent du plus récent au plus ancien, 50 au plus, sans page suivante.
+- L'outil ne donne ni le texte, ni l'image, ni le lien de la pub : seulement la page, le titre du lien et la date. Le domaine se trouve à l'étape 3.
+- Beaucoup de recherches : les répartir entre 2 agents (anglais + allemand + français + néerlandais ; autres langues), avec les paramètres exacts de l'outil, et leur demander une liste courte par page (environ 9 min chacun).
 - **Hors UE (USA, Canada, Australie)** : la bibliothèque y montre moins de choses. Si un pays hors UE ne renvoie rien, vérifier dans Chrome (facebook.com/ads/library, pays + mot-clé) ; sinon écrire « non vérifié ». Jamais « 0 concurrent » sur la seule bibliothèque Meta.
 - L'outil répond qu'il faut un compte pub actif : passer par Chrome, ou le dire.
 
@@ -77,6 +81,9 @@ Tenir une liste de travail : une ligne par boutique (nom, domaine, pays, où ell
 - En option, dans le plafond : `search_tiktok_library` (`has_shop_linked` yes, limit 10).
 
 ## 3. Trier et vérifier
+- **Trouver le domaine d'une page** (sans TrendTrack) : essayer le nom de la page avec les fins courantes (`.com`, `.shop`, `.store`, `.fr`, `.de`, `.es`, `.it`, `.pl`, `.se`, `.hu`, `.sk`, `.lt`, `try<nom>.com`…) et garder celui dont `/products.json` liste le produit. `https://<domaine>/meta.json` donne aussi, gratuitement, le pays et la monnaie de la boutique. Pas trouvé : « boutique non vérifiée », dans une liste à part (pas dans les concurrents confirmés).
+- **Même nom ≠ même produit : toujours regarder la photo.** Exemple du 03/12/2026 : en Europe, « tableau lumineux / pizarra luminosa / LumiBoard » était un tableau LED en plexiglas avec feutres fluo, pas la surface qui brille avec un stylo lumière. Même promesse, autre produit : écarté, mais signalé comme alternative pour le client.
+- **Retrouver l'original** : la boutique dont le produit a la date `published_at` la plus ancienne, avec le symbole ™ ou son logo sur les photos, est souvent la marque. Photos de la marque reprises par d'autres (logo changé ou gardé) = risque de plainte : le dire.
 - **Test Shopify (gratuit), pour chaque domaine** : `curl -s -m 15 -o /dev/null -w "%{http_code}" "https://<domaine>/products.json?limit=1"` répond 200, ou l'en-tête de la page d'accueil contient `powered-by: Shopify` (`curl -sI https://<domaine>/`). Sans terminal : ouvrir `https://<domaine>/products.json` dans Chrome (une liste de produits en JSON = Shopify). Pas Shopify = retiré, compté dans « écartés ».
 - **Test pub active** : au moins une pub active le jour du relevé qui montre ce produit ou mène à sa page. Preuves acceptées : pub trouvée par `ads_library_search` en ACTIVE (ou `page_ids` de sa page Facebook), pub active dans `search_ads`, `min_active_ads` 1 dans `search_products`, ou pubs actives de `get_landing_page` sur sa page produit. Une boutique qui fait de la pub seulement pour d'autres produits ne compte pas. Pas de pub active = écartée.
 - Garder une boutique seulement si sa page montre le même produit (signature de l'étape 1). Sinon : « proche », ou retirer.
@@ -106,7 +113,7 @@ Le statut se fonde sur des signaux, pas sur une garantie de ventes : le dire ain
 - Lire d'abord le tableau et son en-tête ; ne jamais écraser une ligne ; pas de doublon (même domaine = même ligne).
 - Un onglet par produit, « Concurrents – <produit> », plus un bloc « Pays ». Colonnes : `references/tableau.md`.
 - Mode suivi : ajouter seulement les nouvelles boutiques, marquées 🆕 avec la date du relevé.
-- Sans connecteur Google Sheets : fichier .xlsx envoyé dans la conversation.
+- Sans connecteur Google Sheets, ou tableau introuvable dans le Drive branché (il peut être sur un autre compte Google de l'utilisateur) : fichier .xlsx envoyé dans la conversation, et proposer de partager le tableau avec le compte branché ou d'en créer un nouveau.
 
 ## 7. Rendu dans la conversation (court)
 ```

@@ -38,3 +38,4 @@ Seulement des boutiques Shopify : pas d'Amazon, pas de marketplace.
 
 ## Taux de change
 Convertir les prix en € au taux du jour, en notant la source et la date (BCE ou recherche web « 1 USD en EUR »). Ne jamais deviner un taux.
+Taux BCE gratuit : `curl -sL "https://api.frankfurter.app/latest?from=USD&to=EUR"` (changer USD par la devise).
