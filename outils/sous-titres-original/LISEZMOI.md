@@ -14,3 +14,14 @@ Puis ajouter le son (`-c:v copy`), sans recompresser l'image.
 - Toujours comparer une image d'essai avec l'original, au même endroit, en grand (style, hauteur, taille), avant toute la vidéo.
 
 Recette complète MB1470 HD (extrait 0-34,6 s, 02/12/2026) : `JOURNAL.md`.
+
+## Option barre sombre (`--fond-sombre`, 03/12/2026)
+Quand il reste un peu de flou là où les anciens sous-titres ont été effacés, l'élève a choisi la **barre sombre** : fond noir arrondi derrière chaque sous-titre, qui couvre aussi l'ancienne zone (0 €, environ 20 min pour 4 min 20).
+```bash
+python3 outils/sous-titres-original/sous_titres_original.py base_1080.mp4 fiche.json essai.mp4 --debut 0 --depuis 6720 --fin 7619 --fond-sombre sub_boxes.json --produit 4955-5055,6816-7782 --crf 18   # essai 30 s
+python3 outils/sous-titres-original/sous_titres_original.py base_1080.mp4 fiche.json sortie_video.mp4 --debut 0 --fond-sombre sub_boxes.json --produit 4955-5055,6816-7782 --remplacer pot_refait.mp4:6829 --crf 20
+```
+- `sub_boxes.json` : boîtes des anciens sous-titres, image → x0,y0,x1,y1 en 360x640 (celles trouvées pour l'effacement).
+- `--produit` : plages où le produit est à l'image : barre serrée autour des mots (le produit reste visible). Les bandeaux d'offre jaunes restent serrés aussi.
+- `--remplacer seg.mp4:K` : plans refaits (pot de l'élève) posés à partir de l'image K, sans recompresser deux fois.
+- Ne pas utiliser `fond_sombre_fini.py` sur une vidéo finie avec ce style d'ombre : il prend l'ombre décalée pour du flou et coupe des lettres.

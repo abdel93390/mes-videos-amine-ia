@@ -7,3 +7,10 @@
 - Sous-titres : ce script, crf 20 final, son de la v10 (-13,9 LUFS). 20 Mo pour 35 s.
 - Piège : tâche de fond lancée sans `timeout` → coupée au bout de 30 min, en pleine IA de netteté. Toujours donner 2 h.
 - Karaoké demandé par l'élève après l'extrait (« c'est déjà bien ») : mot dit en couleur de la fiche, reste blanc, même ombre ; testé images 140, 300, 900, 990 : lisible sur pyjama clair et veste sombre.
+
+## 03/12/2026 — MB1470 v14 : barre sombre (`--fond-sombre`)
+- Demande de l'élève : refaire les sous-titres « avec la barre » (moins cher que Vmake : 0 € au lieu d'environ 520 crédits et 3-4 h).
+- 1er essai avec `fond_sombre_fini.py` sur la v14 finie : refusé par moi, lettres grises ou coupées (« la troisième », « Prenez soin ») car l'ombre décalée du style d'origine y est prise pour du flou.
+- 2e essai natif (ce script, `--fond-sombre sub_boxes_ok.json --produit 4955-5055,5285-5400,6816-7782 --depuis 6720 --fin 7619`) : lettres nettes, barre qui couvre la zone effacée, serrée sur les plans du pot et sous les bandeaux d'offre. Images 200 et 260 vérifiées depuis le dépôt.
+- Réglages : opacité 0,8, marges 26/16 px, rayon 22 ; anciens sous-titres sans texte français : barre de la carte voisine si 20 images ou moins, sinon barre seule sur l'ancienne zone.
+- `--test` s'arrête maintenant après la dernière image demandée (avant : lisait toute la vidéo).
