@@ -189,3 +189,9 @@ Le karaoké de `bandeau.py` écrit dans un bandeau blanc. Sur MYB3, les sous-tit
 - Après le rendu : comparer le débit par tranche de 300 images avec la version précédente (`ffprobe -show_entries packet=size`) ;
   une tranche presque vide = images figées.
 
+
+## 03/12/2026 — `fond_sombre_fini.py` v20 : `--redessine`, sous-titre réécrit sur un fond plein (FB1464)
+- 3 défauts restaient dans la v21 karaoké (déjà dans la v17) : lettres blanches de l'étiquette du flacon vues à travers le fond (2:47-2:50), grands fonds à la fin où la craie (« PANIER », le « ! », le trait) passait à travers et au-dessus des mots (3:08-3:28), deux phrases mêlées par un fondu enchaîné à 2:43 (« c'confiance, . »).
+- `--redessine` : le plan de `mots_par_police.py` donne le texte et la boîte de chaque mot écrite avec la police de la vidéo. Fond plein (0,95) serré autour de ces boîtes (marges 26/16/20), puis la phrase réécrite à la même place (LiberationSans-Bold 45, contour noir 3 px), mot dit en rose partout (le fond plein rend le rose lisible sur le flacon : plus de jaune). Fondu entre deux phrases : la plus proche est écrite, le fond couvre les deux.
+- Couleur gardée dans les trous de 1-2 images entre deux morceaux d'une phrase : « confiance, » clignotait rose / blanc / rose à 2:43 (déjà dans la v21).
+- Essai sur 2:40-fin (1 148 images, 4 min) : planche 1 image/s propre ; aucune image avec un sous-titre de la base laissé sans fond (`sans_fond` : 147 alertes, toutes de la craie ou les gélules, regardées).

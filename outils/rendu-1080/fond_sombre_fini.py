@@ -684,7 +684,10 @@ def redessine(img, n):
     mb = MASQ[(x1 - x0 + 1, y1 - y0 + 1)]
     out = reg * (1 - mb * A.opacite_redessin) + 12.0 * mb * A.opacite_redessin
     q = PH[k]
-    actif = next((j for j, (_, _, f0, f1) in enumerate(q['mots']) if f0 <= n < f1), None) if q['debut'] <= n <= q['fin'] else None
+    # entre deux morceaux de phrase (1 à 6 images), le mot garde sa couleur : celle de l'image la plus proche de la phrase
+    # (« confiance, » rose / blanc / rose à 2:43, FB1464, déjà dans la v21)
+    m_ = min(max(n, q['debut']), q['fin'])
+    actif = next((j for j, (_, _, f0, f1) in enumerate(q['mots']) if f0 <= m_ < f1), None)
     rgb, al = calque(k, actif)
     cx0, cy0 = q['cadre'][0] - 8, q['cadre'][1] - 8
     # calque posé dans la boîte (coupé au bord de l'image si besoin)
