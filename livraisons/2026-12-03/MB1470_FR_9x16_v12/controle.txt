@@ -1,0 +1,9 @@
+Contrôle MB1470 v12 (03/12/2026)
+- Vidéo : 1080x1920, 30 i/s, 7782 images (= original), 259,4 s ; son de la v10, -14,4 LUFS intégrés.
+- Vérification seconde par seconde : 259 paires « original | v12 » (1 image/s, 22 planches) : pas de reste de sous-titre polonais, sous-titres français à leur place, bouches et visages intacts.
+- Gros plans : zone effacée sur le pull à motifs (3:44), mots karaoké roses sur le pull rouge (1:00, 1:07) lisibles grâce à l'ombre.
+- Pots Betalia : avant/après en gros plan sur A (3 images), C (4 images), D (3 images, plus zoom x2 v1/corrigé).
+- Plan de profil 5298-5388 : photo Betalia de la v10 (le pot MyBeet se voyait sans elle).
+- 7326-7347 (0,7 s) : petit pot en mouvement entre deux plans, caché par le bandeau puis flou de mouvement ; texte d'origine déjà effacé, aucun « MyBeet » lisible.
+- Débit par tranche de 300 images comparé au rendu précédent : aucune image figée.
+- Écran de fin v10 (fondu 7683-7691, carte 7692-7781) et remplacement 7586 -> 7587 repris.
