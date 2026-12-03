@@ -34,3 +34,10 @@
 - Essai sur les 322 images de l'essai lèvres : 64 s pendant que MuseTalk tournait, 6 % de l'image repassée, écart moyen 1,8 niveau avec l'IA sur l'image entière dans la zone (côte à côte : pareil à l'œil), aucun écart ailleurs (± 1 de conversion).
 - Composition des 10 segments : 2 en même temps (le compositeur utilise environ 2 cœurs sur 4).
 - `verifier_levres.py` : 1 passage « À REFAIRE » sur 90 (548-656, la femme de profil à droite, le papi de face à gauche) : fausse alerte, le contrôle prenait le visage le plus sûr (le papi) alors que MuseTalk travaillait sur la femme (bouche refaite proprement, regardée à 1:1). Le contrôle suit maintenant la personne du lot (`[x, y]`, puis le visage le plus proche d'une image à l'autre) : « ok, 0 loin de la bouche, écart 0,30 ».
+
+## 03/12/2026 — MYBEET v06 : vidéo entière avec les lèvres, contrôle final
+- Remontage : 10 segments de 1000 images, 2 en même temps, environ 5 min par paire (10:15 → 10:44), assemblage + son -14 LUFS : 9 992 images, 290 Mo.
+- Contrôle (`comparer_bouches.py`, 8 min) : hors passages, seulement du bruit de compression (aire changée 2 100 px au plus, sans forme) ; dans les passages, 90 planches regardées : bouches naturelles et nettes, papi, femme, docteur, Michel, petit-fils, câlin.
+- 1 défaut : fin de « Je vais t'apprendre » (passage 89, 9151-9159), dans le fondu au noir de la fin : tache sombre au coin droit de la bouche sur 9155-9158. Corrigé avec `--levres-retour 9151-9156` (bouche refaite en fondu vers celle d'origine, puis origine) : tache partie, luminosité du fondu identique à la v05 (à 0,1 niveau près).
+- Piège : la 1re relance a planté (variable `w` réutilisée dans l'ajout, alors qu'elle sert au masque) et le script a quand même assemblé le segment coupé (149 images au lieu de 992) : vidéo trop courte. Toujours contrôler le nombre d'images d'un segment avant de l'assembler.
+- Petit-fils (passages 77 et 88) : sa dent manquante n'apparaît plus quand la bouche est refaite (MuseTalk dessine une rangée de dents pleine). À signaler à l'élève.
