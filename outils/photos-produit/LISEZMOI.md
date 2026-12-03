@@ -64,3 +64,8 @@ Pour les plans où le personnage montre ou pose la boîte du concurrent (testé 
 2. `retemps.py k.mp4 k_N.mp4 <N> --taille 720x1280` : le plan IA étalé ou resserré sur les N images du plan (30 i/s) par flux
    optique, sans doublon. Plan très court (moins de 1,5 s) : couper d'abord la partie utile du plan IA (vitesse naturelle).
 3. IA de netteté (`outils/ia-nettete/agrandir_rapide.py --taille 1080x1920 --sans-perte`), puis recoller à la place des images fixes.
+4. Raccords : quand le plan commence ou finit sans le produit (main vide, paume avec les gélules, table vide), donner la VRAIE image
+   de la vidéo comme `first_frame_url` / `last_frame_url` et l'image Kie en `keyframe_urls` : aucun saut avec les plans voisins.
+   Plan de 0,8 à 1,6 s : 3 s générées (le minimum) puis resserrées par `retemps.py` (le geste d'origine est rapide, ça reste naturel).
+5. Petit texte d'étiquette faux sur l'image Kie (pastille « Complément alimentaire ») : le réécrire à la main avant de lancer Kling
+   (`exemples/MYBEET_HD/corriger_pastille.py`), sinon la faute passe dans toute la vidéo.

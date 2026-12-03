@@ -1,0 +1,45 @@
+[
+ {
+  "nom": "k758a",
+  "model": "kling-4.0/keyframe-to-video",
+  "input": {
+   "prompt": "3D animated commercial, same Pixar-like 3D style, same kitchen, same lighting. Continuous single shot, no cut. Static camera. In @first_frame the smiling man stands in the kitchen holding the Betalia supplement bottle in his right hand. He looks at the bottle with a proud, happy smile and lifts it slightly, then brings his open left hand in front of his belly and starts to tilt the bottle toward his palm, as if about to pour a capsule. The Betalia bottle and its pink label stay exactly as in @first_frame, sharp and unchanged: 'Betalia', 'EXTRAIT DE BETTERAVE'. Natural, smooth, gentle movements. No text overlay, no subtitles, no badge, no logo.",
+   "duration": 3,
+   "resolution": "720p",
+   "first_frame_url": "https://raw.githubusercontent.com/abdel93390/mes-videos-amine-ia/bd3c9861f102687d9aa16f2d91fd106cfa3a9df7/kie/MYBEET_HD/kie_14360.jpg"
+  }
+ },
+ {
+  "nom": "k758b",
+  "model": "kling-4.0/keyframe-to-video",
+  "input": {
+   "prompt": "3D animated commercial, same Pixar-like 3D style, same kitchen, same lighting. Continuous single shot, no cut. Static camera, close-up. In @first_frame the man's right hand tilts the open Betalia supplement bottle above his open left palm and a purple capsule falls out. A second capsule falls into the palm, then the hand lifts the bottle up and out of the frame toward the top left, leaving two purple capsules resting in the open palm, exactly as in @last_frame. The Betalia label stays exactly as in @first_frame, sharp, readable and unchanged while the bottle moves. Natural, smooth, gentle movements. No text overlay, no subtitles, no badge, no logo.",
+   "duration": 3,
+   "resolution": "720p",
+   "first_frame_url": "https://raw.githubusercontent.com/abdel93390/mes-videos-amine-ia/bd3c9861f102687d9aa16f2d91fd106cfa3a9df7/kie/MYBEET_HD/kie_14396_final.jpg",
+   "last_frame_url": "https://raw.githubusercontent.com/abdel93390/mes-videos-amine-ia/bd3c9861f102687d9aa16f2d91fd106cfa3a9df7/kie/MYBEET_HD/plan_14413.jpg"
+  }
+ },
+ {
+  "nom": "k804",
+  "model": "kling-4.0/keyframe-to-video",
+  "input": {
+   "prompt": "3D animated commercial, same Pixar-like 3D style, same kitchen, same lighting. Continuous single shot, no cut. In @first_frame the wooden kitchen table is empty except for a small white box on the right. A hand enters from the left holding the Betalia supplement bottle, places it upright on the table in the center, lets go and leaves the frame to the left, while the camera slowly and slightly pushes in, ending exactly on @last_frame: the Betalia bottle standing alone on the table next to the white box. The Betalia label stays exactly as in @last_frame, sharp, readable and unchanged: pink label, 'Betalia', 'EXTRAIT DE BETTERAVE', 'FER | VITAMINE C', 'Complément alimentaire', '60 gélules', '100% vegan'. Natural, smooth, gentle movements. No text overlay, no subtitles, no badge, no logo.",
+   "duration": 3,
+   "resolution": "720p",
+   "first_frame_url": "https://raw.githubusercontent.com/abdel93390/mes-videos-amine-ia/bd3c9861f102687d9aa16f2d91fd106cfa3a9df7/kie/MYBEET_HD/plan_14526.jpg",
+   "last_frame_url": "https://raw.githubusercontent.com/abdel93390/mes-videos-amine-ia/bd3c9861f102687d9aa16f2d91fd106cfa3a9df7/kie/MYBEET_HD/kie_14585.jpg"
+  }
+ },
+ {
+  "nom": "k806",
+  "model": "kling-4.0/keyframe-to-video",
+  "input": {
+   "prompt": "3D animated commercial, same Pixar-like 3D style, same kitchen, same lighting. Continuous single shot, no cut. Three Betalia supplement bottles stand still on a wooden kitchen table (@first_frame). The camera slowly and smoothly pushes in toward the middle bottle until the close-up of @last_frame. The bottles do not move. The three Betalia labels stay exactly as in the frames, sharp, readable and unchanged: 'Betalia', 'EXTRAIT DE BETTERAVE', 'FER | VITAMINE C', 'Complément alimentaire', '60 gélules', '100% vegan'. Natural, smooth, gentle movements. No text overlay, no subtitles, no badge, no logo.",
+   "duration": 3,
+   "resolution": "720p",
+   "first_frame_url": "https://raw.githubusercontent.com/abdel93390/mes-videos-amine-ia/bd3c9861f102687d9aa16f2d91fd106cfa3a9df7/kie/MYBEET_HD/kie_14600.jpg",
+   "last_frame_url": "https://raw.githubusercontent.com/abdel93390/mes-videos-amine-ia/bd3c9861f102687d9aa16f2d91fd106cfa3a9df7/kie/MYBEET_HD/kie_14665.jpg"
+  }
+ }
+]

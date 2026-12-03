@@ -1,0 +1,16 @@
+[
+ {
+  "nom": "k644",
+  "model": "kling-4.0/keyframe-to-video",
+  "input": {
+   "prompt": "3D animated commercial, same Pixar-like 3D style, same kitchen, same lighting. Continuous single shot, no cut, static camera. In @first_frame an open left hand is reaching into the frame from the right, palm up, in front of the blurred kitchen. A right hand holding the open Betalia supplement bottle comes in from the top right, tilts it over the palm (@keyframe_1) and two purple capsules fall into the open palm; then the right hand with the bottle moves away and out of the frame to the right, leaving the open palm holding two purple capsules, exactly as in @last_frame. The Betalia label stays exactly as in @keyframe_1, sharp, readable and unchanged while the bottle moves: pink label, 'Betalia', 'EXTRAIT DE BETTERAVE', 'FER | VITAMINE C', 'Complément alimentaire'. Natural, smooth, gentle movements. No text overlay, no subtitles, no badge, no logo.",
+   "duration": 3,
+   "resolution": "720p",
+   "first_frame_url": "https://raw.githubusercontent.com/abdel93390/mes-videos-amine-ia/bd3c9861f102687d9aa16f2d91fd106cfa3a9df7/kie/MYBEET_HD/plan_12142.jpg",
+   "keyframe_urls": [
+    "https://raw.githubusercontent.com/abdel93390/mes-videos-amine-ia/19a19ff798f01788ca3ea13ed2262995312c58ef/kie/MYBEET_HD/kie_12155.jpg"
+   ],
+   "last_frame_url": "https://raw.githubusercontent.com/abdel93390/mes-videos-amine-ia/bd3c9861f102687d9aa16f2d91fd106cfa3a9df7/kie/MYBEET_HD/plan_12180.jpg"
+  }
+ }
+]
