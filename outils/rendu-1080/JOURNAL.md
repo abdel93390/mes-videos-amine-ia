@@ -170,3 +170,12 @@ Le karaoké de `bandeau.py` écrit dans un bandeau blanc. Sur MYB3, les sous-tit
 
 ## 03/12/2026 — `fond_sombre_fini.py` v19 (suite de la v18 ci-dessus)
 - v19 (03/12) : la règle « pas de fond au bord d'une phrase sans texte » se fiait au plan karaoké, qui ne voit pas les mots courts : « ça, » (1:05, 0,6 s), « pas, » (0:32), « semaines : », « confiance, » restaient sans fond (6 endroits, 32 images). Maintenant : une image est vide quand le cadre du sous-titre n'a aucune lettre blanche bordée de noir (mesuré : 0 dans les trous, 440 à 9 000 avec un mot, même court ; la craie seule n'a pas de contour).
+
+## 03/12/2026 — MYBEET 8 min 23 HD : fin du rendu et livraison
+- Avant le dernier morceau (6:40-8:23), deux trous étaient bouchés par un plan joué à l'endroit puis à l'envers (`remplacements.json`, mode `aller_retour`, repris de la v01). C'est interdit par l'élève (« des mouvements bizarres »), donc on a mis de vrais plans à la place : le post-it tenu à la main est gardé avec son texte effacé (`postit.py`, mode `encre`) ; à la place du flacon concurrent qui verse les gélules, la photo du flacon Betalia pendant 1,3 s (`--inserer`), puis la vraie main avec les gélules.
+- Sur cette photo, le sous-titre à sa hauteur normale cachait « 60 gélules / 100 % végan » : `--positions 12142-12180:1800`. Le sous-titre change de hauteur à la coupe, comme sur les autres photos du flacon.
+- Vérification de toute la vidéo (`verifier.py --decalage` sur chaque morceau) : aucune seconde moins nette que l'original, sauf les écrans noirs « … PLUS TARD », où le texte français est plus court. Les écarts viennent tous des photos et des textes traduits.
+- Son : -16,7 → -14,3 LUFS. Décodage complet sans erreur. 15 086 images.
+- Vidéo finie : 267 Mo, envoyée dans la conversation. Elle est aussi gardée en 4 parties de moins de 100 Mo (`ffmpeg -f segment -segment_time 126 -segment_start_number 1 -c copy`) dans `livraisons/2026-12-03/MYBEET_HD_FR_9x16_1080/`, avec un .md qui explique comment recoller les parties.
+- Piège : ne pas renommer après coup les parties numérotées à partir de 0 avec une boucle (chaque nom écrase la partie suivante). Utiliser `-segment_start_number 1`.
+- Piège : `suite_rendu.sh comparer ${@:2}` coupait « NOTRE VERSION » en deux. Il faut appeler `comparer.sh` directement, avec les étiquettes entre guillemets.
