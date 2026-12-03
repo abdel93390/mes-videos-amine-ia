@@ -1,0 +1,55 @@
+Contrôle MYBEET_HD_FR_9x16_1080 (03/12/2026) : version traduite contre la source HD, une image par seconde, plan par plan (outils/rendu-1080/verifier.py)
+
+== images 0 à 6000 (0:00-3:20)
+netteté traduit/original : médiane 3.73, min 1.55 ; secondes sous 0,9 : 0 / 200
+écart d'image : médiane 1.9 ; alertes au-dessus de 3.0 (plans remplacés, textes traduits, ou défaut)
+0:04.5  netteté 4.80  écart   3.1  <- écart
+0:19.5  netteté 4.73  écart   3.2  <- écart
+0:20.5  netteté 5.19  écart   3.2  <- écart
+0:21.5  netteté 4.94  écart   3.1  <- écart
+1:14.5  netteté 4.67  écart   3.2  <- écart
+1:15.5  netteté 5.01  écart   3.4  <- écart
+1:16.5  netteté 5.07  écart   3.4  <- écart
+2:33.5  netteté 4.30  écart   3.3  <- écart
+2:34.5  netteté 5.17  écart   4.5  <- écart
+2:35.5  netteté 3.62  écart   6.2  <- écart
+2:36.5  netteté 3.11  écart   8.3  <- écart
+2:37.5  netteté 6.00  écart   4.6  <- écart
+
+== images 6000 à 9000 (3:20-5:00)
+netteté traduit/original : médiane 3.59, min 1.60 ; secondes sous 0,9 : 0 / 100
+écart d'image : médiane 2.0 ; alertes au-dessus de 3.9 (plans remplacés, textes traduits, ou défaut)
+0:12.5  netteté 5.19  écart   4.3  <- écart
+0:13.5  netteté 5.75  écart   4.4  <- écart
+0:30.5  netteté 6.01  écart   4.0  <- écart
+0:33.5  netteté 4.64  écart   4.9  <- écart
+0:34.5  netteté 5.80  écart   4.6  <- écart
+0:44.5  netteté 4.00  écart   4.2  <- écart
+0:52.5  netteté 4.89  écart   5.0  <- écart
+
+== images 9000 à 12000 (5:00-6:40)
+netteté traduit/original : médiane 3.90, min 1.67 ; secondes sous 0,9 : 0 / 100
+écart d'image : médiane 2.4 ; alertes au-dessus de 4.4 (plans remplacés, textes traduits, ou défaut)
+
+== images 12000 à 15086 (6:40-8:23)
+netteté traduit/original : médiane 3.53, min 0.71 ; secondes sous 0,9 : 5 / 103
+écart d'image : médiane 2.7 ; alertes au-dessus de 5.7 (plans remplacés, textes traduits, ou défaut)
+0:05.5  netteté 8.96  écart  63.5  <- écart
+0:21.5  netteté 0.77  écart   3.9  <- netteté
+0:22.5  netteté 0.77  écart   3.9  <- netteté
+0:31.5  netteté 0.71  écart   3.6  <- netteté
+0:32.5  netteté 0.72  écart   3.6  <- netteté
+1:11.5  netteté 14.44  écart  69.2  <- écart
+1:12.5  netteté 12.85  écart  70.0  <- écart
+1:13.5  netteté 14.06  écart  68.4  <- écart
+1:14.5  netteté 9.21  écart  71.6  <- écart
+1:15.5  netteté 9.25  écart  61.7  <- écart
+1:16.5  netteté 9.43  écart  72.1  <- écart
+1:17.5  netteté 15.57  écart  69.2  <- écart
+
+Regardé en plus, à l'œil :
+- écarts signalés : textes traduits, photos Betalia (14126-14668, 12142-12180), écrans noirs « … PLUS TARD » (texte français plus court) : normaux
+- post-it du frigo (4591-4696, 12114-12126) réécrit « CARDIOLOGUE – APPELER », sans reste polonais ; post-it tenu à la main (12040-12113) : texte effacé (mode encre), main et aimant intacts
+- plus aucun plan joué à l'endroit puis à l'envers (règle de l'élève)
+- carte de fin : 2+1 OFFERTE / GARANTIE 90 JOURS / Lien ci-dessous jusqu'au noir
+- son : -14,3 LUFS, crête -1,2 dB, 0 échantillon saturé ; décodage complet sans erreur ; 15086 images
