@@ -37,6 +37,7 @@ et garde celui qui recouvre le mieux les lettres vues. Boîtes des mots exactes,
 python3 outils/sous-titres-karaoke/mots_par_police.py <avec_fond.mp4> <sans_fond.mp4> <fiche.json> <transcription.json> plan.json
 python3 outils/rendu-1080/fond_sombre_fini.py <sans_fond.mp4> sortie.mp4 --origine <pub d'origine> --fond-sur-produit --serre --karaoke plan.json
 ```
-- `avec_fond` : même vidéo avec un fond sombre derrière les sous-titres (ex. la v17 de FB1464) ; `transcription` : Groq avec les mots.
+- `avec_fond` : même vidéo avec un fond sombre derrière TOUS les sous-titres, mots en blanc (sans karaoké) : la faire avec `fond_sombre_fini.py <sans_fond.mp4> avec_fond.mp4 --origine <pub d'origine> --fond-sur-produit --serre --crf 12` (FB1464 : la v17 n'avait pas de fond sur « pas, » et « ça, », absents du plan) ; `transcription` : Groq avec les mots.
+- Sous-titre réécrit net sur un fond plein (le plus propre) : ajouter `--redessine` au rendu (voir `outils/rendu-1080/LISEZMOI.md`).
 - Heure de chaque mot : mot de la voix apparié au texte ; un mot non entendu (« 1100 mg » écrit « mille cent milligrammes ») prend une heure répartie par lettres.
 - Sans fiche : `mots_dans_fond.py` (mots repérés à l'image, moins sûr : main, craie et flacon le trompent).
