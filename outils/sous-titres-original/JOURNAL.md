@@ -14,3 +14,4 @@
 - 2e essai natif (ce script, `--fond-sombre sub_boxes_ok.json --produit 4955-5055,5285-5400,6816-7782 --depuis 6720 --fin 7619`) : lettres nettes, barre qui couvre la zone effacée, serrée sur les plans du pot et sous les bandeaux d'offre. Images 200 et 260 vérifiées depuis le dépôt.
 - Réglages : opacité 0,8, marges 26/16 px, rayon 22 ; anciens sous-titres sans texte français : barre de la carte voisine si 20 images ou moins, sinon barre seule sur l'ancienne zone.
 - `--test` s'arrête maintenant après la dernière image demandée (avant : lisait toute la vidéo).
+- Vérification seconde par seconde de la vidéo entière : barre VIDE pendant moins d'une seconde à 0:32, 2:04, 2:35 (l'ancien sous-titre polonais durait plus longtemps que la carte française : 31 trous de 1 à 13 images). Corrigé : la carte la plus proche reste affichée (ou arrive plus tôt), 20 images au plus ; à égalité, celle d'avant reste (le texte déjà dit). Images 117, 474, 974, 1490 vérifiées.
