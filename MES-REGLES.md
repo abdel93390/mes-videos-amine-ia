@@ -169,4 +169,4 @@ L'élève, après des lèvres coupées plusieurs fois dans la nuit (« pourquoi 
 - Annoncer l'heure de fin en tenant compte des coupures.
 
 ## Recherche de concurrents : agent « concurrents-monde » (03/12/2026)
-Quand l'élève envoie un produit et demande ses concurrents (Europe, USA, Canada, Australie) : suivre `.claude/skills/concurrents-monde/SKILL.md`. Gratuit d'abord (pubs Meta, web, fiches Shopify), TrendTrack dans le plafond de crédits qu'il donne, plan et coût annoncés avant de lancer. Noter chaque essai (crédits réels, durée) dans son `JOURNAL.md`.
+Quand l'élève envoie un produit et demande ses concurrents (Europe, USA, Canada, Australie) : suivre `.claude/skills/concurrents-monde/SKILL.md`. **Boutiques Shopify seulement** (pas d'Amazon ni d'autre site), et toujours chercher celles qui l'ont lancé aujourd'hui ou hier (🆕). Gratuit d'abord (pubs Meta, fiches Shopify), TrendTrack dans le plafond de crédits qu'il donne, plan et coût annoncés avant de lancer. Noter chaque essai (crédits réels, durée) dans son `JOURNAL.md`.

@@ -1,28 +1,31 @@
 ---
 name: concurrents-monde
-description: "Analyser en profondeur UN produit et trouver tous les concurrents qui le vendent ou en font la pub en Europe (UE, Royaume-Uni, Suisse, Norvège), aux USA, au Canada et en Australie : boutiques, marques, marketplaces, prix, offres, pubs actives, ventes estimées, accroches, puis carte des pays saturés / libres et tableau Google Sheet. Utiliser quand l'utilisateur dit « trouve les concurrents », « qui vend ce produit », « concurrence en Europe / aux USA / dans le monde », « analyse le marché de ce produit », « fais la liste des concurrents », même sans le mot concurrent. Pour un simple verdict « je lance ou pas en France », le skill analyse-produit suffit."
+description: "Analyser en profondeur UN produit et trouver TOUTES les boutiques Shopify concurrentes qui le vendent en Europe (UE, Royaume-Uni, Suisse, Norvège), aux USA, au Canada et en Australie, y compris celles qui l'ont lancé aujourd'hui ou hier : prix, offres, pubs actives, date de lancement, ventes estimées, accroches, puis carte des pays saturés / libres et tableau Google Sheet. Uniquement des boutiques Shopify (pas d'Amazon, pas de marketplace, pas d'autre site). Utiliser quand l'utilisateur dit « trouve les concurrents », « qui vend ce produit », « qui vient de le lancer », « concurrence en Europe / aux USA / dans le monde », « fais la liste des concurrents », même sans le mot concurrent. Pour un simple verdict « je lance ou pas en France », le skill analyse-produit suffit."
 ---
 
-# Concurrents d'un produit : Europe, USA, Canada, Australie
+# Concurrents Shopify d'un produit : Europe, USA, Canada, Australie
 
-L'utilisateur vend des produits avec des pubs Meta. Il t'envoie **un** produit. Ton travail : comprendre le produit à fond, trouver toutes les boutiques et marques qui vendent **le même produit** dans les pays visés, puis lui dire où c'est saturé, où c'est libre, à quel prix ça se vend et avec quelles accroches.
+L'utilisateur vend des produits avec des pubs Meta. Il t'envoie **un** produit. Ton travail : comprendre le produit à fond, trouver **toutes les boutiques Shopify** qui vendent **le même produit** dans les pays visés, **même celles qui l'ont lancé aujourd'hui ou hier**, puis lui dire où c'est saturé, où c'est libre, à quel prix ça se vend et avec quelles accroches.
 
 ## Règles de base
+- **Shopify uniquement** (choix de l'utilisateur, 03/12/2026) : Amazon, marketplaces (eBay, Cdiscount, Allegro…) et sites qui ne sont pas sur Shopify ne l'intéressent pas. Ne pas les chercher, ne pas les lister. Chaque concurrent gardé passe le **test Shopify** (étape 3).
+- **Les nouveaux comptent autant que les gros** : chercher à chaque fois ceux qui ont lancé le produit ou leur 1re pub **aujourd'hui ou hier** (filet D), et les marquer 🆕.
 - Français, tutoiement, simple et court. Liens en clair, jamais entre backticks.
-- **Ne jamais inventer un chiffre** : chaque nombre a sa source (Meta, page du site, Amazon, TrendTrack « estimation »). Pas trouvé = « pas trouvé », jamais « 0 ».
-- **Gratuit d'abord** : bibliothèque de pubs Meta, recherche web, fiches Shopify `.json`, Chrome. TrendTrack (crédits) ensuite, sans dépasser le plafond.
+- **Ne jamais inventer un chiffre** : chaque nombre a sa source (Meta, page du site, TrendTrack « estimation »). Pas trouvé = « pas trouvé », jamais « 0 ».
+- **Gratuit d'abord** : bibliothèque de pubs Meta, fiches Shopify `.json`, Chrome. TrendTrack (crédits) ensuite, sans dépasser le plafond.
 - **Demander avant d'agir** : avant de lancer, annoncer le plan, les pays, le plafond de crédits et le temps, puis attendre son « ok ». Toute action en plus (suivi de marques, tâche automatique, nouveau tableau) : demander d'abord.
 - **Même produit seulement** : un produit qui ressemble n'est pas un concurrent direct. Le classer « proche » (autre forme, autre fonction), à part.
 - Un produit à la fois. Plusieurs produits envoyés : les faire un par un.
 
 ## 0. Départ : une seule question, seulement pour ce qui manque
-- **Le produit** : lien de fiche (Shopify, Amazon, AliExpress…), lien de pub, lien d'une photo, ou nom. Une photo collée dans le chat ne passe pas dans la recherche par image : prendre la photo sur la fiche, ou demander un lien.
+- **Le produit** : lien de fiche, lien de pub, lien d'une photo, ou nom. Une photo collée dans le chat ne passe pas dans la recherche par image : prendre la photo sur la fiche, ou demander un lien.
 - **Pays** : par défaut toute l'Europe (UE + Royaume-Uni + Suisse + Norvège), USA, Canada, Australie (`references/pays.md`).
 - **Plafond de crédits TrendTrack** pour ce produit (proposer 100).
 - **Où ranger le tableau** : nouvel onglet du « Tableau de Recherche Produit », ou nouveau Google Sheet.
+- **Produit déjà dans le tableau** (recherche déjà faite) : proposer le **mode suivi** : seulement le filet D (nouveaux depuis la dernière date du relevé), beaucoup moins de crédits.
 
-Puis `check_credits` (TrendTrack) et annoncer en 3 lignes : plan, crédits prévus (au plus le plafond), temps (voir `JOURNAL.md` pour les durées réelles). Attendre « ok ».
-Pas de crédits TrendTrack, ou connecteur absent : tout faire avec Meta, le web et Chrome, et dire ce qui n'a pas pu être mesuré.
+Lire la date du jour (`date -u +%F` ; hier : `date -u -d yesterday +%F`), puis `check_credits` (TrendTrack). Annoncer en 3 lignes : plan, crédits prévus (au plus le plafond), temps (voir `JOURNAL.md` pour les durées réelles). Attendre « ok ».
+Pas de crédits TrendTrack, ou connecteur absent : tout faire avec Meta et Chrome, et dire ce qui n'a pas pu être vérifié.
 
 ## 1. Fiche d'identité du produit (gratuit)
 - Fiche Shopify : ajouter `.json` au lien du produit (`…/products/<nom>.json`) : titre, description, prix, variantes (lots), photos. Autre site : lire la page (web-fetch, sinon Chrome).
@@ -32,75 +35,85 @@ Pas de crédits TrendTrack, ou connecteur absent : tout faire avec Meta, le web 
 - 1 à 3 liens publics de photos (la principale, sur fond neutre si possible).
 
 ## 2. Chercher : 5 filets
-Tenir une liste de travail : une ligne par boutique ou marque (nom, site, pays, où elle a été trouvée).
-**Compter les crédits** : `check_credits` avant et après chaque étape TrendTrack ; s'arrêter au plafond et le dire. Coûts connus :
+Tenir une liste de travail : une ligne par boutique (nom, domaine, pays, où elle a été trouvée, date de 1re pub ou de mise en ligne si connue).
+**Compter les crédits** : `check_credits` avant et après chaque étape TrendTrack ; s'arrêter au plafond et le dire. Le filet D (nouveaux) passe avant les filets C et E si le plafond est serré. Coûts connus :
 
 | Outil TrendTrack | Coût |
 |---|---|
-| `search_products` | 4 par produit renvoyé |
+| `search_products`, `product_launch_radar` | 4 par produit renvoyé |
 | `search_shops` | 4 par boutique renvoyée (5 avec `include`) |
 | `analyze_product` | 4 + 1,5 par pub |
 | `get_landing_page` | 2 (+1 avec l'historique) |
-| `search_tiktok_library`, `search_google_ads_library` | 1 par vidéo ou pub renvoyée |
+| `search_tiktok_library` | 1 par vidéo renvoyée |
+| `daily_radar` | 1 par appel |
 | `search_shops_by_image`, `search_ads`, `find_similar_shops`, `brief_competitor` | à mesurer, noter dans `JOURNAL.md` |
 
 **A. Par la photo (TrendTrack, le filet le plus efficace)**
 - `search_shops_by_image` (image_url, limit 20) : les boutiques qui vendent un produit qui ressemble, plus gros annonceurs d'abord, une ligne par marque (ses autres sites dans `otherStorefronts`).
-- Page suivante (`search_id` + `offset`) seulement si les derniers résultats sont encore le même produit, et dans le plafond.
+- Page suivante (`search_id` + `offset`) tant que les derniers résultats sont encore le même produit, dans le plafond : c'est là que sont les petites boutiques et les nouvelles.
 - Peu de résultats : refaire avec une 2e photo (autre angle).
 
 **B. Pubs Meta, langue par langue (gratuit)**
 - `ads_library_search` : `ad_active_status` ACTIVE, `search_terms` = un nom de recherche dans la langue, `countries` = tous les pays de cette langue (`references/pays.md`), limit 50. 2 ou 3 noms par langue. Puis les noms anglais sur tous les pays européens : beaucoup de boutiques font leurs pubs en anglais partout.
-- Noter pour chaque annonceur : page, lien de la pub, date de début (→ jours actifs), pays.
+- Noter pour chaque annonceur : page, lien de la pub, **date de début** (→ jours actifs ; aujourd'hui ou hier = 🆕), pays, **domaine de la page de destination** (pour le test Shopify).
 - **Hors UE (USA, Canada, Australie)** : la bibliothèque y montre moins de choses. Si un pays hors UE ne renvoie rien, vérifier dans Chrome (facebook.com/ads/library, pays + mot-clé) ; sinon écrire « non vérifié ». Jamais « 0 concurrent » sur la seule bibliothèque Meta.
 - L'outil répond qu'il faut un compte pub actif : passer par Chrome, ou le dire.
 
 **C. Pubs et produits TrendTrack, pays par pays**
-- `search_ads` : query = nom de recherche, `ad_languages` = langue, `country` = pays (US, CA, AU marchent : ça filtre les pays ciblés), status active, limit 20, `max_ads_per_brand` 2 (pour voir plus de marques).
-- `search_products` : query = « nom1 / nom2 / nom3 » (au moins un des termes), `selling_countries` = pays visés, limit 10 à 20 : ventes estimées sur 30 jours, pubs actives, prix.
+- `search_ads` : query = nom de recherche, `ad_languages` = langue, `country` = pays (US, CA, AU marchent : ça filtre les pays ciblés), `technologies` ["shopify"], status active, limit 20, `max_ads_per_brand` 2 (pour voir plus de boutiques).
+- `search_products` (catalogue Shopify) : query = « nom1 / nom2 / nom3 » (au moins un des termes), `selling_countries` = pays visés, limit 10 à 20 : ventes estimées sur 30 jours, pubs actives, prix.
 
-**D. Les concurrents des concurrents**
+**D. Les nouveaux : lancés aujourd'hui ou hier (à faire à chaque fois)**
+- `search_ads` : query = noms de recherche (une langue à la fois, l'anglais en premier), `technologies` ["shopify"], `created_after` = hier, `sort_by` newest, status active, limit 20 : les pubs vues pour la 1re fois hier ou aujourd'hui.
+- `search_products` : query = « nom1 / nom2 / nom3 », `published_after` = hier, `sort_by` newest, limit 10 : produits mis en ligne sur Shopify hier ou aujourd'hui.
+- `product_launch_radar` : query = « nom1 / nom2 / nom3 », `days` 7, `rank_by` newest, limit 10 : lancements des 7 derniers jours qui vendent déjà.
+- Meta (gratuit) : dans les résultats du filet B, les pubs qui ont commencé aujourd'hui ou hier. Dans Chrome, la bibliothèque Meta permet aussi de filtrer par date.
+- Pour chaque boutique trouvée, lire `https://<domaine>/products.json` : la date `published_at` du produit dit quand elle l'a mis en ligne.
+- **Limite à dire honnêtement** : une boutique qui a mis le produit en ligne mais n'a encore lancé aucune pub n'apparaît dans aucun outil. Elle devient visible dès sa 1re pub : quelques heures dans la bibliothèque Meta, souvent un jour dans TrendTrack (délai réel à noter dans `JOURNAL.md`). Pour n'en rater aucune, la vérification chaque jour (étape 8) est le seul moyen.
+
+**E. Les concurrents des concurrents**
 - `find_similar_shops` sur les 3 à 5 plus gros concurrents trouvés (limit 10, `sort_by` relevance). Ne garder que ceux qui vendent le même produit (vérifier sur leur site).
+- En option, dans le plafond : `search_tiktok_library` (`has_shop_linked` yes, limit 10).
 
-**E. Marketplaces et web (gratuit)**
-- Recherche web avec les noms de chaque langue : l'Amazon de chaque pays et les grandes places de marché locales (`references/pays.md`), Google Shopping, sites de marque, TikTok Shop. Exemple : `"<nom>" site:amazon.de`.
-- Amazon bloque souvent les robots : Chrome si disponible, sinon donner les liens de recherche à l'utilisateur.
-- En option, dans le plafond : `search_tiktok_library` (limit 10) et `search_google_ads_library` (limit 10).
-
-## 3. Trier
+## 3. Trier et vérifier
+- **Test Shopify (gratuit), pour chaque domaine** : `curl -s -m 15 -o /dev/null -w "%{http_code}" "https://<domaine>/products.json?limit=1"` répond 200, ou l'en-tête de la page d'accueil contient `powered-by: Shopify` (`curl -sI https://<domaine>/`). Sans terminal : ouvrir `https://<domaine>/products.json` dans Chrome (une liste de produits en JSON = Shopify). Pas Shopify = retiré, compté dans « écartés ».
 - Garder une boutique seulement si sa page montre le même produit (signature de l'étape 1). Sinon : « proche », ou retirer.
-- Fusionner les doublons : une marque avec plusieurs sites ou pays = une seule ligne, avec la liste des pays.
-- Type : **marque** (fabrique le produit, son logo dessus), **revendeur / dropshipper**, **marketplace** (vendeur Amazon, eBay…).
+- Fusionner les doublons : une marque avec plusieurs boutiques ou pays = une seule ligne, avec la liste des pays.
+- Type : **marque** (fabrique le produit, son logo dessus) ou **revendeur / dropshipper**.
 
 ## 4. Fiche de chaque concurrent
-Pour tous : nom, site (lien), pays de la boutique, pays où il vend ou fait de la pub, type, même produit ou proche.
-Pour les 15 à 20 plus gros (pubs actives, trafic, ventes), en plus :
-- **Prix et offre** : prix dans sa devise et en € (taux du jour, source notée), lots, promo, cadeau, livraison, garantie. Boutique Shopify : `<site>/products/<nom>.json` (gratuit).
+Pour tous : nom, boutique (lien), pays de la boutique, pays où il vend ou fait de la pub, type, même produit ou proche, **lancé le** (mise en ligne du produit ou 1re pub), 🆕 si aujourd'hui ou hier.
+Pour les 15 à 20 plus gros (pubs actives, trafic, ventes) **et pour tous les 🆕**, en plus :
+- **Prix et offre** : `<domaine>/products/<nom>.json` (gratuit) : prix dans sa devise et en € (taux du jour, source notée), lots, promo, cadeau, livraison, garantie.
 - **Pubs** : nombre de pubs actives (Meta), plus ancienne pub active depuis (jours), nouvelles pubs ces 14 derniers jours (oui / non), lien de la meilleure pub.
 - **Accroche** : la promesse et le format de sa meilleure pub (face caméra, avant/après, démonstration…), en une ligne.
 - **Taille** : ventes estimées sur 30 jours et trafic mensuel (TrendTrack, « estimation », en $). Portée et dépense UE : `get_landing_page` sur sa page produit, seulement pour les 3 à 5 plus gros.
-- **Avis** : note et nombre d'avis (Trustpilot, Amazon).
+- **Avis** : note et nombre d'avis (sur sa boutique, Trustpilot).
 - `brief_competitor` (résumé complet d'une boutique) : seulement sur les 2 ou 3 plus gros, si le plafond le permet.
 
 ## 5. Lecture pays par pays
 Pour chaque pays (ou groupe de pays de même langue) :
-- nombre de concurrents actifs (pubs actives ou ventes visibles), le plus gros, depuis quand ;
-- statut : 🟢 **libre** (aucun concurrent actif trouvé), 🟠 **possible** (1 à 3), 🔴 **saturé** (plus de 3 qui font de la pub depuis des semaines), ⚪ **non vérifié**. Hors UE, la dépense n'est pas publiée : statut jugé sur le nombre d'annonceurs et leur ancienneté, et le dire ;
+- nombre de boutiques concurrentes actives (pubs actives), le plus gros, depuis quand, nombre de 🆕 ;
+- statut : 🟢 **libre** (aucune boutique active trouvée), 🟠 **possible** (1 à 3), 🔴 **saturé** (plus de 3 qui font de la pub depuis des semaines), ⚪ **non vérifié**. Hors UE, la dépense n'est pas publiée : statut jugé sur le nombre d'annonceurs et leur ancienneté, et le dire. Plusieurs 🆕 dans un pays = il commence à se remplir : le signaler ;
 - prix du marché : le plus bas, le médian, le plus haut (en €).
 
 Puis : les 3 à 5 accroches qui reviennent chez les plus gros (à adapter, jamais à copier mot pour mot, et pas de reprise de leurs vidéos telles quelles), et les risques vus (marque déposée, seul vendeur = la marque elle-même, promesse santé refusée par Meta, produit saisonnier…).
 Le statut se fonde sur des signaux, pas sur une garantie de ventes : le dire ainsi.
 
 ## 6. Tableau Google Sheet
-- Lire d'abord le tableau et son en-tête ; ne jamais écraser une ligne ; pas de doublon.
+- Lire d'abord le tableau et son en-tête ; ne jamais écraser une ligne ; pas de doublon (même domaine = même ligne).
 - Un onglet par produit, « Concurrents – <produit> », plus un bloc « Pays ». Colonnes : `references/tableau.md`.
+- Mode suivi : ajouter seulement les nouvelles boutiques, marquées 🆕 avec la date du relevé.
 - Sans connecteur Google Sheets : fichier .xlsx envoyé dans la conversation.
 
 ## 7. Rendu dans la conversation (court)
 ```
-**[Produit]** : N concurrents trouvés (X même produit, Y proches) dans Z pays
+**[Produit]** : N boutiques Shopify concurrentes (X même produit, Y proches) dans Z pays, dont K 🆕 lancées aujourd'hui ou hier
 
 **Le produit** : ce que c'est, promesse, prix constaté
+
+**🆕 Lancées aujourd'hui ou hier**
+- Nom (lien) : pays, prix X €, 1re pub le JJ/MM (ou produit mis en ligne le JJ/MM), accroche « … »
 
 **Carte des pays**
 🔴 saturé : …
@@ -115,11 +128,11 @@ Le statut se fonde sur des signaux, pas sur une garantie de ventes : le dire ain
 **Prix du marché** : de X € à Y € (médian Z €)
 **Accroches qui reviennent** : …
 **Risques** : …
-**Pas vérifié** : …
+**Pas vérifié** : …  · **Écartés (pas Shopify)** : N
 **Tableau** : lien
 **Crédits TrendTrack utilisés** : N (plafond P)
 ```
 
 ## 8. Après
-- Proposer, sans le faire : suivre les 5 plus gros dans TrendTrack (brandtracker) ou une vérification automatique chaque semaine (nouveaux concurrents, nouvelles pubs) ; récupérer leurs meilleures vidéos pour les traduire.
-- Si le dépôt `mes-videos-amine-ia` est ouvert : ajouter une entrée dans `.claude/skills/concurrents-monde/JOURNAL.md` (date, produit, pays, crédits réels par étape, durée, ce qui a marché ou bloqué). Si une étape a mal marché, améliorer ce skill. Enregistrer directement sur `main`, puis le dire en une ligne.
+- Proposer, sans le faire : **une vérification chaque jour** (tâche automatique qui relance le mode suivi sur ce produit et n'envoie que les nouvelles boutiques), et/ou suivre les plus gros dans TrendTrack (brandtracker ; `daily_radar` donne alors leurs nouvelles pubs et nouveaux produits pour 1 crédit par jour) ; récupérer leurs meilleures vidéos pour les traduire.
+- Si le dépôt `mes-videos-amine-ia` est ouvert : ajouter une entrée dans `.claude/skills/concurrents-monde/JOURNAL.md` (date, produit, pays, crédits réels par étape, durée, délai d'apparition des nouveaux dans TrendTrack, ce qui a marché ou bloqué). Si une étape a mal marché, améliorer ce skill. Enregistrer directement sur `main`, puis le dire en une ligne.

@@ -7,3 +7,10 @@ Une entrée par produit analysé : date, produit, pays, crédits TrendTrack rée
 - Construit à partir du skill « analyse-produit » (verdict France) : mêmes règles (aucun chiffre inventé, sources notées, plafond de crédits), élargi à 30 pays et 23 langues, avec la recherche par photo, les concurrents des concurrents et les marketplaces.
 - Coûts TrendTrack connus d'après les outils : search_products 4 par produit, search_shops 4 par boutique, analyze_product 4 + 1,5 par pub, get_landing_page 2, TikTok et Google Ads 1 par pub. À mesurer au 1er essai : search_shops_by_image, search_ads, find_similar_shops, brief_competitor.
 - Pas encore testé sur un vrai produit.
+
+## 03/12/2026 : Shopify seulement, et les nouveaux
+- Demande de l'élève : « que Shopify » (pas Amazon, pas les autres sites) et « tous les concurrents, même ceux qui viennent de lancer aujourd'hui ou hier ».
+- Retirés : Amazon, marketplaces, recherche web de sites. Ajouté : test Shopify gratuit sur chaque domaine (`/products.json` répond 200 en JSON, ou en-tête `powered-by: Shopify`), testé ce jour : Allbirds et Gymshark oui, Decathlon non (404).
+- Ajouté le filet D « nouveaux » : pubs TrendTrack vues depuis hier (`created_after`, `technologies` shopify), produits Shopify mis en ligne depuis hier (`published_after`), `product_launch_radar` 7 jours, pubs Meta commencées hier ou aujourd'hui, date `published_at` lue sur la boutique. Marque 🆕.
+- Ajouté le mode suivi (seulement les nouveaux depuis le dernier relevé) et la proposition d'une vérification chaque jour.
+- Limite : une boutique sans aucune pub n'apparaît dans aucun outil. Délai d'apparition dans TrendTrack à mesurer au 1er essai.
