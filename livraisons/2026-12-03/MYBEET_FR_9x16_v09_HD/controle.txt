@@ -1,0 +1,8 @@
+Contrôle MYBEET v09 HD (03/12/2026)
+- v08 moins le gros plan du téléphone dans la voiture (images 2666-2752 de la v08, 1:28.9-1:31.7, 2,9 s, musique seule, aucune réplique).
+- 1080x1920, 30 images/s, 9 905 images, 330,17 s.
+- Empreinte de chaque image identique à la v08 avant la coupe (0-2665) et après (v08 2753-9991 = v09 2666-9904) : aucune image recompressée.
+- Son : décalage 0,0 ms avec la v08 à 60, 120, 200 et 320 s ; fondu enchaîné de 80 ms à la coupe, aucun saut de niveau ; -14,0 LUFS.
+- Parties : 4 morceaux coupés sans recompression, recollés identiques à la vidéo entière (empreinte MD5 de l'image).
+- Comparatif CONCURRENT | NOTRE VERSION refait avec les mêmes images enlevées du concurrent : synchronisé (vérifié à 1:26, 1:28.8, 1:28.9, 1:30, 3:53, 5:29).
+- Le reste des vérifications de la v08 vaut toujours (passages produit, plan de fin, plan cuisine, son).
