@@ -177,3 +177,10 @@ Capture de l'élève (5:33, concurrent | nous) : chez le concurrent l'étiquette
   « FER | VITAMINE C », « Complément alimentaire », « 60 gélules », « 100 % végan ») ; sous-titres et badge « 2+1 GRATIS » retirés.
 - Montage : plan 7:51 (7,2 s, la caméra avance jusqu'au gros plan sur l'étiquette puis recule) refait avec 5 images, zooms lents
   et fondus de 8 images ; 8:04 une image ; 8:06 deux images (zoom 1 → 1,5 puis fondu) + badge « 2+1 OFFERTE ». 30 s de calcul.
+- Plan 7:58 ajouté à la demande de l'élève (« entre 7 et 10 s on n'a pas le produit comme sur le concurrent ») : 2 images de plus.
+  Homme debout : juste du premier coup. Gros plan où il verse les gélules (flacon couché) : étiquette fausse 2 fois
+  (« DEXTRAIT BETTERAVE », « alimetaire »), presque juste avec la photo du flacon TOURNÉE dans le même sens que dans la scène
+  (`flacon_betalia_couche.jpg`) : seul « DE BBETERAVE » restait. Demander à Kie de corriger ce seul mot : pire (nouvelles fautes),
+  10 crédits perdus. Mot corrigé à la main, gratuit (`exemples/MYBEET_HD/corriger_betterave.py`). Total Kie : 120 crédits (12 images).
+- Règle : flacon couché ou penché -> donner la photo du produit tournée comme dans la scène ; ne jamais demander à l'IA de
+  corriger un mot sur sa propre image, corriger soi-même. Exemples complets : `exemples/MYBEET_HD/` (taches_kie.json, montage.json).

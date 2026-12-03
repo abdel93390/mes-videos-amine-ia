@@ -1,0 +1,182 @@
+{
+ "fondu": 8,
+ "plans": [
+  {
+   "cles": [
+    {
+     "photo": "sorties/kie_14170.png",
+     "images": [
+      0,
+      69
+     ],
+     "zoom": [
+      1.0,
+      1.06
+     ],
+     "centre": [
+      0.3,
+      0.45
+     ]
+    },
+    {
+     "photo": "sorties/kie_14210.png",
+     "images": [
+      70,
+      109
+     ],
+     "zoom": [
+      1.0,
+      1.3
+     ],
+     "centre": [
+      0.28,
+      0.43
+     ]
+    },
+    {
+     "photo": "sorties/kie_14250.png",
+     "images": [
+      110,
+      159
+     ],
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "centre": [
+      0.5,
+      0.5
+     ]
+    },
+    {
+     "photo": "sorties/kie_14300.png",
+     "images": [
+      160,
+      192
+     ],
+     "zoom": [
+      1.06,
+      1.0
+     ],
+     "centre": [
+      0.4,
+      0.4
+     ]
+    },
+    {
+     "photo": "sorties/kie_14338.png",
+     "images": [
+      193,
+      214
+     ],
+     "zoom": [
+      1.2,
+      1.0
+     ],
+     "centre": [
+      0.3,
+      0.5
+     ]
+    }
+   ]
+  },
+  {
+   "cles": [
+    {
+     "photo": "sorties/kie_14360.png",
+     "images": [
+      215,
+      263
+     ],
+     "zoom": [
+      1.0,
+      1.05
+     ],
+     "centre": [
+      0.4,
+      0.42
+     ]
+    }
+   ]
+  },
+  {
+   "cles": [
+    {
+     "photo": "sorties/kie_14396.png",
+     "images": [
+      264,
+      287
+     ],
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "centre": [
+      0.4,
+      0.5
+     ]
+    }
+   ]
+  },
+  {
+   "cles": [
+    {
+     "photo": "sorties/kie_14585.png",
+     "images": [
+      400,
+      464
+     ],
+     "zoom": [
+      1.0,
+      1.05
+     ],
+     "centre": [
+      0.5,
+      0.55
+     ]
+    }
+   ]
+  },
+  {
+   "cles": [
+    {
+     "photo": "sorties/kie_14600.png",
+     "images": [
+      465,
+      504
+     ],
+     "zoom": [
+      1.0,
+      1.5
+     ],
+     "centre": [
+      0.5,
+      0.65
+     ]
+    },
+    {
+     "photo": "sorties/kie_14665.png",
+     "images": [
+      505,
+      542
+     ],
+     "zoom": [
+      1.0,
+      1.06
+     ],
+     "centre": [
+      0.5,
+      0.55
+     ]
+    }
+   ],
+   "badge": {
+    "texte": "2+1 OFFERTE",
+    "y": [
+     0.898,
+     0.964
+    ]
+   }
+  }
+ ]
+}
