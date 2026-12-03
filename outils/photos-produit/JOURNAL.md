@@ -143,3 +143,10 @@ Capture de l'élève (5:33, concurrent | nous) : chez le concurrent l'étiquette
 - Recette du plan (ex. pot tenu devant lui, 1080) : `etiquette_en_main.py base.mp4 seg.mp4 --images a-b --ref k --coins-ref <8 valeurs>
   --courbure 0.01,0.06 --photo betalia_r140.png --coins-photo 220,805,850,1687 --chroma 1.0 --forme coins --segment`, puis
   `teinte_etiquette.py base_du_plan.mp4 seg.mp4 seg_teinte.mp4`, puis `avant_apres.py`.
+
+## 03/12/2026 — MB1470 HD, pot posé sur la table (plan D, 8 s) : étiquette moins « collée »
+- `reetiqueter_pot.py` : nouvelles options de `plans.json` → `"arrondi_bas": 0.07` (coins du bas remontés de 7 % de la hauteur,
+  étiquette tassée en douceur vers les bords : le bas suit l'arrondi du pot, plus de coins carrés) et `"bord_doux": 1.0` (bords de
+  l'étiquette aussi doux que l'image, pas de découpe nette). Avec `"douceur": 1.6` (au lieu de 0.9) le texte a le même flou que le
+  pot d'origine (petit pot dans une image douce, 1080 agrandi par l'IA). Contrôle : gros plan x2 AVANT | v1 | corrigé, image 100.
+
