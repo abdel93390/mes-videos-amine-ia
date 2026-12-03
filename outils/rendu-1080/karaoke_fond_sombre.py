@@ -151,7 +151,9 @@ def lire_images(f, idx, taille=(W, H)):
     return out
 CLIPS = []
 for spec in A.inserer:
-    morceaux_ = spec.split(':'); f = morceaux_[0]; deb = int(morceaux_[1]); nb, taille = probe_n(f)
+    morceaux_ = spec.split(':'); f = morceaux_[0]; deb = int(morceaux_[1])
+    if not os.path.exists(f) and deb >= D1: print(f'plan inséré {f} : absent, hors du passage rendu, ignoré'); continue
+    nb, taille = probe_n(f)
     pl = plages(morceaux_[2]) if len(morceaux_) > 2 else [(deb, deb + nb - 1)]
     CLIPS.append({'f': f, 'deb': deb, 'nb': nb, 'taille': taille, 'plages': pl, 'lect': None})
     print(f'plan inséré {os.path.basename(f)} : images {deb}-{deb + nb - 1}, posé sur {pl}', flush=True)
