@@ -208,3 +208,19 @@ Capture de l'élève (5:33, concurrent | nous) : chez le concurrent l'étiquette
     est rapide ; puis IA de netteté (environ 0,5 s par image). Montage des clips : `exemples/MYBEET_HD/composer_plans_animes.sh`.
   - Règle : pour un plan animé qui se raccorde à la vidéo, donner à Kling la vraie image d'avant et/ou d'après comme première ou
     dernière image : le plan commence et finit exactement comme la vidéo, sans saut.
+
+## 03/12/2026 — MB1470 plans 3:48 et 4:04 : pot refait par Kie (Kling 3.0 Omni « transformation »), recollé seul (`pot_ia_integrer.py`)
+- Demande de l'élève : « à partir de 3:48 le produit bouge, c'est flou » (étiquette collée v13 sur une source très douce).
+- Kie Kling 4.0 « reference-to-video » (1080p) : refusé, la bouche ne suit plus la voix française, « Betalio », petits textes faux ;
+  facturé entrée + sortie (153 crédits pour 3 s).
+- Kie `kling-3.0-omni/transformation`, mode « vidéo seule » + `elements` (un « sujet » @betalia = photo du pot + gros plan de
+  l'étiquette), `aspect_ratio: auto`, 1080p : visage, lèvres, mains et cadrage gardés (écart < 1 px), pot net et naturel ;
+  « Betalia » juste mais les petits textes restent déformés (« DEEBETTERAVE »). Facturé 30,2 crédits par seconde de SORTIE
+  seulement (3 s = 90,6). Plan de 16,6 s coupé à sa coupe (max 15,5 s par appel). 3 appels en même temps, environ 6 min.
+- La vidéo rendue est en 24 i/s, en avance d'environ 0,06 s, et parfois plus courte que l'entrée (7,71 s pour 7,90 s).
+- `pot_ia_integrer.py` : avance et vitesse mesurées seules, couleurs calées hors du pot, 24 -> 30 i/s par flux optique,
+  et SEUL le pot (forme du pot rose ancien + nouveau, `--rose`) est pris dans la vidéo IA : visage, lèvres françaises et
+  netteté IA de notre version restent. Images non couvertes par l'IA : pot IA suivi avec le mouvement de notre image.
+  Piège : le masque « ce qui a changé » seul ne prenait que le bas du pot quand les deux pots se ressemblent -> `--rose`.
+- Puis la vraie étiquette est posée sur le pot de Kie avec `etiquette_en_main.py --net --forme coins` : texte exact, pot net.
+  Le faire sur un cadre réduit autour du pot (environ 600x650) : sur l'image 1080x1920 entière, 260 images dépassent 28 min.
