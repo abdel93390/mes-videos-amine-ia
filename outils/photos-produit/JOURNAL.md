@@ -265,3 +265,19 @@ Capture de l'élève (5:33, concurrent | nous) : chez le concurrent l'étiquette
   depuis l'image clé d'avant (9647) est réencodé, 1 min 40 ; 9 992 images, son identique (même md5), écart 0,35 au plus hors du plan.
   Les 3 images de fond vide juste avant la coupe (9750-9752) : lettres du sous-titre précédent recopiées dessus, le plan
   « sans perte » commence donc à 9750. Comparatif « CONCURRENT | AVANT | APRÈS » refait avec `comparer.sh` (4 min).
+
+## 03/12/2026 — MYBEET HD, plan cuisine de 3:55 (flacon posé, flou) : 1 image GPT Image 2 + flacon collé sur le vrai plan (10 crédits)
+- Plan de 1,8 s (images 7012-7065), dont 0,6 s de fondu depuis le noir, léger panoramique (environ 25 px), flacon immobile.
+  J'avais d'abord proposé Kling (3 s minimum = 85,5 crédits, personnages redessinés). L'élève, quand je lui ai proposé le
+  collage : « il fallait faire ça dès le départ ». Règle : produit posé et immobile -> image GPT Image 2 + collage, pas d'IA vidéo.
+- Image : `kie_remplacer.py`, image 1 = image de la BASE sans sous-titres (`base_ia_full`, flacon MyBeet net), image 2 = photo
+  du flacon Betalia. 10 crédits, scène recopiée, étiquette exacte. Consigne : `exemples/MYBEET_HD/cuisine_355/`.
+- Collage (`exemples/MYBEET_HD/cuisine_355/coller_flacon_gpt.py`) : image GPT calée sur la vraie image par ECC affine (hors
+  flacons, corrélation 0,998) ; masque = là où les deux images diffèrent fort autour des flacons (ancien + nouveau, trous bouchés,
+  +5 px, bord fondu) ; couleurs calées dans un anneau autour ; pour chaque image : mouvement ECC affine (images trop sombres
+  du fondu : 1re mesure), moyenne glissante sur 5 images (écart 0,15 px en moyenne au flacon), gain par couleur pour le fondu.
+- Pièges : (1) `findTransformECC(ref, image_n)` donne W tel que image_n(W x) = ref(x) : pour poser la réf sur l'image n,
+  `warpAffine(ref, W)` SANS `WARP_INVERSE_MAP` (avec : le flacon part à l'opposé du panoramique, double flacon). (2) Un extrait
+  fait avec `select` garde ses horodatages : décodé en brut, ffmpeg remplit depuis 0 s (24 Go, disque plein, mémoire tuée).
+  Toujours `select=...,setpts=N/30/TB -r 30 -an`, et `-fps_mode passthrough` au décodage.
+- Remis dans la vidéo (v08) avec `remplacer_plan.py ... 7012` : seul 7000-7065 réencodé.

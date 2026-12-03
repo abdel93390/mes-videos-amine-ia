@@ -1,0 +1,10 @@
+[
+ {
+  "nom": "kie_7050",
+  "images": [
+   "https://raw.githubusercontent.com/abdel93390/mes-videos-amine-ia/a3880e5e64f1a9e505039713ddb3d3f60cbd30a9/kie/MYBEET_355/plan_7050.jpg",
+   "https://raw.githubusercontent.com/abdel93390/mes-videos-amine-ia/1fc67427591015790d6e685f58ebc4a67e8db350/kie/MYBEET_HD/flacon_betalia.jpg"
+  ],
+  "consigne": "Image 1 is a frame from a 3D animated ad. Recreate image 1 exactly: same kitchen, same woman and man in the same poses, faces, hands, clothes, glass of water and pills in his hand, same table, chairs, fridge, lamp, window and counter, same camera framing and crop, same lighting, colors, depth of field and style. Replace ONLY the MyBeet supplement bottle standing on the counter in the bottom right with the Betalia bottle shown in image 2: same size, position, perspective and angle as the original bottle, standing upright on the counter, label facing the camera. Copy the Betalia label exactly from image 2: white cap, pink label, 'Betalia' logo with its leaf, 'EXTRAIT DE BETTERAVE', 'FER | VITAMINE C', the white pill 'Complément alimentaire', '60 gélules' and the round '100% végan' badge, all spelled exactly like image 2. No MyBeet text anywhere. No text overlay, no subtitles, no captions. Change nothing else in the picture."
+ }
+]
