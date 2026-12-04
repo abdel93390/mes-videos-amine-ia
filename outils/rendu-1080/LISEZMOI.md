@@ -56,6 +56,18 @@ Quand les sous-titres d'origine ont été effacés (effaceur, fond réel) et que
 - `musique_fond.py <entree> <sortie> [--ambiance douce|espoir] [--niveau -24]` : musique composée par le script (libre de droits, aucune réclamation possible), très bas, qui baisse encore quand la voix parle.
 - Accroches multiples : `version_courte.py` avec un premier morceau différent (ex. « L055-L056,L001-L003,… » ou « L087-L088,L001-L003,… »).
 
+## Version 3:4 (1080x1440) plein écran, sans fond flou : `version_3x4.py` (04/12/2026)
+`python3 /home/user/mes-videos-amine-ia/outils/rendu-1080/version_3x4.py finie_9x16.mp4 finie_3x4.mp4 --apercu planche.jpg [--plans corrections.json]`
+- Recadre la vidéo finie (toute la largeur, 1440 de haut) au lieu de la poser sur un fond flou : 480 px de hauteur en moins.
+- Cadre choisi PLAN PAR PLAN (il ne change qu'aux coupes) : bande des sous-titres toujours gardée, partie la plus riche en détails, nette préférence pour le haut (les têtes).
+- Sous-titres placés ailleurs que d'habitude (boîte sombre + lettres blanches, plus bas sur un plan produit…) : repérés seuls à 2 images/s, le cadre du plan descend pour les garder.
+- Une seule compression (crf 17), son copié tel quel (-14 LUFS gardé). Environ 1 min d'analyse + 3 min de rendu par minute de vidéo (4 cœurs).
+- TOUJOURS regarder ensuite ce qui est coupé, plan par plan (`--analyse-seule`, puis `controle_3x4.py coupe` et `controle_3x4.py plans`), et corriger à la main dans `corrections.json` :
+  `{"35": 480, "120": [370, 100, 482.2, 482.75]}` = plan 35 cadré à 480 px du haut ; plan 120 qui glisse de 370 à 100 entre 482,2 et 482,75 s (enchaînement sans coupe : glisser pendant un moment SANS sous-titre, sinon il bouge à l'écran).
+- À corriger à la main presque toujours : gros plans de visage (garder yeux + bouche, quitte à couper le front), visages tout en haut de l'image, écran de fin (offre, garantie, « Lien ci-dessous ») où tout ne tient pas en 3:4 (garder visage + offre, et couper au ras d'une pastille, jamais au milieu).
+- Texte tout en bas coupé (ex. mention « Généré par IA ») : le remettre avec `--apres "drawtext=…:y=1398:enable='lt(t,1.6)'"`.
+- `--format 4x5` : même chose en 1080x1350 (format conseillé pour les pubs dans le fil Meta ; 3:4 = grille Instagram, 90 px plus haut). Les numéros de plans et les corrections restent valables, mais revérifier les écrans de fin (90 px de moins).
+
 ## Sous-titres sur fond sombre (zéro flou visible) : `rendu_karaoke.py ... --fond-sombre vmake_zones.json`
 Choix de l'élève (29/11/2026, FB1464) : un fond sombre arrondi derrière chaque sous-titre (opacité 0,8), assez grand pour couvrir AUSSI toute la zone de l'ancien sous-titre effacé, avec le karaoké par-dessus. Quand un ancien sous-titre reste sans sous-titre français, le sous-titre d'avant est prolongé (2 s au plus) pour garder le fond. C'est la seule façon sûre à 100 % de ne jamais voir le flou de l'effacement, sauf si on trouve une version de la pub sans sous-titres.
 

@@ -50,6 +50,7 @@ Lire le `LISEZMOI.md` d'un outil avant de l'utiliser ; noter chaque essai dans s
 | Sous-titres karaoké sans bandeau (texte blanc à contour, après l'effaceur) | `outils/sous-titres-karaoke/` |
 | Flou qui reste autour des sous-titres d'une vidéo DÉJÀ FINIE (sans dossier de travail) : fond sombre arrondi derrière chaque sous-titre, mêmes mots au même moment (validé par l'élève le 02/12/2026 sur FB1464) | `outils/rendu-1080/fond_sombre_fini.py` (skill `.claude/skills/fond-sombre-sous-titres/`) |
 | Rendu en 1080x1920 et vidéo comparative « concurrent / avant / après » | `outils/rendu-1080/` |
+| Version 3:4 (1080x1440) ou 4:5 (1080x1350) plein écran, SANS fond flou : cadre choisi plan par plan, sous-titres toujours gardés ; contrôler ce qui est coupé avant le rendu | `outils/rendu-1080/version_3x4.py` + `controle_3x4.py` |
 | Produit concurrent tenu en main (pot qui bouge) : étiquette de l'élève collée sur le pot en suivant ses mouvements ; lettres d'un pot qui tourne effacées ; texte d'un bouton changé (« Kup teraz » → « Commander ») | `outils/etiquette/` |
 | Musique de fond et bruitages faits maison (aucun droit), sous la voix | `outils/habillage-sonore/` |
 | Un mot mal dit (à l'anglaise…) dans une vidéo finie : remplacé sans toucher à la musique ; mot seul lu à l'anglaise par ElevenLabs → l'écrire à la française (« Bètrave ? ») | `outils/son/remplacer_mot.py` |
