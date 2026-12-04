@@ -15,7 +15,9 @@ Usage :
   --fixe   : même cadre pour toute la vidéo (haut du cadre à Y px)
   --plans  : fichier JSON {"<n° de plan>": Y} pour corriger le cadre de quelques plans à la main (passe en dernier) ;
              {"<n°>": [Y_debut, Y_fin, t0, t1]} fait glisser le cadre entre t0 et t1 (s) : pour un enchaînement
-             sans coupe (zoom, travelling), pendant un moment où il n'y a pas de sous-titre (sinon il bougerait)
+             sans coupe (zoom, travelling), pendant un moment où il n'y a pas de sous-titre (sinon il bougerait) ;
+             avec t0 = t1 : changement d'un coup à cette image (s'il y a toujours un sous-titre : le faire
+             sur l'image où le sous-titre change, au moment où l'image bouge le plus)
   --apres  : filtre ffmpeg ajouté après le recadrage (ex. remettre une mention coupée avec drawtext)
 Les sous-titres placés plus bas ou plus haut que d'habitude (boîte sombre + lettres blanches) sont repérés
 seuls, 2 images par seconde, et le cadre du plan est déplacé pour les garder (--sans-boites pour couper ça).
@@ -23,7 +25,7 @@ seuls, 2 images par seconde, et le cadre du plan est déplacé pour les garder (
 import argparse, json, os, subprocess, sys
 import numpy as np
 
-VERSION = "v1"
+VERSION = "v2"
 
 
 def sonde(chemin):
@@ -234,14 +236,17 @@ def main():
             if "glisse" in p:  # une commande par image pendant le glissement
                 y1, ga, gb = p["glisse"]
                 na, nb = int(round(ga * fps)), int(round(gb * fps))
+                if nb <= na:  # changement d'un coup, sur une seule image
+                    fh.write(f"{t0 + (na - 0.5) / fps:.4f} crop@c y {y1};\n")
+                    continue
                 for n in range(na, nb + 1):
-                    r = (n - na) / max(1, nb - na)
+                    r = (n - na) / (nb - na)
                     r = r * r * (3 - 2 * r)
                     yy = int(round(p["y"] + (y1 - p["y"]) * r)) // 2 * 2
                     fh.write(f"{t0 + (n - 0.5) / fps:.4f} crop@c y {yy};\n")
     vf = f"sendcmd=f='{cmd_txt}',crop@c={W}:{ho}:0:{plans[0]['y']}" + (f",{a.apres}" if a.apres else "") + ",format=yuv420p"
     subprocess.run(["ffmpeg", "-v", "error", "-stats", "-y", "-i", a.entree, "-vf", vf, "-map", "0:v:0", "-map", "0:a?",
-                    "-c:v", "libx264", "-crf", str(a.crf), "-preset", a.preset, "-profile:v", "high",
+                    "-fps_mode", "passthrough", "-c:v", "libx264", "-crf", str(a.crf), "-preset", a.preset, "-profile:v", "high",
                     "-c:a", "copy", "-movflags", "+faststart", a.sortie], check=True)
     print("écrit :", a.sortie)
 

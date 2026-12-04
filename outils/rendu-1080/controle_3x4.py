@@ -4,10 +4,14 @@
   coupe  : pour chaque plan, ce qui est COUPÉ (bande du haut + bande du bas), en grand : visages, textes,
            produit, sous-titres placés ailleurs sautent aux yeux.
   plans  : images début / milieu / fin de quelques plans, cadre actuel en rouge, cadre essayé en vert.
+  verif  : APRÈS le rendu, autour de chaque changement de cadre (coupes, glissements), vérifie que chaque image
+           de la sortie est bien la source recadrée au bon endroit (aucune image ratée à la coupe).
 
   python3 controle_3x4.py coupe <source_9x16.mp4> <sortie_plans.json> planche_coupe.jpg
   python3 controle_3x4.py plans <source_9x16.mp4> <sortie_plans.json> planche_plans.jpg 35:480 60:100 124
+  python3 controle_3x4.py verif <source_9x16.mp4> <sortie_plans.json> <sortie_3x4.mp4>
 """
+import numpy as np
 import json, subprocess, sys
 from PIL import Image, ImageDraw
 
@@ -18,7 +22,37 @@ def image(src, t, w, h):
     return Image.frombytes("RGB", (w, h), raw[:w * h * 3]) if len(raw) >= w * h * 3 else Image.new("RGB", (w, h))
 
 
+def verif(src, pj, dst):
+    J = json.load(open(pj)); W, ho = J["cadre"]; fps = J["fps"]
+    cmds = [(0.0, J["plans"][0]["y"])]
+    for l in open(pj.replace("_plans.json", "_sendcmd.txt")):
+        t, _, _, y = l.strip().rstrip(";").split()
+        cmds.append((float(t), int(y)))
+    def y_de(n):
+        return [y for t, y in cmds if t <= n / fps][-1]
+    def lire(v, n0, k, h):
+        raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{n0 / fps:.4f}", "-i", v, "-frames:v", str(k), "-vf",
+                              "scale=270:-1,format=gray", "-f", "rawvideo", "-"], capture_output=True).stdout
+        hh = int(h * 270 / W)
+        return np.frombuffer(raw, np.uint8)[:k * hh * 270].reshape(-1, hh, 270).astype(int)
+    faux = vus = 0
+    for t, y in cmds[1:]:
+        n = int(round(t * fps + 0.5))
+        s, o = lire(src, n - 2, 4, 1920), lire(dst, n - 2, 4, ho)
+        for j in range(min(len(s), len(o))):
+            att = y_de(n - 2 + j)
+            ecarts = {yy: np.abs(s[j, int(yy * 270 / W):int(yy * 270 / W) + o.shape[1]] - o[j]).mean()
+                      for yy in sorted({att, y_de(n - 3), y})}
+            vus += 1
+            if min(ecarts, key=ecarts.get) != att and ecarts[att] > min(ecarts.values()) + 1:
+                faux += 1
+                print(f"image {n - 2 + j} : cadre attendu y={att}, écarts {ecarts}")
+    print(f"{vus} images vérifiées autour des changements de cadre, {faux} fausses")
+
+
 def main():
+    if sys.argv[1] == "verif":
+        return verif(*sys.argv[2:5])
     mode, src, pj, out = sys.argv[1:5]
     J = json.load(open(pj))
     W, ho = J["cadre"]
