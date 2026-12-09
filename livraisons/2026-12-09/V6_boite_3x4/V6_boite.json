@@ -1,0 +1,168 @@
+{
+ "nom": "V6_boite",
+ "plans": [
+  {
+   "src": "alessntials",
+   "debut": 0,
+   "fin": 3.82833,
+   "texte": "Toujours **froid**, même sous 3 pulls ?",
+   "y": 1560,
+   "voix": "Toujours froid, même sous trois pulls ? Il te faut ça : un plaid chauffant à porter.",
+   "voix_plans": 2
+  },
+  {
+   "src": "alessntials",
+   "debut": 3.82833,
+   "fin": 7.12833,
+   "texte": "Un **plaid chauffant** à porter",
+   "pos": "haut",
+   "filtre": "delogo=x=300:y=479:w=138:h=30:enable='eq(n,0)',delogo=x=300:y=478:w=138:h=31:enable='eq(n,1)',delogo=x=300:y=478:w=138:h=30:enable='eq(n,2)',delogo=x=300:y=478:w=138:h=30:enable='eq(n,3)',delogo=x=300:y=478:w=138:h=31:enable='eq(n,4)',delogo=x=300:y=479:w=138:h=30:enable='eq(n,5)',delogo=x=300:y=481:w=138:h=30:enable='eq(n,6)',delogo=x=300:y=481:w=138:h=29:enable='eq(n,7)',delogo=x=300:y=481:w=138:h=28:enable='eq(n,8)',delogo=x=300:y=482:w=138:h=26:enable='eq(n,9)',delogo=x=300:y=482:w=138:h=23:enable='eq(n,10)',delogo=x=300:y=482:w=138:h=20:enable='eq(n,11)',delogo=x=300:y=483:w=138:h=17:enable='eq(n,12)',delogo=x=300:y=484:w=138:h=17:enable='eq(n,13)',delogo=x=300:y=484:w=138:h=11:enable='eq(n,14)'"
+  },
+  {
+   "src": "alessntials",
+   "debut": 7.12833,
+   "fin": 8.32833,
+   "texte": "Maille **gaufrée** dehors",
+   "pos": "bas",
+   "voix": "Maille gaufrée dehors, polaire dedans, trois niveaux de chaleur pour ta nuque et ton dos.",
+   "voix_plans": 3
+  },
+  {
+   "src": "alessntials",
+   "debut": 8.32833,
+   "fin": 11.02833,
+   "texte": "**Polaire** toute douce",
+   "pos": "haut"
+  },
+  {
+   "src": "alessntials",
+   "debut": 11.02833,
+   "fin": 13.42833,
+   "texte": "**3 niveaux** de chaleur\nsur batterie USB",
+   "pos": "haut"
+  },
+  {
+   "src": "norra09_rue",
+   "debut": 0,
+   "fin": 2.62,
+   "texte": "Même **dehors**,\nen plein hiver",
+   "pos": "haut",
+   "voix": "Même dehors, en plein hiver.",
+   "voix_ctx": ""
+  },
+  {
+   "src": "norra09_bonnet",
+   "debut": 0,
+   "fin": 1.7,
+   "texte": "Elles **grelottent**…\npas elle !",
+   "pos": "haut",
+   "voix": "Elles grelottent… pas elle !",
+   "voix_ctx": "",
+   "voix_plans": 2
+  },
+  {
+   "src": "annualtake29",
+   "debut": 0.02833,
+   "fin": 1.36167,
+   "texte": "Au **match**, bien au chaud",
+   "pos": "bas"
+  },
+  {
+   "src": "annualtake29",
+   "debut": 1.36167,
+   "fin": 2.895,
+   "texte": "Au **match**, bien au chaud",
+   "pos": "bas",
+   "voix": "Au match ou en amoureux, il vous tient chaud à tous les deux.",
+   "voix_plans": 2
+  },
+  {
+   "src": "annualtake29",
+   "debut": 17.595,
+   "fin": 20.595,
+   "texte": "En **amoureux**, à deux",
+   "pos": "haut"
+  },
+  {
+   "src": "allessya",
+   "debut": 17.96167,
+   "fin": 19.995,
+   "texte": "Idéal en **voiture**",
+   "y": 1650,
+   "filtre": "delogo=x=552:y=138:w=60:h=56",
+   "voix": "Idéal en voiture, avant que ça chauffe.",
+   "voix_plans": 2,
+   "voix_ctx": "Idéal en voiture avant que ça chauffe, ou en télétravail, mains libres."
+  },
+  {
+   "src": "allessya",
+   "debut": 19.995,
+   "fin": 20.86167,
+   "texte": "En **télétravail**",
+   "pos": "haut"
+  },
+  {
+   "src": "allessya",
+   "debut": 22.36167,
+   "fin": 24.62833,
+   "texte": "En **télétravail**",
+   "pos": "haut",
+   "voix": "En télétravail, ou au travail avec les collègues.",
+   "voix_ctx": "",
+   "voix_plans": 2
+  },
+  {
+   "src": "norra09_cafe",
+   "debut": 0,
+   "fin": 1.26,
+   "texte": "Ou au **travail**,\navec les collègues",
+   "pos": "haut"
+  },
+  {
+   "src": "alessntials",
+   "debut": 18.96167,
+   "fin": 19.96167,
+   "texte": "Il s'ouvre en **plaid**",
+   "y": 1720,
+   "voix": "Et il s'ouvre en plaid : parfait sur le canapé, devant tes séries.",
+   "voix_plans": 3
+  },
+  {
+   "src": "alessntials",
+   "debut": 19.96167,
+   "fin": 21.295,
+   "texte": "Il s'ouvre en **plaid**",
+   "y": 1720
+  },
+  {
+   "src": "alessntials",
+   "debut": 21.295,
+   "fin": 24.92833,
+   "texte": "Devant tes **séries**",
+   "pos": "haut"
+  },
+  {
+   "src": "alessntials",
+   "debut": 13.495,
+   "fin": 15.795,
+   "texte": "Le **cadeau** de l'hiver",
+   "pos": "haut",
+   "voix": "Le cadeau de l'hiver : Lovéa, sur velyzio point com.",
+   "voix_plans": 2
+  }
+ ],
+ "fin": {
+  "src": "alessntials",
+  "debut": 16.895,
+  "fin": 18.895,
+  "lignes": [
+   "Lovéa™",
+   "le châle **chauffant**"
+  ],
+  "bouton": "Je commande",
+  "site": "velyzio.com",
+  "y_lignes": 1330,
+  "offre": "**-50 %** en ce moment"
+ },
+ "musique": "douce"
+}
