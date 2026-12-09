@@ -1,0 +1,98 @@
+{
+ "nom": "AD2_toujours_froid",
+ "accroche": 1,
+ "plans": [
+  {
+   "src": "annualtake28",
+   "debut": 2.35,
+   "fin": 4.97,
+   "zoom": 1.0,
+   "filtre": "delogo=x=405:y=122:w=115:h=76",
+   "texte": "Quelqu'un qui a\n**TOUJOURS** froid ?",
+   "taille": 96,
+   "voix": "Tu connais quelqu'un qui a toujours froid ?",
+   "y": 320
+  },
+  {
+   "src": "annualtake29",
+   "debut": 13.4,
+   "fin": 15.0,
+   "zoom": 1.05,
+   "texte": "Pour **Noël**, offre-lui…",
+   "pos": "haut",
+   "voix": "Pour Noël, offre-lui ce châle qui chauffe vraiment.",
+   "voix_plans": 2
+  },
+  {
+   "src": "annualtake28",
+   "debut": 12.3,
+   "fin": 13.9,
+   "texte": "un châle qui **CHAUFFE**",
+   "pos": "bas"
+  },
+  {
+   "src": "annualtake29",
+   "debut": 2.97,
+   "fin": 3.83,
+   "vitesse": 0.8,
+   "texte": "**UN CLIC**",
+   "taille": 96,
+   "pos": "haut",
+   "voix": "Un seul clic, et regarde : la chaleur se diffuse partout.",
+   "voix_plans": 2
+  },
+  {
+   "src": "thermique",
+   "debut": 0.1,
+   "fin": 3.1,
+   "texte": "La chaleur **PARTOUT**",
+   "pos": "bas"
+  },
+  {
+   "src": "annualtake29",
+   "debut": 0.3,
+   "fin": 1.9,
+   "texte": "Comme un **PONCHO**",
+   "pos": "bas",
+   "voix": "Elle le porte comme un poncho, les mains libres.",
+   "voix_plans": 2
+  },
+  {
+   "src": "annualtake29",
+   "debut": 7.56,
+   "fin": 8.96,
+   "zoom": 1.04,
+   "texte": "Les **MAINS LIBRES**",
+   "pos": "bas"
+  },
+  {
+   "src": "annualtake28",
+   "debut": 15.6,
+   "fin": 17.2,
+   "texte": "**3 NIVEAUX** de chaleur",
+   "pos": "bas",
+   "voix": "Trois niveaux de chaleur, dehors comme à la maison.",
+   "voix_plans": 2
+  },
+  {
+   "src": "annualtake29",
+   "debut": 15.45,
+   "fin": 17.05,
+   "texte": "Dehors comme\n**À LA MAISON**",
+   "pos": "bas"
+  }
+ ],
+ "fin": {
+  "src": "annualtake29",
+  "debut": 26.27,
+  "fin": 29.25,
+  "lignes": [
+   "Le cadeau qu'elle va",
+   "porter **tout l'hiver**"
+  ],
+  "y_lignes": 1150,
+  "bouton": "Je commande",
+  "voix": "Le cadeau qu'elle va porter tout l'hiver."
+ },
+ "musique": "noel"
+}
