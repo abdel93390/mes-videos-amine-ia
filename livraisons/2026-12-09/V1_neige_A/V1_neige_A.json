@@ -60,16 +60,6 @@
    "y": 330,
    "voix": "Et dehors, tu restes bien au chaud.",
    "filtre": "delogo=x=603:y=192:w=53:h=57"
-  },
-  {
-   "src": "couleurs",
-   "debut": 0,
-   "fin": 2.2,
-   "zoom": 1.04,
-   "texte": "Existe en **beige**, **vert**\nou **bordeaux**",
-   "pos": "haut",
-   "taille": 66,
-   "voix": "Offre-lui Lovéa, sur velyzio point com !"
   }
  ],
  "fin": {
@@ -83,8 +73,9 @@
   "appel": "Commandez dès maintenant\nsi vous voulez éviter\nd'avoir **froid**\npendant l'hiver",
   "appel_taille": 66,
   "voix": "Commandez dès maintenant si vous voulez éviter d'avoir froid pendant l'hiver.",
-  "voix_ctx": "",
-  "y45": 0.75
+  "voix_ctx": "Offre-lui Lovéa, sur velyzio point com !",
+  "y45": 0.75,
+  "voix_avant_plus": "Offre-lui Lovéa, sur velyzio point com !"
  },
  "musique": "noel"
 }
