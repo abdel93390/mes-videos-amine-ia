@@ -108,17 +108,7 @@
    "filtre": "delogo=x=471:y=448:w=40:h=55:enable='eq(n,0)',delogo=x=470:y=448:w=40:h=55:enable='eq(n,1)',delogo=x=470:y=448:w=40:h=55:enable='eq(n,2)',delogo=x=470:y=448:w=40:h=55:enable='eq(n,3)',delogo=x=470:y=448:w=40:h=55:enable='eq(n,4)',delogo=x=470:y=448:w=40:h=55:enable='eq(n,5)',delogo=x=469:y=447:w=40:h=55:enable='eq(n,6)',delogo=x=469:y=447:w=40:h=55:enable='eq(n,7)',delogo=x=469:y=447:w=40:h=55:enable='eq(n,8)',delogo=x=469:y=447:w=40:h=55:enable='eq(n,9)',delogo=x=469:y=447:w=40:h=55:enable='eq(n,10)',delogo=x=469:y=447:w=40:h=55:enable='eq(n,11)',delogo=x=469:y=447:w=40:h=55:enable='eq(n,12)',delogo=x=469:y=447:w=40:h=55:enable='eq(n,13)',delogo=x=469:y=447:w=40:h=55:enable='eq(n,14)',delogo=x=470:y=446:w=40:h=55:enable='eq(n,15)',delogo=x=472:y=444:w=40:h=55:enable='eq(n,16)',delogo=x=472:y=444:w=40:h=55:enable='eq(n,17)',delogo=x=472:y=441:w=40:h=55:enable='eq(n,18)',delogo=x=471:y=437:w=40:h=55:enable='eq(n,19)',delogo=x=471:y=432:w=40:h=55:enable='eq(n,20)',delogo=x=471:y=424:w=40:h=55:enable='eq(n,21)',delogo=x=471:y=424:w=40:h=55:enable='eq(n,22)',delogo=x=471:y=418:w=40:h=55:enable='eq(n,23)',delogo=x=472:y=412:w=40:h=55:enable='eq(n,24)',delogo=x=473:y=407:w=40:h=55:enable='eq(n,25)',delogo=x=474:y=400:w=40:h=55:enable='eq(n,26)',delogo=x=474:y=400:w=40:h=55:enable='eq(n,27)',delogo=x=475:y=396:w=40:h=55:enable='eq(n,28)',delogo=x=476:y=392:w=40:h=55:enable='eq(n,29)',delogo=x=475:y=388:w=40:h=55:enable='eq(n,30)',delogo=x=477:y=384:w=40:h=55:enable='eq(n,31)',delogo=x=476:y=383:w=40:h=55:enable='eq(n,32)',delogo=x=477:y=382:w=40:h=55:enable='eq(n,33)',delogo=x=479:y=380:w=40:h=55:enable='eq(n,34)',delogo=x=480:y=380:w=40:h=55:enable='eq(n,35)',delogo=x=483:y=376:w=40:h=55:enable='eq(n,36)',delogo=x=483:y=376:w=40:h=55:enable='eq(n,37)',delogo=x=486:y=374:w=40:h=55:enable='eq(n,38)',delogo=x=492:y=372:w=40:h=55:enable='eq(n,39)',delogo=x=497:y=372:w=40:h=55:enable='eq(n,40)',delogo=x=508:y=374:w=40:h=55:enable='eq(n,41)',delogo=x=508:y=374:w=40:h=55:enable='eq(n,42)',delogo=x=512:y=374:w=40:h=55:enable='eq(n,43)',delogo=x=515:y=375:w=40:h=55:enable='eq(n,44)',delogo=x=517:y=376:w=40:h=55:enable='eq(n,45)',delogo=x=523:y=377:w=40:h=55:enable='eq(n,46)',delogo=x=523:y=377:w=40:h=55:enable='eq(n,47)',delogo=x=527:y=377:w=40:h=55:enable='eq(n,48)',delogo=x=530:y=376:w=40:h=55:enable='eq(n,49)',delogo=x=531:y=377:w=40:h=55:enable='eq(n,50)',delogo=x=530:y=379:w=40:h=55:enable='eq(n,51)',delogo=x=530:y=379:w=40:h=55:enable='eq(n,52)',delogo=x=529:y=381:w=40:h=55:enable='eq(n,53)',delogo=x=528:y=382:w=40:h=55:enable='eq(n,54)',delogo=x=529:y=383:w=40:h=55:enable='eq(n,55)',delogo=x=531:y=384:w=40:h=55:enable='eq(n,56)',delogo=x=531:y=384:w=40:h=55:enable='eq(n,57)'",
    "texte": "**Au chaud** tout l'hiver",
    "y": 1460,
-   "voix": "Pour avoir chaud cet hiver, va voir Lovéya !",
-   "voix_plans": 2
-  },
-  {
-   "src": "couleurs",
-   "debut": 0,
-   "fin": 2.2,
-   "zoom": 1.04,
-   "texte": "Existe en **beige**, **vert**\nou **bordeaux**",
-   "pos": "haut",
-   "taille": 66
+   "voix": "Pour avoir chaud cet hiver, va voir Lovéya !"
   }
  ],
  "fin": {
