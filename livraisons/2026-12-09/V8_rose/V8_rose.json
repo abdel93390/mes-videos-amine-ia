@@ -40,16 +40,6 @@
    "texte": "**Mains libres**\nmême au bureau",
    "y": 345,
    "taille": 100
-  },
-  {
-   "src": "couleurs",
-   "debut": 0,
-   "fin": 2.2,
-   "zoom": 1.04,
-   "texte": "Existe en **beige**, **vert**\nou **bordeaux**",
-   "pos": "haut",
-   "taille": 66,
-   "voix": "Lové-a, partout avec toi !"
   }
  ],
  "fin": {
@@ -64,8 +54,9 @@
   "appel": "Commandez dès maintenant\nsi vous voulez éviter\nd'avoir **froid**\npendant l'hiver",
   "appel_taille": 66,
   "voix": "Commandez dès maintenant si vous voulez éviter d'avoir froid pendant l'hiver.",
-  "voix_ctx": "",
-  "y45": 0.8
+  "voix_ctx": "Lové-a, partout avec toi !",
+  "y45": 0.8,
+  "voix_avant_plus": "Lové-a, partout avec toi !"
  },
  "musique": "noel"
 }
