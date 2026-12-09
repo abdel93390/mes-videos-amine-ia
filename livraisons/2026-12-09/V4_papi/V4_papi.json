@@ -1,0 +1,166 @@
+{
+ "nom": "V4_papi",
+ "plans": [
+  {
+   "src": "allessya",
+   "debut": 0.0,
+   "fin": 3.766,
+   "texte": "Papi a **froid** ?\nOn lui offre **ÇA** !",
+   "y": 1590,
+   "voix": "Papi a toujours froid… on lui a offert ça !",
+   "_frames": "0-112"
+  },
+  {
+   "src": "allessya",
+   "debut": 3.75,
+   "fin": 6.983,
+   "texte": "**Toujours froid**,\nmême sous 3 pulls ?",
+   "y": 1640,
+   "voix": "Tu gèles sous trois pulls ? Il te faut ça.",
+   "_frames": "113-209"
+  },
+  {
+   "src": "allessya",
+   "debut": 7.0167,
+   "fin": 9.9827,
+   "texte": "**Lovéa™**,\nle châle chauffant",
+   "y": 1700,
+   "voix": "Lovéa, le châle chauffant : maille douce dehors, polaire dedans.",
+   "voix_plans": 2,
+   "filtre": "delogo=x=238:y=474:w=250:h=67:enable='between(t,-0.017,0.350)',delogo=x=238:y=474:w=250:h=64:enable='between(t,0.350,0.383)',delogo=x=236:y=472:w=254:h=64:enable='between(t,0.383,0.417)',delogo=x=230:y=472:w=264:h=57:enable='between(t,0.417,0.450)',delogo=x=226:y=472:w=272:h=50:enable='between(t,0.450,0.483)',delogo=x=224:y=472:w=276:h=41:enable='between(t,0.483,0.517)',delogo=x=222:y=472:w=280:h=32:enable='between(t,0.517,0.550)',delogo=x=222:y=474:w=280:h=19:enable='between(t,0.550,0.583)',delogo=x=222:y=476:w=280:h=13:enable='between(t,0.583,0.617)'",
+   "_frames": "211-299"
+  },
+  {
+   "src": "allessya",
+   "debut": 9.9833,
+   "fin": 11.1833,
+   "texte": "Maille dehors,\n**polaire** dedans",
+   "y": 1700,
+   "_frames": "300-335"
+  },
+  {
+   "src": "allessya",
+   "debut": 11.1833,
+   "fin": 12.6163,
+   "texte": "**3 niveaux** de chaleur",
+   "y": 1700,
+   "voix": "Trois niveaux de chaleur, pour ta nuque et ton dos.",
+   "voix_plans": 3,
+   "_frames": "336-378"
+  },
+  {
+   "src": "allessya",
+   "debut": 12.6167,
+   "fin": 13.8167,
+   "texte": "**3 niveaux** de chaleur",
+   "y": 1700,
+   "_frames": "379-414"
+  },
+  {
+   "src": "allessya",
+   "debut": 13.8167,
+   "fin": 14.5497,
+   "texte": "**3 niveaux** de chaleur",
+   "y": 1700,
+   "_frames": "415-436"
+  },
+  {
+   "src": "allessya",
+   "debut": 14.55,
+   "fin": 16.616,
+   "texte": "Au stade\nou **en amoureux**",
+   "y": 1700,
+   "voix": "Au stade ou en amoureux, il te garde au chaud.",
+   "voix_plans": 2,
+   "_frames": "437-498"
+  },
+  {
+   "src": "allessya",
+   "debut": 16.6167,
+   "fin": 17.9167,
+   "texte": "Au stade\nou **en amoureux**",
+   "y": 1700,
+   "_frames": "499-537"
+  },
+  {
+   "src": "allessya",
+   "debut": 17.9167,
+   "fin": 19.9827,
+   "texte": "Idéal **en voiture**",
+   "y": 230,
+   "voix": "En voiture, avant que le chauffage démarre.",
+   "voix_plans": 2,
+   "filtre": "delogo=x=552:y=137:w=58:h=56",
+   "_frames": "538-599"
+  },
+  {
+   "src": "allessya",
+   "debut": 19.9833,
+   "fin": 20.8833,
+   "texte": "**Mains libres**\nen télétravail",
+   "y": 230,
+   "_frames": "600-626"
+  },
+  {
+   "src": "allessya",
+   "debut": 20.8833,
+   "fin": 22.3163,
+   "texte": "**Mains libres**\nen télétravail",
+   "y": 1650,
+   "voix": "En télétravail, mains libres pour taper et boire ton café.",
+   "voix_plans": 2,
+   "_frames": "627-669"
+  },
+  {
+   "src": "allessya",
+   "debut": 22.3167,
+   "fin": 24.6497,
+   "texte": "**Mains libres**\nen télétravail",
+   "y": 1650,
+   "_frames": "670-739"
+  },
+  {
+   "src": "allessya",
+   "debut": 24.65,
+   "fin": 26.516,
+   "texte": "Pour **bouquiner**\nau chaud",
+   "y": 260,
+   "voix": "Pour bouquiner au chaud…",
+   "_frames": "740-795"
+  },
+  {
+   "src": "allessya",
+   "debut": 26.5167,
+   "fin": 27.9497,
+   "texte": "Il s'ouvre en **plaid**",
+   "y": 180,
+   "voix": "Ou ouvre-le en plaid, devant tes séries.",
+   "voix_plans": 2,
+   "_frames": "796-838"
+  },
+  {
+   "src": "allessya",
+   "debut": 27.95,
+   "fin": 29.25,
+   "texte": "Il s'ouvre en **plaid**",
+   "y": 180,
+   "_frames": "839-877"
+  }
+ ],
+ "fin": {
+  "src": "allessya",
+  "debut": 29.25,
+  "fin": 32.35,
+  "filtre": "delogo=x=205:y=645:w=345:h=100:enable='between(t,1.483,1.583)',delogo=x=200:y=640:w=495:h=112:enable='between(t,1.583,1.617)',delogo=x=200:y=660:w=405:h=92:enable='between(t,1.617,1.750)',delogo=x=430:y=672:w=90:h=64:enable='between(t,1.750,1.817)'",
+  "lignes": [
+   "Lovéa™",
+   "le châle **chauffant**"
+  ],
+  "bouton": "Je commande",
+  "site": "velyzio.com",
+  "y_lignes": 1100,
+  "voix": "Lovéa, le cadeau douillet de l'hiver.",
+  "_frames": "878-970"
+ },
+ "musique": "noel"
+}
