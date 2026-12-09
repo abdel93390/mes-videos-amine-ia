@@ -1,0 +1,79 @@
+{
+ "nom": "V1_neige_A",
+ "plans": [
+  {
+   "src": "annualtake28",
+   "debut": 0,
+   "fin": 5.066,
+   "filtre": "delogo=x=403:y=116:w=122:h=88,delogo=x=403:y=90:w=122:h=34:enable='gte(t,4.45)'",
+   "texte": "Un châle chauffant\n**VRAIMENT** beau",
+   "taille": 88,
+   "y": 310,
+   "voix": "Enfin un châle chauffant vraiment beau ! Ses amis gèlent, pas elle."
+  },
+  {
+   "src": "annualtake28",
+   "debut": 5.05,
+   "fin": 8.616,
+   "texte": "Une douce **CHALEUR**",
+   "y": 1560,
+   "voix": "Un clic, et une douce chaleur t'enveloppe."
+  },
+  {
+   "src": "annualtake28",
+   "debut": 8.61667,
+   "fin": 11.28267,
+   "filtre": "delogo=x=232:y=662:w=262:h=98:enable='between(t,0.00000,0.45000)',delogo=x=232:y=670:w=262:h=56:enable='between(t,0.45000,0.48333)',delogo=x=232:y=650:w=262:h=56:enable='between(t,0.48333,0.51667)',delogo=x=232:y=605:w=262:h=62:enable='between(t,0.51667,0.58333)',delogo=x=232:y=603:w=262:h=50:enable='between(t,0.58333,0.61667)',delogo=x=200:y=958:w=320:h=92:enable='between(t,0.00000,0.35000)',delogo=x=198:y=922:w=330:h=84:enable='between(t,0.35000,0.41667)',delogo=x=198:y=912:w=338:h=68:enable='between(t,0.41667,0.45000)',delogo=x=194:y=852:w=338:h=62:enable='between(t,0.45000,0.48333)',delogo=x=190:y=806:w=344:h=58:enable='between(t,0.48333,0.51667)',delogo=x=190:y=728:w=344:h=50:enable='between(t,0.51667,0.58333)',delogo=x=245:y=955:w=228:h=58:enable='gte(t,0.48333)'",
+   "texte": "Le **CADEAU** parfait…",
+   "y": 330,
+   "voix": "Lovéa, le cadeau parfait…"
+  },
+  {
+   "src": "annualtake28",
+   "debut": 11.28333,
+   "fin": 15.08333,
+   "texte": "Pour ceux qui ont\n**TOUJOURS** froid",
+   "y": 1530,
+   "voix": "pour ceux qui ont toujours froid, même à la maison."
+  },
+  {
+   "src": "annualtake28",
+   "debut": 15.08333,
+   "fin": 18.81633,
+   "texte": "**3 NIVEAUX** de chaleur",
+   "y": 1560,
+   "voix": "Trois niveaux de chaleur, pour lui comme pour elle."
+  },
+  {
+   "src": "annualtake28",
+   "debut": 18.81667,
+   "fin": 22.31667,
+   "texte": "Les **MAINS LIBRES**",
+   "y": 330,
+   "voix": "Branché en USB, il te laisse les mains libres."
+  },
+  {
+   "src": "annualtake28",
+   "debut": 22.31667,
+   "fin": 25.14967,
+   "texte": "Bien au chaud **DEHORS**",
+   "y": 330,
+   "voix": "Et dehors, tu restes bien au chaud.",
+   "filtre": "delogo=x=603:y=192:w=53:h=57"
+  }
+ ],
+ "fin": {
+  "src": "annualtake28",
+  "debut": 25.15,
+  "fin": 28.383,
+  "lignes": [
+   "Lovéa™",
+   "le châle **chauffant**"
+  ],
+  "y_lignes": 1200,
+  "bouton": "Je commande",
+  "site": "velyzio.com",
+  "voix": "Offre-lui Lovéa, sur velyzio point com !"
+ },
+ "musique": "noel"
+}
