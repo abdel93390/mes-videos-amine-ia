@@ -60,21 +60,31 @@
    "y": 330,
    "voix": "Et dehors, tu restes bien au chaud.",
    "filtre": "delogo=x=603:y=192:w=53:h=57"
+  },
+  {
+   "src": "couleurs",
+   "debut": 0,
+   "fin": 2.2,
+   "zoom": 1.04,
+   "texte": "Existe en **beige**, **vert**\nou **bordeaux**",
+   "pos": "haut",
+   "taille": 66,
+   "voix": "Offre-lui Lovéa, sur velyzio point com !"
   }
  ],
  "fin": {
   "src": "annualtake28",
   "debut": 25.15,
   "fin": 28.383,
-  "lignes": [
-   "Lovéa™",
-   "le châle **chauffant**"
-  ],
-  "y_lignes": 1200,
+  "lignes": [],
+  "y_lignes": 1450,
   "bouton": "Je commande",
   "site": "velyzio.com",
-  "voix": "Offre-lui Lovéa, sur velyzio point com !",
-  "offre": "**-50 %** en ce moment"
+  "appel": "Commandez dès maintenant\nsi vous voulez éviter\nd'avoir **froid**\npendant l'hiver",
+  "appel_taille": 66,
+  "voix": "Commandez dès maintenant si vous voulez éviter d'avoir froid pendant l'hiver.",
+  "voix_ctx": "",
+  "y45": 0.75
  },
  "musique": "noel"
 }
