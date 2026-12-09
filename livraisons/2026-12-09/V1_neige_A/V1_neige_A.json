@@ -73,7 +73,8 @@
   "y_lignes": 1200,
   "bouton": "Je commande",
   "site": "velyzio.com",
-  "voix": "Offre-lui Lovéa, sur velyzio point com !"
+  "voix": "Offre-lui Lovéa, sur velyzio point com !",
+  "offre": "**-50 %** en ce moment"
  },
  "musique": "noel"
 }
