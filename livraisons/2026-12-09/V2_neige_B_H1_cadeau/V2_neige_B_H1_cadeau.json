@@ -1,0 +1,93 @@
+{
+ "nom": "V2_neige_B_H1_cadeau",
+ "plans": [
+  {
+   "src": "annualtake28",
+   "debut": 8.65667,
+   "fin": 11.25667,
+   "filtre": "delogo=x=258:y=694:w=214:h=62:enable='between(t,0.0000,0.3167)',delogo=x=212:y=976:w=312:h=70:enable='between(t,0.0000,0.3167)',delogo=x=246:y=684:w=242:h=70:enable='between(t,0.3167,0.3833)',delogo=x=198:y=938:w=330:h=66:enable='between(t,0.3167,0.3833)',delogo=x=246:y=676:w=242:h=70:enable='between(t,0.3833,0.4167)',delogo=x=198:y=912:w=338:h=68:enable='between(t,0.3833,0.4167)',delogo=x=244:y=656:w=244:h=62:enable='between(t,0.4167,0.4500)',delogo=x=194:y=852:w=338:h=62:enable='between(t,0.4167,0.4500)',delogo=x=240:y=632:w=250:h=62:enable='between(t,0.4500,0.4833)',delogo=x=190:y=806:w=344:h=58:enable='between(t,0.4500,0.4833)',delogo=x=240:y=614:w=252:h=52:enable='between(t,0.4833,0.5500)',delogo=x=190:y=728:w=344:h=50:enable='between(t,0.4833,0.5500)',delogo=x=250:y=612:w=280:h=40:enable='between(t,0.5500,0.5833)',delogo=x=272:y=968:w=198:h=40:enable='between(t,0.4500,2.5833)'",
+   "texte": "Tu cherches un cadeau\npour **maman** ?",
+   "taille": 84,
+   "y": 330,
+   "voix": "Tu cherches un cadeau pour maman ? Elle qui avait toujours froid… et là, ce sont les autres qui grelottent !",
+   "voix_plans": 2,
+   "voix_ctx": "Pour Noël, j'ai offert ça à maman, qui avait toujours froid… Et là, ce sont les autres qui grelottent !"
+  },
+  {
+   "src": "annualtake28",
+   "debut": 0,
+   "fin": 5.03,
+   "filtre": "delogo=x=405:y=92:w=118:h=106",
+   "texte": "Elle qui avait\n**TOUJOURS** froid…",
+   "taille": 96,
+   "y": 262
+  },
+  {
+   "src": "annualtake28",
+   "debut": 5.09,
+   "fin": 8.59,
+   "texte": "Un **CLIC** sur le bouton",
+   "pos": "bas",
+   "voix": "Un clic sur le bouton, et la voilà au chaud."
+  },
+  {
+   "src": "annualtake28",
+   "debut": 11.32333,
+   "fin": 15.05667,
+   "texte": "Elle ne l'**ENLÈVE** plus",
+   "pos": "bas",
+   "voix": "Trois niveaux de chaleur, et elle ne l'enlève plus !"
+  },
+  {
+   "src": "annualtake28",
+   "debut": 18.85667,
+   "fin": 22.29,
+   "texte": "Elle l'emmène **PARTOUT**",
+   "pos": "haut",
+   "voix": "Elle l'emmène partout : en voiture, les mains libres… et dehors, sur une batterie USB.",
+   "voix_plans": 2
+  },
+  {
+   "src": "annualtake28",
+   "debut": 22.35667,
+   "fin": 25.12333,
+   "filtre": "delogo=x=608:y=195:w=48:h=51",
+   "texte": "Même **DEHORS**",
+   "pos": "haut"
+  },
+  {
+   "src": "annualtake28",
+   "debut": 15.12333,
+   "fin": 18.79,
+   "texte": "Papa a voulu **LE SIEN**",
+   "pos": "bas",
+   "voix": "Et papa ? Il a voulu le sien, en vert !"
+  },
+  {
+   "src": "couleurs",
+   "debut": 0,
+   "fin": 2.2,
+   "zoom": 1.04,
+   "texte": "Existe en **beige**, **vert**\nou **bordeaux**",
+   "pos": "haut",
+   "taille": 66,
+   "voix": "Offre Lovéa, sur velyzio point com."
+  }
+ ],
+ "fin": {
+  "src": "annualtake28",
+  "debut": 25.19,
+  "fin": 28.39,
+  "lignes": [],
+  "y_lignes": 1450,
+  "bouton": "Je commande",
+  "site": "velyzio.com",
+  "vitesse": 0.78,
+  "appel": "Commandez dès maintenant\nsi vous voulez éviter\nd'avoir **froid**\npendant l'hiver",
+  "appel_taille": 66,
+  "voix": "Commandez dès maintenant si vous voulez éviter d'avoir froid pendant l'hiver.",
+  "voix_ctx": "",
+  "y45": 0.75
+ },
+ "musique": "noel"
+}
