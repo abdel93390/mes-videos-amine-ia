@@ -1,0 +1,92 @@
+{
+ "nom": "AD3_mamie",
+ "plans": [
+  {
+   "src": "mamie",
+   "debut": 0.0,
+   "fin": 2.4,
+   "texte": "Mamie a **toujours**\nfroid ?",
+   "pos": "bas",
+   "taille": 90,
+   "voix": "Mamie a toujours froid dans son fauteuil ?"
+  },
+  {
+   "src": "allessya",
+   "debut": 0.0,
+   "fin": 1.9,
+   "texte": "Et **papi** aussi ?",
+   "pos": "bas",
+   "voix": "Et papi aussi ?"
+  },
+  {
+   "src": "thermique",
+   "debut": 0.0,
+   "fin": 3.58,
+   "texte": "Un clic… et **ça chauffe**",
+   "pos": "bas",
+   "voix": "Offre-leur ce poncho chauffant : un clic, et la chaleur se diffuse.",
+   "vitesse": 0.9
+  },
+  {
+   "src": "allessya",
+   "debut": 10.0,
+   "fin": 12.6,
+   "texte": "Maille **douce**,\npolaire **chaude**",
+   "pos": "haut",
+   "voix": "Maille douce dehors, polaire bien chaude dedans."
+  },
+  {
+   "src": "snowpal",
+   "debut": 18.9,
+   "fin": 21.7,
+   "texte": "**3 niveaux** de chaleur",
+   "pos": "haut",
+   "voix": "Trois niveaux de chaleur, au choix."
+  },
+  {
+   "src": "allessya",
+   "debut": 24.7,
+   "fin": 26.5,
+   "vitesse": 0.57,
+   "cadre": [
+    146,
+    260,
+    574,
+    1020
+   ],
+   "texte": "Les mains **libres**",
+   "pos": "bas",
+   "voix": "Les mains restent libres pour lire ou tricoter.",
+   "zoom": 1.04
+  },
+  {
+   "src": "mamie",
+   "debut": 5.25,
+   "fin": 7.3,
+   "vitesse": 0.78,
+   "texte": "Ils t'ont tenu\n**au chaud**…",
+   "pos": "bas",
+   "voix": "Ils t'ont tenu au chaud toute ta vie…"
+  }
+ ],
+ "fin": {
+  "src": "allessya",
+  "debut": 2.0,
+  "fin": 3.74,
+  "vitesse": 0.7,
+  "zoom": 1.03,
+  "cadre": [
+   203,
+   162,
+   568,
+   1010
+  ],
+  "lignes": [
+   "**À ton tour**",
+   "de les tenir au chaud."
+  ],
+  "bouton": "Je commande",
+  "voix": "À ton tour de les tenir au chaud."
+ },
+ "musique": "douce"
+}
