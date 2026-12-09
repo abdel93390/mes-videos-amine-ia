@@ -33,3 +33,12 @@
   (`voix_ctx` = ancien texte) : 10 débuts pour les pubs 1 à 5 = 651 caractères.
 - Test depuis le dépôt (copie neuve du kit, plan V8 en 3:4, voix en cache) : même son à l'octet près, 423 images sur 471
   identiques, les 48 premières à 47-55 dB (différence invisible, encodage).
+
+## v11 — 09/12/2026 (plan retiré sans repayer)
+- L'élève a trouvé le plan « 3 couleurs » de trop (« la meilleure chose, c'était que tu retires ») et n'a gardé qu'une
+  approche par pub. Retirer un plan qui porte une voix change le contexte des phrases voisines, donc leur clé de cache
+  (elles seraient repayées). `voix_avant_plus` + `voix_ctx` sur le plan suivant (ici la fin) avec le texte retiré :
+  les 22 plans Lovéa vérifiés avec `CACHE_SEUL=1 --voix`, toutes les voix en cache, 16 vidéos refaites en 16 min, 0 caractère.
+- Piège vu : le plan retiré peut avoir `voix_contexte` (ancien nom) au lieu de `voix_ctx` : prendre ce texte-là
+  (V7 « Lové-a » dit, « Lovéa » en contexte). Et une phrase avec `voix_plans: 2` qui débordait sur le plan retiré :
+  passer à 1 (sinon elle déborde sur la fin).

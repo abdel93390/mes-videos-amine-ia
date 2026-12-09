@@ -24,6 +24,7 @@ Plan JSON :
 - pos : "haut" (y≈300), "milieu" (y≈900), "bas" (y≈1450). zoom : zoom lent du début à la fin du plan (1.0 = fixe).
 - voix_ctx (plan) : texte de contexte pour les autres phrases (l'ancien texte d'une phrase changée, ou '' pour une phrase ajoutée) : les autres phrases restent en cache, rien n'est repayé.
 - y45 (plan) : version 4:5 seulement, partie gardée en hauteur (0 = haut, 0.5 = milieu par défaut, 1 = bas), ex. visage coupé en haut -> 0.
+- voix_avant_plus (plan ou "fin") : plan à voix RETIRÉ juste avant celui-ci : mettre son texte ici ET dans "voix_ctx" de ce plan -> toutes les voix restent en cache (0 caractère).
 - "appel" (dans "fin") : phrase d'appel au-dessus de la marque (\n = ligne, **mot** en jaune) ; "garanties" : petite ligne sous le site.
 - vitesse : 1.0 normal ; 1.25 accélère un peu (plan long) ; 0.8 ralentit.
 RÉGLAGES EN PLUS (outil commun v3) :
@@ -315,7 +316,10 @@ def main():
     for i, p in enumerate(elems):
         if p.get('voix'):
             d0 = k_acc if i >= k_acc else 0
-            avant = ' '.join(x for x in phrases[d0:i] if x)[-300:]
+            avant = ' '.join(x for x in phrases[d0:i] if x)
+            if p.get('voix_avant_plus'):   # plan retiré juste avant : son texte reste dans le contexte (cache gardé)
+                avant = (avant + ' ' + p['voix_avant_plus']) if avant else p['voix_avant_plus']
+            avant = avant[-300:]
             apres = ' '.join(x for x in phrases[i + 1:] if x)[:300]
             wav, d = voix_tts(p['voix'], voix_id, avant, apres)
             voix[i] = (wav, d)
