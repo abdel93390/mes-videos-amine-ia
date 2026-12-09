@@ -145,6 +145,16 @@
    "texte": "Il s'ouvre en **plaid**",
    "y": 180,
    "_frames": "839-877"
+  },
+  {
+   "src": "couleurs",
+   "debut": 0,
+   "fin": 2.2,
+   "zoom": 1.04,
+   "texte": "Existe en **beige**, **vert**\nou **bordeaux**",
+   "pos": "haut",
+   "taille": 66,
+   "voix": "Lovéa, le cadeau douillet de l'hiver."
   }
  ],
  "fin": {
@@ -152,16 +162,15 @@
   "debut": 29.25,
   "fin": 32.35,
   "filtre": "delogo=x=205:y=645:w=345:h=100:enable='between(t,1.483,1.583)',delogo=x=200:y=640:w=495:h=112:enable='between(t,1.583,1.617)',delogo=x=200:y=660:w=405:h=92:enable='between(t,1.617,1.750)',delogo=x=430:y=672:w=90:h=64:enable='between(t,1.750,1.817)'",
-  "lignes": [
-   "Lovéa™",
-   "le châle **chauffant**"
-  ],
+  "lignes": [],
   "bouton": "Je commande",
   "site": "velyzio.com",
-  "y_lignes": 1100,
-  "voix": "Lovéa, le cadeau douillet de l'hiver.",
+  "y_lignes": 1450,
   "_frames": "878-970",
-  "offre": "**-50 %** en ce moment"
+  "appel": "Commandez dès maintenant\nsi vous voulez éviter\nd'avoir **froid**\npendant l'hiver",
+  "appel_taille": 66,
+  "voix": "Commandez dès maintenant si vous voulez éviter d'avoir froid pendant l'hiver.",
+  "voix_ctx": ""
  },
  "musique": "noel"
 }
