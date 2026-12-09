@@ -75,7 +75,8 @@
   "bouton": "Je commande",
   "site": "velyzio.com",
   "voix": "Offre Lovéa, sur velyzio point com.",
-  "vitesse": 0.78
+  "vitesse": 0.78,
+  "offre": "**-50 %** en ce moment"
  },
  "musique": "noel"
 }
