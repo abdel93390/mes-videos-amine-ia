@@ -61,22 +61,32 @@
    "texte": "Papa a voulu **LE SIEN**",
    "pos": "bas",
    "voix": "Et papa ? Il a voulu le sien, en vert !"
+  },
+  {
+   "src": "couleurs",
+   "debut": 0,
+   "fin": 2.2,
+   "zoom": 1.04,
+   "texte": "Existe en **beige**, **vert**\nou **bordeaux**",
+   "pos": "haut",
+   "taille": 66,
+   "voix": "Offre Lovéa, sur velyzio point com."
   }
  ],
  "fin": {
   "src": "annualtake28",
   "debut": 25.19,
   "fin": 28.39,
-  "lignes": [
-   "Lovéa™",
-   "le châle **chauffant**"
-  ],
-  "y_lignes": 1180,
+  "lignes": [],
+  "y_lignes": 1450,
   "bouton": "Je commande",
   "site": "velyzio.com",
-  "voix": "Offre Lovéa, sur velyzio point com.",
   "vitesse": 0.78,
-  "offre": "**-50 %** en ce moment"
+  "appel": "Commandez dès maintenant\nsi vous voulez éviter\nd'avoir **froid**\npendant l'hiver",
+  "appel_taille": 66,
+  "voix": "Commandez dès maintenant si vous voulez éviter d'avoir froid pendant l'hiver.",
+  "voix_ctx": "",
+  "y45": 0.75
  },
  "musique": "noel"
 }
