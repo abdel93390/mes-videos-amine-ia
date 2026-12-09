@@ -110,20 +110,29 @@
    "y": 1460,
    "voix": "Pour avoir chaud cet hiver, va voir Lovéya !",
    "voix_plans": 2
+  },
+  {
+   "src": "couleurs",
+   "debut": 0,
+   "fin": 2.2,
+   "zoom": 1.04,
+   "texte": "Existe en **beige**, **vert**\nou **bordeaux**",
+   "pos": "haut",
+   "taille": 66
   }
  ],
  "fin": {
   "src": "snowpal",
   "debut": 28.9167,
   "fin": 30.9167,
-  "lignes": [
-   "Lovéa™",
-   "le châle **chauffant**"
-  ],
+  "lignes": [],
   "bouton": "Je commande",
   "site": "velyzio.com",
-  "y_lignes": 1150,
-  "offre": "**-50 %** en ce moment"
+  "y_lignes": 1450,
+  "appel": "Commandez dès maintenant\nsi vous voulez éviter\nd'avoir **froid**\npendant l'hiver",
+  "appel_taille": 66,
+  "voix": "Commandez dès maintenant si vous voulez éviter d'avoir froid pendant l'hiver.",
+  "voix_ctx": ""
  },
  "musique": "douce"
 }
