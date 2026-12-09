@@ -145,16 +145,6 @@
    "texte": "Il s'ouvre en **plaid**",
    "y": 180,
    "_frames": "839-877"
-  },
-  {
-   "src": "couleurs",
-   "debut": 0,
-   "fin": 2.2,
-   "zoom": 1.04,
-   "texte": "Existe en **beige**, **vert**\nou **bordeaux**",
-   "pos": "haut",
-   "taille": 66,
-   "voix": "Lovéa, le cadeau douillet de l'hiver."
   }
  ],
  "fin": {
@@ -170,7 +160,8 @@
   "appel": "Commandez dès maintenant\nsi vous voulez éviter\nd'avoir **froid**\npendant l'hiver",
   "appel_taille": 66,
   "voix": "Commandez dès maintenant si vous voulez éviter d'avoir froid pendant l'hiver.",
-  "voix_ctx": ""
+  "voix_ctx": "Lovéa, le cadeau douillet de l'hiver.",
+  "voix_avant_plus": "Lovéa, le cadeau douillet de l'hiver."
  },
  "musique": "noel"
 }
