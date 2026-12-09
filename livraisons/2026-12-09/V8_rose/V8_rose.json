@@ -54,7 +54,8 @@
   "bouton": "Je commande",
   "site": "velyzio.com",
   "voix": "Lové-a, partout avec toi !",
-  "vitesse": 0.85
+  "vitesse": 0.85,
+  "offre": "**-50 %** en ce moment"
  },
  "musique": "noel"
 }
