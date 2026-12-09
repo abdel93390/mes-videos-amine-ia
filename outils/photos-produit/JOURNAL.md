@@ -306,3 +306,11 @@ Demande de l'élève : même méthode que le pot sur la table (image GPT Image 2
   - couleurs : niveaux du blanc et du rose du nouveau pot calés sur ceux de l'ancien pot (le gain pris sur le décor éclaircissait trop le pot de 3:47 : +26 %) ; flou choisi pour avoir la même netteté que le décor.
   - 1re image du plan au ruban (geste très rapide, flou) laissée telle quelle (`sans=0`) : 1/30 s, invisible.
 - Temps : environ 25 s par plan pour le collage ; le plus long a été de régler les masques (peau/rose) : maintenant réglés pour ce genre d'image.
+
+## 09/12/2026 — Châle chauffant : plan « caméra thermique » (preuve que ça chauffe), réussi du premier coup
+Idée : un plan que les pubs concurrentes n'ont pas. Vue caméra thermique, le châle passe du bleu (froid) à l'orange-jaune (chaud) en partant du bouton.
+Coût : 4,5 crédits Higgsfield (abonnement de l'élève, 0 € de plus), environ 3 min en tout.
+1. Image froide : Higgsfield `gpt_image_2_6`, 9:16 (0,75 crédit). Consigne : « thermal infrared camera, ironbow palette », pièce froide bleu/violet, visage et mains jaune-orange, châle encore froid bleu-violet, doigt sur le bouton rond, « no text, no numbers, no UI ».
+2. Image chaude : même modèle, `medias` = l'image froide (rôle `image`, corrigé en `image_references`) (0,75 crédit). Consigne : « recreate this exact image… only change: the shawl is now heated » : composition identique.
+3. Vidéo : `kling_o3_flf`, `start_image` = froide, `end_image` = chaude, `mode` std, `duration` 3, `sound` "off" (3 crédits ; 3,75 avec le son). Consigne : la chaleur part du bouton et se répand, caméra fixe, pas de clignement d'yeux demandé.
+4. Habillage gratuit (PIL + ffmpeg) : agrandi en 1080x1920 (lanczos + unsharp), dernière image tenue 0,6 s, badge « ● CAMÉRA THERMIQUE » en haut (point rouge dessiné : Montserrat n'a pas le caractère ●), échelle CHAUD/FROID à droite, texte « Un clic… / et il chauffe partout » en bas.
