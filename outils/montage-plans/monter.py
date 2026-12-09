@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Monte une pub 1080x1920 (ou 4:5 avec FORMAT=45) à partir d'un plan JSON : plans des vidéos sources, textes, voix off ElevenLabs en cache, musique, écran de fin. v8
+"""Monte une pub 1080x1920 (ou 4:5 avec FORMAT=45) à partir d'un plan JSON : plans des vidéos sources, textes, voix off ElevenLabs en cache, musique, écran de fin. v9
 Mode d'emploi : LISEZMOI.md (copier ce fichier dans travail/<REF>/kit/ et remplir BASES).
 
 Usage : python3 monter.py plan.json            -> rendu/<nom>.mp4 + rendu/<nom>_planche.jpg
@@ -42,9 +42,11 @@ K = os.path.dirname(os.path.abspath(__file__))
 CH = os.path.dirname(K)
 W, H, FPS = 1080, 1920, 30
 # FORMAT=45 (variable d'environnement) : version 4:5 1080x1350 pour le fil d'actualité ; textes et fin replacés, sortie <nom>_4x5.mp4
-F45 = os.environ.get('FORMAT') == '45'
+# FORMAT=34 : version 3:4 1080x1440, même logique (sortie <nom>_3x4.mp4) ; y45 vaut aussi pour elle
+FMT = os.environ.get('FORMAT', '')
+F45 = FMT in ('45', '34')
 if F45:
-    H = 1350
+    H = 1440 if FMT == '34' else 1350
 POL = '/home/user/mes-videos-amine-ia/outils/polices/'
 FB = POL + 'Poppins-Bold.ttf'
 JAUNE = (255, 214, 10)
@@ -147,7 +149,7 @@ def calque_texte(texte, pos, taille=76, y=None):
     lignes = fix
     hl = int(taille * 1.28)
     if F45:
-        yc = int(round(int(y) * H / 1920)) if y is not None else {'haut': 200, 'milieu': 640, 'bas': 1080}.get(pos, 200)
+        yc = int(round(int(y) * H / 1920)) if y is not None else int(round({'haut': 200, 'milieu': 640, 'bas': 1080}.get(pos, 200) * H / 1350))
     else:
         yc = int(y) if y is not None else {'haut': 330, 'milieu': 900, 'bas': 1460}.get(pos, 330)
     y0 = yc - hl * len(lignes) // 2
@@ -172,7 +174,7 @@ def calque_fin(lignes, bouton, yl=760, site='', offre=''):
     d = ImageDraw.Draw(im)
     f = police(84); hl = 112
     if F45:
-        yl = min(max(int(round(int(yl) * H / 1920)), 330), 840)
+        yl = min(max(int(round(int(yl) * H / 1920)), int(330 * H / 1350)), int(840 * H / 1350))
     y = int(yl) - hl * len(lignes) // 2
     if offre:   # étiquette rouge au-dessus de la marque (ex. « -50 % en ce moment »)
         fo = police(66); parts = morceaux(offre); ow = sum(d.textlength(t, font=fo) for t, _ in parts)
@@ -266,7 +268,7 @@ def rendre_plan(p, sortie, calque_png, est_fin=False):
 
 def main():
     plan = json.load(open([a for a in sys.argv[1:] if not a.startswith('--')][0]))
-    nom = plan['nom'] + ('_4x5' if F45 else '')
+    nom = plan['nom'] + (('_3x4' if FMT == '34' else '_4x5') if F45 else '')
     out_dir = os.path.join(CH, 'rendu'); os.makedirs(out_dir, exist_ok=True)
     tmp = tempfile.mkdtemp(prefix='monter_' + nom + '_')
     morceaux_v, total = [], 0.0

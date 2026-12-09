@@ -27,7 +27,8 @@ la musique et l'écran de fin (marque, offre, bouton, site). Créé le 09/12/202
 Copier le plan, mettre devant 1 ou 2 plans avec une phrase nouvelle (`"voix_ctx": ""`) : seule cette phrase est payée (environ 40 caractères).
 Vérifier que les images de l'accroche ne reviennent pas plus loin dans la pub (sinon couper ce passage plus loin).
 
-## Version 4:5 (fil d'actualité Facebook / Instagram)
+## Version 3:4 (choix de l'élève pour le fil d'actualité) ou 4:5
+`FORMAT=34 CACHE_SEUL=1 python3 kit/monter.py plans/<nom>.json` → `rendu/<nom>_3x4.mp4` (1080x1440). Même réglage `y45` que pour la 4:5.
 `FORMAT=45 CACHE_SEUL=1 python3 kit/monter.py plans/<nom>.json` → `rendu/<nom>_4x5.mp4` (textes et écran de fin replacés, voix en cache).
 Regarder une image par seconde : si un visage est coupé en haut, ajouter `"y45": 0` sur ce plan (0 = garder le haut, 0.5 = milieu, 1 = bas).
 `y45` ne change rien à la version 9:16.
