@@ -40,22 +40,32 @@
    "texte": "**Mains libres**\nmême au bureau",
    "y": 345,
    "taille": 100
+  },
+  {
+   "src": "couleurs",
+   "debut": 0,
+   "fin": 2.2,
+   "zoom": 1.04,
+   "texte": "Existe en **beige**, **vert**\nou **bordeaux**",
+   "pos": "haut",
+   "taille": 66,
+   "voix": "Lové-a, partout avec toi !"
   }
  ],
  "fin": {
   "src": "moonycozy",
   "debut": 10.31667,
   "fin": 12.88333,
-  "lignes": [
-   "Lovéa™",
-   "le châle **chauffant**"
-  ],
-  "y_lignes": 1060,
+  "lignes": [],
+  "y_lignes": 1500,
   "bouton": "Je commande",
   "site": "velyzio.com",
-  "voix": "Lové-a, partout avec toi !",
   "vitesse": 0.85,
-  "offre": "**-50 %** en ce moment"
+  "appel": "Commandez dès maintenant\nsi vous voulez éviter\nd'avoir **froid**\npendant l'hiver",
+  "appel_taille": 66,
+  "voix": "Commandez dès maintenant si vous voulez éviter d'avoir froid pendant l'hiver.",
+  "voix_ctx": "",
+  "y45": 0.8
  },
  "musique": "noel"
 }
