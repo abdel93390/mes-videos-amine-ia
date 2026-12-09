@@ -147,17 +147,7 @@
    "fin": 15.795,
    "texte": "Le **cadeau** de l'hiver",
    "pos": "haut",
-   "voix": "Le cadeau de l'hiver : Lovéa, sur velyzio point com.",
-   "voix_plans": 2
-  },
-  {
-   "src": "couleurs",
-   "debut": 0,
-   "fin": 2.2,
-   "zoom": 1.04,
-   "texte": "Existe en **beige**, **vert**\nou **bordeaux**",
-   "pos": "haut",
-   "taille": 66
+   "voix": "Le cadeau de l'hiver : Lovéa, sur velyzio point com."
   }
  ],
  "fin": {
