@@ -1,0 +1,97 @@
+{
+ "nom": "AD6_demo",
+ "plans": [
+  {
+   "src": "annualtake29",
+   "debut": 3.92,
+   "fin": 6.75,
+   "zoom": 1.05,
+   "texte": "**3 raisons** de l'adopter",
+   "pos": "haut",
+   "taille": 80,
+   "voix": "Trois raisons d'adopter ce poncho cet hiver."
+  },
+  {
+   "src": "annualtake29",
+   "debut": 2.95,
+   "fin": 3.84,
+   "vitesse": 0.435,
+   "zoom": 1.08,
+   "texte": "**1.** Il chauffe en **un clic**",
+   "pos": "haut",
+   "voix": "Un : il chauffe en un clic,"
+  },
+  {
+   "src": "alessntials",
+   "debut": 7.16,
+   "fin": 8.55,
+   "vitesse": 0.7,
+   "zoom": 1.06,
+   "texte": "**3 niveaux** de chaleur",
+   "pos": "haut",
+   "voix": "avec trois niveaux de chaleur."
+  },
+  {
+   "src": "thermique",
+   "debut": 0,
+   "fin": 2.7,
+   "texte": "La chaleur **se répand**",
+   "pos": "bas",
+   "voix": "Regarde la chaleur se répandre."
+  },
+  {
+   "src": "alessntials",
+   "debut": 14.3,
+   "fin": 16.82,
+   "zoom": 1.08,
+   "texte": "**2.** Les mains **libres**",
+   "pos": "haut",
+   "voix": "Deux : tu gardes les mains libres."
+  },
+  {
+   "src": "alessntials",
+   "debut": 11.25,
+   "fin": 13.42,
+   "texte": "Une batterie **USB**\ndans la poche",
+   "pos": "haut",
+   "voix": "Il suffit d'une batterie dans ta poche."
+  },
+  {
+   "src": "alessntials",
+   "debut": 18.97,
+   "fin": 21.62,
+   "zoom": 1.04,
+   "texte": "**3.** Il devient un **plaid**",
+   "pos": "bas",
+   "voix": "Trois : il s'ouvre et devient un plaid."
+  },
+  {
+   "src": "alessntials",
+   "debut": 8.2,
+   "fin": 11.0,
+   "vitesse": 0.85,
+   "zoom": 1.05,
+   "texte": "**Bonus :** maille dehors,\n**polaire** dedans",
+   "pos": "haut",
+   "voix": "Bonus : maille douce dehors, polaire dedans."
+  }
+ ],
+ "fin": {
+  "src": "alessntials",
+  "debut": 21.65,
+  "fin": 24.65,
+  "cadre": [
+   246,
+   455,
+   464,
+   825
+  ],
+  "lignes": [
+   "Le seul poncho qui",
+   "te **réchauffe vraiment**"
+  ],
+  "bouton": "Je commande",
+  "voix": "Le seul poncho qui te réchauffe vraiment."
+ },
+ "musique": "douce"
+}
