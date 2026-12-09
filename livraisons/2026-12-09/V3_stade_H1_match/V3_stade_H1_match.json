@@ -1,0 +1,120 @@
+{
+ "nom": "V3_stade_H1_match",
+ "plans": [
+  {
+   "src": "annualtake29",
+   "debut": 3.89,
+   "fin": 6.35667,
+   "texte": "Comment elle a **chaud**\nen plein match ?",
+   "taille": 90,
+   "y": 1470,
+   "voix": "Comment elle a chaud en plein match ?",
+   "voix_ctx": "Au stade, elles grelottent… pas elle."
+  },
+  {
+   "src": "annualtake29",
+   "debut": 6.35667,
+   "fin": 7.49,
+   "texte": "Son **SECRET** ?",
+   "y": 1480,
+   "voix": "Son secret ? Lovéa : un clic, et il chauffe.",
+   "voix_plans": 3
+  },
+  {
+   "src": "annualtake29",
+   "debut": 0.02333,
+   "fin": 2.92333,
+   "texte": "Le châle **Lovéa**",
+   "y": 1480
+  },
+  {
+   "src": "annualtake29",
+   "debut": 2.95667,
+   "fin": 3.85667,
+   "texte": "Un clic, il **CHAUFFE**",
+   "pos": "haut"
+  },
+  {
+   "src": "annualtake29",
+   "debut": 7.52333,
+   "fin": 9.12333,
+   "texte": "Les **MAINS LIBRES**",
+   "y": 1480,
+   "voix": "Les mains libres pour ton café, bien au chaud même dans la neige.",
+   "voix_plans": 2
+  },
+  {
+   "src": "annualtake29",
+   "debut": 9.15667,
+   "fin": 12.59,
+   "texte": "Même dans la **NEIGE**",
+   "y": 1500
+  },
+  {
+   "src": "annualtake29",
+   "debut": 17.59,
+   "fin": 20.62333,
+   "texte": "En balade **À DEUX**",
+   "pos": "haut",
+   "voix": "En balade à deux ou en voiture, il te tient chaud partout dehors.",
+   "voix_plans": 2
+  },
+  {
+   "src": "annualtake29",
+   "debut": 20.65667,
+   "fin": 23.19,
+   "texte": "Même en **VOITURE**",
+   "y": 300
+  },
+  {
+   "src": "annualtake29",
+   "debut": 23.22333,
+   "fin": 26.19,
+   "texte": "**3 NIVEAUX** de chaleur",
+   "pos": "haut",
+   "voix": "Trois niveaux de chaleur, face aux pistes."
+  },
+  {
+   "src": "annualtake29",
+   "debut": 12.62333,
+   "fin": 15.32333,
+   "texte": "Le cadeau **PARFAIT**",
+   "pos": "haut",
+   "filtre": "delogo=x=140:y=521:w=238:h=44:enable='between(n\\,0\\,9)',delogo=x=458:y=521:w=130:h=33:enable='between(n\\,0\\,9)',delogo=x=140:y=520:w=238:h=42:enable='eq(n\\,10)',delogo=x=458:y=520:w=130:h=33:enable='eq(n\\,10)',delogo=x=140:y=519:w=238:h=39:enable='between(n\\,11\\,12)',delogo=x=458:y=520:w=130:h=32:enable='between(n\\,11\\,12)',delogo=x=140:y=517:w=238:h=34:enable='eq(n\\,13)',delogo=x=458:y=518:w=130:h=31:enable='eq(n\\,13)',delogo=x=140:y=516:w=238:h=33:enable='eq(n\\,14)',delogo=x=458:y=516:w=130:h=32:enable='eq(n\\,14)',delogo=x=140:y=513:w=238:h=30:enable='eq(n\\,15)',delogo=x=458:y=514:w=130:h=32:enable='eq(n\\,15)',delogo=x=140:y=511:w=238:h=22:enable='eq(n\\,16)',delogo=x=458:y=513:w=130:h=22:enable='eq(n\\,16)',delogo=x=140:y=505:w=238:h=22:enable='eq(n\\,17)',delogo=x=458:y=506:w=130:h=24:enable='eq(n\\,17)',delogo=x=140:y=507:w=238:h=23:enable='eq(n\\,18)',delogo=x=458:y=507:w=130:h=23:enable='eq(n\\,18)'",
+   "voix": "Pour Noël, c'est le cadeau parfait pour ceux qui ont toujours froid.",
+   "voix_plans": 2
+  },
+  {
+   "src": "annualtake29",
+   "debut": 15.35667,
+   "fin": 17.55667,
+   "texte": "pour ceux qui ont\n**TOUJOURS FROID**",
+   "y": 1490
+  },
+  {
+   "src": "couleurs",
+   "debut": 0,
+   "fin": 2.2,
+   "zoom": 1.04,
+   "texte": "Existe en **beige**, **vert**\nou **bordeaux**",
+   "pos": "haut",
+   "taille": 66,
+   "voix": "Découvre Lovéa sur velyzio point com."
+  }
+ ],
+ "fin": {
+  "src": "annualtake29",
+  "debut": 26.22333,
+  "fin": 29.19,
+  "lignes": [],
+  "y_lignes": 1500,
+  "bouton": "Je commande",
+  "site": "velyzio.com",
+  "appel": "Commandez dès maintenant\nsi vous voulez éviter\nd'avoir **froid**\npendant l'hiver",
+  "appel_taille": 66,
+  "voix": "Commandez dès maintenant si vous voulez éviter d'avoir froid pendant l'hiver.",
+  "voix_ctx": "",
+  "y45": 0.75
+ },
+ "musique": "noel"
+}
