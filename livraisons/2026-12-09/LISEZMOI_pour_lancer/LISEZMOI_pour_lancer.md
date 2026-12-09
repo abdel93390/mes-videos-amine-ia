@@ -11,17 +11,17 @@ Chaque dossier `Video_N` contient la même pub en deux formats :
 
 | N° | Pub | Durée |
 |---|---|---|
-| 1 | Neige A, « vraiment beau » | 31 s |
-| 2 | Neige B, le cadeau pour maman (et papa) | 31 s |
-| 3 | Stade | 33 s |
-| 4 | Papi | 35 s |
-| 5 | Cadeau pour maman | 35 s |
-| 6 | Boîte, « toujours froid » | 44 s |
-| 7 | Mamie | 42 s |
-| 8 | Rose | 16 s |
+| 1 | Neige A, « vraiment beau » | 29 s |
+| 2 | Neige B, le cadeau pour maman (et papa) | 29 s |
+| 3 | Stade | 30 s |
+| 4 | Papi | 33 s |
+| 5 | Cadeau pour maman | 33 s |
+| 6 | Boîte, « toujours froid » | 43 s |
+| 7 | Mamie | 39 s |
+| 8 | Rose | 14 s |
 
 Attention, vidéo 8 : le poncho y est ROSE, une couleur que la boutique ne vend pas.
 Conseil d'Amine : ne pas la lancer (un client pourrait attendre un châle rose).
 
-Toutes les vidéos : voix off française, musique, son au niveau des réseaux, 2 s avec les 3 couleurs (beige, vert, bordeaux) juste avant la fin.
+Toutes les vidéos : voix off française, musique, son au niveau des réseaux.
 Textes Meta : « Livraison offerte · Satisfait ou remboursé » à la fin du texte principal.
