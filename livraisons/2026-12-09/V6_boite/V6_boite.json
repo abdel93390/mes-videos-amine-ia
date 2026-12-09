@@ -42,6 +42,15 @@
    "pos": "haut"
   },
   {
+   "src": "norra09_rue",
+   "debut": 0,
+   "fin": 2.62,
+   "texte": "Même **dehors**,\nen plein hiver",
+   "pos": "haut",
+   "voix": "Même dehors, en plein hiver.",
+   "voix_ctx": ""
+  },
+  {
    "src": "norra09_bonnet",
    "debut": 0,
    "fin": 1.7,
