@@ -89,16 +89,6 @@
    "fin": 17.55667,
    "texte": "pour ceux qui ont\n**TOUJOURS FROID**",
    "y": 1490
-  },
-  {
-   "src": "couleurs",
-   "debut": 0,
-   "fin": 2.2,
-   "zoom": 1.04,
-   "texte": "Existe en **beige**, **vert**\nou **bordeaux**",
-   "pos": "haut",
-   "taille": 66,
-   "voix": "Découvre Lovéa sur velyzio point com."
   }
  ],
  "fin": {
@@ -112,8 +102,9 @@
   "appel": "Commandez dès maintenant\nsi vous voulez éviter\nd'avoir **froid**\npendant l'hiver",
   "appel_taille": 66,
   "voix": "Commandez dès maintenant si vous voulez éviter d'avoir froid pendant l'hiver.",
-  "voix_ctx": "",
-  "y45": 0.75
+  "voix_ctx": "Découvre Lovéa sur velyzio point com.",
+  "y45": 0.75,
+  "voix_avant_plus": "Découvre Lovéa sur velyzio point com."
  },
  "musique": "noel"
 }
