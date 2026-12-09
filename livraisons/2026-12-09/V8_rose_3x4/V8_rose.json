@@ -1,0 +1,61 @@
+{
+ "nom": "V8_rose",
+ "plans": [
+  {
+   "src": "moonycozy",
+   "debut": 0,
+   "fin": 1.66333,
+   "texte": "Froid en **avion** ?",
+   "y": 230,
+   "voix": "Froid en avion ? Lové-a, sur batterie USB : un clic, trois niveaux de chaleur.",
+   "voix_plans": 2
+  },
+  {
+   "src": "moonycozy",
+   "debut": 1.71667,
+   "fin": 5.81667,
+   "texte": "**3 niveaux** de chaleur",
+   "y": 1520
+  },
+  {
+   "src": "moonycozy",
+   "debut": 5.88333,
+   "fin": 6.95,
+   "texte": "Au **stade**…",
+   "y": 230,
+   "voix": "Au stade, en voiture… mains libres, même au bureau !",
+   "voix_plans": 3
+  },
+  {
+   "src": "moonycozy",
+   "debut": 7.01667,
+   "fin": 8.41667,
+   "texte": "Au stade, en **voiture**…",
+   "y": 230
+  },
+  {
+   "src": "moonycozy",
+   "debut": 8.48333,
+   "fin": 10.25,
+   "texte": "**Mains libres**\nmême au bureau",
+   "y": 345,
+   "taille": 100
+  }
+ ],
+ "fin": {
+  "src": "moonycozy",
+  "debut": 10.31667,
+  "fin": 12.88333,
+  "lignes": [
+   "Lovéa™",
+   "le châle **chauffant**"
+  ],
+  "y_lignes": 1060,
+  "bouton": "Je commande",
+  "site": "velyzio.com",
+  "voix": "Lové-a, partout avec toi !",
+  "vitesse": 0.85,
+  "offre": "**-50 %** en ce moment"
+ },
+ "musique": "noel"
+}
