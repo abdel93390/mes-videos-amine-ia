@@ -227,3 +227,8 @@ Le karaoké de `bandeau.py` écrit dans un bandeau blanc. Sur MYB3, les sous-tit
   - Source qui commence à 0,021 s : ffmpeg doublait la 1re image (7783 images au lieu de 7782, décalage 12 ms, invisible). Corrigé en v2 de l'outil par `-fps_mode passthrough`.
 - version_3x4.py v2 : glissement sur une seule image (`[y0, y1, t, t]`) qui ne faisait rien en v1 → changement d'un coup. Plan 120 de la vidéo 2 (gélules → famille) : le glissement de 0,55 s faisait bouger le sous-titre (« en plus de ce que prescrit » déjà affiché, le détecteur de boîtes ne le voyait pas sur fond clair qui bouge) → changement d'un coup à l'image 14470, celle où le sous-titre change, au plus fort du mouvement.
 - controle_3x4.py `verif` : après le rendu, compare chaque image autour des changements de cadre avec la source recadrée (vidéos 1, 3, 4, 5 : 0 image fausse).
+
+## 09/12/2026 : comparer.sh v2 (châle chauffant Lovéa, 8 pubs de 13 à 39 s)
+- Avant : `-shortest` coupait la comparaison à la vidéo la plus courte, donc on ne voyait pas que notre pub « boîte » (25 s) était plus courte que celle du concurrent français (28,5 s). L'élève l'a vu lui-même.
+- Maintenant : chaque vidéo en entier (`tpad` clone + `trim` à la plus longue), durée dans l'étiquette (« CONCURRENT FR · 28,5 s »), compteur de secondes en bas à droite, dernière étiquette en jaune. Usage inchangé.
+- Testé : américaine 25,1 s | Norra 28,5 s | V6_boite 34,7 s → 34,7 s, 29 s de calcul.

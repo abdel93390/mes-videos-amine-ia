@@ -24,6 +24,7 @@ Quand la base est déjà finie (sous-titres d'origine effacés avec `outils/fond
 ## Vidéo comparative (demandée par l'élève)
 `bash /home/user/mes-videos-amine-ia/outils/rendu-1080/comparer.sh comparaison.mp4 "CONCURRENT" source.mp4 "AVANT" v01.mp4 "APRÈS (IA)" v02.mp4`
 2 ou 3 parties synchronisées, son de la dernière vidéo.
+Pubs courtes de concurrents (demande de l'élève, 09/12/2026) : toujours à 3, `"AMÉRICAINE" us.mp4 "CONCURRENT FR" fr.mp4 "NOTRE VERSION" nous.mp4`. Chaque vidéo est gardée en entier (la plus courte reste figée sur sa dernière image), sa durée est écrite dans l'étiquette et un compteur de secondes est en bas : l'élève voit tout de suite si la nôtre est plus courte ou s'il manque une scène.
 
 ## Vérification seconde par seconde (MES-REGLES.md)
 `python3 /home/user/mes-videos-amine-ia/outils/rendu-1080/verifier.py original.mp4 traduit.mp4 travail/<REF>/verif --decalage <images coupées au début> --analyse travail/<REF>/analyse.json --exclure 0.62-0.80,0-0.08`
