@@ -1,0 +1,75 @@
+{
+ "nom": "AD4_chauffage",
+ "plans": [
+  {
+   "src": "allessya",
+   "debut": 26.56,
+   "fin": 29.3,
+   "vitesse": 0.85,
+   "zoom": 1.06,
+   "texte": "Chauffage à **19 °C**…\net tu gèles ?",
+   "pos": "haut",
+   "voix": "Chauffage à dix-neuf degrés… et tu gèles sur ton canapé ?",
+   "taille": 88
+  },
+  {
+   "src": "thermique",
+   "debut": 0,
+   "fin": 3.58,
+   "texte": "Chauffe-**toi**,\npas toute la maison",
+   "pos": "bas",
+   "voix": "Le chauffage, c'est pour la pièce. Ça, c'est pour toi."
+  },
+  {
+   "src": "allessya",
+   "debut": 20.03,
+   "fin": 24.63,
+   "vitesse": 1.2,
+   "zoom": 1.05,
+   "texte": "Télétravail :\n**mains libres**",
+   "pos": "bas",
+   "voix": "En télétravail, ce châle se porte en poncho : mains libres."
+  },
+  {
+   "src": "alessntials",
+   "debut": 11.06,
+   "fin": 13.43,
+   "zoom": 1.05,
+   "texte": "Sur une **batterie USB**",
+   "pos": "haut",
+   "voix": "Il se branche sur une batterie USB.",
+   "vitesse": 0.9
+  },
+  {
+   "src": "snowpal",
+   "debut": 8.8,
+   "fin": 12.4,
+   "vitesse": 1.2,
+   "zoom": 1.04,
+   "texte": "**3 niveaux** de chaleur",
+   "pos": "bas",
+   "voix": "Trois niveaux de chaleur, en un clic."
+  },
+  {
+   "src": "alessntials",
+   "debut": 20.45,
+   "fin": 23.5,
+   "zoom": 1.05,
+   "texte": "Il devient un **plaid**",
+   "pos": "haut",
+   "voix": "Le soir, il s'ouvre et devient un plaid."
+  }
+ ],
+ "fin": {
+  "src": "annualtake28",
+  "debut": 11.5,
+  "fin": 14.75,
+  "lignes": [
+   "Chauffage **bas**,",
+   "toi bien au **chaud**"
+  ],
+  "bouton": "Je commande",
+  "voix": "Garde le chauffage bas… et toi, bien au chaud."
+ },
+ "musique": "douce"
+}
