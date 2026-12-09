@@ -1,0 +1,112 @@
+{
+ "nom": "AD5_partout",
+ "plans": [
+  {
+   "src": "moonycozy",
+   "debut": 1.0,
+   "fin": 2.0,
+   "texte": "Avion, voiture, stade…\n**plus jamais froid**",
+   "pos": "haut",
+   "taille": 78,
+   "zoom": 1.04,
+   "voix": "Avion, voiture, stade… tu n'as plus jamais froid.",
+   "voix_plans": 3
+  },
+  {
+   "src": "moonycozy",
+   "debut": 7.0,
+   "fin": 7.8,
+   "texte": "Avion, voiture, stade…\n**plus jamais froid**",
+   "pos": "haut",
+   "taille": 78
+  },
+  {
+   "src": "annualtake29",
+   "debut": 3.9,
+   "fin": 6.3,
+   "texte": "Avion, voiture, stade…\n**plus jamais froid**",
+   "pos": "haut",
+   "taille": 78,
+   "zoom": 1.04
+  },
+  {
+   "src": "thermique",
+   "debut": 0,
+   "fin": 3.6,
+   "texte": "Un clic… il **chauffe**",
+   "pos": "bas",
+   "voix": "Regarde : un clic, et ce poncho chauffe partout."
+  },
+  {
+   "src": "alessntials",
+   "debut": 11.45,
+   "fin": 13.35,
+   "texte": "Sur **batterie USB**",
+   "pos": "haut",
+   "zoom": 1.05,
+   "voix": "Il se branche sur une petite batterie qui tient dans ta poche.",
+   "voix_plans": 2
+  },
+  {
+   "src": "alessntials",
+   "debut": 15.15,
+   "fin": 16.85,
+   "texte": "Dans **ta poche**",
+   "pos": "haut"
+  },
+  {
+   "src": "mamie",
+   "debut": 14.6,
+   "fin": 15.8,
+   "texte": "**Mains libres**",
+   "pos": "bas",
+   "voix": "Mains libres, avec trois niveaux de chaleur.",
+   "voix_plans": 2
+  },
+  {
+   "src": "alessntials",
+   "debut": 7.2,
+   "fin": 8.5,
+   "texte": "**3 niveaux** de chaleur",
+   "pos": "bas"
+  },
+  {
+   "src": "annualtake29",
+   "debut": 23.15,
+   "fin": 24.15,
+   "texte": "À la **montagne**…",
+   "pos": "haut",
+   "zoom": 1.03,
+   "voix": "À la montagne, au bord du lac, près du feu…",
+   "voix_plans": 3
+  },
+  {
+   "src": "snowpal",
+   "debut": 29.1,
+   "fin": 29.9,
+   "texte": "À la montagne…\nau bord du **lac**…",
+   "pos": "haut"
+  },
+  {
+   "src": "moonycozy",
+   "debut": 10.6,
+   "fin": 11.9,
+   "texte": "À la montagne…\nau bord du lac…\nprès du **feu**",
+   "pos": "haut"
+  }
+ ],
+ "fin": {
+  "src": "annualtake29",
+  "debut": 26.3,
+  "fin": 29.2,
+  "lignes": [
+   "Ta chaleur,",
+   "**partout** où tu vas"
+  ],
+  "bouton": "Je commande",
+  "y": 290,
+  "y_bouton": 1430,
+  "voix": "Ta chaleur, partout où tu vas."
+ },
+ "musique": "noel"
+}
