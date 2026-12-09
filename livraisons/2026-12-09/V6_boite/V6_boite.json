@@ -2,20 +2,13 @@
  "nom": "V6_boite",
  "plans": [
   {
-   "src": "norra09_bonnet",
-   "debut": 0,
-   "fin": 1.7,
-   "texte": "Elles **grelottent**…\npas elle !",
-   "pos": "haut",
-   "voix": "Toujours froid, même sous trois pulls ? Il te faut ça : un plaid chauffant à porter.",
-   "voix_plans": 3
-  },
-  {
    "src": "alessntials",
    "debut": 0,
    "fin": 3.82833,
    "texte": "Toujours **froid**, même sous 3 pulls ?",
-   "y": 1560
+   "y": 1560,
+   "voix": "Toujours froid, même sous trois pulls ? Il te faut ça : un plaid chauffant à porter.",
+   "voix_plans": 2
   },
   {
    "src": "alessntials",
@@ -49,6 +42,16 @@
    "pos": "haut"
   },
   {
+   "src": "norra09_bonnet",
+   "debut": 0,
+   "fin": 1.7,
+   "texte": "Elles **grelottent**…\npas elle !",
+   "pos": "haut",
+   "voix": "Elles grelottent… pas elle !",
+   "voix_ctx": "",
+   "voix_plans": 2
+  },
+  {
    "src": "annualtake29",
    "debut": 0.02833,
    "fin": 1.36167,
@@ -78,28 +81,32 @@
    "texte": "Idéal en **voiture**",
    "y": 1650,
    "filtre": "delogo=x=552:y=138:w=60:h=56",
-   "voix": "Idéal en voiture avant que ça chauffe, ou en télétravail, mains libres.",
-   "voix_plans": 4
+   "voix": "Idéal en voiture, avant que ça chauffe.",
+   "voix_plans": 2,
+   "voix_ctx": "Idéal en voiture avant que ça chauffe, ou en télétravail, mains libres."
   },
   {
    "src": "allessya",
    "debut": 19.995,
    "fin": 20.86167,
-   "texte": "En **télétravail**, mains libres",
+   "texte": "En **télétravail**",
    "pos": "haut"
   },
   {
    "src": "allessya",
    "debut": 22.36167,
    "fin": 24.62833,
-   "texte": "En **télétravail**, mains libres",
-   "pos": "haut"
+   "texte": "En **télétravail**",
+   "pos": "haut",
+   "voix": "En télétravail, ou au travail avec les collègues.",
+   "voix_ctx": "",
+   "voix_plans": 2
   },
   {
    "src": "norra09_cafe",
    "debut": 0,
    "fin": 1.26,
-   "texte": "Ils **gèlent**… pas elle !",
+   "texte": "Ou au **travail**,\navec les collègues",
    "pos": "haut"
   },
   {
