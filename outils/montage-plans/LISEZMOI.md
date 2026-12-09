@@ -1,0 +1,41 @@
+# Montage de pubs à partir de plans (outil commun)
+
+Monte une pub verticale 1080x1920 (ou 4:5 1080x1350) à partir d'un fichier « plan » JSON :
+les morceaux de vidéos sources dans l'ordre voulu, les textes à l'écran, la voix off française (ElevenLabs, mise en cache),
+la musique et l'écran de fin (marque, offre, bouton, site). Créé le 09/12/2026 pour les 8 pubs du châle chauffant Lovéa™.
+
+## Mise en place pour une nouvelle pub
+1. Copier l'outil dans le dossier de travail :
+   `mkdir -p travail/<REF>/kit && cp outils/montage-plans/monter.py travail/<REF>/kit/ && cp -r outils/montage-plans/musique travail/<REF>/kit/`
+2. Dans `monter.py`, remplir `BASES` : un nom court par vidéo source (déjà nettoyée de ses textes, en 1080x1920 si possible),
+   avec son fichier, un recadrage éventuel et un filtre en plus (ex. `delogo` d'un logo resté).
+3. Écrire un plan JSON (exemples dans `exemples/`), puis :
+   `cd travail/<REF> && python3 kit/monter.py plans/<nom>.json` → `rendu/<nom>.mp4` + `rendu/<nom>_planche.jpg`.
+
+## Ce qu'on peut régler (détail en tête de `monter.py`)
+- Plan : `src`, `debut`, `fin` (secondes dans la source), `texte` (`**mot**` en jaune, `\n` pour passer à la ligne), `pos` ou `y`, `zoom`, `vitesse`, `voix`, `voix_plans`.
+- Fin : `lignes`, `bouton`, `site`, `offre` (badge rouge, ex. `"**-50 %** en ce moment"`), `y_lignes`, `vitesse`.
+- `musique` : `noel`, `douce` ou `aucune` (musiques ElevenLabs Music du compte de l'élève, dans `musique/`).
+
+## Payer le moins possible la voix (ElevenLabs)
+- Chaque phrase est gardée dans `kit/voix_cache/` : on peut refaire le montage 100 fois sans repayer.
+- La clé du cache contient aussi les phrases d'avant et d'après. Pour changer UNE phrase sans repayer les autres :
+  ajouter `"voix_ctx": "<ancien texte>"` sur la phrase changée ; pour une phrase AJOUTÉE : `"voix_ctx": ""`.
+- `CACHE_SEUL=1 python3 kit/monter.py …` : s'arrête au lieu de payer si une phrase manque (vérifier qu'un nouveau montage ne coûte rien).
+
+## Début différent (accroche) pour tester plusieurs ouvertures
+Copier le plan, mettre devant 1 ou 2 plans avec une phrase nouvelle (`"voix_ctx": ""`) : seule cette phrase est payée (environ 40 caractères).
+Vérifier que les images de l'accroche ne reviennent pas plus loin dans la pub (sinon couper ce passage plus loin).
+
+## Version 4:5 (fil d'actualité Facebook / Instagram)
+`FORMAT=45 CACHE_SEUL=1 python3 kit/monter.py plans/<nom>.json` → `rendu/<nom>_4x5.mp4` (textes et écran de fin replacés, voix en cache).
+Regarder une image par seconde : si un visage est coupé en haut, ajouter `"y45": 0` sur ce plan (0 = garder le haut, 0.5 = milieu, 1 = bas).
+`y45` ne change rien à la version 9:16.
+
+## Comparaison à 3 (demandée par l'élève sur chaque pub)
+`comparer3.sh` : AMÉRICAINE | CONCURRENT FR | NOTRE VERSION, côte à côte avec les durées et un compteur de secondes, son de notre version.
+Les correspondances source américaine / concurrent sont écrites dans le script pour le châle : les adapter à chaque produit.
+(Outil général pour 2 ou 3 vidéos : `outils/rendu-1080/comparer.sh`.)
+
+## Licence
+Code écrit pour l'élève (libre d'usage). Musiques : ElevenLabs Music générées sur son compte. Police : Poppins (OFL).
