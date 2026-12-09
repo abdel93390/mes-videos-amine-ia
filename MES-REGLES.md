@@ -53,7 +53,7 @@ Lire le `LISEZMOI.md` d'un outil avant de l'utiliser ; noter chaque essai dans s
 | Version 3:4 (1080x1440) ou 4:5 (1080x1350) plein écran, SANS fond flou : cadre choisi plan par plan, sous-titres toujours gardés ; contrôler ce qui est coupé avant le rendu | `outils/rendu-1080/version_3x4.py` + `controle_3x4.py` |
 | Produit concurrent tenu en main (pot qui bouge) : étiquette de l'élève collée sur le pot en suivant ses mouvements ; lettres d'un pot qui tourne effacées ; texte d'un bouton changé (« Kup teraz » → « Commander ») | `outils/etiquette/` |
 | Musique de fond et bruitages faits maison (aucun droit), sous la voix | `outils/habillage-sonore/` |
-| Pub montée à partir de plusieurs vidéos (plans dans l'ordre voulu, textes, voix off ElevenLabs en cache sans repayer, offre sur l'écran de fin, accroches différentes, version 4:5) | `outils/montage-plans/` |
+| Pub montée à partir de plusieurs vidéos (plans dans l'ordre voulu, textes, voix off ElevenLabs en cache sans repayer, écran de fin avec phrase d'appel dite et écrite, débuts différents « approches », versions 3:4 et 4:5, comparatif « origine | concurrent | approches 1-2-3 ») | `outils/montage-plans/` |
 | Un mot mal dit (à l'anglaise…) dans une vidéo finie : remplacé sans toucher à la musique ; mot seul lu à l'anglaise par ElevenLabs → l'écrire à la française (« Bètrave ? ») | `outils/son/remplacer_mot.py` |
 
 ## Lien Instagram (Reel) envoyé à la place du fichier

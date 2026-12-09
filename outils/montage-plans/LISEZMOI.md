@@ -35,6 +35,10 @@ Regarder une image par seconde : si un visage est coupé en haut, ajouter `"y45"
 
 ## Comparaison à 3 (demandée par l'élève sur chaque pub)
 `comparer3.sh` : AMÉRICAINE | CONCURRENT FR | NOTRE VERSION, côte à côte avec les durées et un compteur de secondes, son de notre version.
+
+`comparer_approches.sh <sortie> <origine> <concurrent> <approche1> [approche2] [approche3]` : jusqu'à 5 vidéos côte à côte (480 px chacune), son de l'approche 1. Étiquettes : `ETIQ1="AMÉRICAINE"`.
+
+Écran de fin sans promo (v10) : `"fin": {"lignes": [], "appel": "Commandez dès maintenant\nsi vous voulez éviter\nd'avoir **froid**\npendant l'hiver", "appel_taille": 66, "bouton": "Je commande", "site": "velyzio.com", "y_lignes": 1450, "voix": "…", "voix_ctx": ""}`.
 Les correspondances source américaine / concurrent sont écrites dans le script pour le châle : les adapter à chaque produit.
 (Outil général pour 2 ou 3 vidéos : `outils/rendu-1080/comparer.sh`.)
 

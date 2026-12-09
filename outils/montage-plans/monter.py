@@ -24,6 +24,7 @@ Plan JSON :
 - pos : "haut" (y≈300), "milieu" (y≈900), "bas" (y≈1450). zoom : zoom lent du début à la fin du plan (1.0 = fixe).
 - voix_ctx (plan) : texte de contexte pour les autres phrases (l'ancien texte d'une phrase changée, ou '' pour une phrase ajoutée) : les autres phrases restent en cache, rien n'est repayé.
 - y45 (plan) : version 4:5 seulement, partie gardée en hauteur (0 = haut, 0.5 = milieu par défaut, 1 = bas), ex. visage coupé en haut -> 0.
+- "appel" (dans "fin") : phrase d'appel au-dessus de la marque (\n = ligne, **mot** en jaune) ; "garanties" : petite ligne sous le site.
 - vitesse : 1.0 normal ; 1.25 accélère un peu (plan long) ; 0.8 ralentit.
 RÉGLAGES EN PLUS (outil commun v3) :
 - "y" (plan) : centre vertical du texte en pixels (remplace pos).
@@ -169,13 +170,23 @@ def calque_texte(texte, pos, taille=76, y=None):
     return im
 
 
-def calque_fin(lignes, bouton, yl=760, site='', offre=''):
+def calque_fin(lignes, bouton, yl=760, site='', offre='', appel='', garanties='', appel_taille=60):
     im = Image.new('RGBA', (W, H), (0, 0, 0, 110))
     d = ImageDraw.Draw(im)
     f = police(84); hl = 112
-    if F45:
+    if F45 and appel:   # en 3:4 / 4:5 avec phrase d'appel : même place relative, le contrôle du bas fait remonter si besoin
+        yl = int(round(int(yl) * H / 1920)) + 40
+        appel_taille = int(int(appel_taille) * 0.9)
+    elif F45:
         yl = min(max(int(round(int(yl) * H / 1920)), int(330 * H / 1350)), int(840 * H / 1350))
     y = int(yl) - hl * len(lignes) // 2
+    if appel:   # garder la phrase d'appel dans l'image (haut) et le site (bas)
+        ha0 = int(int(appel_taille) * 1.36); haut = y - 40 - ha0 * len(appel.split('\n'))
+        if haut < 100:
+            y += 100 - haut
+        bas = y + hl * len(lignes) + (90 + 130 if bouton else 0) + (40 + 70 if site else 0)
+        if bas > H - 60:
+            y -= bas - (H - 60)
     if offre:   # étiquette rouge au-dessus de la marque (ex. « -50 % en ce moment »)
         fo = police(66); parts = morceaux(offre); ow = sum(d.textlength(t, font=fo) for t, _ in parts)
         ox0, oy0 = (W - ow) / 2 - 44, y - 150
@@ -184,6 +195,16 @@ def calque_fin(lignes, bouton, yl=760, site='', offre=''):
         for t, jaune in parts:
             d.text((x, oy0 + 16), t, font=fo, fill=JAUNE if jaune else (255, 255, 255))
             x += d.textlength(t, font=fo)
+    if appel:   # phrase d'appel au-dessus de la marque, style des textes (fond sombre, **mot** en jaune), \n = ligne
+        fa = police(int(appel_taille)); ha = int(int(appel_taille) * 1.36); la = appel.split('\n'); ya = y - 40 - ha * len(la)
+        for k, l in enumerate(la):
+            parts = morceaux(l); lw = sum(d.textlength(t, font=fa) for t, _ in parts); x = (W - lw) / 2
+            d.rounded_rectangle((x - 26, ya + k * ha - 6, x + lw + 26, ya + (k + 1) * ha - 2), radius=22, fill=(0, 0, 0, 170))
+        for k, l in enumerate(la):
+            parts = morceaux(l); lw = sum(d.textlength(t, font=fa) for t, _ in parts); x = (W - lw) / 2
+            for t, jaune in parts:
+                d.text((x, ya + k * ha), t, font=fa, fill=JAUNE if jaune else (255, 255, 255), stroke_width=3, stroke_fill=(0, 0, 0))
+                x += d.textlength(t, font=fa)
     for l in lignes:
         parts = morceaux(l); lw = sum(d.textlength(t, font=f) for t, _ in parts); x = (W - lw) / 2
         for t, jaune in parts:
@@ -199,6 +220,12 @@ def calque_fin(lignes, bouton, yl=760, site='', offre=''):
     if site:
         fs = police(58); sw = d.textlength(site, font=fs)
         d.text(((W - sw) / 2, y + 40), site, font=fs, fill=(255, 255, 255), stroke_width=4, stroke_fill=(0, 0, 0))
+        y += 40 + 70
+    if garanties:   # petite ligne sous le site (ex. « Livraison offerte · Satisfait ou remboursé »)
+        fg = police(44); parts = morceaux(garanties); gw = sum(d.textlength(t, font=fg) for t, _ in parts); x = (W - gw) / 2
+        for t, jaune in parts:
+            d.text((x, y + 20), t, font=fg, fill=JAUNE if jaune else (255, 255, 255), stroke_width=3, stroke_fill=(0, 0, 0))
+            x += d.textlength(t, font=fg)
     return im
 
 
@@ -244,6 +271,10 @@ def allonger(p, besoin, i):
         v2 = max((dispo - float(p['debut'])) / besoin, 0.75)
         print('  plan %d allongé : fin %.2f, ralenti %.2f (voix %.2f s)' % (i, dispo, v2, besoin))
         p['vitesse'] = round(v2, 3)
+        reste = besoin - (dispo - float(p['debut'])) / p['vitesse']
+        if reste > 0.01:   # base trop courte même ralentie : dernière image figée (écran de fin)
+            p['gel'] = round(reste, 3)
+            print('  plan %d : dernière image figée %.2f s' % (i, reste))
 
 
 def rendre_plan(p, sortie, calque_png, est_fin=False):
@@ -252,12 +283,13 @@ def rendre_plan(p, sortie, calque_png, est_fin=False):
         sys.exit('base inconnue : %s (choix : %s)' % (base, ', '.join(BASES)))
     v = float(p.get('vitesse', 1.0))
     duree_src = float(p['fin']) - float(p['debut'])
-    duree = duree_src / v
+    gel = float(p.get('gel', 0))
+    duree = duree_src / v + gel
     fichier, fl = filtre_plan(base, p, duree)
     if not os.path.exists(fichier):
         sys.exit('base pas encore prête : ' + fichier)
     # vitesse appliquée avant le zoom pour que t soit le temps de sortie
-    filtres = ['setpts=(PTS-STARTPTS)/%f' % v, 'fps=%d' % FPS] + fl
+    filtres = ['setpts=(PTS-STARTPTS)/%f' % v, 'fps=%d' % FPS] + (['tpad=stop_mode=clone:stop_duration=%.3f' % gel] if gel else []) + fl
     fc = '[0:v]' + ','.join(filtres) + '[b];[b][1:v]overlay=0:0,format=yuv420p[o]'
     cmd = ['ffmpeg', '-v', 'error', '-y', '-ss', str(p['debut']), '-t', '%.3f' % duree_src, '-i', fichier,
            '-loop', '1', '-i', calque_png, '-filter_complex', fc, '-map', '[o]', '-t', '%.3f' % duree,
@@ -304,7 +336,7 @@ def main():
         debuts.append(total)
         cal = os.path.join(tmp, 'c%02d.png' % i)
         if p.get('_fin'):
-            calque_fin(p.get('lignes', []), p.get('bouton', ''), p.get('y_lignes', 760), p.get('site', ''), p.get('offre', '')).save(cal)
+            calque_fin(p.get('lignes', []), p.get('bouton', ''), p.get('y_lignes', 760), p.get('site', ''), p.get('offre', ''), p.get('appel', ''), p.get('garanties', ''), p.get('appel_taille', 60)).save(cal)
         else:
             calque_texte(p.get('texte', ''), p.get('pos', 'haut'), int(p.get('taille', 76)), p.get('y')).save(cal)
         s = os.path.join(tmp, 'p%02d.mp4' % i)
