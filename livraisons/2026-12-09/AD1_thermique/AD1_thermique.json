@@ -1,0 +1,87 @@
+{
+ "nom": "AD1_thermique",
+ "plans": [
+  {
+   "src": "thermique",
+   "debut": 0,
+   "fin": 3.2,
+   "texte": "Filmé à la\n**caméra thermique**",
+   "pos": "bas",
+   "taille": 84,
+   "voix": "Regarde ce qui se passe quand elle appuie sur le bouton."
+  },
+  {
+   "src": "annualtake29",
+   "debut": 9.85,
+   "fin": 12.35,
+   "zoom": 1.05,
+   "texte": "Un clic, et **la chaleur**",
+   "pos": "bas",
+   "voix": "Un clic, et la chaleur l'enveloppe."
+  },
+  {
+   "src": "annualtake28",
+   "debut": 1.9,
+   "fin": 4.6,
+   "cadre": [
+    55,
+    195,
+    610,
+    1085
+   ],
+   "zoom": 1.04,
+   "texte": "Même dans **la neige**",
+   "pos": "bas",
+   "voix": "Même dans la neige, elle reste au chaud."
+  },
+  {
+   "src": "annualtake28",
+   "debut": 6.0,
+   "fin": 8.45,
+   "zoom": 1.05,
+   "texte": "**3 niveaux** de chaleur",
+   "pos": "bas",
+   "voix": "Trois niveaux de chaleur, au choix."
+  },
+  {
+   "src": "alessntials",
+   "debut": 11.0,
+   "fin": 12.95,
+   "texte": "**Batterie USB**\ndans la poche",
+   "pos": "haut",
+   "voix": "Une batterie USB dans la poche, et tu as les mains libres.",
+   "voix_sur": 2
+  },
+  {
+   "src": "allessya",
+   "debut": 22.2,
+   "fin": 23.6,
+   "zoom": 1.04,
+   "texte": "Et les **mains libres**",
+   "pos": "bas"
+  },
+  {
+   "src": "alessntials",
+   "debut": 19.0,
+   "fin": 21.9,
+   "texte": "Il devient un **plaid**",
+   "pos": "haut",
+   "voix": "Tu ouvres la fermeture, et il devient un plaid."
+  }
+ ],
+ "fin": {
+  "src": "annualtake29",
+  "debut": 15.25,
+  "fin": 17.45,
+  "vitesse": 0.7,
+  "y_lignes": 1000,
+  "lignes": [
+   "Le cadeau **idéal**",
+   "pour ceux qui ont",
+   "toujours froid"
+  ],
+  "bouton": "Je commande",
+  "voix": "Le cadeau idéal pour quelqu'un qui a toujours froid."
+ },
+ "musique": "noel"
+}
