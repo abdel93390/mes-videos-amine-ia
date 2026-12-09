@@ -1,0 +1,139 @@
+{
+ "nom": "V5_maman_H1_froid",
+ "accroche": 1,
+ "plans": [
+  {
+   "src": "snowpal",
+   "debut": 0,
+   "fin": 2.8,
+   "filtre": "delogo=x=266:y=394:w=60:h=23:enable='between(n,0,2)',delogo=x=264:y=385:w=62:h=32:enable='between(n,3,5)',delogo=x=267:y=369:w=63:h=39:enable='between(n,6,8)',delogo=x=270:y=343:w=63:h=40:enable='between(n,9,11)',delogo=x=267:y=320:w=61:h=38:enable='between(n,12,14)',delogo=x=266:y=302:w=62:h=28:enable='between(n,15,17)',delogo=x=268:y=294:w=74:h=28:enable='between(n,18,20)',delogo=x=276:y=294:w=77:h=26:enable='between(n,21,23)',delogo=x=295:y=295:w=86:h=28:enable='between(n,24,26)',delogo=x=318:y=298:w=80:h=26:enable='between(n,27,29)',delogo=x=343:y=291:w=77:h=28:enable='between(n,30,32)',delogo=x=358:y=284:w=101:h=31:enable='between(n,33,35)',delogo=x=373:y=284:w=93:h=32:enable='between(n,36,38)',delogo=x=373:y=285:w=95:h=37:enable='between(n,39,40)',delogo=x=223:y=703:w=65:h=24:enable='between(n,0,2)',delogo=x=220:y=703:w=67:h=25:enable='between(n,3,5)',delogo=x=219:y=704:w=65:h=24:enable='between(n,6,8)',delogo=x=218:y=705:w=65:h=24:enable='between(n,9,11)',delogo=x=217:y=705:w=64:h=25:enable='between(n,12,14)',delogo=x=215:y=705:w=64:h=25:enable='between(n,15,17)',delogo=x=212:y=704:w=66:h=25:enable='between(n,18,20)',delogo=x=211:y=703:w=64:h=25:enable='between(n,21,23)',delogo=x=209:y=701:w=65:h=24:enable='between(n,24,26)',delogo=x=208:y=698:w=64:h=26:enable='between(n,27,29)',delogo=x=205:y=694:w=63:h=24:enable='between(n,30,32)',delogo=x=203:y=688:w=65:h=28:enable='between(n,33,35)',delogo=x=201:y=683:w=65:h=29:enable='between(n,36,38)',delogo=x=199:y=678:w=64:h=27:enable='between(n,39,41)',delogo=x=197:y=670:w=63:h=29:enable='between(n,42,44)',delogo=x=194:y=662:w=62:h=26:enable='between(n,45,47)',delogo=x=32:y=677:w=59:h=23:enable='between(n,0,2)',delogo=x=29:y=677:w=61:h=25:enable='between(n,3,5)',delogo=x=29:y=679:w=60:h=24:enable='between(n,6,8)',delogo=x=28:y=680:w=60:h=24:enable='between(n,9,11)',delogo=x=26:y=680:w=62:h=23:enable='between(n,12,14)',delogo=x=26:y=681:w=59:h=23:enable='between(n,15,17)',delogo=x=22:y=679:w=62:h=25:enable='between(n,18,20)',delogo=x=21:y=678:w=62:h=24:enable='between(n,21,23)',delogo=x=19:y=677:w=63:h=24:enable='between(n,24,26)',delogo=x=18:y=674:w=60:h=25:enable='between(n,27,29)',delogo=x=17:y=671:w=59:h=24:enable='between(n,30,32)',delogo=x=14:y=664:w=61:h=28:enable='between(n,33,35)',delogo=x=13:y=660:w=61:h=27:enable='between(n,36,38)',delogo=x=11:y=654:w=61:h=27:enable='between(n,39,41)',delogo=x=9:y=647:w=61:h=27:enable='between(n,42,44)',delogo=x=7:y=639:w=60:h=26:enable='between(n,45,47)',delogo=x=5:y=625:w=61:h=33:enable='between(n,48,50)',delogo=x=4:y=617:w=59:h=30:enable='between(n,51,53)',delogo=x=4:y=606:w=61:h=30:enable='between(n,54,56)',delogo=x=3:y=595:w=61:h=28:enable='between(n,57,59)',delogo=x=2:y=585:w=59:h=26:enable='between(n,60,62)',delogo=x=2:y=578:w=59:h=25:enable='between(n,63,64)',delogo=x=35:y=952:w=56:h=22:enable='between(n,0,2)',delogo=x=32:y=952:w=57:h=22:enable='between(n,3,5)',delogo=x=31:y=953:w=55:h=21:enable='between(n,6,8)',delogo=x=29:y=954:w=57:h=22:enable='between(n,9,11)',delogo=x=28:y=954:w=58:h=22:enable='between(n,12,14)',delogo=x=27:y=953:w=58:h=22:enable='between(n,15,17)',delogo=x=24:y=951:w=59:h=23:enable='between(n,18,20)',delogo=x=23:y=950:w=58:h=23:enable='between(n,21,23)',delogo=x=22:y=948:w=56:h=22:enable='between(n,24,26)',delogo=x=20:y=944:w=56:h=24:enable='between(n,27,29)',delogo=x=19:y=940:w=55:h=23:enable='between(n,30,32)',delogo=x=17:y=932:w=55:h=26:enable='between(n,33,35)',delogo=x=16:y=928:w=56:h=25:enable='between(n,36,38)',delogo=x=15:y=921:w=55:h=25:enable='between(n,39,41)',delogo=x=13:y=912:w=57:h=27:enable='between(n,42,44)',delogo=x=12:y=903:w=55:h=24:enable='between(n,45,47)',delogo=x=9:y=888:w=57:h=32:enable='between(n,48,50)',delogo=x=10:y=881:w=56:h=28:enable='between(n,51,53)',delogo=x=9:y=869:w=55:h=29:enable='between(n,54,56)',delogo=x=9:y=859:w=49:h=27:enable='between(n,57,59)',delogo=x=9:y=850:w=48:h=22:enable='between(n,60,62)',delogo=x=9:y=843:w=49:h=22:enable='between(n,63,64)',delogo=x=222:y=990:w=62:h=24:enable='between(n,0,2)',delogo=x=218:y=990:w=65:h=24:enable='between(n,3,5)',delogo=x=218:y=990:w=63:h=24:enable='between(n,6,8)',delogo=x=216:y=990:w=63:h=24:enable='between(n,9,11)',delogo=x=215:y=991:w=62:h=23:enable='between(n,12,14)',delogo=x=213:y=989:w=62:h=24:enable='between(n,15,17)',delogo=x=210:y=987:w=63:h=25:enable='between(n,18,20)',delogo=x=209:y=985:w=63:h=26:enable='between(n,21,23)',delogo=x=207:y=983:w=58:h=24:enable='between(n,24,26)',delogo=x=205:y=978:w=63:h=27:enable='between(n,27,29)',delogo=x=203:y=973:w=63:h=25:enable='between(n,30,32)',delogo=x=200:y=965:w=64:h=29:enable='between(n,33,35)',delogo=x=199:y=960:w=63:h=28:enable='between(n,36,38)',delogo=x=197:y=953:w=64:h=28:enable='between(n,39,41)',delogo=x=195:y=945:w=66:h=29:enable='between(n,42,44)',delogo=x=193:y=935:w=60:h=26:enable='between(n,45,47)',delogo=x=190:y=920:w=62:h=34:enable='between(n,48,50)',delogo=x=190:y=912:w=61:h=31:enable='between(n,51,53)',delogo=x=188:y=899:w=68:h=32:enable='between(n,54,56)',delogo=x=189:y=871:w=112:h=48:enable='between(n,57,59)',delogo=x=192:y=648:w=46:h=34:enable='between(n,48,49)',delogo=x=190:y=642:w=30:h=34:enable='between(n,50,52)',delogo=x=2:y=568:w=28:h=32:enable='between(n,65,67)',delogo=x=2:y=830:w=28:h=30:enable='between(n,65,67)'",
+   "texte": "Maman a **toujours**\nfroid ?",
+   "y": 1580,
+   "voix": "Ta maman a toujours froid ? Ce châle chauffant, c'est le cadeau qu'il lui faut.",
+   "voix_plans": 2,
+   "voix_ctx": "Si tu as toujours froid comme moi, regarde ça. Ce châle chauffant, je le porte tout le temps."
+  },
+  {
+   "src": "snowpal",
+   "debut": 2.7833,
+   "fin": 6.1167,
+   "filtre": "delogo=x=288:y=600:w=116:h=28:enable='between(n,0,4)'",
+   "texte": "Un châle **chauffant**",
+   "y": 330
+  },
+  {
+   "src": "snowpal",
+   "debut": 6.1167,
+   "fin": 7.15,
+   "texte": "**Fini** les plaids empilés",
+   "y": 1460,
+   "voix": "Fini d'empiler les plaids, et d'avoir encore froid.",
+   "voix_plans": 4
+  },
+  {
+   "src": "snowpal",
+   "debut": 7.15,
+   "fin": 8.75,
+   "texte": "**Fini** les plaids empilés",
+   "y": 1460,
+   "y45": 0
+  },
+  {
+   "src": "snowpal",
+   "debut": 8.75,
+   "fin": 9.65,
+   "texte": "**Fini** les plaids empilés",
+   "y": 1460,
+   "y45": 0
+  },
+  {
+   "src": "snowpal",
+   "debut": 9.65,
+   "fin": 10.1833,
+   "texte": "**Fini** les plaids empilés",
+   "y": 1460,
+   "y45": 0
+  },
+  {
+   "src": "snowpal",
+   "debut": 10.1833,
+   "fin": 13.6833,
+   "texte": "Sur une **batterie USB**",
+   "y": 1460,
+   "voix": "Je le branche sur une batterie USB, je l'allume, et ça chauffe.",
+   "voix_plans": 2
+  },
+  {
+   "src": "snowpal",
+   "debut": 13.6833,
+   "fin": 15.0167,
+   "texte": "Un clic, et ça **chauffe**",
+   "y": 1460
+  },
+  {
+   "src": "snowpal",
+   "debut": 15.0167,
+   "fin": 17.5167,
+   "texte": "**3 niveaux** de chaleur",
+   "y": 1460,
+   "voix": "Il a trois niveaux de chaleur, et il est si doux que je fais tout, les mains libres, sans tenir de plaid.",
+   "voix_plans": 2
+  },
+  {
+   "src": "snowpal",
+   "debut": 17.5167,
+   "fin": 22.65,
+   "texte": "Les **mains libres**",
+   "y": 300
+  },
+  {
+   "src": "snowpal",
+   "debut": 22.65,
+   "fin": 25.3167,
+   "texte": "J'aurais dû le prendre\n**plus tôt** !",
+   "y": 1460,
+   "voix": "Franchement, j'aurais dû le prendre bien plus tôt.",
+   "voix_plans": 2
+  },
+  {
+   "src": "snowpal",
+   "debut": 25.3167,
+   "fin": 26.9833,
+   "texte": "J'aurais dû le prendre\n**plus tôt** !",
+   "y": 1460
+  },
+  {
+   "src": "snowpal",
+   "debut": 26.9833,
+   "fin": 28.9167,
+   "filtre": "delogo=x=471:y=448:w=40:h=55:enable='eq(n,0)',delogo=x=470:y=448:w=40:h=55:enable='eq(n,1)',delogo=x=470:y=448:w=40:h=55:enable='eq(n,2)',delogo=x=470:y=448:w=40:h=55:enable='eq(n,3)',delogo=x=470:y=448:w=40:h=55:enable='eq(n,4)',delogo=x=470:y=448:w=40:h=55:enable='eq(n,5)',delogo=x=469:y=447:w=40:h=55:enable='eq(n,6)',delogo=x=469:y=447:w=40:h=55:enable='eq(n,7)',delogo=x=469:y=447:w=40:h=55:enable='eq(n,8)',delogo=x=469:y=447:w=40:h=55:enable='eq(n,9)',delogo=x=469:y=447:w=40:h=55:enable='eq(n,10)',delogo=x=469:y=447:w=40:h=55:enable='eq(n,11)',delogo=x=469:y=447:w=40:h=55:enable='eq(n,12)',delogo=x=469:y=447:w=40:h=55:enable='eq(n,13)',delogo=x=469:y=447:w=40:h=55:enable='eq(n,14)',delogo=x=470:y=446:w=40:h=55:enable='eq(n,15)',delogo=x=472:y=444:w=40:h=55:enable='eq(n,16)',delogo=x=472:y=444:w=40:h=55:enable='eq(n,17)',delogo=x=472:y=441:w=40:h=55:enable='eq(n,18)',delogo=x=471:y=437:w=40:h=55:enable='eq(n,19)',delogo=x=471:y=432:w=40:h=55:enable='eq(n,20)',delogo=x=471:y=424:w=40:h=55:enable='eq(n,21)',delogo=x=471:y=424:w=40:h=55:enable='eq(n,22)',delogo=x=471:y=418:w=40:h=55:enable='eq(n,23)',delogo=x=472:y=412:w=40:h=55:enable='eq(n,24)',delogo=x=473:y=407:w=40:h=55:enable='eq(n,25)',delogo=x=474:y=400:w=40:h=55:enable='eq(n,26)',delogo=x=474:y=400:w=40:h=55:enable='eq(n,27)',delogo=x=475:y=396:w=40:h=55:enable='eq(n,28)',delogo=x=476:y=392:w=40:h=55:enable='eq(n,29)',delogo=x=475:y=388:w=40:h=55:enable='eq(n,30)',delogo=x=477:y=384:w=40:h=55:enable='eq(n,31)',delogo=x=476:y=383:w=40:h=55:enable='eq(n,32)',delogo=x=477:y=382:w=40:h=55:enable='eq(n,33)',delogo=x=479:y=380:w=40:h=55:enable='eq(n,34)',delogo=x=480:y=380:w=40:h=55:enable='eq(n,35)',delogo=x=483:y=376:w=40:h=55:enable='eq(n,36)',delogo=x=483:y=376:w=40:h=55:enable='eq(n,37)',delogo=x=486:y=374:w=40:h=55:enable='eq(n,38)',delogo=x=492:y=372:w=40:h=55:enable='eq(n,39)',delogo=x=497:y=372:w=40:h=55:enable='eq(n,40)',delogo=x=508:y=374:w=40:h=55:enable='eq(n,41)',delogo=x=508:y=374:w=40:h=55:enable='eq(n,42)',delogo=x=512:y=374:w=40:h=55:enable='eq(n,43)',delogo=x=515:y=375:w=40:h=55:enable='eq(n,44)',delogo=x=517:y=376:w=40:h=55:enable='eq(n,45)',delogo=x=523:y=377:w=40:h=55:enable='eq(n,46)',delogo=x=523:y=377:w=40:h=55:enable='eq(n,47)',delogo=x=527:y=377:w=40:h=55:enable='eq(n,48)',delogo=x=530:y=376:w=40:h=55:enable='eq(n,49)',delogo=x=531:y=377:w=40:h=55:enable='eq(n,50)',delogo=x=530:y=379:w=40:h=55:enable='eq(n,51)',delogo=x=530:y=379:w=40:h=55:enable='eq(n,52)',delogo=x=529:y=381:w=40:h=55:enable='eq(n,53)',delogo=x=528:y=382:w=40:h=55:enable='eq(n,54)',delogo=x=529:y=383:w=40:h=55:enable='eq(n,55)',delogo=x=531:y=384:w=40:h=55:enable='eq(n,56)',delogo=x=531:y=384:w=40:h=55:enable='eq(n,57)'",
+   "texte": "**Au chaud** tout l'hiver",
+   "y": 1460,
+   "voix": "Pour avoir chaud cet hiver, va voir Lovéya !",
+   "voix_plans": 2
+  },
+  {
+   "src": "couleurs",
+   "debut": 0,
+   "fin": 2.2,
+   "zoom": 1.04,
+   "texte": "Existe en **beige**, **vert**\nou **bordeaux**",
+   "pos": "haut",
+   "taille": 66
+  }
+ ],
+ "fin": {
+  "src": "snowpal",
+  "debut": 28.9167,
+  "fin": 30.9167,
+  "lignes": [],
+  "bouton": "Je commande",
+  "site": "velyzio.com",
+  "y_lignes": 1450,
+  "appel": "Commandez dès maintenant\nsi vous voulez éviter\nd'avoir **froid**\npendant l'hiver",
+  "appel_taille": 66,
+  "voix": "Commandez dès maintenant si vous voulez éviter d'avoir froid pendant l'hiver.",
+  "voix_ctx": ""
+ },
+ "musique": "douce"
+}
