@@ -9,7 +9,8 @@
    "taille": 62,
    "y": 1330,
    "voix": "Mamie découvre son cadeau… et elle ne veut plus l'enlever !",
-   "voix_ctx": "Mamie a essayé son châle chauffant pour la première fois… et elle ne veut plus l'enlever !"
+   "voix_ctx": "Mamie a essayé son châle chauffant pour la première fois… et elle ne veut plus l'enlever !",
+   "y45": 0
   },
   {
    "src": "annualtake28",
@@ -89,22 +90,32 @@
    "texte": "Même **dans la neige**",
    "y": 300,
    "voix": "Même dehors, dans la neige."
+  },
+  {
+   "src": "couleurs",
+   "debut": 0,
+   "fin": 2.2,
+   "zoom": 1.04,
+   "texte": "Existe en **beige**, **vert**\nou **bordeaux**",
+   "pos": "haut",
+   "taille": 66,
+   "voix": "Offre-lui Lové-a, sur velyzio point com.",
+   "voix_contexte": "Offre-lui Lovéa, sur velyzio point com."
   }
  ],
  "fin": {
   "src": "annualtake28",
   "debut": 25.19,
   "fin": 28.39,
-  "lignes": [
-   "Lovéa™",
-   "le châle **chauffant**"
-  ],
-  "y_lignes": 1260,
+  "lignes": [],
+  "y_lignes": 1450,
   "bouton": "Je commande",
   "site": "velyzio.com",
-  "voix": "Offre-lui Lové-a, sur velyzio point com.",
-  "voix_contexte": "Offre-lui Lovéa, sur velyzio point com.",
-  "offre": "**-50 %** en ce moment"
+  "appel": "Commandez dès maintenant\nsi vous voulez éviter\nd'avoir **froid**\npendant l'hiver",
+  "appel_taille": 66,
+  "voix": "Commandez dès maintenant si vous voulez éviter d'avoir froid pendant l'hiver.",
+  "voix_ctx": "",
+  "y45": 0.75
  },
  "musique": "douce"
 }
