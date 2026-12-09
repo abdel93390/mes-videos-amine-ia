@@ -1,0 +1,110 @@
+{
+ "nom": "V7_mamie_H2_cadeau",
+ "plans": [
+  {
+   "src": "mamie",
+   "debut": 0.0,
+   "fin": 7.29,
+   "texte": "Mamie découvre\nson **cadeau**…",
+   "taille": 62,
+   "y": 1330,
+   "voix": "Mamie découvre son cadeau… et elle ne veut plus l'enlever !",
+   "voix_ctx": "Mamie a essayé son châle chauffant pour la première fois… et elle ne veut plus l'enlever !"
+  },
+  {
+   "src": "annualtake28",
+   "debut": 5.09,
+   "fin": 8.59,
+   "texte": "Pour ceux qui ont\n**toujours froid**",
+   "pos": "bas",
+   "voix": "Le cadeau parfait pour ceux qui ont toujours froid."
+  },
+  {
+   "src": "annualtake28",
+   "debut": 8.657,
+   "fin": 11.257,
+   "filtre": "delogo=x=245:y=722:w=245:h=32:enable='between(n,0,9)',delogo=x=245:y=711:w=245:h=42:enable='between(n,10,11)',delogo=x=245:y=702:w=245:h=38:enable='between(n,12,12)',delogo=x=245:y=680:w=245:h=34:enable='between(n,13,13)',delogo=x=245:y=662:w=245:h=32:enable='between(n,14,14)',delogo=x=245:y=626:w=245:h=32:enable='between(n,15,16)',delogo=x=245:y=602:w=245:h=36:enable='between(n,17,17)',delogo=x=205:y=996:w=325:h=34:enable='between(n,0,4)',delogo=x=205:y=1006:w=325:h=22:enable='between(n,5,8)',delogo=x=205:y=996:w=325:h=22:enable='between(n,9,9)',delogo=x=205:y=964:w=325:h=40:enable='between(n,10,11)',delogo=x=205:y=938:w=325:h=20:enable='between(n,12,12)',delogo=x=205:y=876:w=325:h=36:enable='between(n,13,13)',delogo=x=205:y=830:w=325:h=20:enable='between(n,14,14)',delogo=x=205:y=746:w=325:h=20:enable='between(n,15,16)',delogo=x=272:y=975:w=200:h=32:enable='between(n,15,77)'",
+   "texte": "**3 niveaux** de chaleur",
+   "pos": "haut",
+   "voix": "Avec Lové-a, un clic, trois niveaux de chaleur… et une polaire toute douce dedans.",
+   "voix_contexte": "Avec Lovéa, un clic, trois niveaux de chaleur… et une polaire toute douce dedans.",
+   "voix_plans": 2
+  },
+  {
+   "src": "annualtake28",
+   "debut": 11.323,
+   "fin": 15.057,
+   "texte": "Polaire **toute douce**",
+   "pos": "bas"
+  },
+  {
+   "src": "mamie",
+   "debut": 7.357,
+   "fin": 9.557,
+   "filtre": "delogo=x=242:y=517:w=225:h=18:enable='between(n,0,9)',delogo=x=242:y=511:w=225:h=15:enable='between(n,11,11)',delogo=x=242:y=506:w=225:h=18:enable='between(n,12,12)',delogo=x=222:y=480:w=266:h=35:enable='between(n,13,13)',delogo=x=222:y=469:w=266:h=33:enable='between(n,14,14)',delogo=x=222:y=466:w=266:h=31:enable='between(n,15,15)',delogo=x=218:y=440:w=272:h=52:enable='between(n,16,16)',delogo=x=216:y=432:w=276:h=42:enable='between(n,17,18)',delogo=x=290:y=418:w=170:h=20:enable='between(n,19,19)'",
+   "texte": "Beige, vert ou **bordeaux**",
+   "taille": 72,
+   "y": 395,
+   "voix": "Il existe en beige, vert ou bordeaux, avec sa fermeture éclair devant.",
+   "voix_plans": 2
+  },
+  {
+   "src": "mamie",
+   "debut": 9.623,
+   "fin": 12.957,
+   "texte": "Fermeture **éclair** devant",
+   "taille": 70,
+   "pos": "bas"
+  },
+  {
+   "src": "annualtake28",
+   "debut": 15.123,
+   "fin": 18.79,
+   "texte": "À deux, **bien au chaud**",
+   "pos": "haut",
+   "voix": "À deux au marché de Noël, bien au chaud."
+  },
+  {
+   "src": "annualtake28",
+   "debut": 18.857,
+   "fin": 22.29,
+   "filtre": "delogo=x=572:y=200:w=56:h=54",
+   "texte": "Se branche en **USB**",
+   "pos": "haut",
+   "voix": "En voiture ou au stade, il se branche sur une batterie externe, et tes mains restent libres.",
+   "voix_plans": 2
+  },
+  {
+   "src": "mamie",
+   "debut": 13.023,
+   "fin": 15.99,
+   "texte": "Les **mains libres**",
+   "y": 260
+  },
+  {
+   "src": "annualtake28",
+   "debut": 22.357,
+   "fin": 25.123,
+   "filtre": "delogo=x=606:y=192:w=54:h=56",
+   "texte": "Même **dans la neige**",
+   "y": 300,
+   "voix": "Même dehors, dans la neige."
+  }
+ ],
+ "fin": {
+  "src": "annualtake28",
+  "debut": 25.19,
+  "fin": 28.39,
+  "lignes": [
+   "Lovéa™",
+   "le châle **chauffant**"
+  ],
+  "y_lignes": 1260,
+  "bouton": "Je commande",
+  "site": "velyzio.com",
+  "voix": "Offre-lui Lové-a, sur velyzio point com.",
+  "voix_contexte": "Offre-lui Lovéa, sur velyzio point com.",
+  "offre": "**-50 %** en ce moment"
+ },
+ "musique": "douce"
+}
