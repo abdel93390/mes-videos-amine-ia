@@ -1,0 +1,18 @@
+{
+ "video": "Video_9",
+ "plans": "P01_costco",
+ "bilan": {
+  "duree_source_s": 14.9,
+  "vmake_s": 14.9,
+  "vmake_credits_environ": 30,
+  "caracteres_elevenlabs_environ": 330,
+  "voix": "Claire (ElevenLabs)",
+  "replicate_appels": 0,
+  "reprises": 0,
+  "problemes": [
+   "visage du bureau taché par l'effacement du texte : plan recadré",
+   "reste d'émoji jaune effacé",
+   "boîtes du concurrent visibles au rayon Costco (gardées, à vérifier par l'élève)"
+  ]
+ }
+}

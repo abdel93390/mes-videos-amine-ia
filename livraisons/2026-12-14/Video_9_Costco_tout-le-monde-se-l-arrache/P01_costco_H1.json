@@ -1,0 +1,92 @@
+{
+ "nom": "P01_costco_H1",
+ "musique": "noel",
+ "accroche": 1,
+ "plans": [
+  {
+   "src": "p01",
+   "debut": 0,
+   "fin": 2.467,
+   "y": 650,
+   "cadre": [
+    0,
+    130,
+    648,
+    1152
+   ],
+   "filtre": "delogo=x=222:y=495:w=100:h=50",
+   "voix_plans": 2,
+   "texte": "« Arrête d'acheter des\ntrucs **inutiles** ! »",
+   "voix": "« Arrête d'acheter des trucs inutiles ! »… Sauf celui-là.",
+   "filtre0": "delogo=x=222:y=495:w=100:h=50"
+  },
+  {
+   "src": "p01",
+   "debut": 2.467,
+   "fin": 4.167,
+   "texte": "Un châle **chauffant**\nà porter",
+   "y": 1550,
+   "filtre": "delogo=x=555:y=262:w=50:h=48:enable='between(t,1.08,1.40)'",
+   "filtre0": "delogo=x=555:y=262:w=50:h=48:enable='between(t,1.08,1.40)'"
+  },
+  {
+   "src": "p01",
+   "debut": 4.167,
+   "fin": 8.5,
+   "texte": "Un clic :\n**3 niveaux** de chaleur",
+   "y": 1600,
+   "y45": 0,
+   "voix": "Lové-a, le châle chauffant : un clic, et trois niveaux de chaleur, sur batterie USB.",
+   "vitesse": 0.861
+  },
+  {
+   "src": "p01",
+   "debut": 8.5,
+   "fin": 8.9,
+   "texte": "Au **bureau**,\nles mains libres",
+   "y": 1550,
+   "y45": 0.1,
+   "voix": "Au bureau, tu gardes les mains libres… et au marché de Noël, tu restes au chaud.",
+   "voix_plans": 3,
+   "vitesse": 0.82
+  },
+  {
+   "src": "p01",
+   "debut": 8.9,
+   "fin": 10.3,
+   "texte": "Au **bureau**,\nles mains libres",
+   "y": 1550,
+   "y45": 0.3,
+   "cadre": [
+    186,
+    335,
+    534,
+    945
+   ],
+   "vitesse": 0.82
+  },
+  {
+   "src": "p01",
+   "debut": 10.3,
+   "fin": 12.333,
+   "texte": "Au marché de **Noël**",
+   "y": 230,
+   "filtre": "delogo=x=553:y=266:w=60:h=46",
+   "filtre0": "delogo=x=553:y=266:w=60:h=46",
+   "vitesse": 0.82
+  }
+ ],
+ "fin": {
+  "lignes": [],
+  "appel": "Commandez dès maintenant\nsi vous voulez éviter\nd'avoir **froid**\npendant l'hiver",
+  "appel_taille": 66,
+  "bouton": "Je commande",
+  "site": "velyzio.com",
+  "y_lignes": 1450,
+  "voix": "Commandez dès maintenant si vous voulez éviter d'avoir froid pendant l'hiver.",
+  "src": "p01",
+  "debut": 12.333,
+  "fin": 14.85,
+  "vitesse": 0.636
+ }
+}
