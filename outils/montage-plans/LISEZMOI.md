@@ -42,5 +42,14 @@ Regarder une image par seconde : si un visage est coupé en haut, ajouter `"y45"
 Les correspondances source américaine / concurrent sont écrites dans le script pour le châle : les adapter à chaque produit.
 (Outil général pour 2 ou 3 vidéos : `outils/rendu-1080/comparer.sh`.)
 
+## Contrôle de près avant de livrer (v12, 14/12/2026)
+Vmake (comme l'effaceur) tache les visages quand le texte passait dessus et laisse parfois un bout d'émoji.
+Sur une planche de l'image entière en petit, ça ne se voit pas. Pour chaque pub :
+1. `python3 outils/montage-plans/controle_zones.py travail/<REF>/vm/<n>` → `zones_<n>_*.jpg` (SOURCE | NETTOYÉE).
+2. `python3 outils/montage-plans/bande_rendu.py rendu/<nom>.mp4 150 900 0.5 <sortie.jpg> 0 12` (puis 12-24, 24-36).
+3. Visage taché → plan coupé + `cadre` sous le menton, ou même geste pris dans une autre source propre ; émoji sur
+   fond uni → `delogo` avec `enable='between(t,a,b)'`. Détails et exemples : JOURNAL v12.
+4. `python3 outils/montage-plans/caler_vitesses.py travail/<REF>/plans/<nom>.json` après chaque changement de plans.
+
 ## Licence
 Code écrit pour l'élève (libre d'usage). Musiques : ElevenLabs Music générées sur son compte. Police : Poppins (OFL).

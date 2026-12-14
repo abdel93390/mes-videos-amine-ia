@@ -175,5 +175,10 @@ L'élève, après des lèvres coupées plusieurs fois dans la nuit (« pourquoi 
 - Accélérer : ne refaire que ce qui change (IA de netteté sur la bouche seule après les lèvres : `outils/levres-ia/ia_bouche_seule.py`), 2 compositions de segments en même temps, un seul autre gros calcul à la fois.
 - Annoncer l'heure de fin en tenant compte des coupures.
 
+## Visages après Vmake ou l'effaceur : contrôle de près, jamais un visage taché (14/12/2026)
+Quand le texte effacé passait sur un visage, Vmake laisse souvent une bouche ou des yeux en bouillie, et parfois un bout d'émoji : invisible sur une planche en petit (4 pubs sur 5 touchées le 14/12, vues seulement de près).
+- Avant de livrer : `outils/montage-plans/controle_zones.py` (SOURCE | NETTOYÉE, zone par zone) et `bande_rendu.py` (vidéo finie, en grand, toutes les 0,5 s). Si le défaut est aussi dans la source, ce n'est pas le nôtre.
+- Visage taché : couper le plan et recadrer sous le menton à partir du moment abîmé, ou prendre le même geste dans une autre source propre. Émoji sur fond uni : `delogo` limité au moment où il est là. Jamais de `delogo` sur un visage. Détails : `outils/montage-plans/JOURNAL.md` (v12).
+
 ## Recherche de concurrents : agent « concurrents-monde » (03/12/2026)
 Quand l'élève envoie un produit et demande ses concurrents (Europe, USA, Canada, Australie) : suivre `.claude/skills/concurrents-monde/SKILL.md`. **Boutiques Shopify seulement** (pas d'Amazon ni d'autre site), **avec des pubs actives pour ce produit, dont plus de 3 (au moins 4) qui respectent ses critères** : 400 000 vues ou plus, ou 60-70 €/jour ou plus avec au moins 5 jours de diffusion (sinon : écartée ; les nouveaux, trop récents, vont dans « 🆕 à surveiller »), et toujours chercher celles qui l'ont lancé aujourd'hui ou hier (🆕). Gratuit d'abord (pubs Meta, fiches Shopify), TrendTrack dans le plafond de crédits qu'il donne, plan et coût annoncés avant de lancer. Noter chaque essai (crédits réels, durée) dans son `JOURNAL.md`.

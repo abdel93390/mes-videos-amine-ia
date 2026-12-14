@@ -42,3 +42,22 @@
 - Piège vu : le plan retiré peut avoir `voix_contexte` (ancien nom) au lieu de `voix_ctx` : prendre ce texte-là
   (V7 « Lové-a » dit, « Lovéa » en contexte). Et une phrase avec `voix_plans: 2` qui débordait sur le plan retiré :
   passer à 1 (sinon elle déborde sur la fin).
+
+## v12 — 14/12/2026 (contrôle de près après Vmake, visages tachés)
+- 5 pubs Lovéa refaites à partir de pubs concurrentes nettoyées par Vmake (247 crédits). Les planches en petit
+  semblaient bonnes, mais le contrôle de près a montré que **Vmake tache les visages quand le texte passe dessus**
+  (bouche et yeux en bouillie : fille au bureau, fille qui enfile le châle, femme à la fenêtre) et laisse des
+  **morceaux d'émojis** (cœur marron, moitié de 😍, arc jaune) : 4 pubs sur 5 touchées.
+- `controle_zones.py <dossier vm>` : SOURCE | NETTOYÉE zone par zone, 1 image par seconde ; `bande_rendu.py` :
+  bande du texte effacé de la vidéo finie, toutes les 0,5 s, en grand. À faire sur CHAQUE pub avant de livrer.
+- Réparations qui marchent, sans repayer une seule voix (voix en cache, `CACHE_SEUL=1`) :
+  - visage taché seulement à partir d'un moment : couper le plan en deux ; la 2e partie en `cadre` serré sous le
+    menton (ex. `[186, 335, 534, 945]` sur une source 720x1280 : épaules, bras croisés, bouton du châle) ;
+    `voix_plans` +1 sur la phrase pour que la voix couvre les deux morceaux ;
+  - plan entièrement taché : prendre le même geste dans une autre source déjà propre (ici l'avion de la pub
+    américaine, déclarée dans `BASES`) ;
+  - émoji sur un fond uni (mur, plafond, ciel de nuit) : `delogo` avec `enable='between(t,a,b)'` seulement quand il
+    est là ; jamais `delogo` sur un visage ou une texture (tache floue) → recadrer ;
+  - haut de l'image abîmé (lampe, haut du béret, manège) : `cadre` qui commence sous la zone du texte.
+- `caler_vitesses.py` : ralentit tout le groupe d'une phrase au lieu de repousser la fin d'un plan dans la source
+  (qui passait la coupure et montrait 2-3 images du plan suivant). Relançable sans décaler les `between()`.
