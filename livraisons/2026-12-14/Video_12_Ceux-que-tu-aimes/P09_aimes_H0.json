@@ -1,0 +1,115 @@
+{
+ "nom": "P09_aimes_H0",
+ "musique": "douce",
+ "accroche": 1,
+ "plans": [
+  {
+   "src": "p09",
+   "debut": 0,
+   "fin": 4.767,
+   "y": 1550,
+   "y45": 0.2,
+   "texte": "Que ceux que tu **aimes**\nn'aient plus jamais **froid**",
+   "voix": "Fais en sorte que ceux que tu aimes n'aient plus jamais froid."
+  },
+  {
+   "src": "p09",
+   "debut": 4.767,
+   "fin": 7.633,
+   "texte": "Livré dans sa\n**jolie boîte**",
+   "y": 1700,
+   "filtre": "delogo=x=548:y=222:w=34:h=28:enable='between(t,0,0.62)'",
+   "voix": "Il arrive dans une jolie boîte, prêt à offrir.",
+   "voix_plans": 2,
+   "filtre0": "delogo=x=548:y=222:w=34:h=28:enable='between(t,0,0.62)'"
+  },
+  {
+   "src": "p09",
+   "debut": 7.633,
+   "fin": 8.967,
+   "texte": "**Polaire** toute\ndouce dedans",
+   "y": 1700
+  },
+  {
+   "src": "p09",
+   "debut": 8.967,
+   "fin": 12.6,
+   "texte": "Il s'enfile\nen **2 secondes**",
+   "y": 1650,
+   "y45": 0,
+   "voix": "Maille douce dehors, polaire dedans : Lové-a s'enfile en deux secondes.",
+   "vitesse": 0.821
+  },
+  {
+   "src": "p09",
+   "debut": 12.6,
+   "fin": 15.8,
+   "texte": "Au **match**, à deux",
+   "y": 280,
+   "voix": "Au match, à deux, bien au chaud."
+  },
+  {
+   "src": "p09",
+   "debut": 15.8,
+   "fin": 18.833,
+   "texte": "En **voiture**",
+   "y": 1600,
+   "y45": 0.2,
+   "voix": "En voiture, avant que le chauffage démarre…"
+  },
+  {
+   "src": "p09",
+   "debut": 18.833,
+   "fin": 22.133,
+   "texte": "Au bureau,\n**mains libres**",
+   "y": 300,
+   "voix": "au bureau, avec les mains libres…"
+  },
+  {
+   "src": "p09",
+   "debut": 22.133,
+   "fin": 24.6,
+   "texte": "Dehors, **en hiver**",
+   "y": 1600,
+   "voix": "dehors, au bord du lac gelé…"
+  },
+  {
+   "src": "p09",
+   "debut": 24.6,
+   "fin": 25.033,
+   "texte": "Dehors, **en hiver**",
+   "y": 1600,
+   "voix_ctx": "ou devant tes séries."
+  },
+  {
+   "src": "p09",
+   "debut": 25.033,
+   "fin": 27.333,
+   "texte": "**3 niveaux**\nde chaleur",
+   "y": 1650,
+   "y45": 0.2,
+   "cadre": [
+    100,
+    280,
+    563,
+    1000
+   ],
+   "voix": "Trois niveaux de chaleur, sur batterie USB.",
+   "vitesse": 0.855
+  }
+ ],
+ "fin": {
+  "lignes": [],
+  "appel": "Commandez dès maintenant\nsi vous voulez éviter\nd'avoir **froid**\npendant l'hiver",
+  "appel_taille": 66,
+  "bouton": "Je commande",
+  "site": "velyzio.com",
+  "y_lignes": 1450,
+  "voix": "Commandez dès maintenant si vous voulez éviter d'avoir froid pendant l'hiver.",
+  "src": "p09",
+  "debut": 27.333,
+  "fin": 30.15,
+  "y45": 0.2,
+  "vitesse": 0.693
+ }
+}
