@@ -1,0 +1,120 @@
+{
+ "nom": "P10_cadeau_H2",
+ "musique": "noel",
+ "accroche": 1,
+ "plans": [
+  {
+   "src": "p10",
+   "debut": 0,
+   "fin": 3.6,
+   "y": 1550,
+   "texte": "Mamie a\n**toujours froid** ?",
+   "voix": "Mamie a toujours froid ? On lui a offert ça."
+  },
+  {
+   "src": "p10",
+   "debut": 3.6,
+   "fin": 6.933,
+   "texte": "Elle **adore** !",
+   "y": 1600,
+   "voix": "Un clic… et elle adore !"
+  },
+  {
+   "src": "p10",
+   "debut": 6.933,
+   "fin": 9.467,
+   "texte": "Prêt à **offrir**",
+   "y": 1480,
+   "filtre": "delogo=x=150:y=735:w=400:h=232:enable='between(t,0.620,0.750)',delogo=x=150:y=715:w=400:h=160:enable='between(t,0.750,0.785)',delogo=x=245:y=720:w=210:h=80:enable='between(t,0.785,0.850)',delogo=x=245:y=672:w=240:h=72:enable='between(t,0.850,0.915)',delogo=x=245:y=632:w=250:h=40:enable='between(t,0.915,0.980)',delogo=x=275:y=905:w=200:h=75:enable='between(t,0.647,0.788)',delogo=x=300:y=945:w=155:h=55:enable='between(t,0.788,0.849)',delogo=x=300:y=975:w=155:h=52:enable='between(t,0.849,3.383)'",
+   "cadre": [
+    72,
+    260,
+    574,
+    1020
+   ],
+   "voix": "Lové-a arrive dans sa boîte, prêt à offrir.",
+   "filtre0": "delogo=x=150:y=735:w=400:h=232:enable='between(t,0.460,0.5565)',delogo=x=150:y=715:w=400:h=160:enable='between(t,0.5565,0.5825)',delogo=x=245:y=720:w=210:h=80:enable='between(t,0.5825,0.6307)',delogo=x=245:y=672:w=240:h=72:enable='between(t,0.6307,0.6789)',delogo=x=245:y=632:w=250:h=40:enable='between(t,0.6789,0.7272)',delogo=x=275:y=905:w=200:h=75:enable='between(t,0.48,0.585)',delogo=x=300:y=945:w=155:h=55:enable='between(t,0.585,0.63)',delogo=x=300:y=975:w=155:h=52:enable='between(t,0.63,2.51)'",
+   "vitesse": 0.742
+  },
+  {
+   "src": "p10",
+   "debut": 9.467,
+   "fin": 13.15,
+   "texte": "Maille dehors,\n**polaire** dedans",
+   "y": 1600,
+   "y45": 0,
+   "voix": "Maille douce dehors, polaire toute douce dedans, et trois niveaux de chaleur.",
+   "vitesse": 0.963
+  },
+  {
+   "src": "p10",
+   "debut": 13.167,
+   "fin": 17.2,
+   "texte": "Au marché de **Noël**,\nà deux",
+   "y": 1600,
+   "y45": 0,
+   "filtre": "delogo=x=516:y=220:w=24:h=26:enable='between(t,2.80,4.05)'",
+   "voix": "Au marché de Noël, à deux, bien au chaud.",
+   "filtre0": "delogo=x=516:y=220:w=24:h=26:enable='between(t,2.80,4.05)'"
+  },
+  {
+   "src": "p10",
+   "debut": 17.2,
+   "fin": 18.7,
+   "texte": "En **montagne**",
+   "y": 1600,
+   "y45": 0,
+   "voix": "En montagne,"
+  },
+  {
+   "src": "p10",
+   "debut": 19.833,
+   "fin": 23.133,
+   "texte": "Dehors, **dans la neige**",
+   "y": 250,
+   "cadre": [
+    175,
+    310,
+    545,
+    970
+   ],
+   "voix": "dehors, dans la neige…"
+  },
+  {
+   "src": "p10",
+   "debut": 23.133,
+   "fin": 25.4,
+   "texte": "**Mains libres**,\nsur batterie USB",
+   "y": 1650,
+   "y45": 0,
+   "cadre": [
+    150,
+    320,
+    540,
+    960
+   ],
+   "voix": "et toujours les mains libres, sur batterie USB.",
+   "vitesse": 0.692
+  }
+ ],
+ "fin": {
+  "lignes": [],
+  "appel": "Commandez dès maintenant\nsi vous voulez éviter\nd'avoir **froid**\npendant l'hiver",
+  "appel_taille": 66,
+  "bouton": "Je commande",
+  "site": "velyzio.com",
+  "y_lignes": 1450,
+  "voix": "Commandez dès maintenant si vous voulez éviter d'avoir froid pendant l'hiver.",
+  "src": "p10",
+  "debut": 25.4,
+  "fin": 28.1,
+  "y45": 0,
+  "cadre": [
+   150,
+   320,
+   540,
+   960
+  ],
+  "vitesse": 0.634
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "video": "Video_13",
+ "plans": "P10_cadeau",
+ "bilan": {
+  "duree_source_s": 28.1,
+  "vmake_s": 28.1,
+  "vmake_credits_environ": 56,
+  "caracteres_elevenlabs_environ": 427,
+  "voix": "Claire (ElevenLabs)",
+  "replicate_appels": 0,
+  "reprises": 0,
+  "problemes": [
+   "nom du concurrent sur la boîte effacé image par image (couvercle qui se lève + devant de la boîte)",
+   "chaussettes baveuses : plan recadré dessous",
+   "reste de flocon bleu effacé",
+   "œil taché près de la fenêtre corrigé"
+  ]
+ }
+}
