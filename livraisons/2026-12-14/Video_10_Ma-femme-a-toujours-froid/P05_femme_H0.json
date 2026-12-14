@@ -1,0 +1,164 @@
+{
+ "nom": "P05_femme_H0",
+ "musique": "douce",
+ "accroche": 1,
+ "plans": [
+  {
+   "src": "p05",
+   "debut": 0,
+   "fin": 3.24,
+   "y": 1560,
+   "y45": 0.2,
+   "filtre": "delogo=x=558:y=188:w=38:h=17:enable='between(t,0,1.25)'",
+   "texte": "J'avais **toujours froid**…\nalors mon mari\nm'a offert **ÇA** !",
+   "voix": "J'avais toujours froid… alors mon mari m'a offert ça !",
+   "filtre0": "delogo=x=558:y=188:w=38:h=17:enable='between(t,0,1.25)'"
+  },
+  {
+   "src": "p05",
+   "debut": 3.24,
+   "fin": 6.2,
+   "texte": "**Toujours froid**,\nmême sous 3 pulls ?",
+   "y": 1600,
+   "y45": 0,
+   "voix": "Tu gèles même sous trois pulls ? Il te faut ça.",
+   "vitesse": 0.955
+  },
+  {
+   "src": "p05",
+   "debut": 6.2,
+   "fin": 9.16,
+   "texte": "**Lovéa™**,\nle châle chauffant",
+   "y": 1700,
+   "voix": "Lové-a, le châle chauffant à porter : maille douce dehors, polaire toute douce dedans.",
+   "voix_plans": 2,
+   "vitesse": 0.839
+  },
+  {
+   "src": "p05",
+   "debut": 9.16,
+   "fin": 11.6,
+   "texte": "Maille dehors,\n**polaire** dedans",
+   "y": 1700,
+   "vitesse": 0.839
+  },
+  {
+   "src": "p05",
+   "debut": 11.6,
+   "fin": 12.8,
+   "texte": "Sur **batterie USB**",
+   "y": 1700,
+   "voix": "Sur une simple batterie USB : trois niveaux de chaleur, pour ta nuque et ton dos.",
+   "voix_plans": 2,
+   "vitesse": 0.696
+  },
+  {
+   "src": "p05",
+   "debut": 12.8,
+   "fin": 15.4,
+   "texte": "**3 niveaux**\nde chaleur",
+   "y": 1650,
+   "y45": 0,
+   "vitesse": 0.696
+  },
+  {
+   "src": "p05",
+   "debut": 15.4,
+   "fin": 16.6,
+   "texte": "Dehors, **en hiver**",
+   "y": 1650,
+   "voix": "Dehors en plein hiver, ou en voiture, avant que le chauffage démarre.",
+   "voix_plans": 2,
+   "vitesse": 0.748
+  },
+  {
+   "src": "p05",
+   "debut": 16.6,
+   "fin": 18.6,
+   "texte": "Idéal **en voiture**",
+   "y": 1600,
+   "y45": 0,
+   "vitesse": 0.748
+  },
+  {
+   "src": "p05",
+   "debut": 18.6,
+   "fin": 19.28,
+   "texte": "En **télétravail**",
+   "y": 300,
+   "cadre": [
+    30,
+    0,
+    660,
+    1173
+   ],
+   "voix": "En télétravail, tu gardes les mains libres pour taper et boire ton café.",
+   "voix_plans": 3
+  },
+  {
+   "src": "p05",
+   "debut": 19.28,
+   "fin": 20.72,
+   "texte": "En **télétravail**",
+   "y": 300
+  },
+  {
+   "src": "p05",
+   "debut": 20.72,
+   "fin": 23.08,
+   "texte": "**Mains libres**\npour ton café",
+   "y": 300,
+   "cadre": [
+    30,
+    0,
+    660,
+    1173
+   ]
+  },
+  {
+   "src": "p05",
+   "debut": 23.08,
+   "fin": 24.92,
+   "texte": "Il ne **glisse** jamais",
+   "y": 300,
+   "voix": "Il ne glisse jamais des épaules…",
+   "voix_plans": 2
+  },
+  {
+   "src": "p05",
+   "debut": 24.92,
+   "fin": 26.36,
+   "texte": "Il ne **glisse** jamais",
+   "y": 1500,
+   "y45": 0
+  },
+  {
+   "src": "p05",
+   "debut": 26.36,
+   "fin": 28.4,
+   "texte": "Il s'ouvre en **plaid**",
+   "y": 300,
+   "voix": "et il s'ouvre en plaid, devant tes séries.",
+   "vitesse": 0.826
+  }
+ ],
+ "fin": {
+  "lignes": [],
+  "appel": "Commandez dès maintenant\nsi vous voulez éviter\nd'avoir **froid**\npendant l'hiver",
+  "appel_taille": 66,
+  "bouton": "Je commande",
+  "site": "velyzio.com",
+  "y_lignes": 1450,
+  "voix": "Commandez dès maintenant si vous voulez éviter d'avoir froid pendant l'hiver.",
+  "src": "p05",
+  "debut": 28.4,
+  "fin": 31.44,
+  "cadre": [
+   30,
+   0,
+   660,
+   1173
+  ],
+  "vitesse": 0.784
+ }
+}

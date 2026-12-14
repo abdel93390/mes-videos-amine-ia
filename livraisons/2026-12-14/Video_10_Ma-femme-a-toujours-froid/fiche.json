@@ -1,0 +1,17 @@
+{
+ "video": "Video_10",
+ "plans": "P05_femme",
+ "bilan": {
+  "duree_source_s": 31.5,
+  "vmake_s": 31.5,
+  "vmake_credits_environ": 63,
+  "caracteres_elevenlabs_environ": 568,
+  "voix": "Claire (ElevenLabs)",
+  "replicate_appels": 0,
+  "reprises": 0,
+  "problemes": [
+   "petit trait bleu (reste d'émoji) effacé la 1re seconde",
+   "source à 25 images/s : temps des corrections comptés à 25 i/s"
+  ]
+ }
+}
