@@ -67,3 +67,7 @@
   (couvercle, puis boîte jusqu'à la fin du plan) ; fenêtres en temps de la source, `caler_vitesses.py` les recale.
 - Décor baveux au-dessus du texte effacé (bouts de chaussettes, guirlande) : `cadre` qui commence juste sous la zone
   (ex. `[72, 260, 574, 1020]`), en vérifiant que le geste principal reste dans le cadre du début à la fin du plan.
+- Temps des défauts trouvés en lisant les images une par une : diviser par la VRAIE cadence de la source
+  (`ffprobe ... r_frame_rate`). La pub 05 était à 25 i/s : compté à 30, le trait bleu semblait finir à 0,97 s au lieu
+  de 1,16 s et restait visible 4 images. Pour un plan ralenti, vérifier quelle image de la source tombe sur chaque
+  image de sortie (comparaison image par image) avant de caler des fenêtres `between()` très courtes.
