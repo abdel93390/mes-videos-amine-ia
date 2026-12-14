@@ -1,0 +1,17 @@
+{
+ "video": "Video_11",
+ "plans": "P06_mamans",
+ "bilan": {
+  "duree_source_s": 18.6,
+  "vmake_s": 18.6,
+  "vmake_credits_environ": 37,
+  "caracteres_elevenlabs_environ": 352,
+  "voix": "Claire (ElevenLabs)",
+  "replicate_appels": 0,
+  "reprises": 0,
+  "problemes": [
+   "visage de la cuisine taché par l'effacement : plan remplacé par un plan propre d'une autre pub",
+   "cœur marron et émoji feu effacés"
+  ]
+ }
+}

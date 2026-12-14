@@ -1,0 +1,118 @@
+{
+ "nom": "P06_mamans_H1",
+ "musique": "douce",
+ "accroche": 1,
+ "plans": [
+  {
+   "src": "p06",
+   "debut": 0,
+   "fin": 3.75,
+   "y": 1450,
+   "filtre": "delogo=x=510:y=284:w=50:h=48",
+   "texte": "Maman a froid\nmême sous **3 pulls** ?",
+   "voix": "Maman a froid même sous trois pulls ? Regarde ça.",
+   "filtre0": "delogo=x=510:y=284:w=50:h=48"
+  },
+  {
+   "src": "moony",
+   "debut": 0.0,
+   "fin": 2.9,
+   "texte": "Un châle **chauffant**\nà porter",
+   "y": 1550,
+   "voix": "Voici Lové-a, le châle chauffant qu'on enfile en deux secondes.",
+   "vitesse": 0.769
+  },
+  {
+   "src": "moony",
+   "debut": 2.9,
+   "fin": 5.0,
+   "texte": "Un clic :\n**ça chauffe** !",
+   "y": 1600,
+   "y45": 0,
+   "voix": "Un clic, et ça chauffe : trois niveaux de chaleur, et une polaire toute douce.",
+   "voix_plans": 2,
+   "vitesse": 0.936
+  },
+  {
+   "src": "p06",
+   "debut": 8.367,
+   "fin": 10.767,
+   "texte": "**3 niveaux**\nde chaleur",
+   "y": 1550,
+   "y45": 0,
+   "vitesse": 0.936
+  },
+  {
+   "src": "p06",
+   "debut": 10.767,
+   "fin": 12.2,
+   "texte": "En **voiture**…",
+   "y": 1600,
+   "voix": "En voiture, au stade ou au bureau… elle garde les mains libres.",
+   "voix_plans": 4,
+   "vitesse": 0.988
+  },
+  {
+   "src": "p06",
+   "debut": 12.2,
+   "fin": 13.667,
+   "texte": "Au **stade**…",
+   "y": 1650,
+   "vitesse": 0.988
+  },
+  {
+   "src": "p06",
+   "debut": 13.667,
+   "fin": 14.33,
+   "texte": "Au **bureau**,\nles mains libres",
+   "y": 1600,
+   "y45": 0.1,
+   "vitesse": 0.988
+  },
+  {
+   "src": "p06",
+   "debut": 14.33,
+   "fin": 14.9,
+   "texte": "Au **bureau**,\nles mains libres",
+   "y": 1600,
+   "y45": 0.3,
+   "cadre": [
+    186,
+    335,
+    534,
+    945
+   ],
+   "vitesse": 0.988
+  },
+  {
+   "src": "p06",
+   "debut": 14.9,
+   "fin": 16.033,
+   "texte": "Au **bureau**,\nles mains libres",
+   "y": 1600,
+   "y45": 0.3,
+   "cadre": [
+    186,
+    335,
+    534,
+    945
+   ],
+   "voix_ctx": "Et le soir, au coin du feu, bien au chaud."
+  }
+ ],
+ "fin": {
+  "lignes": [],
+  "appel": "Commandez dès maintenant\nsi vous voulez éviter\nd'avoir **froid**\npendant l'hiver",
+  "appel_taille": 66,
+  "bouton": "Je commande",
+  "site": "velyzio.com",
+  "y_lignes": 1450,
+  "voix": "Commandez dès maintenant si vous voulez éviter d'avoir froid pendant l'hiver.",
+  "src": "p06",
+  "debut": 16.033,
+  "fin": 18.58,
+  "filtre": "delogo=x=476:y=264:w=56:h=42",
+  "filtre0": "delogo=x=476:y=264:w=56:h=42",
+  "vitesse": 0.676
+ }
+}
