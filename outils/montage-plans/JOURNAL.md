@@ -61,3 +61,9 @@
   - haut de l'image abîmé (lampe, haut du béret, manège) : `cadre` qui commence sous la zone du texte.
 - `caler_vitesses.py` : ralentit tout le groupe d'une phrase au lieu de repousser la fin d'un plan dans la source
   (qui passait la coupure et montrait 2-3 images du plan suivant). Relançable sans décaler les `between()`.
+- Étiquette du concurrent sur une boîte qui bouge : un seul `delogo` ne suffit pas. Regarder la zone image par image
+  (`zoomt`/`bande_rendu.py` avec un pas de 0,03 s) sur TOUTE la durée du plan : ici l'étiquette passait aussi sur le
+  couvercle qui vole (0,15 s, plus haut) et restait visible les 0,3 dernières secondes du plan. Deux `delogo` enchaînés
+  (couvercle, puis boîte jusqu'à la fin du plan) ; fenêtres en temps de la source, `caler_vitesses.py` les recale.
+- Décor baveux au-dessus du texte effacé (bouts de chaussettes, guirlande) : `cadre` qui commence juste sous la zone
+  (ex. `[72, 260, 574, 1020]`), en vérifiant que le geste principal reste dans le cadre du début à la fin du plan.
