@@ -13,12 +13,16 @@ regles.json : liste de règles, appliquées dans l'ordre :
   "zones": [[t, x, y, w, h], ...],                         # facultatif : rectangle qui bouge (interpolé)
   "exclure": [[x, y, w, h], ...]}                          # facultatif : rectangles laissés tels quels (visage, objet de même couleur)
  {"bouton": [11.5, 379, 680, 34], "debut": 11.1, "fin": 12.4}   # t, x, y, rayon : disque sombre sur l'écran du bouton, suivi
+ {"led": true, "debut": 16.3, "fin": 18.4, "zone": [x, y, w, h]}   # (v2) bouton LUMINEUX (bleu, rouge, vert) -> bouton noir :
+   seuls les pixels vifs (couleur forte, "chroma": 45, "Lmin": 60) dans le disque inscrit au rectangle deviennent noirs ;
+   le doigt (peau, peu colorée) et le tissu hors du disque restent. "zones" : rectangle qui suit le bouton (interpolé).
+   "seul": "bleu" | "rouge" | "vert" : seulement cette lumière ; "suivre": true : le disque suit la lumière (selfie qui bouge).
 Sortie sans perte (x264 qp 0, yuv444p), son copié. --apercu : image avant | masque | après au milieu de chaque règle.
 """
 import json, os, subprocess, sys
 import numpy as np, cv2
 
-VERSION = 'v1'
+VERSION = 'v2'
 CIBLES = {'beige': (215, 132, 140), 'vert': (139, 126, 155), 'bordeaux': (94, 159, 147)}
 
 
@@ -138,6 +142,55 @@ def bouton(img, r, etat):
     return out.round().astype(np.uint8)
 
 
+def led(img, r, t, etat=None):
+    """bouton lumineux -> noir : pixels vifs du disque inscrit dans la zone, peints en noir de bouton (relief léger gardé)."""
+    H, W = img.shape[:2]
+    x, y, w, h = [float(v) for v in zone_a(r, t)]
+    lab = cv2.cvtColor(img, cv2.COLOR_BGR2LAB).astype(np.float32)
+    L = lab[..., 0]
+    ch = np.hypot(lab[..., 1] - 128, lab[..., 2] - 128)
+    m = np.clip((ch - r.get('chroma', 45)) / 10 + 1, 0, 1) * np.clip((L - r.get('Lmin', 60)) / 10, 0, 1)
+    if 'Lmax' in r:   # doigt éclairé par la lumière (plus clair que la lentille) : gardé
+        m *= np.clip((r['Lmax'] - L) / 10, 0, 1)
+    seul = r.get('seul')   # facultatif : une seule couleur de lumière (le reste du disque, ex. lueur rouge du tissu, reste)
+    if seul == 'bleu':
+        m *= np.clip((-(lab[..., 2] - 128) - 12) / 8, 0, 1)
+    elif seul == 'rouge':
+        m *= np.clip(((lab[..., 1] - 128) - r.get('amin', 35)) / 10, 0, 1)
+    elif seul == 'vert':
+        m *= np.clip((-(lab[..., 1] - 128) - 15) / 8, 0, 1)
+    if r.get('suivre') and etat is not None:   # la lumière bouge : le disque se recentre sur elle, image par image
+        cx, cy = etat.get('c', (x + w / 2, y + h / 2))
+        mg = r.get('marge', max(w, h) / 2)
+        x0, y0 = int(max(cx - w / 2 - mg, 0)), int(max(cy - h / 2 - mg, 0))
+        x1, y1 = int(min(cx + w / 2 + mg, W)), int(min(cy + h / 2 + mg, H))
+        b = (m[y0:y1, x0:x1] > 0.5).astype(np.uint8)
+        n, lb, st, ce = cv2.connectedComponentsWithStats(b)
+        ok = [i for i in range(1, n) if st[i, 4] >= r.get('min_px', 4)]
+        if ok:   # la tache la plus proche de la position d'avant (pas la plus grosse : une lueur voisine ne l'attire pas)
+            i = min(ok, key=lambda i: np.hypot(ce[i][0] + x0 - cx, ce[i][1] + y0 - cy))
+            cx, cy = ce[i][0] + x0, ce[i][1] + y0
+        etat['c'] = (cx, cy)
+        x, y = cx - w / 2, cy - h / 2
+    if r.get('blanc'):   # aussi le symbole blanc (L très haut, peu coloré)
+        m = np.maximum(m, np.clip((L - r.get('Lblanc', 215)) / 10, 0, 1))
+    d = np.zeros((H, W), np.float32)
+    cv2.ellipse(d, (int(x + w / 2), int(y + h / 2)), (max(int(w / 2), 1), max(int(h / 2), 1)), 0, 0, 360, 1, -1)
+    m *= cv2.GaussianBlur(d, (0, 0), 2)
+    m8 = cv2.morphologyEx((m * 255).astype(np.uint8), cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8))
+    m = cv2.GaussianBlur(cv2.dilate(m8, np.ones((3, 3), np.uint8)).astype(np.float32) / 255, (0, 0), 1.5)
+    if etat is not None:
+        if 'm' in etat:
+            m = 0.7 * m + 0.3 * etat['m']
+        etat['m'] = m
+    noir = r.get('noir', [30, 128, 128])
+    Ln = noir[0] + (L - L.mean()) * 0.06
+    new = np.dstack([np.clip(Ln, 0, 255), np.full_like(L, noir[1]), np.full_like(L, noir[2])]).astype(np.uint8)
+    rgb = cv2.cvtColor(new, cv2.COLOR_LAB2BGR).astype(np.float32)
+    out = img.astype(np.float32) * (1 - m[..., None]) + rgb * m[..., None]
+    return out.round().astype(np.uint8), m
+
+
 def main():
     src, dst, fr = sys.argv[1:4]
     regles = json.load(open(fr))
@@ -160,10 +213,10 @@ def main():
     if apercu:
         os.makedirs(apercu, exist_ok=True)
         for k, r in enumerate(regles):
-            t = (r['debut'] + r['fin']) / 2
+            t = min((r['debut'] + r['fin']) / 2, r['debut'] + 1.0)
             im = image_a(src, t, W, H)
-            if 'cible' in r:
-                o, m = recolorer(im, r, t)
+            if 'cible' in r or 'led' in r:
+                o, m = (recolorer if 'cible' in r else led)(im, r, t)
                 mm = cv2.cvtColor((m * 255).astype(np.uint8), cv2.COLOR_GRAY2BGR)
             else:
                 o = bouton(im, r, {}); mm = np.abs(o.astype(int) - im.astype(int)).astype(np.uint8) * 4
@@ -185,12 +238,17 @@ def main():
         if not seul or seul[0] <= t <= seul[1]:
             for k, r in enumerate(regles):
                 if r['debut'] <= t < r['fin']:
-                    img = recolorer(img, r, t, etats.setdefault(k, {}))[0] if 'cible' in r else bouton(img, r, etats.setdefault(k, {}))
+                    if 'cible' in r:
+                        img = recolorer(img, r, t, etats.setdefault(k, {}))[0]
+                    elif 'led' in r:
+                        img = led(img, r, t, etats.setdefault(k, {}))[0]
+                    else:
+                        img = bouton(img, r, etats.setdefault(k, {}))
         ecr.stdin.write(np.ascontiguousarray(img).tobytes())
         n += 1
     ecr.stdin.close(); ecr.wait(); lec.wait()
     for k, e in etats.items():
-        if 'cible' in regles[k]:
+        if 'cible' in regles[k] or 'led' in regles[k]:
             continue
         print('  bouton règle %d : %d image(s) sans peinture (suivi incertain)' % (k, e.get('rate', 0)))
     print('%s : %d images, %s (%s)' % (dst, n, 'ok' if ecr.returncode == 0 else 'ERREUR', VERSION))

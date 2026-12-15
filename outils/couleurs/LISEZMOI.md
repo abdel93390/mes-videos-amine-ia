@@ -2,7 +2,7 @@
 
 Demande de l'élève (15/12/2026) : dans les pubs refaites, le châle ne doit avoir que SES 3 couleurs (beige, vert, bordeaux), et le bouton doit être un simple bouton noir (pas d'écran « 45° » ni de logo).
 
-`recolorer.py` change la teinte du châle plan par plan, en gardant les plis et les ombres (seules la teinte et la clarté moyenne changent ; la doublure grise, la peau et le décor restent). Il peut aussi cacher l'écran ou le logo d'un bouton (disque sombre suivi image par image ; image où le suivi doute = rien de peint).
+`recolorer.py` change la teinte du châle plan par plan, en gardant les plis et les ombres (seules la teinte et la clarté moyenne changent ; la doublure grise, la peau et le décor restent). Il peut aussi cacher l'écran ou le logo d'un bouton (disque sombre suivi image par image ; image où le suivi doute = rien de peint), et (v2) éteindre un bouton LUMINEUX (bleu, rouge, vert) : règle `"led": true`, voir `exemple_regles_boutons_lumineux.json`.
 
 ```bash
 python3 outils/couleurs/recolorer.py source.mp4 sortie.mp4 regles.json --apercu dossier_apercus   # images avant | masque | après
