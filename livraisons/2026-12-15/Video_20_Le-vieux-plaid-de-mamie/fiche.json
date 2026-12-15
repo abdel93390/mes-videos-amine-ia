@@ -1,0 +1,18 @@
+{
+ "video": "Video_20",
+ "plans": "Q10_vrais_clients",
+ "origine": "pub Thermalpant (Italie) 1511914807513808 : 64 000 vues, 50 à 80 €/jour",
+ "bilan": {
+  "duree_source_s": 21.4,
+  "vmake_credits_environ": 0,
+  "caracteres_elevenlabs_environ": 389,
+  "voix": "Claire (ElevenLabs)",
+  "replicate_appels": 0,
+  "reprises": 0,
+  "problemes": [
+   "Rouge vif -> ton bordeaux, camel -> ton beige (crème)",
+   "Lumière rouge du bouton gardée, comme dans la pub d'origine",
+   "Gros plans du bouton allumé coupés"
+  ]
+ }
+}
