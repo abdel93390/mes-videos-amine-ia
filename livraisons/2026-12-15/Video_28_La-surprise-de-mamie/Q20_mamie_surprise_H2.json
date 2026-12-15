@@ -1,0 +1,55 @@
+{
+ "nom": "Q20_mamie_surprise_H2",
+ "musique": "douce",
+ "accroche": 1,
+ "plans": [
+  {
+   "src": "tl20",
+   "debut": 0,
+   "fin": 4.0,
+   "y": 1650,
+   "texte": "Mamie a **toujours**\nfroid ?",
+   "voix": "Ta mamie a toujours froid ? Regarde."
+  },
+  {
+   "src": "tl20",
+   "debut": 4.0,
+   "fin": 6.1,
+   "texte": "Chaud en\n**15 secondes**",
+   "y": 1650,
+   "voix": "Quinze secondes plus tard… elle ne voulait plus l'enlever.",
+   "vitesse": 0.633
+  },
+  {
+   "src": "tl20",
+   "debut": 8.95,
+   "fin": 10.15,
+   "texte": "Livré **prêt à offrir**",
+   "y": 1650,
+   "voix": "Lové-a, le châle chauffant, livré prêt à offrir.",
+   "vitesse": 0.6
+  },
+  {
+   "src": "tl20",
+   "debut": 11.5,
+   "fin": 14.06,
+   "texte": "Un pour **elle**,\nun pour **lui**",
+   "y": 1650,
+   "voix": "Et franchement… on en a pris un pour nous aussi.",
+   "vitesse": 0.757
+  }
+ ],
+ "fin": {
+  "lignes": [],
+  "appel": "Commandez dès maintenant\nsi vous voulez éviter\nd'avoir **froid**\npendant l'hiver",
+  "appel_taille": 66,
+  "bouton": "Je commande",
+  "site": "velyzio.com",
+  "y_lignes": 1450,
+  "voix": "Commandez dès maintenant si vous voulez éviter d'avoir froid pendant l'hiver.",
+  "src": "tl20",
+  "debut": 6.1,
+  "fin": 8.22,
+  "vitesse": 0.602
+ }
+}

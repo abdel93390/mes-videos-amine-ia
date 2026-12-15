@@ -1,0 +1,18 @@
+{
+ "video": "Video_28",
+ "plans": "Q20_mamie_surprise",
+ "origine": "pub Thermallegs 1833887134480169 : 29 000 vues, sous tes critères (moins de 400 000 vues et moins de 70 €/jour) : prise pour ses images neuves",
+ "bilan": {
+  "duree_source_s": 26.9,
+  "vmake_credits_environ": 0,
+  "caracteres_elevenlabs_environ": 327,
+  "voix": "Claire (ElevenLabs)",
+  "replicate_appels": 0,
+  "reprises": 0,
+  "problemes": [
+   "Boîte avec un nom de marque coupée",
+   "Boutons gardés comme dans la pub d'origine (lumière rouge, symbole marche/arrêt)",
+   "Fin raccourcie : le couvercle avec une marque ne passe plus"
+  ]
+ }
+}
