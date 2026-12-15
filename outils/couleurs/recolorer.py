@@ -20,6 +20,7 @@ regles.json : liste de règles, appliquées dans l'ordre :
    seuls les pixels vifs (couleur forte, "chroma": 45, "Lmin": 60) dans le disque inscrit au rectangle deviennent noirs ;
    le doigt (peau, peu colorée) et le tissu hors du disque restent. "zones" : rectangle qui suit le bouton (interpolé).
    "seul": "bleu" | "rouge" | "vert" : seulement cette lumière ; "suivre": true : le disque suit la lumière (selfie qui bouge).
+   (v3.5) "garder": true : la lumière n'est pas éteinte mais remise comme dans l'origine (à mettre APRÈS les règles de couleur).
    (v3.1) "bmin": 30 : seulement les pixels bien jaunes/orangés (b - 128 > 30) : lumière orange sous un doigt rosé, sur un châle bordeaux.
  {"gomme": true, "debut": 0, "fin": 0.62, "zones": [[t, x, y, w, h], ...]}   # (v3.2) objet effacé (bouton apparu sur un t-shirt) :
    disque rebouché avec le tissu autour (cv2.inpaint) ; "gris_max" (140) : les pixels plus clairs (châle, zip) restent.
@@ -31,7 +32,7 @@ Sortie sans perte (x264 qp 0, yuv444p), son copié. --apercu : image avant | mas
 import json, os, subprocess, sys
 import numpy as np, cv2
 
-VERSION = 'v3.4'
+VERSION = 'v3.5'
 CIBLES = {'beige': (215, 132, 140), 'vert': (139, 126, 155), 'bordeaux': (94, 159, 147)}
 
 
@@ -198,11 +199,14 @@ def marche(out, x, y, rs, lum, coul):
     return out
 
 
-def led(img, r, t, etat=None):
-    """bouton lumineux -> noir : pixels vifs du disque inscrit dans la zone, peints en noir de bouton (relief léger gardé)."""
+def led(img, r, t, etat=None, orig=None):
+    """bouton lumineux -> noir : pixels vifs du disque inscrit dans la zone, peints en noir de bouton (relief léger gardé).
+    (v3.5) "garder": true : la lumière est remise telle qu'elle est dans la vidéo d'origine (orig), après le changement de
+    couleur du châle (qui la rendait rose saumon) ; le masque est calculé sur l'image d'origine."""
     H, W = img.shape[:2]
     x, y, w, h = [float(v) for v in zone_a(r, t)]
-    lab = cv2.cvtColor(img, cv2.COLOR_BGR2LAB).astype(np.float32)
+    garder = bool(r.get('garder')) and orig is not None
+    lab = cv2.cvtColor(orig if garder else img, cv2.COLOR_BGR2LAB).astype(np.float32)
     L = lab[..., 0]
     ch = np.hypot(lab[..., 1] - 128, lab[..., 2] - 128)
     m = np.clip((ch - r.get('chroma', 45)) / 10 + 1, 0, 1) * np.clip((L - r.get('Lmin', 60)) / 10, 0, 1)
@@ -241,6 +245,9 @@ def led(img, r, t, etat=None):
         if 'm' in etat:
             m = 0.7 * m + 0.3 * etat['m']
         etat['m'] = m
+    if garder:
+        out = img.astype(np.float32) * (1 - m[..., None]) + orig.astype(np.float32) * m[..., None]
+        return out.round().astype(np.uint8), m
     noir = r.get('noir', [30, 128, 128])
     Ln = noir[0] + (L - L.mean()) * 0.06
     new = np.dstack([np.clip(Ln, 0, 255), np.full_like(L, noir[1]), np.full_like(L, noir[2])]).astype(np.uint8)
@@ -331,13 +338,14 @@ def main():
             break
         t = n / fps
         img = np.frombuffer(b, np.uint8).reshape(H, W, 3)
+        orig = img   # (v3.5) image d'origine, pour "garder" une lumière
         if not seul or seul[0] <= t <= seul[1]:
             for k, r in enumerate(regles):
                 if r['debut'] <= t < r['fin']:
                     if 'cible' in r:
                         img = recolorer(img, r, t, etats.setdefault(k, {}))[0]
                     elif 'led' in r:
-                        img = led(img, r, t, etats.setdefault(k, {}))[0]
+                        img = led(img, r, t, etats.setdefault(k, {}), orig)[0]
                     elif 'gomme' in r:
                         img = gomme(img, r, t, refs.get(k))
                     else:

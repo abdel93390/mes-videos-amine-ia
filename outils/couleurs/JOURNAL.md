@@ -88,3 +88,12 @@
   le remplaçait. Règles retirées. Regarder chaque bouton (planche origine | sortie) avant de dessiner.
 - Piège : un bouton peint dans une 2e passe à part (`regles_led.json` sur `clean_v1.mp4`, Thermallegs) n'apparaît pas
   dans `regles.json` : chercher tous les fichiers de règles avant de dire « plus aucun bouton noir ».
+
+## v3.5 — 15/12/2026 soir : lumière rouge remise comme dans l'origine après le changement de couleur
+- Une fois les points noirs retirés, la lumière rouge revenait ROSE SAUMON là où le châle passe de rouge vin / rouge vif /
+  camel à bordeaux brique ou beige (McKie Rae, Thermalpant « vrais clients », House of Aspen) : la règle de couleur
+  touche aussi la lumière (même teinte). Lovesie, SnowPal (menthe -> olive) : lumière presque inchangée.
+- Nouvelle clé `"garder": true` sur une règle `"led"` : masque calculé sur l'image D'ORIGINE (mêmes seuils que pour
+  l'éteindre : `"seul": "rouge"`, `amin`, `chroma`, `Lmin`, disque suivi), et ces pixels sont repris tels quels dans
+  l'origine, par-dessus la couleur changée. Règle à mettre après les règles de couleur. Résultat : rouge vif identique
+  à la pub d'origine, châle toujours dans la couleur de l'élève.

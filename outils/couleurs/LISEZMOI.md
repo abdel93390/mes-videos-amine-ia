@@ -21,6 +21,7 @@ Bonnes pratiques (15/12/2026) :
 - Bleu-gris très pâle : `tol` 8 maximum, sinon la doublure grise change aussi.
 - Boutons : position au DÉBUT du plan ; si le bouton est près d'un doigt ou d'un visage, `"exact": true`.
 - (v3.4) Écran « 45 » : ajouter `"dessin": "marche"` à la règle `"bouton"`. Quand l'écran est allumé (chiffres clairs), le symbole marche/arrêt est dessiné à la place, clair comme les chiffres d'origine ; écran éteint ou bouton vu de loin : bouton d'origine. Avant d'en mettre un, vérifier que c'est bien un « 45 » et pas un anneau rouge allumé (à garder).
+- (v3.5) Après un changement de couleur rouge / camel, la lumière rouge du bouton devient rose saumon : ajouter, APRÈS les règles de couleur, une règle `"led": true, "garder": true` (même zone et mêmes seuils qu'une règle `"seul": "rouge"`) : la lumière est remise exactement comme dans la vidéo d'origine. Comparer origine | sortie en gros plan.
 - Toujours regarder les aperçus, puis une planche de la vidéo finie, avant de monter.
 - (v3) Châle camel ou beige foncé près d'un visage : ajouter `"angle"` (teinte gardée, en degrés : camel ≈ 60-67, peau ≈ 34-50, rouge vif ≈ 20-25), voir `JOURNAL.md`.
 - (v3) Bouton à icône blanche ou anneau allumé qui bouge : `python3 outils/couleurs/suivre_bouton.py video.mp4 "t0:t1:tm:x:y:R" > boutons.json`, puis ajouter ces règles à `regles.json` (tm : un instant où le bouton est à x, y, de rayon R).
