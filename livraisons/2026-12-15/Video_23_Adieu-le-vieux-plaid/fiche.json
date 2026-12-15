@@ -1,0 +1,17 @@
+{
+ "video": "Video_23",
+ "plans": "Q14_porche_canape",
+ "origine": "pub Nonberry (Italie) 1031996386610479 : 140 000 vues, 90 à 155 €/jour",
+ "bilan": {
+  "duree_source_s": 25.0,
+  "vmake_credits_environ": 50,
+  "caracteres_elevenlabs_environ": 370,
+  "voix": "Claire (ElevenLabs)",
+  "replicate_appels": 0,
+  "reprises": 0,
+  "problemes": [
+   "Plans du bouton allumé coupés",
+   "Châle camel gardé : le changer touchait aussi son pull, les murs et le canapé"
+  ]
+ }
+}

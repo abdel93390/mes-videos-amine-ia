@@ -1,0 +1,66 @@
+{
+ "nom": "Q14_porche_canape_H2",
+ "musique": "douce",
+ "accroche": 1,
+ "plans": [
+  {
+   "src": "nb10",
+   "debut": 0,
+   "fin": 3.0,
+   "y": 1650,
+   "texte": "Ton plaid **tombe**\ndès que tu bouges ?",
+   "voix": "Ton plaid tombe dès que tu bouges ? Pas celui-là.",
+   "vitesse": 0.968
+  },
+  {
+   "src": "nb10",
+   "debut": 3.0,
+   "fin": 4.36,
+   "texte": "**Chaud** en\n15 secondes",
+   "y": 1650,
+   "voix": "Chaud en quinze secondes.",
+   "voix_ctx": "Chaud en quinze secondes… et livré prêt à offrir.",
+   "vitesse": 0.855
+  },
+  {
+   "src": "nb10",
+   "debut": 12.7,
+   "fin": 16.9,
+   "texte": "Maille dehors,\n**polaire** dedans",
+   "y": 1650,
+   "voix": "Maille douce dehors, polaire toute douce dedans, et une poche pour la batterie.",
+   "voix_avant_plus": "Trois niveaux de chaleur, à toi de choisir.",
+   "voix_ctx": "Trois niveaux de chaleur, à toi de choisir. Maille douce dehors, polaire toute douce dedans, et une poche pour la batterie.",
+   "vitesse": 0.935
+  },
+  {
+   "src": "nb10",
+   "debut": 16.9,
+   "fin": 18.833,
+   "texte": "**Beige**, **vert**\nou **bordeaux**",
+   "y": 1650,
+   "voix": "En beige, vert ou bordeaux."
+  },
+  {
+   "src": "nb10",
+   "debut": 18.833,
+   "fin": 20.5,
+   "texte": "…et sur le **canapé**",
+   "y": 1650,
+   "voix": "Et sur le canapé, comme un plaid.",
+   "vitesse": 0.77
+  }
+ ],
+ "fin": {
+  "lignes": [],
+  "appel": "Commandez dès maintenant\nsi vous voulez éviter\nd'avoir **froid**\npendant l'hiver",
+  "appel_taille": 66,
+  "bouton": "Je commande",
+  "site": "velyzio.com",
+  "y_lignes": 1450,
+  "voix": "Commandez dès maintenant si vous voulez éviter d'avoir froid pendant l'hiver.",
+  "src": "nb10",
+  "debut": 20.5,
+  "fin": 24.9
+ }
+}
