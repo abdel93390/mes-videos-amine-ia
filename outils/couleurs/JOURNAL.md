@@ -97,3 +97,16 @@
   l'éteindre : `"seul": "rouge"`, `amin`, `chroma`, `Lmin`, disque suivi), et ces pixels sont repris tels quels dans
   l'origine, par-dessus la couleur changée. Règle à mettre après les règles de couleur. Résultat : rouge vif identique
   à la pub d'origine, châle toujours dans la couleur de l'élève.
+
+## texte_boite.py v1 — 15/12/2026 soir : boîtes vierges (nom de marque inventé effacé)
+- Pub MyVando « cadeau pour maman » (Video_19) : la boîte tenue, le tas de boîtes et le couvercle portaient un nom de
+  marque inventé par l'IA (« Bahchlens Nlechal Nahal ») + des petites lignes, et une tache grise d'ancien logo en haut.
+- Essai 1 : papier = fond clair (> 165) -> le BOUTON et le col du châle imprimé effacés, bords de boîtes, sol à droite.
+  Corrigé : papier = fond > 190 ET peu coloré (chroma < 9) ; grands dessins colorés (> 1 500 px) protégés avec 7 px
+  autour ; petits dessins colorés (châle couché sur le dessus des boîtes) gardés (couleur moyenne > 10) ; bande de droite
+  exclue avant 2 s. Lettres agrandies de 9 px et 2 passages : sinon un fantôme gris de chaque mot restait.
+- Couvercle qui se lève (2,83-2,93 s, flou de bouger) : carton crème (chroma 14) refusé comme papier et écriture à
+  peine plus sombre (15-20) -> règle à part : chroma_max 20, contraste 5, noyau 51, 3 passages, mains exclues.
+- Tache grise d'ancien logo (2,2-2,8 s) : noyau 91, contraste 5 -> partie.
+- Contrôle : images qui se suivent (pas de lettre qui clignote) + gros plan ×2 : il reste un voile à peine visible
+  de la petite ligne la plus pâle, illisible. 100 images traitées en 12 s.

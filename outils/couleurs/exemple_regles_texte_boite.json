@@ -1,0 +1,108 @@
+[
+ {
+  "debut": 0,
+  "fin": 3.3,
+  "papier_min": 190,
+  "chroma_max": 9,
+  "elargir": 9,
+  "rayon": 6,
+  "passes": 2,
+  "contraste": 12,
+  "haut": [
+   [
+    0,
+    330
+   ],
+   [
+    1.2,
+    240
+   ],
+   [
+    1.8,
+    220
+   ],
+   [
+    2.1,
+    0
+   ]
+  ],
+  "exclure": [
+   [
+    0,
+    2.0,
+    590,
+    0,
+    130,
+    1280
+   ]
+  ]
+ },
+ {
+  "debut": 1.9,
+  "fin": 2.84,
+  "papier_min": 190,
+  "chroma_max": 9,
+  "noyau": 91,
+  "contraste": 5,
+  "elargir": 9,
+  "rayon": 8,
+  "h_max": 140,
+  "w_max": 420,
+  "chroma_texte": 8
+ },
+ {
+  "debut": 2.82,
+  "fin": 3.0,
+  "papier_min": 185,
+  "chroma_max": 20,
+  "chroma_dessin": 26,
+  "noyau": 51,
+  "contraste": 5,
+  "elargir": 15,
+  "rayon": 8,
+  "passes": 3,
+  "h_max": 90,
+  "w_max": 300,
+  "chroma_texte": 22,
+  "haut": [
+   [
+    2.82,
+    840
+   ],
+   [
+    2.88,
+    840
+   ],
+   [
+    2.9,
+    760
+   ]
+  ],
+  "exclure": [
+   [
+    2.82,
+    3.0,
+    0,
+    0,
+    110,
+    1280
+   ],
+   [
+    2.82,
+    3.0,
+    620,
+    0,
+    100,
+    1280
+   ],
+   [
+    2.82,
+    3.0,
+    0,
+    940,
+    720,
+    340
+   ]
+  ]
+ }
+]

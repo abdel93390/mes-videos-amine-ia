@@ -26,3 +26,16 @@ Bonnes pratiques (15/12/2026) :
 - (v3) Châle camel ou beige foncé près d'un visage : ajouter `"angle"` (teinte gardée, en degrés : camel ≈ 60-67, peau ≈ 34-50, rouge vif ≈ 20-25), voir `JOURNAL.md`.
 - (v3) Bouton à icône blanche ou anneau allumé qui bouge : `python3 outils/couleurs/suivre_bouton.py video.mp4 "t0:t1:tm:x:y:R" > boutons.json`, puis ajouter ces règles à `regles.json` (tm : un instant où le bouton est à x, y, de rayon R).
 - (v3.3) Objet en trop sur le châle (lumière, bouton ajouté par une pub IA) : règle `"gomme": true` avec `"zones"` et `"depuis": <t>` = une image juste avant (ou après) où l'objet n'est pas là. Le disque est repris dans cette image, recalé sur le mouvement et fondu : la vraie maille du tissu (sans `"depuis"`, rebouchage lisse = tache visible en gros plan).
+
+## Effacer une écriture (nom de marque) imprimée sur une boîte blanche : `texte_boite.py` (0 €, sans IA)
+Règle de l'élève (15/12/2026) : un logo ou un nom de marque à l'écran est effacé, la place reste VIERGE (jamais son logo).
+```bash
+python3 outils/couleurs/texte_boite.py base.mp4 sortie.mp4 regles.json --apercu dossier_apercu
+```
+- Repère, image par image, les traits gris plus sombres que le papier blanc autour (boîte tenue qui bouge et grossit,
+  boîtes empilées, couvercle), et les rebouche avec le blanc autour. Le dessin coloré imprimé sur la boîte (le châle,
+  son bouton) et les petits dessins colorés sont protégés. Rien d'autre n'est touché ; sortie sans perte.
+- `--apercu` : une image sur 6 en « origine | masque rouge | résultat » : regarder que seul le texte est en rouge.
+- Réglages et exemple commenté : en-tête du script et `exemple_regles_texte_boite.json` (3 règles : texte net ; grosse
+  tache grise d'un ancien logo ; écriture floue d'un couvercle qui se lève, sur carton crème).
+- Garder une copie de la base avant (`clean_avant_boite.mp4`), refaire la pub, puis montrer l'image avant | après.
