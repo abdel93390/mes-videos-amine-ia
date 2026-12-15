@@ -1,0 +1,16 @@
+{
+ "video": "Video_17",
+ "plans": "Q04_voyageuse",
+ "origine": "pub MyVando (France) 1652717066325670 : 218 000 vues, environ 117 €/jour",
+ "bilan": {
+  "duree_source_s": 16.4,
+  "vmake_credits_environ": 0,
+  "caracteres_elevenlabs_environ": 338,
+  "voix": "Claire (ElevenLabs)",
+  "replicate_appels": 0,
+  "reprises": 0,
+  "problemes": [
+   "Châle crème (ton beige)"
+  ]
+ }
+}

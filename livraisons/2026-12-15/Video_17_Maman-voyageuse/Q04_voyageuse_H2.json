@@ -1,0 +1,57 @@
+{
+ "nom": "Q04_voyageuse_H2",
+ "musique": "douce",
+ "accroche": 1,
+ "plans": [
+  {
+   "src": "g1",
+   "debut": 0,
+   "fin": 3.533,
+   "y": 338,
+   "filtre": "drawbox=x=54:y=154:w=622:h=144:color=black@1:t=fill",
+   "texte": "Le cadeau des mamans\nqui ont **toujours froid**",
+   "voix": "Le cadeau parfait pour les mamans qui ont toujours froid.",
+   "filtre0": "drawbox=x=54:y=154:w=622:h=144:color=black@1:t=fill"
+  },
+  {
+   "src": "g1",
+   "debut": 3.533,
+   "fin": 7.067,
+   "texte": "Un châle chauffant\n**zippé**",
+   "y": 340,
+   "filtre": "drawbox=x=49:y=166:w=620:h=122:color=black@1:t=fill",
+   "voix": "Lové-a, un châle chauffant qui se zippe, pour rester au chaud partout.",
+   "filtre0": "drawbox=x=49:y=166:w=620:h=122:color=black@1:t=fill",
+   "vitesse": 0.806
+  },
+  {
+   "src": "g1",
+   "debut": 7.067,
+   "fin": 10.633,
+   "texte": "**3 niveaux** de chaleur,\nmême en avion",
+   "y": 372,
+   "filtre": "drawbox=x=26:y=182:w=664:h=132:color=black@1:t=fill",
+   "voix": "Trois niveaux de chaleur sur batterie USB, même en avion.",
+   "filtre0": "drawbox=x=26:y=182:w=664:h=132:color=black@1:t=fill"
+  }
+ ],
+ "fin": {
+  "lignes": [],
+  "appel": "Commandez dès maintenant\nsi vous voulez éviter\nd'avoir **froid**\npendant l'hiver",
+  "appel_taille": 66,
+  "bouton": "Je commande",
+  "site": "velyzio.com",
+  "y_lignes": 1450,
+  "voix": "Commandez dès maintenant si vous voulez éviter d'avoir froid pendant l'hiver.",
+  "src": "g1",
+  "debut": 10.633,
+  "fin": 13.6,
+  "cadre": [
+   80,
+   290,
+   555,
+   987
+  ],
+  "vitesse": 0.758
+ }
+}
