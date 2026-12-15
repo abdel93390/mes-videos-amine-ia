@@ -1,0 +1,21 @@
+{
+ "video": "Video_14",
+ "plans": "Q01_thermallegs",
+ "origine": "pub Thermallegs (Irlande, Royaume-Uni) 2455697754961754 : 288 000 vues, environ 296 €/jour",
+ "bilan": {
+  "duree_source_s": 23.1,
+  "vmake_credits_environ": 0,
+  "caracteres_elevenlabs_environ": 390,
+  "voix": "Claire (ElevenLabs)",
+  "replicate_appels": 0,
+  "reprises": 0,
+  "problemes": [
+   "Châle rouge -> bordeaux",
+   "Lumière orange du bouton gardée, comme dans la pub d'origine",
+   "Dernière image du plan « Zippé » coupée (boîte d'une autre marque)",
+   "pubs écartées après Vmake : t30 (26 crédits), mk11 (27), mk12 (23 : boîtes « cozy scrub » partout)",
+   "Alyssa a1 et a2 écartées (capuche sur tous les plans, boutons allumés) : remplacées par Video_32 et Video_33",
+   "nouvelles pubs sous les critères de l'élève (400 000 vues ou 70 €/jour) : peu de choix aux images neuves"
+  ]
+ }
+}

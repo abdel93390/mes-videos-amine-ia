@@ -1,0 +1,65 @@
+{
+ "nom": "Q01_thermallegs_H2",
+ "musique": "noel",
+ "accroche": 1,
+ "plans": [
+  {
+   "src": "tl",
+   "debut": 0,
+   "fin": 3.85,
+   "y": 1600,
+   "texte": "Je ne sors plus\n**sans lui** cet hiver",
+   "voix": "Cet hiver, je ne sors plus sans lui."
+  },
+  {
+   "src": "tl",
+   "debut": 3.85,
+   "fin": 5.66,
+   "texte": "**Zippé** devant,\nmains libres",
+   "y": 1650,
+   "voix": "Il se zippe, et tes mains restent libres.",
+   "vitesse": 0.79
+  },
+  {
+   "src": "tl",
+   "debut": 10.9,
+   "fin": 15.2,
+   "texte": "**Polaire** dedans,\npoche pour la batterie",
+   "y": 1650,
+   "voix": "Dedans, une polaire toute douce, et une poche pour la batterie USB.",
+   "voix_avant_plus": "Un clic, et tu choisis parmi trois niveaux de chaleur.",
+   "voix_ctx": "Un clic, et tu choisis parmi trois niveaux de chaleur. Dedans, une polaire toute douce, et une poche pour la batterie USB.",
+   "vitesse": 0.911
+  },
+  {
+   "src": "tl",
+   "debut": 15.2,
+   "fin": 18.6,
+   "texte": "Tu l'enfiles\net tu **sors**",
+   "y": 1650,
+   "voix": "Tu l'enfiles en deux secondes, et tu sors au chaud."
+  },
+  {
+   "src": "tl",
+   "debut": 21.233,
+   "fin": 23.1,
+   "texte": "Même le soir,\n**en plein hiver**",
+   "y": 330,
+   "voix": "Même le soir, en plein hiver.",
+   "vitesse": 0.964
+  }
+ ],
+ "fin": {
+  "lignes": [],
+  "appel": "Commandez dès maintenant\nsi vous voulez éviter\nd'avoir **froid**\npendant l'hiver",
+  "appel_taille": 66,
+  "bouton": "Je commande",
+  "site": "velyzio.com",
+  "y_lignes": 1450,
+  "voix": "Commandez dès maintenant si vous voulez éviter d'avoir froid pendant l'hiver.",
+  "src": "tl",
+  "debut": 18.6,
+  "fin": 21.233,
+  "vitesse": 0.683
+ }
+}
