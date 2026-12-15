@@ -1,0 +1,18 @@
+{
+ "video": "Video_16",
+ "plans": "Q03_mamie_fille",
+ "origine": "pub Thermalpant (Portugal) 4666952690213134 : 144 000 vues, environ 183 €/jour",
+ "bilan": {
+  "duree_source_s": 28.2,
+  "vmake_credits_environ": 0,
+  "caracteres_elevenlabs_environ": 593,
+  "voix": "Claire (ElevenLabs)",
+  "replicate_appels": 0,
+  "reprises": 0,
+  "problemes": [
+   "Rouge -> bordeaux, vert pomme -> vert olive, gris-bleu -> beige",
+   "Afficheur « 45 » remplacé par le symbole marche/arrêt (ton choix)",
+   "Attention : capuche sur certains plans (ton châle n'en a pas)"
+  ]
+ }
+}
