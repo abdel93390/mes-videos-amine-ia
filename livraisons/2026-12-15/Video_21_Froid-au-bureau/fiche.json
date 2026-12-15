@@ -1,0 +1,19 @@
+{
+ "video": "Video_21",
+ "plans": "Q12_collegue_bureau",
+ "origine": "pub Thermalpant 1169965802293942 : 20 000 vues, sous tes critères (moins de 400 000 vues et moins de 70 €/jour) : prise pour ses images neuves",
+ "bilan": {
+  "duree_source_s": 38.7,
+  "vmake_credits_environ": 0,
+  "caracteres_elevenlabs_environ": 581,
+  "voix": "Claire (ElevenLabs)",
+  "replicate_appels": 0,
+  "reprises": 0,
+  "problemes": [
+   "Rouge vif de la collègue -> ton bordeaux",
+   "Gros plans du bouton allumé coupés",
+   "Couvercle de boîte « HEATED SHAWL » (anglais) coupé",
+   "Le plaid du canapé a des petits pompons aux coins"
+  ]
+ }
+}
