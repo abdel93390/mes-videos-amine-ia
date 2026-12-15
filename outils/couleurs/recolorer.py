@@ -19,12 +19,14 @@ regles.json : liste de règles, appliquées dans l'ordre :
    le doigt (peau, peu colorée) et le tissu hors du disque restent. "zones" : rectangle qui suit le bouton (interpolé).
    "seul": "bleu" | "rouge" | "vert" : seulement cette lumière ; "suivre": true : le disque suit la lumière (selfie qui bouge).
    (v3.1) "bmin": 30 : seulement les pixels bien jaunes/orangés (b - 128 > 30) : lumière orange sous un doigt rosé, sur un châle bordeaux.
+ {"gomme": true, "debut": 0, "fin": 0.62, "zones": [[t, x, y, w, h], ...]}   # (v3.2) objet effacé (bouton apparu sur un t-shirt) :
+   disque rebouché avec le tissu autour (cv2.inpaint) ; "gris_max" (140) : les pixels plus clairs (châle, zip) restent.
 Sortie sans perte (x264 qp 0, yuv444p), son copié. --apercu : image avant | masque | après au milieu de chaque règle.
 """
 import json, os, subprocess, sys
 import numpy as np, cv2
 
-VERSION = 'v3.1'
+VERSION = 'v3.2'
 CIBLES = {'beige': (215, 132, 140), 'vert': (139, 126, 155), 'bordeaux': (94, 159, 147)}
 
 
@@ -198,6 +200,18 @@ def led(img, r, t, etat=None):
     return out.round().astype(np.uint8), m
 
 
+def gomme(img, r, t):
+    """(v3.2) objet effacé (bouton apparu sur un t-shirt dans une pub IA) : disque de la zone rebouché avec le tissu autour
+    (cv2.inpaint) ; les pixels plus clairs que "gris_max" (châle clair, fermeture éclair qui passe devant) restent."""
+    H, W = img.shape[:2]
+    x, y, w, h = [float(v) for v in zone_a(r, t)]
+    d = np.zeros((H, W), np.uint8)
+    cv2.ellipse(d, (int(x + w / 2), int(y + h / 2)), (max(int(w / 2), 1), max(int(h / 2), 1)), 0, 0, 360, 255, -1)
+    g = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+    d[g > r.get('gris_max', 140)] = 0
+    return cv2.inpaint(img, d, r.get('rayon', 5), cv2.INPAINT_TELEA)
+
+
 def main():
     src, dst, fr = sys.argv[1:4]
     regles = json.load(open(fr))
@@ -226,7 +240,8 @@ def main():
                 o, m = (recolorer if 'cible' in r else led)(im, r, t)
                 mm = cv2.cvtColor((m * 255).astype(np.uint8), cv2.COLOR_GRAY2BGR)
             else:
-                o = bouton(im, r, {}); mm = np.abs(o.astype(int) - im.astype(int)).astype(np.uint8) * 4
+                o = gomme(im, r, t) if 'gomme' in r else bouton(im, r, {})
+                mm = np.abs(o.astype(int) - im.astype(int)).astype(np.uint8) * 4
             cv2.imwrite(os.path.join(apercu, 'regle%02d_%.1f.jpg' % (k, t)),
                         cv2.resize(np.hstack([im, mm, o]), (W * 3 // 2, H // 2)), [cv2.IMWRITE_JPEG_QUALITY, 88])
         print('aperçus dans', apercu)
@@ -249,13 +264,15 @@ def main():
                         img = recolorer(img, r, t, etats.setdefault(k, {}))[0]
                     elif 'led' in r:
                         img = led(img, r, t, etats.setdefault(k, {}))[0]
+                    elif 'gomme' in r:
+                        img = gomme(img, r, t)
                     else:
                         img = bouton(img, r, etats.setdefault(k, {}))
         ecr.stdin.write(np.ascontiguousarray(img).tobytes())
         n += 1
     ecr.stdin.close(); ecr.wait(); lec.wait()
     for k, e in etats.items():
-        if 'cible' in regles[k] or 'led' in regles[k]:
+        if 'cible' in regles[k] or 'led' in regles[k] or 'gomme' in regles[k]:
             continue
         print('  bouton règle %d : %d image(s) sans peinture (suivi incertain)' % (k, e.get('rate', 0)))
     print('%s : %d images, %s (%s)' % (dst, n, 'ok' if ecr.returncode == 0 else 'ERREUR', VERSION))
