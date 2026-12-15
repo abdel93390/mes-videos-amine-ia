@@ -1,0 +1,19 @@
+{
+ "video": "Video_27",
+ "plans": "Q19_patinoire",
+ "origine": "pub SnowPal (USA, Royaume-Uni, Canada) 1166423765726005 : 50 000 vues, sous tes critères (moins de 400 000 vues et moins de 70 €/jour) : prise pour ses images neuves",
+ "bilan": {
+  "duree_source_s": 29.3,
+  "vmake_credits_environ": 0,
+  "caracteres_elevenlabs_environ": 464,
+  "voix": "Claire (ElevenLabs)",
+  "replicate_appels": 0,
+  "reprises": 0,
+  "problemes": [
+   "Boîte avec la marque « CozyKind » coupée",
+   "Boutons gardés comme dans la pub d'origine (lumière rouge, symbole marche/arrêt)",
+   "Fin : le châle à capuche remplacé par la suite du plan de mamie (sans capuche)",
+   "Attention : capuche baissée visible derrière la nuque (ton châle n'en a pas) : plans « Maille dehors », « Un pour elle, un pour lui » et « En voiture »"
+  ]
+ }
+}
