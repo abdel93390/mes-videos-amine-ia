@@ -1,0 +1,17 @@
+{
+ "video": "Video_25",
+ "plans": "Q17_trois_couleurs",
+ "origine": "pub SnowPal (USA, Royaume-Uni, Canada) 1853560332447226 : 31 000 vues, sous tes critères (moins de 400 000 vues et moins de 70 €/jour) : prise pour ses images neuves",
+ "bilan": {
+  "duree_source_s": 22.3,
+  "vmake_credits_environ": 0,
+  "caracteres_elevenlabs_environ": 401,
+  "voix": "Claire (ElevenLabs)",
+  "replicate_appels": 0,
+  "reprises": 0,
+  "problemes": [
+   "Boutons gardés comme dans la pub d'origine (lumière rouge, symbole marche/arrêt)",
+   "Boîte avec la marque « CozyKind » coupée"
+  ]
+ }
+}

@@ -1,0 +1,82 @@
+{
+ "nom": "Q17_trois_couleurs_H0",
+ "musique": "douce",
+ "accroche": 1,
+ "plans": [
+  {
+   "src": "sp17",
+   "debut": 0,
+   "fin": 3.46,
+   "y": 1650,
+   "texte": "Plus **jamais** froid\ndehors",
+   "voix": "Elle n'a plus jamais froid dehors."
+  },
+  {
+   "src": "sp17",
+   "debut": 4.27,
+   "fin": 6.0,
+   "texte": "Livré **prêt à offrir**",
+   "y": 1650,
+   "voix": "Lové-a arrive prêt à offrir.",
+   "vitesse": 0.746
+  },
+  {
+   "src": "sp17",
+   "debut": 6.07,
+   "fin": 9.08,
+   "texte": "Tu l'enfiles,\ntu **appuies**",
+   "y": 1650,
+   "voix": "Tu l'enfiles, tu fermes le zip, tu appuies.",
+   "vitesse": 0.944
+  },
+  {
+   "src": "sp17",
+   "debut": 10.07,
+   "fin": 11.45,
+   "texte": "**Chaud** en\n15 secondes",
+   "y": 1650,
+   "voix_plans": 2,
+   "voix": "Et en quinze secondes, la chaleur arrive dans le dos.",
+   "vitesse": 0.849
+  },
+  {
+   "src": "sp17",
+   "debut": 12.35,
+   "fin": 13.89,
+   "texte": "**Chaud** en\n15 secondes",
+   "y": 1650,
+   "vitesse": 0.849
+  },
+  {
+   "src": "sp17",
+   "debut": 13.9,
+   "fin": 17.49,
+   "texte": "Même dans\nla **voiture**",
+   "y": 1650,
+   "voix": "Même en voiture : une batterie USB dans la poche, et c'est parti.",
+   "vitesse": 0.913
+  },
+  {
+   "src": "sp17",
+   "debut": 18.4,
+   "fin": 19.96,
+   "texte": "**Beige**, **vert**\nou **bordeaux**",
+   "y": 1650,
+   "voix": "En beige, vert ou bordeaux.",
+   "vitesse": 0.726
+  }
+ ],
+ "fin": {
+  "lignes": [],
+  "appel": "Commandez dès maintenant\nsi vous voulez éviter\nd'avoir **froid**\npendant l'hiver",
+  "appel_taille": 66,
+  "bouton": "Je commande",
+  "site": "velyzio.com",
+  "y_lignes": 1450,
+  "voix": "Commandez dès maintenant si vous voulez éviter d'avoir froid pendant l'hiver.",
+  "src": "sp17",
+  "debut": 19.97,
+  "fin": 22.29,
+  "vitesse": 0.644
+ }
+}
