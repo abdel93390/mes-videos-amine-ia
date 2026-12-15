@@ -1,0 +1,98 @@
+{
+ "nom": "Q08_maman_H2",
+ "musique": "douce",
+ "accroche": 1,
+ "plans": [
+  {
+   "src": "sp",
+   "debut": 0,
+   "fin": 2.8,
+   "y": 1600,
+   "texte": "Le cadeau qui a\n**réchauffé** maman",
+   "voix": "Le cadeau qui a enfin réchauffé maman."
+  },
+  {
+   "src": "sp",
+   "debut": 2.8,
+   "fin": 6.133,
+   "texte": "Le châle **chauffant**\nà porter",
+   "y": 1600,
+   "voix": "Lové-a, le châle chauffant que je porte à la maison tout le temps…",
+   "vitesse": 0.854
+  },
+  {
+   "src": "sp",
+   "debut": 6.133,
+   "fin": 8.767,
+   "texte": "Fini d'avoir **froid**\nà la maison",
+   "y": 1650,
+   "voix": "parce que j'en avais assez d'avoir encore froid.",
+   "vitesse": 0.939
+  },
+  {
+   "src": "sp",
+   "debut": 11.0,
+   "fin": 13.7,
+   "texte": "Un clic : la chaleur\ndans le **dos**",
+   "y": 1650,
+   "voix": "J'appuie sur le bouton, et la chaleur arrive dans le dos et sur les épaules.",
+   "vitesse": 0.634
+  },
+  {
+   "src": "sp",
+   "debut": 15.033,
+   "fin": 17.533,
+   "texte": "**3 niveaux**\nde chaleur",
+   "y": 1650,
+   "voix": "Trois niveaux de chaleur,"
+  },
+  {
+   "src": "sp",
+   "debut": 17.533,
+   "fin": 18.45,
+   "texte": "Tout **doux**,\net les **mains libres**",
+   "y": 1650,
+   "voix_plans": 2,
+   "voix": "un tissu tout doux… et enfin les mains libres."
+  },
+  {
+   "src": "sp",
+   "debut": 20.2,
+   "fin": 22.667,
+   "texte": "Tout **doux**,\net les **mains libres**",
+   "y": 1650
+  },
+  {
+   "src": "sp",
+   "debut": 22.667,
+   "fin": 25.333,
+   "texte": "J'aurais dû l'acheter\n**plus tôt** !",
+   "y": 1650,
+   "voix": "Franchement, j'aurais dû l'acheter plus tôt.",
+   "vitesse": 0.934
+  },
+  {
+   "src": "sp",
+   "debut": 25.333,
+   "fin": 28.933,
+   "texte": "Un pour **maman**,\nun pour **mamie**…",
+   "y": 1650,
+   "filtre": "delogo=x=185:y=622:w=100:h=58:enable='between(t,1.67,3.61)'",
+   "voix": "Un pour maman, un pour mamie… et un pour toi.",
+   "filtre0": "delogo=x=185:y=622:w=100:h=58:enable='between(t,1.67,3.61)'"
+  }
+ ],
+ "fin": {
+  "lignes": [],
+  "appel": "Commandez dès maintenant\nsi vous voulez éviter\nd'avoir **froid**\npendant l'hiver",
+  "appel_taille": 66,
+  "bouton": "Je commande",
+  "site": "velyzio.com",
+  "y_lignes": 1450,
+  "voix": "Commandez dès maintenant si vous voulez éviter d'avoir froid pendant l'hiver.",
+  "src": "sp",
+  "debut": 28.933,
+  "fin": 31.0,
+  "vitesse": 0.6
+ }
+}

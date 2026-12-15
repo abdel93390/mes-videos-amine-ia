@@ -1,0 +1,19 @@
+{
+ "video": "Video_19",
+ "plans": "Q08_maman",
+ "origine": "pub MyVando (France) 2278408299687244 : 283 000 vues, 60 à 100 €/jour (images de ta V5, nouveau texte)",
+ "bilan": {
+  "duree_source_s": 33.5,
+  "vmake_credits_environ": 0,
+  "caracteres_elevenlabs_environ": 573,
+  "voix": "Claire (ElevenLabs)",
+  "replicate_appels": 0,
+  "reprises": 0,
+  "problemes": [
+   "Menthe -> vert olive",
+   "Plans où le bouton s'allume coupés",
+   "Châles rouge vin passés dans ton bordeaux brique",
+   "Nom de marque écrit sur les boîtes (et sur le couvercle) effacé : boîtes vierges"
+  ]
+ }
+}
