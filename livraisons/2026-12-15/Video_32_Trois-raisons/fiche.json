@@ -1,0 +1,19 @@
+{
+ "video": "Video_32",
+ "plans": "Q24_trois_raisons",
+ "origine": "montage fait par moi : plans de 3 pubs de ce lot, nouveau texte « 3 raisons »",
+ "bilan": {
+  "duree_source_s": 29.3,
+  "vmake_credits_environ": 0,
+  "caracteres_elevenlabs_environ": 366,
+  "voix": "Claire (ElevenLabs)",
+  "replicate_appels": 0,
+  "reprises": 0,
+  "problemes": [
+   "Mêmes corrections que les vidéos d'origine (boutons, boîtes)",
+   "2e lumière rouge ajoutée par l'IA (plan « Chaud en 15 secondes ») effacée",
+   "Plan « batterie USB » et fin : châle camel gardé (plus foncé que ton beige)",
+   "Attention : au début (« 3 raisons… », « Chaud en 15 secondes »), elle a remonté une capuche sur sa tête (ton châle n'en a pas)"
+  ]
+ }
+}
