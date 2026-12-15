@@ -1,0 +1,17 @@
+{
+ "video": "Video_18",
+ "plans": "Q05_papi_mamie",
+ "origine": "pub Thermalpant (Portugal) 2155564208655409 : 87 000 vues, environ 112 €/jour",
+ "bilan": {
+  "duree_source_s": 28.7,
+  "vmake_credits_environ": 58,
+  "caracteres_elevenlabs_environ": 442,
+  "voix": "Claire (ElevenLabs)",
+  "replicate_appels": 0,
+  "reprises": 0,
+  "problemes": [
+   "Vert -> vert olive",
+   "Anneaux rouges allumés gardés, comme dans la pub d'origine"
+  ]
+ }
+}
