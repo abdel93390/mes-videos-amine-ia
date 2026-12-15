@@ -1,0 +1,19 @@
+{
+ "video": "Video_31",
+ "plans": "Q23_cinq_moments",
+ "origine": "montage fait par moi : les meilleurs plans de 5 pubs de ce lot, nouveau texte « 5 moments »",
+ "bilan": {
+  "duree_source_s": 29.3,
+  "vmake_credits_environ": 0,
+  "caracteres_elevenlabs_environ": 435,
+  "voix": "Claire (ElevenLabs)",
+  "replicate_appels": 0,
+  "reprises": 0,
+  "problemes": [
+   "Mêmes corrections que les vidéos d'origine (boutons, boîtes)",
+   "Plan du canapé : châle camel (plus foncé que ton beige)",
+   "Attention : capuche baissée visible derrière la nuque (ton châle n'en a pas) : couple de la fin",
+   "Plan du marché de Noël : beige un peu rosé (lumière des guirlandes)"
+  ]
+ }
+}
