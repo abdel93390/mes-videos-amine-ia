@@ -18,12 +18,13 @@ regles.json : liste de règles, appliquées dans l'ordre :
    seuls les pixels vifs (couleur forte, "chroma": 45, "Lmin": 60) dans le disque inscrit au rectangle deviennent noirs ;
    le doigt (peau, peu colorée) et le tissu hors du disque restent. "zones" : rectangle qui suit le bouton (interpolé).
    "seul": "bleu" | "rouge" | "vert" : seulement cette lumière ; "suivre": true : le disque suit la lumière (selfie qui bouge).
+   (v3.1) "bmin": 30 : seulement les pixels bien jaunes/orangés (b - 128 > 30) : lumière orange sous un doigt rosé, sur un châle bordeaux.
 Sortie sans perte (x264 qp 0, yuv444p), son copié. --apercu : image avant | masque | après au milieu de chaque règle.
 """
 import json, os, subprocess, sys
 import numpy as np, cv2
 
-VERSION = 'v3'
+VERSION = 'v3.1'
 CIBLES = {'beige': (215, 132, 140), 'vert': (139, 126, 155), 'bordeaux': (94, 159, 147)}
 
 
@@ -163,6 +164,8 @@ def led(img, r, t, etat=None):
         m *= np.clip(((lab[..., 1] - 128) - r.get('amin', 35)) / 10, 0, 1)
     elif seul == 'vert':
         m *= np.clip((-(lab[..., 1] - 128) - 15) / 8, 0, 1)
+    if 'bmin' in r:   # (v3.1) lumière orange : jaune fort (b) ; le doigt rosé et le châle bordeaux (b ≈ 20) restent
+        m *= np.clip(((lab[..., 2] - 128) - r['bmin']) / 8, 0, 1)
     if r.get('suivre') and etat is not None:   # la lumière bouge : le disque se recentre sur elle, image par image
         cx, cy = etat.get('c', (x + w / 2, y + h / 2))
         mg = r.get('marge', max(w, h) / 2)
