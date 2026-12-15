@@ -1,0 +1,60 @@
+{
+ "nom": "Q15_infirmiere_nuit_H1",
+ "musique": "douce",
+ "accroche": 1,
+ "plans": [
+  {
+   "src": "mk10",
+   "debut": 3.0,
+   "fin": 5.92,
+   "y": 1650,
+   "texte": "Les nuits de garde,\n**sans grelotter**",
+   "voix": "Les nuits de garde, sans grelotter."
+  },
+  {
+   "src": "mk10",
+   "debut": 7.84,
+   "fin": 9.46,
+   "texte": "La chaleur\n**dans le dos**",
+   "y": 1650,
+   "voix_plans": 2,
+   "voix": "Lové-a, le châle chauffant : la chaleur dans le dos, en quinze secondes.",
+   "vitesse": 0.731
+  },
+  {
+   "src": "mk10",
+   "debut": 9.47,
+   "fin": 11.16,
+   "texte": "Chaud en\n**15 secondes**",
+   "y": 1650,
+   "vitesse": 0.731
+  },
+  {
+   "src": "mk10",
+   "debut": 11.17,
+   "fin": 13.59,
+   "texte": "Les **mains libres**\npour travailler",
+   "y": 1650,
+   "voix": "Et les mains libres pour travailler."
+  }
+ ],
+ "fin": {
+  "lignes": [],
+  "appel": "Commandez dès maintenant\nsi vous voulez éviter\nd'avoir **froid**\npendant l'hiver",
+  "appel_taille": 66,
+  "bouton": "Je commande",
+  "site": "velyzio.com",
+  "y_lignes": 1450,
+  "voix": "Commandez dès maintenant si vous voulez éviter d'avoir froid pendant l'hiver.",
+  "src": "mk10",
+  "debut": 13.6,
+  "fin": 15.1,
+  "vitesse": 0.6,
+  "cadre": [
+   200,
+   460,
+   462,
+   820
+  ]
+ }
+}

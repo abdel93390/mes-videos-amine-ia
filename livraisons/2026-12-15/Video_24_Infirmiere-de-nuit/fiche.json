@@ -1,0 +1,20 @@
+{
+ "video": "Video_24",
+ "plans": "Q15_infirmiere_nuit",
+ "origine": "pub McKie Rae 1023876057403638 : pub récente, sous tes critères (moins de 400 000 vues et moins de 70 €/jour) : prise pour ses images neuves",
+ "bilan": {
+  "duree_source_s": 15.1,
+  "vmake_credits_environ": 30,
+  "caracteres_elevenlabs_environ": 299,
+  "voix": "Claire (ElevenLabs)",
+  "replicate_appels": 0,
+  "reprises": 0,
+  "problemes": [
+   "Châle lie-de-vin de la pub passé dans ton bordeaux brique",
+   "Lumières du bouton gardées, comme dans la pub d'origine",
+   "Paupières laissées dans leur couleur (le changement de couleur les rougissait)",
+   "Fin cadrée sous le visage (yeux abîmés par l'effacement du texte d'origine)",
+   "Plan « 8 zones » remplacé par « la chaleur dans le dos »"
+  ]
+ }
+}
