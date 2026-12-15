@@ -1,0 +1,55 @@
+{
+ "nom": "Q21_trois_teintes_H2",
+ "musique": "douce",
+ "accroche": 1,
+ "plans": [
+  {
+   "src": "ha14",
+   "debut": 0,
+   "fin": 2.97,
+   "y": 1650,
+   "texte": "Mon **meilleur** achat\nde l'hiver",
+   "voix": "Mon meilleur achat de l'hiver."
+  },
+  {
+   "src": "ha14",
+   "debut": 3.03,
+   "fin": 5.97,
+   "texte": "Se porte comme\nun **poncho**",
+   "y": 1650,
+   "voix": "Lové-a se porte comme un poncho : maille douce dehors, polaire dedans.",
+   "vitesse": 0.623
+  },
+  {
+   "src": "ha14",
+   "debut": 10.6,
+   "fin": 12.04,
+   "texte": "Un seul **bouton**",
+   "y": 1650,
+   "voix_plans": 2,
+   "voix": "Un bouton, huit zones de chaleur dans le dos… et en quinze secondes, tu es bien.",
+   "vitesse": 0.748
+  },
+  {
+   "src": "ha14",
+   "debut": 12.1,
+   "fin": 13.95,
+   "texte": "**8 zones**\nchauffantes",
+   "y": 1650,
+   "vitesse": 0.748
+  }
+ ],
+ "fin": {
+  "lignes": [],
+  "appel": "Commandez dès maintenant\nsi vous voulez éviter\nd'avoir **froid**\npendant l'hiver",
+  "appel_taille": 66,
+  "bouton": "Je commande",
+  "site": "velyzio.com",
+  "y_lignes": 1450,
+  "voix": "Commandez dès maintenant si vous voulez éviter d'avoir froid pendant l'hiver.",
+  "src": "ha14",
+  "debut": 6.03,
+  "fin": 8.97,
+  "vitesse": 0.78
+ }
+}

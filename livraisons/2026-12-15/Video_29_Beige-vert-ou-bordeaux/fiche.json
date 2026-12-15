@@ -1,0 +1,18 @@
+{
+ "video": "Video_29",
+ "plans": "Q21_trois_teintes",
+ "origine": "pub House of Aspen (Royaume-Uni) 1176104654985516 : 26 000 vues, sous tes critères (moins de 400 000 vues et moins de 70 €/jour) : prise pour ses images neuves",
+ "bilan": {
+  "duree_source_s": 14.0,
+  "vmake_credits_environ": 28,
+  "caracteres_elevenlabs_environ": 357,
+  "voix": "Claire (ElevenLabs)",
+  "replicate_appels": 0,
+  "reprises": 0,
+  "problemes": [
+   "Camel -> beige, rouge -> bordeaux (sans toucher la peau)",
+   "Bandeau « Livraison offerte / Chaud en 15 secondes » refait en français",
+   "Gros plan du bouton allumé coupé"
+  ]
+ }
+}
