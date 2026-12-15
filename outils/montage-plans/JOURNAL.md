@@ -87,3 +87,9 @@
   qui commence sur une image isolée (coupure à 18,367 puis 18,400) : `debut` = la 2e coupure.
 - Une source peut aussi avoir une image seule d'une autre scène entre deux plans (transition) : même contrôle.
 
+- Piège (15/12 soir) : quand la voix est plus longue que le plan, le montage repousse `fin` tout seul (« plan 5 allongé :
+  fin 11,79 -> 11,84 ») et le flash coupé revient (t-shirt de Lovesie 18 dans Q18). Après avoir raccourci `fin`, relire
+  « allongé » dans le journal du rendu ; s'il y en a, baisser `vitesse` jusqu'à ce que (fin - debut) / vitesse dépasse la
+  voix (0,52 -> 0,45), ou commencer le plan plus tôt dans la même scène. Et relancer `flash_fin_plan.py` sur le rendu.
+- Un défaut de la source (lumière ajoutée par l'IA, bouton sur un t-shirt) se corrige dans la base (outils/couleurs,
+  gomme), pas en coupant le plan : une coupe peut être annulée par l'allongement.
