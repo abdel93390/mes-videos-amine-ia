@@ -1,8 +1,10 @@
 # Recolorer le châle d'une pub concurrente (0 €, sans IA)
 
-Demande de l'élève (15/12/2026) : dans les pubs refaites, le châle ne doit avoir que SES 3 couleurs (beige, vert, bordeaux), et le bouton doit être un simple bouton noir (pas d'écran « 45° » ni de logo).
+Demande de l'élève (15/12/2026) : dans les pubs refaites, le châle ne doit avoir que SES 3 couleurs (beige, vert, bordeaux).
 
-`recolorer.py` change la teinte du châle plan par plan, en gardant les plis et les ombres (seules la teinte et la clarté moyenne changent ; la doublure grise, la peau et le décor restent). Il peut aussi cacher l'écran ou le logo d'un bouton (disque sombre suivi image par image ; image où le suivi doute = rien de peint), et (v2) éteindre un bouton LUMINEUX (bleu, rouge, vert) : règle `"led": true`, voir `exemple_regles_boutons_lumineux.json`.
+**Boutons (correction de l'élève, 15/12/2026 au soir) : les garder comme dans la pub d'origine.** La lumière rouge allumée et le petit symbole marche/arrêt font « plus naturel » : ne JAMAIS les peindre en noir (« Pourquoi tu mets des points noirs ? Moi j'ai jamais demandé »). Seul l'écran « 45 » (il n'a pas d'afficheur) est remplacé, par le symbole marche/arrêt (`"dessin": "marche"`, v3.4). Une 2e lumière ajoutée par une pub IA est effacée (`"gomme"`). Un logo de marque : effacé, sans mettre le sien. Quand une consigne n'est pas claire : lui demander, ne pas décider seul.
+
+`recolorer.py` change la teinte du châle plan par plan, en gardant les plis et les ombres (seules la teinte et la clarté moyenne changent ; la doublure grise, la peau et le décor restent). Il peut aussi remplacer l'écran « 45 » d'un bouton par le symbole marche/arrêt (suivi image par image ; image où le suivi doute = rien de peint). La règle `"led": true` (v2, éteindre un bouton lumineux) existe encore mais l'élève n'en veut pas : ne pas s'en servir pour ses pubs.
 
 ```bash
 python3 outils/couleurs/recolorer.py source.mp4 sortie.mp4 regles.json --apercu dossier_apercus   # images avant | masque | après
@@ -18,6 +20,7 @@ Bonnes pratiques (15/12/2026) :
 - Rouge vif / bleu : la couleur seule suffit. Couleur proche du décor (vert citron et bureau en bois, rouge et trottoir la nuit) : ajouter une `zone` autour de la personne.
 - Bleu-gris très pâle : `tol` 8 maximum, sinon la doublure grise change aussi.
 - Boutons : position au DÉBUT du plan ; si le bouton est près d'un doigt ou d'un visage, `"exact": true`.
+- (v3.4) Écran « 45 » : ajouter `"dessin": "marche"` à la règle `"bouton"`. Quand l'écran est allumé (chiffres clairs), le symbole marche/arrêt est dessiné à la place, clair comme les chiffres d'origine ; écran éteint ou bouton vu de loin : bouton d'origine. Avant d'en mettre un, vérifier que c'est bien un « 45 » et pas un anneau rouge allumé (à garder).
 - Toujours regarder les aperçus, puis une planche de la vidéo finie, avant de monter.
 - (v3) Châle camel ou beige foncé près d'un visage : ajouter `"angle"` (teinte gardée, en degrés : camel ≈ 60-67, peau ≈ 34-50, rouge vif ≈ 20-25), voir `JOURNAL.md`.
 - (v3) Bouton à icône blanche ou anneau allumé qui bouge : `python3 outils/couleurs/suivre_bouton.py video.mp4 "t0:t1:tm:x:y:R" > boutons.json`, puis ajouter ces règles à `regles.json` (tm : un instant où le bouton est à x, y, de rayon R).

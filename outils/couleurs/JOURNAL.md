@@ -71,3 +71,20 @@
   (le bouton bouge avec le t-shirt : aucune image propre à reprendre). Au bord du châle, le rebouchage prenait du beige
   -> triangle clair. Nouvelle clé `"proteger_clair": true` : le clair gardé (`"gris_max"`) est remplacé par la couleur
   du t-shirt le temps du rebouchage, puis remis.
+
+## v3.4 — 15/12/2026 soir : boutons d'origine gardés, « 45 » -> symbole marche/arrêt (correction de l'élève)
+- Erreur : j'avais compris « moi, j'ai des boutons » comme « boutons noirs » et peint en noir toutes les lumières (rouge,
+  orange, bleu, vert) et les symboles marche/arrêt, dans 12 bases. L'élève (photo entourée) : la lumière rouge et le
+  symbole d'origine font « plus naturel » ; « Qui t'a dit de le faire en noir ? Quand tu comprends pas, tu me dis ».
+- Corrigé : toutes les règles `"led"` retirées (copies gardées en `regles_noir.json` / `clean_noir.mp4`), bases
+  recolorées sans elles, 16 pubs remontées. Lumières et symboles comme dans les pubs d'origine.
+- Écran « 45 » (il n'a pas d'afficheur) : son choix = symbole marche/arrêt. Nouvelle clé `"dessin": "marche"` sur la
+  règle `"bouton"` : chiffres repérés dans le disque (pixels > fond + 60 et > 110 ; allumé si plus de 3 %, éteint après
+  3 images sous 1,5 %), disque sombre puis symbole (cercle ouvert en haut + trait, gris clair à la clarté des chiffres
+  d'origine, dessiné 4 fois plus grand puis réduit, bord doux). Écran éteint, de profil ou de loin : rien ne change.
+  Testé sur Thermalpant mamie + fille (15 boutons) : naturel, suit le bouton ; plan 12,2-13,5 s : le suivi partait sur
+  une autre tache (« 45 » resté) -> `"exact": true`.
+- Piège : sur SnowPal, des règles « écran » couvraient en fait un anneau rouge ALLUMÉ (pas de « 45 ») : le symbole
+  le remplaçait. Règles retirées. Regarder chaque bouton (planche origine | sortie) avant de dessiner.
+- Piège : un bouton peint dans une 2e passe à part (`regles_led.json` sur `clean_v1.mp4`, Thermallegs) n'apparaît pas
+  dans `regles.json` : chercher tous les fichiers de règles avant de dire « plus aucun bouton noir ».

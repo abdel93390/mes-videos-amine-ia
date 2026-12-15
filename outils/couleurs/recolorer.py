@@ -14,6 +14,8 @@ regles.json : liste de règles, appliquées dans l'ordre :
   "exclure": [[x, y, w, h], ...],                         # facultatif : rectangles laissés tels quels (visage, objet de même couleur)
   "angle": [54, 80]}                                       # (v3) facultatif : teinte gardée, en degrés (camel ≈ 60-67, peau ≈ 40-45)
  {"bouton": [11.5, 379, 680, 34], "debut": 11.1, "fin": 12.4}   # t, x, y, rayon : disque sombre sur l'écran du bouton, suivi
+   (v3.4) "dessin": "marche" : quand l'écran est allumé (chiffres clairs), symbole marche/arrêt dessiné à la place des chiffres ;
+   écran éteint : le bouton d'origine reste tel quel. "taille" (0.40 du rayon) : taille du symbole.
  {"led": true, "debut": 16.3, "fin": 18.4, "zone": [x, y, w, h]}   # (v2) bouton LUMINEUX (bleu, rouge, vert) -> bouton noir :
    seuls les pixels vifs (couleur forte, "chroma": 45, "Lmin": 60) dans le disque inscrit au rectangle deviennent noirs ;
    le doigt (peau, peu colorée) et le tissu hors du disque restent. "zones" : rectangle qui suit le bouton (interpolé).
@@ -29,7 +31,7 @@ Sortie sans perte (x264 qp 0, yuv444p), son copié. --apercu : image avant | mas
 import json, os, subprocess, sys
 import numpy as np, cv2
 
-VERSION = 'v3.3'
+VERSION = 'v3.4'
 CIBLES = {'beige': (215, 132, 140), 'vert': (139, 126, 155), 'bordeaux': (94, 159, 147)}
 
 
@@ -145,11 +147,55 @@ def bouton(img, r, etat):
         return img
     disque = img[max(y - R, 0):y + R, max(x - R, 0):x + R].reshape(-1, 3)
     coul = np.percentile(disque, 15, axis=0)   # le noir du bouton
+    if r.get('dessin') == 'marche':   # (v3.4) écran allumé (chiffres clairs) -> symbole marche/arrêt ; écran éteint : bouton d'origine
+        ri = max(int(R * r.get('interieur', 0.72) * 0.85), 2)
+        dm = np.zeros((H, W), np.uint8); cv2.circle(dm, (x, y), ri, 1, -1)
+        v = g[dm > 0].astype(np.float32)
+        fond = np.percentile(v, 20)
+        clair = v[(v > fond + r.get('ecart', 60)) & (v > 110)]
+        frac = len(clair) / max(len(v), 1)
+        on = etat.get('allume', False)
+        if frac > r.get('seuil_on', 0.03):
+            on, etat['eteint'] = True, 0
+        elif frac < r.get('seuil_off', 0.015):
+            etat['eteint'] = etat.get('eteint', 0) + 1
+            if etat['eteint'] >= 3:
+                on = False
+        etat['allume'] = on
+        if os.environ.get('RECOL_DEBUG'):
+            print('bouton %.0f,%.0f frac %.3f %s' % (x, y, frac, 'ON' if on else '-'))
+        if not on:
+            return img
+        if len(clair) > 5:
+            etat['clair'] = float(np.median(clair))
+        lum = max(etat.get('clair', 200), 170)
     m = np.zeros((H, W), np.float32)
     cv2.circle(m, (x, y), max(int(R * r.get('interieur', 0.72)), 2), 1, -1)
     m = cv2.GaussianBlur(m, (0, 0), 1.2)
     out = img.astype(np.float32) * (1 - m[..., None]) + np.array(coul, np.float32) * m[..., None]
+    if r.get('dessin') == 'marche':
+        out = marche(out, x, y, R * r.get('taille', 0.40), lum, coul)
     return out.round().astype(np.uint8)
+
+
+def marche(out, x, y, rs, lum, coul):
+    """(v3.4) symbole marche/arrêt (cercle ouvert en haut + trait), clair comme les chiffres d'origine, bords doux."""
+    H, W = out.shape[:2]
+    k = 4; S = int(rs * 1.6) + 4
+    x0, y0 = int(x) - S, int(y) - S
+    c = np.zeros((2 * S * k, 2 * S * k), np.uint8)
+    ep = max(int(round(rs * 0.22 * k)), k)
+    cx = cy = S * k
+    cv2.ellipse(c, (cx, cy), (int(rs * k), int(rs * k)), -90, 38, 322, 255, ep, cv2.LINE_AA)
+    cv2.line(c, (cx, cy - int(rs * 1.22 * k)), (cx, cy - int(rs * 0.25 * k)), 255, ep, cv2.LINE_AA)
+    m = cv2.resize(c, (2 * S, 2 * S), interpolation=cv2.INTER_AREA).astype(np.float32) / 255
+    m = cv2.GaussianBlur(m, (0, 0), max(rs / 18, 0.5)) * 0.92
+    a0, b0 = max(x0, 0), max(y0, 0); a1, b1 = min(x0 + 2 * S, W), min(y0 + 2 * S, H)
+    m = m[b0 - y0:b1 - y0, a0 - x0:a1 - x0]
+    col = np.array([lum + 4, lum, lum - 4], np.float32)   # gris clair un peu froid
+    z = out[b0:b1, a0:a1]
+    out[b0:b1, a0:a1] = z * (1 - m[..., None]) + col * m[..., None]
+    return out
 
 
 def led(img, r, t, etat=None):
