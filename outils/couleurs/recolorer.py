@@ -11,7 +11,8 @@ regles.json : liste de règles, appliquées dans l'ordre :
   "Lmin": 25, "Lmax": 250,                                 # clarté gardée (exclut le noir et le blanc pur)
   "zone": [x, y, w, h],                                    # facultatif : seulement dans ce rectangle (bord adouci)
   "zones": [[t, x, y, w, h], ...],                         # facultatif : rectangle qui bouge (interpolé)
-  "exclure": [[x, y, w, h], ...]}                          # facultatif : rectangles laissés tels quels (visage, objet de même couleur)
+  "exclure": [[x, y, w, h], ...],                         # facultatif : rectangles laissés tels quels (visage, objet de même couleur)
+  "angle": [54, 80]}                                       # (v3) facultatif : teinte gardée, en degrés (camel ≈ 60-67, peau ≈ 40-45)
  {"bouton": [11.5, 379, 680, 34], "debut": 11.1, "fin": 12.4}   # t, x, y, rayon : disque sombre sur l'écran du bouton, suivi
  {"led": true, "debut": 16.3, "fin": 18.4, "zone": [x, y, w, h]}   # (v2) bouton LUMINEUX (bleu, rouge, vert) -> bouton noir :
    seuls les pixels vifs (couleur forte, "chroma": 45, "Lmin": 60) dans le disque inscrit au rectangle deviennent noirs ;
@@ -22,7 +23,7 @@ Sortie sans perte (x264 qp 0, yuv444p), son copié. --apercu : image avant | mas
 import json, os, subprocess, sys
 import numpy as np, cv2
 
-VERSION = 'v2'
+VERSION = 'v3'
 CIBLES = {'beige': (215, 132, 140), 'vert': (139, 126, 155), 'bordeaux': (94, 159, 147)}
 
 
@@ -72,9 +73,12 @@ def recolorer(img, r, t, etat=None):
     tol, doux = r.get('tol', 14), r.get('doux', 8)
     m = np.clip(1 - (d - tol) / doux, 0, 1)
     m *= np.clip((L - r.get('Lmin', 25)) / 10, 0, 1) * np.clip((r.get('Lmax', 250) - L) / 10, 0, 1)
+    if 'angle' in r:   # (v3) seulement cette teinte (angle de (a, b) en degrés) : sépare un châle camel de la peau
+        h = np.degrees(np.arctan2(b, a)); a1, a2 = r['angle']; e = r.get('angle_doux', 5)
+        m *= np.clip(1 + (h - a1) / e, 0, 1) * np.clip(1 + (a2 - h) / e, 0, 1)
     z = zone_a(r, t)
     if z:
-        m *= masque_rect(H, W, z)
+        m *= masque_rect(H, W, z, r.get('zone_bord', 12))   # (v3) "zone_bord": 0 = bord net (deux règles qui se touchent)
     for ex in r.get('exclure', []):
         m *= 1 - masque_rect(H, W, ex, 6)
     # nettoyage : points isolés enlevés, trous bouchés, bord adouci
