@@ -40,3 +40,15 @@
 - Plan allongé par le montage (voix plus longue que le plan) : la fin repoussée dans la base n'était pas traitée (logo du bouton revenu sur la boîte, couvercle avec une marque sur 2 images). Toujours vérifier le message « allongé » du montage et traiter ou couper jusqu'à la nouvelle fin.
 - Lumière rouge d'un bouton avec des doigts devant (Thermallegs 1833887134480169, mamie) : zones mesurées sur la lumière (`a - 128 > 32`), règle commencée après la fin de la règle « disque plein » (sinon le 1er masque, lissé avec un masque vide, ne peint qu'à 70 %), `"Lmax": 138` pendant que les doigts passent (doigts éclairés : a ≈ +24, L ≈ 145) ; la vieille règle `"suivre"` arrêtée avant les doigts (elle glissait sur la lueur des doigts).
 - Châle rouge vin de la pub d'origine (McKie Rae 1023876057403638 : L 59, a +26, b +11 ; SnowPal : L 58, a +33, b +8) -> bordeaux brique de l'élève : changer la TEINTE seulement, presque pas la clarté (`"cible": [68, 159, 147]`, `"relief": 1.0`, `"angle": [0, 40-48]`, `"Lmax": 118-125`, `"tol": 18, "doux": 12`). Avec la vraie clarté du bordeaux (94, soit +35) : anneau sombre autour des zones chaudes orange du dos et carrés dans les ombres (compression de la source rendue visible). `Lmax` garde les visages.
+
+## v3.2 (suite) — 15/12/2026 soir : première image de chaque scène, 2e lumière d'une pub IA
+- Règles de bouton enchaînées scène par scène (Alyssa 1787856428940050) écrites « coupure + 0,01 s » : l'image
+  exactement sur la coupure (ex. 7,067 s à 30 i/s) n'était prise par AUCUNE règle -> 1 image avec le bouton rouge
+  allumé au début de 3 scènes. Faire commencer chaque règle à « coupure − 0,005 s » (la règle d'avant finit déjà
+  avant). Contrôle : lister les règles dont `debut` tombe 0,005 à 0,15 s après une coupure de la base.
+- Même pub (IA) : une 2e lumière rouge apparaît 5 images plus bas sur le châle (6,90-7,03 s) ; plan coupé avant.
+- Bouton couleur du tissu (McKie Rae) : après le changement rouge vin -> brique, il devenait brique avec un anneau
+  sombre. Petit bouton (rayon 20 px) : disque noir plein (`chroma`/`Lmin` -999, `"Lmax": 130` pour laisser la main
+  qui passe devant), centre suivi sur l'anneau rouge allumé de la source image par image.
+- Plans avec une capuche baissée (col très gros derrière la nuque, pubs IA SnowPal / Luvane) : gardés et signalés à
+  l'élève (son châle a un col montant, pas de capuche) ; capuche sur la tête : plan retiré.

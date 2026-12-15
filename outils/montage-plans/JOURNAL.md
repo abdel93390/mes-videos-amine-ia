@@ -71,3 +71,19 @@
   (`ffprobe ... r_frame_rate`). La pub 05 était à 25 i/s : compté à 30, le trait bleu semblait finir à 0,97 s au lieu
   de 1,16 s et restait visible 4 images. Pour un plan ralenti, vérifier quelle image de la source tombe sur chaque
   image de sortie (comparaison image par image) avant de caler des fenêtres `between()` très courtes.
+
+## v13 — 15/12/2026 (flash d'une image entre deux plans)
+- Pubs du 15/12 (châle Lovéa, 20 vidéos) : sur 9 vidéos, un plan finissait 0,01 à 0,04 s avant une coupure de la pub
+  d'origine (ex. fin 5,09 s, coupure à 5,100 s). Le découpage de `monter.py` (`-ss`/`-t`, puis `fps=30`) arrondit à
+  l'image et garde la 1re image de la scène suivante ; ralentie (`vitesse` 0,5-0,7), elle dure 2-3 images. Quand le
+  plan d'après est une autre scène, on voit un flash : boîte « Heating blanket » en anglais, bouton allumé, t-shirt
+  avec un bouton (pub IA), image gris-bleu non recolorée. Aucune planche ne les montrait.
+- `flash_fin_plan.py` : cherche dans la vidéo finie deux changements de scène à 3 images ou moins d'écart (ou un
+  changement dans les 3 dernières images) ; `--images` fait une bande de 8 images autour de chaque cas. Faux positifs
+  connus : boîte ouverte très vite (mouvement rapide), plan suivant qui est la même scène (coupure 1 image avant le
+  texte, sans gravité).
+- Réparer : `fin` = coupure de la source moins 0,04 s (moins 0,03 s si la source est en 25 i/s) ; vérifier dans le
+  journal du rendu que la voix tient (« voix N : X s pour Y s d'images », X < Y), sinon baisser `vitesse` ; un plan
+  qui commence sur une image isolée (coupure à 18,367 puis 18,400) : `debut` = la 2e coupure.
+- Une source peut aussi avoir une image seule d'une autre scène entre deux plans (transition) : même contrôle.
+

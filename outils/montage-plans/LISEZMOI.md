@@ -50,6 +50,9 @@ Sur une planche de l'image entière en petit, ça ne se voit pas. Pour chaque pu
 3. Visage taché → plan coupé + `cadre` sous le menton, ou même geste pris dans une autre source propre ; émoji sur
    fond uni → `delogo` avec `enable='between(t,a,b)'`. Détails et exemples : JOURNAL v12.
 4. `python3 outils/montage-plans/caler_vitesses.py travail/<REF>/plans/<nom>.json` après chaque changement de plans.
+5. `python3 outils/montage-plans/flash_fin_plan.py rendu/<nom>*.mp4 --images <dossier>` (v13) : trouve les 1 à 3 images
+   d'une autre scène collées entre deux plans ou à la fin (boîte d'une autre marque, bouton allumé). Une planche ne
+   les montre pas. Réparer en finissant le plan 0,04 s avant la coupure de la source, puis relancer le contrôle.
 
 ## Licence
 Code écrit pour l'élève (libre d'usage). Musiques : ElevenLabs Music générées sur son compte. Police : Poppins (OFL).
