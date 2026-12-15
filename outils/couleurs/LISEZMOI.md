@@ -21,3 +21,4 @@ Bonnes pratiques (15/12/2026) :
 - Toujours regarder les aperçus, puis une planche de la vidéo finie, avant de monter.
 - (v3) Châle camel ou beige foncé près d'un visage : ajouter `"angle"` (teinte gardée, en degrés : camel ≈ 60-67, peau ≈ 34-50, rouge vif ≈ 20-25), voir `JOURNAL.md`.
 - (v3) Bouton à icône blanche ou anneau allumé qui bouge : `python3 outils/couleurs/suivre_bouton.py video.mp4 "t0:t1:tm:x:y:R" > boutons.json`, puis ajouter ces règles à `regles.json` (tm : un instant où le bouton est à x, y, de rayon R).
+- (v3.3) Objet en trop sur le châle (lumière, bouton ajouté par une pub IA) : règle `"gomme": true` avec `"zones"` et `"depuis": <t>` = une image juste avant (ou après) où l'objet n'est pas là. Le disque est repris dans cette image, recalé sur le mouvement et fondu : la vraie maille du tissu (sans `"depuis"`, rebouchage lisse = tache visible en gros plan).

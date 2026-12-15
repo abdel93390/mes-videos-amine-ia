@@ -52,3 +52,17 @@
   qui passe devant), centre suivi sur l'anneau rouge allumé de la source image par image.
 - Plans avec une capuche baissée (col très gros derrière la nuque, pubs IA SnowPal / Luvane) : gardés et signalés à
   l'élève (son châle a un col montant, pas de capuche) ; capuche sur la tête : plan retiré.
+
+## v3.3 — 15/12/2026 soir : gomme « depuis » une image voisine (vrai tissu), visage protégé
+- Couper le plan avant un défaut de la base ne suffit pas : le montage ALLONGE le plan tout seul quand la voix est plus
+  longue (« plan 1 allongé : fin 6,85 -> 6,99 ») et le défaut revient (Alyssa 1787856428940050 : 2e lumière rouge,
+  images 207-211, revenue dans 2 pubs). Corriger la base elle-même.
+- Gomme lisse (`cv2.inpaint`) sur un châle à maille : tache lisse visible en gros plan, et tache rose si le halo de la
+  lumière reste au bord. Nouvelle clé `"depuis": 6.8333` : le disque est repris dans l'image 205 (sans la lumière),
+  recalé par corrélation de phase sur l'anneau autour du disque (le disque ne compte pas), fondu (`"fondu"`: 4 px).
+  Disque de rayon = lumière + 10 px (halo compris). Résultat : plus rien de visible, même zoomé x2.
+- Visage dans un plan rouge vin -> brique (McKie Rae, infirmière) : la règle `"angle": [0, 48]` rougissait le fard des
+  paupières (h ≈ 45-54, L 105-130) ; le col reste à h ≈ 24-36, L 60-85. Sur les seules images avec le visage : règle à
+  part avec `"angle": [0, 40], "angle_doux": 5, "Lmax": 115` -> paupières dans leur couleur, col toujours brique.
+- Yeux abîmés par l'effacement du texte d'origine (sous-titre qui passait sur les yeux) : rien à recolorer ; plan de fin
+  cadré sous le menton (`"cadre"` du montage).

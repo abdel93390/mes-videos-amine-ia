@@ -21,12 +21,14 @@ regles.json : liste de règles, appliquées dans l'ordre :
    (v3.1) "bmin": 30 : seulement les pixels bien jaunes/orangés (b - 128 > 30) : lumière orange sous un doigt rosé, sur un châle bordeaux.
  {"gomme": true, "debut": 0, "fin": 0.62, "zones": [[t, x, y, w, h], ...]}   # (v3.2) objet effacé (bouton apparu sur un t-shirt) :
    disque rebouché avec le tissu autour (cv2.inpaint) ; "gris_max" (140) : les pixels plus clairs (châle, zip) restent.
+   (v3.3) "depuis": 6.83 : le disque est repris dans cette image-là (même endroit, sans l'objet), recalée sur le mouvement
+   (corrélation de phase autour du disque) et fondue (bord doux) : la vraie maille du tissu, pas une tache lisse.
 Sortie sans perte (x264 qp 0, yuv444p), son copié. --apercu : image avant | masque | après au milieu de chaque règle.
 """
 import json, os, subprocess, sys
 import numpy as np, cv2
 
-VERSION = 'v3.2'
+VERSION = 'v3.3'
 CIBLES = {'beige': (215, 132, 140), 'vert': (139, 126, 155), 'bordeaux': (94, 159, 147)}
 
 
@@ -200,11 +202,27 @@ def led(img, r, t, etat=None):
     return out.round().astype(np.uint8), m
 
 
-def gomme(img, r, t):
+def gomme(img, r, t, ref=None):
     """(v3.2) objet effacé (bouton apparu sur un t-shirt dans une pub IA) : disque de la zone rebouché avec le tissu autour
-    (cv2.inpaint) ; les pixels plus clairs que "gris_max" (châle clair, fermeture éclair qui passe devant) restent."""
+    (cv2.inpaint) ; les pixels plus clairs que "gris_max" (châle clair, fermeture éclair qui passe devant) restent.
+    (v3.3) ref = image "depuis" (sans l'objet) : le disque est repris dedans, recalé et fondu."""
     H, W = img.shape[:2]
     x, y, w, h = [float(v) for v in zone_a(r, t)]
+    if ref is not None:
+        cx, cy, R = x + w / 2, y + h / 2, max(w, h) / 2
+        m = 3 * int(R)   # fenêtre de recalage autour du disque (le disque lui-même ne compte pas)
+        x0, y0, x1, y1 = int(max(cx - m, 0)), int(max(cy - m, 0)), int(min(cx + m, W)), int(min(cy + m, H))
+        a = cv2.cvtColor(img[y0:y1, x0:x1], cv2.COLOR_BGR2GRAY).astype(np.float32)
+        b = cv2.cvtColor(ref[y0:y1, x0:x1], cv2.COLOR_BGR2GRAY).astype(np.float32)
+        yy, xx = np.mgrid[y0:y1, x0:x1]
+        hors = (np.hypot(xx - cx, yy - cy) > R * 1.2).astype(np.float32)
+        a, b = a * hors + a[hors > 0].mean() * (1 - hors), b * hors + b[hors > 0].mean() * (1 - hors)
+        (dx, dy), _ = cv2.phaseCorrelate(b, a, cv2.createHanningWindow(a.shape[::-1], cv2.CV_32F))
+        dec = cv2.warpAffine(ref, np.float32([[1, 0, dx], [0, 1, dy]]), (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+        d = np.zeros((H, W), np.float32)
+        cv2.circle(d, (int(round(cx)), int(round(cy))), int(R), 1, -1)
+        d = cv2.GaussianBlur(d, (0, 0), r.get('fondu', 4))[..., None]
+        return (img * (1 - d) + dec * d).round().astype(np.uint8)
     d = np.zeros((H, W), np.uint8)
     cv2.ellipse(d, (int(x + w / 2), int(y + h / 2)), (max(int(w / 2), 1), max(int(h / 2), 1)), 0, 0, 360, 255, -1)
     g = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
@@ -250,7 +268,7 @@ def main():
     ecr = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', '%dx%d' % (W, H), '-r', str(fps),
                             '-i', '-', '-i', src, '-map', '0:v', '-map', '1:a?', '-c:v', 'libx264', '-qp', '0', '-preset', 'ultrafast',
                             '-pix_fmt', 'yuv444p', '-c:a', 'copy', dst], stdin=subprocess.PIPE)
-    n = 0; etats = {}
+    n = 0; etats = {}; refs = {}
     while True:
         b = lec.stdout.read(W * H * 3)
         if len(b) < W * H * 3:
@@ -265,9 +283,12 @@ def main():
                     elif 'led' in r:
                         img = led(img, r, t, etats.setdefault(k, {}))[0]
                     elif 'gomme' in r:
-                        img = gomme(img, r, t)
+                        img = gomme(img, r, t, refs.get(k))
                     else:
                         img = bouton(img, r, etats.setdefault(k, {}))
+        for k, r in enumerate(regles):   # (v3.3) image de référence d'une gomme "depuis" (gardée après ses propres règles)
+            if 'depuis' in r and k not in refs and t >= r['depuis'] - 0.5 / fps:
+                refs[k] = img.copy()
         ecr.stdin.write(np.ascontiguousarray(img).tobytes())
         n += 1
     ecr.stdin.close(); ecr.wait(); lec.wait()
