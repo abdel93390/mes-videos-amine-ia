@@ -66,3 +66,8 @@
   part avec `"angle": [0, 40], "angle_doux": 5, "Lmax": 115` -> paupières dans leur couleur, col toujours brique.
 - Yeux abîmés par l'effacement du texte d'origine (sous-titre qui passait sur les yeux) : rien à recolorer ; plan de fin
   cadré sous le menton (`"cadre"` du montage).
+- Bouton ajouté par l'IA sur un t-shirt gris uni (Lovesie 18, 11,83-12,27 s, le châle remonte devant) : suivi image par
+  image (tache plus sombre que le t-shirt, fenêtre de 90 px autour de la position d'avant), gomme sans `"depuis"`
+  (le bouton bouge avec le t-shirt : aucune image propre à reprendre). Au bord du châle, le rebouchage prenait du beige
+  -> triangle clair. Nouvelle clé `"proteger_clair": true` : le clair gardé (`"gris_max"`) est remplacé par la couleur
+  du t-shirt le temps du rebouchage, puis remis.

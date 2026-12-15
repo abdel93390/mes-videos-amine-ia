@@ -21,6 +21,7 @@ regles.json : liste de règles, appliquées dans l'ordre :
    (v3.1) "bmin": 30 : seulement les pixels bien jaunes/orangés (b - 128 > 30) : lumière orange sous un doigt rosé, sur un châle bordeaux.
  {"gomme": true, "debut": 0, "fin": 0.62, "zones": [[t, x, y, w, h], ...]}   # (v3.2) objet effacé (bouton apparu sur un t-shirt) :
    disque rebouché avec le tissu autour (cv2.inpaint) ; "gris_max" (140) : les pixels plus clairs (châle, zip) restent.
+   (v3.3) "proteger_clair": true : le clair gardé (châle au bord du disque) ne déteint pas dans le rebouchage.
    (v3.3) "depuis": 6.83 : le disque est repris dans cette image-là (même endroit, sans l'objet), recalée sur le mouvement
    (corrélation de phase autour du disque) et fondue (bord doux) : la vraie maille du tissu, pas une tache lisse.
 Sortie sans perte (x264 qp 0, yuv444p), son copié. --apercu : image avant | masque | après au milieu de chaque règle.
@@ -226,7 +227,16 @@ def gomme(img, r, t, ref=None):
     d = np.zeros((H, W), np.uint8)
     cv2.ellipse(d, (int(x + w / 2), int(y + h / 2)), (max(int(w / 2), 1), max(int(h / 2), 1)), 0, 0, 360, 255, -1)
     g = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
-    d[g > r.get('gris_max', 140)] = 0
+    clair = g > r.get('gris_max', 140)
+    d[clair] = 0
+    if r.get('proteger_clair'):   # (v3.3) le clair gardé (châle qui passe devant) ne déteint pas dans le rebouchage
+        pres = cv2.dilate(d, np.ones((15, 15), np.uint8)) > 0
+        autour = pres & ~clair & (d == 0)
+        if autour.any():
+            tmp = img.copy(); tmp[pres & clair] = np.median(img[autour], 0).astype(np.uint8)
+            out = cv2.inpaint(tmp, d, r.get('rayon', 5), cv2.INPAINT_TELEA)
+            out[clair] = img[clair]
+            return out
     return cv2.inpaint(img, d, r.get('rayon', 5), cv2.INPAINT_TELEA)
 
 
