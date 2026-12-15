@@ -1,0 +1,90 @@
+{
+ "nom": "Q18_copine_gele_H2",
+ "musique": "douce",
+ "accroche": 1,
+ "plans": [
+  {
+   "src": "lv18",
+   "debut": 21.13,
+   "fin": 23.25,
+   "y": 1600,
+   "texte": "Mon **secret** contre\nle froid dehors",
+   "voix": "Mon secret pour ne plus avoir froid dehors.",
+   "vitesse": 0.858
+  },
+  {
+   "src": "lv18",
+   "debut": 0.0,
+   "fin": 1.93,
+   "texte": "Un châle **chauffant**\nqui se zippe",
+   "y": 1600,
+   "voix": "C'est Lové-a, un châle chauffant qui se ferme avec un zip.",
+   "vitesse": 0.6
+  },
+  {
+   "src": "lv18",
+   "debut": 3.27,
+   "fin": 5.04,
+   "texte": "Livré **prêt à offrir**",
+   "y": 1600,
+   "voix": "Il arrive prêt à offrir."
+  },
+  {
+   "src": "lv18",
+   "debut": 7.8,
+   "fin": 9.46,
+   "texte": "Batterie USB\ndans la **poche**",
+   "y": 1600,
+   "voix": "Une batterie USB dans la poche…",
+   "vitesse": 0.731
+  },
+  {
+   "src": "lv18",
+   "debut": 9.47,
+   "fin": 10.79,
+   "texte": "Maille dehors,\n**polaire** dedans",
+   "y": 1600,
+   "voix_plans": 2,
+   "voix": "maille douce dehors, polaire toute douce dedans.",
+   "vitesse": 0.6
+  },
+  {
+   "src": "lv18",
+   "debut": 11.38,
+   "fin": 11.79,
+   "texte": "Maille dehors,\n**polaire** dedans",
+   "y": 1600,
+   "vitesse": 0.45
+  },
+  {
+   "src": "lv18",
+   "debut": 17.0,
+   "fin": 21.12,
+   "texte": "**Chaud** en\n15 secondes",
+   "y": 1600,
+   "voix": "Un clic, et en quinze secondes, la chaleur arrive."
+  },
+  {
+   "src": "lv18",
+   "debut": 11.83,
+   "fin": 14.1,
+   "texte": "…et sur le **canapé**",
+   "y": 1600,
+   "voix": "Et le soir, sur le canapé, comme un plaid.",
+   "vitesse": 0.757
+  }
+ ],
+ "fin": {
+  "lignes": [],
+  "appel": "Commandez dès maintenant\nsi vous voulez éviter\nd'avoir **froid**\npendant l'hiver",
+  "appel_taille": 66,
+  "bouton": "Je commande",
+  "site": "velyzio.com",
+  "y_lignes": 1450,
+  "voix": "Commandez dès maintenant si vous voulez éviter d'avoir froid pendant l'hiver.",
+  "src": "lv18",
+  "debut": 15.07,
+  "fin": 16.99,
+  "vitesse": 0.6
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "video": "Video_26",
+ "plans": "Q18_copine_gele",
+ "origine": "pub Luvane (Irlande) 1454915969976109 : 36 000 vues, sous tes critères (moins de 400 000 vues et moins de 70 €/jour) : prise pour ses images neuves",
+ "bilan": {
+  "duree_source_s": 24.2,
+  "vmake_credits_environ": 0,
+  "caracteres_elevenlabs_environ": 444,
+  "voix": "Claire (ElevenLabs)",
+  "replicate_appels": 0,
+  "reprises": 0,
+  "problemes": [
+   "Moments où le bouton s'allume en rouge coupés",
+   "Boîte avec la marque « CozyKind » coupée",
+   "Bouton apparu sur son t-shirt (pub faite par IA) effacé (début et plan « canapé »)",
+   "Boutons gardés comme dans la pub d'origine (lumière rouge, symbole marche/arrêt)",
+   "Châle camel gardé (plus foncé que ton beige)",
+   "Col plus gros que le tien sur certains plans (pub faite par IA) : on dirait une capuche baissée"
+  ]
+ }
+}
