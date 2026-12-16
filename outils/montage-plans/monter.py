@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Monte une pub 1080x1920 (ou 4:5 avec FORMAT=45) à partir d'un plan JSON : plans des vidéos sources, textes, voix off ElevenLabs en cache, musique, écran de fin. v9
+"""Monte une pub 1080x1920 (ou 4:5 avec FORMAT=45) à partir d'un plan JSON : plans des vidéos sources, textes, voix off ElevenLabs en cache, musique, écran de fin. v14 (16/12/2026 : bandeau d'origine refait en français, fond élargi des sous-titres, bases « …ia » sans unsharp ; détails : JOURNAL v14)
 Mode d'emploi : LISEZMOI.md (copier ce fichier dans travail/<REF>/kit/ et remplir BASES).
 
 Usage : python3 monter.py plan.json            -> rendu/<nom>.mp4 + rendu/<nom>_planche.jpg
@@ -36,6 +36,15 @@ RÉGLAGES EN PLUS (outil commun v3) :
 - "y_lignes" (dans "fin") : centre vertical des lignes de fin (défaut 760), le bouton suit dessous.
 - "site" (dans "fin") : adresse du site écrite sous le bouton (ex. "velyzio.com").
 - option --voix : génère / lit seulement les voix et affiche leur durée (rien n'est monté).
+- "fond" (facultatif, niveau plan JSON et/ou plan par plan) : {"x0", "x1", "y0", "y1", "alpha"} en 1080x1920 : un seul fond noir
+  arrondi pour toutes les lignes, élargi à ces bornes (ex. toute la largeur de l'ancien sous-titre), opacité alpha (défaut 165).
+  Sans cette clé, fond par ligne comme avant (rendu identique). Ajouté pour R39 (16/12 soir).
+- "bandeau" (niveau plan JSON) : {"texte", "rect_src": [x0, y0, x1, y1], "taille", "rayon"} en pixels de la SOURCE : bandeau blanc
+  à texte noir posé exactement sur un bandeau d'origine fixe (ex. sous-titres italiens dans une boîte blanche), quel que soit
+  le recadrage du plan (emoji en couleur possibles). "bandeau_texte" (plan) : texte propre à ce plan ; "sans_bandeau": true
+  (plan ou "fin") : pas de bandeau sur ce plan (ex. fin recadrée où la boîte d'origine sort du cadre).
+- Base dont le nom finit par « ia » (passée à l'IA de netteté, 1080x1920) : aucun unsharp ajouté (sinon halos) ; les coordonnées
+  du plan (cadre, filtre, bandeau rect_src/taille/rayon) sont celles de cette base (x1,5 depuis une source 720x1280).
 """
 import json, os, subprocess, sys, tempfile, shutil, hashlib, urllib.request
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
@@ -55,17 +64,46 @@ JAUNE = (255, 214, 10)
 
 # bases : fichier, recadrage de la source (x, y, w, h) avant agrandissement, filtre en plus
 BASES = {
-    'annualtake28': (CH + '/vm/00_annualtake28/clean_vmake.mp4', (22, 0, 675, 1200), ''),       # neige / Noël (28 s)
-    'annualtake29': (CH + '/sources/03_source_Annualtake.mp4', None, ''),             # stade, chalet, ski (29 s)
-    'allessya':     (CH + '/vm/02_allessya/clean_vmake.mp4', None, 'delogo=x=1:y=1:w=70:h=60'),  # papi, rouge, bureau (32 s)
-    'mamie':        (CH + '/vm/05_mamie/clean_vmake.mp4', None, ''),                            # mamie, rouge, gobelet (16 s)
-    'snowpal':      (CH + '/vm/08_snowpal/clean_vmake.mp4', None, 'delogo=x=1:y=1:w=70:h=60'),   # maman, bordeaux, vert (31 s)
-    'alessntials':  (CH + '/sources/09_source_Alessntials.mp4', None, ''),            # beige, boîte, plaid (25 s)
-    'moonycozy':    (CH + '/vm/07_moonycozy/clean_vmake.mp4', None, ''),                        # rose, avion, feu (13 s)
-    'thermique':    (CH + '/kit/bases/thermique.mp4', None, ''),                       # caméra thermique (3,6 s)
-    'norra09_bonnet': (CH + '/vm/09_ajouts/bonnet_1080.mp4', None, ''),   # bonnet rose, copines qui grelottent (1,72 s, 25 i/s)
-    'norra09_cafe':   (CH + '/vm/09_ajouts/cafe_1080.mp4', None, ''),     # collègues qui boivent leur café (1,28 s, 25 i/s)
-    'norra09_rue':    (CH + '/vm/09_rue/rue_1080.mp4', None, ''),         # rue enneigée, elle enfile le châle (2,64 s, 25 i/s)
+    'p01': (CH + '/vm/01/clean_vmake.mp4', None, ''),   # 01 Costco + rose avion/bureau/marché/feu (14,9 s, 30 i/s)
+    'p05': (CH + '/vm/05/clean_vmake.mp4', None, ''),   # 05 « ma femme a toujours froid », bordeaux (31,5 s, 25 i/s)
+    'p06': (CH + '/vm/06/clean_vmake.mp4', None, ''),   # 06 mamans gelées, rose roulé (18,6 s, 30 i/s)
+    'p09': (CH + '/vm/09/clean_vmake.mp4', None, ''),   # 09 people you love, beige (30,2 s, 30 i/s)
+    'p10': (CH + '/vm/10/clean_vmake.mp4', None, ''),   # 10 perfect gift, mamie fauteuil (28,1 s, 30 i/s)
+    'moony': ('/home/user/travail/CHALE/vm/07_moonycozy/clean_vmake.mp4', None, ''),  # avion rose (américaine), propre
+    # 15/12 : bases recolorées (couleurs de l'élève) et nettoyées
+    'tl': ('/home/user/travail/CH16/couleurs/01/clean_couleurs.mp4', None, ''),   # Thermallegs, rouge -> bordeaux (23,1 s)
+    'tp4': ('/home/user/travail/CH16/couleurs/03/clean_couleurs.mp4', None, ''),  # Thermalpant mamie + fille, 3 couleurs, boutons sans « 45 » (28,2 s)
+    'p08': (CH + '/vm/08/clean_vmake.mp4', None, ''),                            # Luvane tribunes, camel (33,2 s)
+    'g1': (CH + '/vm/g1/clean_vmake.mp4', None, ''),                              # MyVando maman voyageuse, crème (16,4 s)
+    'tp2': ('/home/user/travail/CH16/couleurs/05/clean_couleurs.mp4', None, ''),  # Thermalpant papi mamie, vert -> olive (28,7 s)
+    'sp': ('/home/user/travail/CH16/couleurs/snowpal/clean_couleurs.mp4', None, ''),  # snowpal (V5) nettoyé, menthe -> olive (31,1 s)
+    'a1': ('/home/user/travail/CH16/couleurs/a1/clean_couleurs.mp4', None, ''),   # Alyssa 1597326328745230 (28,2 s)
+    'a2': ('/home/user/travail/CH16/couleurs/a2/clean_couleurs.mp4', None, ''),               # Alyssa 1636685304240298 (30,2 s)
+    't6': ('/home/user/travail/CH16/couleurs/t6/clean_couleurs.mp4', None, ''),   # Thermalpant 1511914807513808, vrais clients : rouge -> bordeaux, camel -> beige, bouton rouge -> noir (21,3 s)
+    't11': ('/home/user/travail/CH16/couleurs/t11/clean_couleurs.mp4', None, ''),   # Thermalpant 1169965802293942, bureau + chien + olive ; rouge vif -> bordeaux (38,7 s)
+    'al17': ('/home/user/travail/CH16/couleurs/al17/clean_couleurs.mp4', None, ''),   # Alyssa 1787856428940050 (Vmake + boutons noirs), marché de Noël (26,9 s)
+    'nb10': ('/home/user/travail/CH16/couleurs/nb10/clean_couleurs.mp4', None, ''),   # Nonberry 1031996386610479 (Vmake + boutons noirs ; 4,37-7,5 = marque CozyKind, à couper) (25,0 s)
+    'sp17': ('/home/user/travail/CH16/couleurs/sp17/clean_couleurs.mp4', None, ''),  # SnowPal 1853560332447226 (sans texte ; boutons noirs suivis) (22,3 s)
+    'lv18': ('/home/user/travail/CH16/couleurs/lv18/clean_couleurs.mp4', [18, 0, 684, 1216], ''),  # Luvane 1454915969976109 (mention légale en bas recadrée ; boutons noirs) (24,2 s)
+    'sp19': ('/home/user/travail/CH16/couleurs/sp19/clean_couleurs.mp4', None, ''),  # SnowPal 1166423765726005 (sans texte ; boutons noirs suivis) (29,3 s)
+    'tl20': ('/home/user/travail/CH16/couleurs/tl20/clean_couleurs.mp4', None, ''),  # Thermallegs 1833887134480169 (0-14 s seulement : après, capuche) (26,9 s)
+    'ha14': ('/home/user/travail/CH16/couleurs/ha14/base1080.mp4', None, ''),  # House of Aspen 1176104654985516 (Vmake ; camel -> beige, rouge -> bordeaux ; bandeau « Livraison offerte / Chaud en 15 secondes » refait ; 9-10,57 gros plan bouton allumé, à couper) (14 s)
+    'mk10': ('/home/user/travail/CH16/couleurs/mk10/clean_couleurs.mp4', None, ''),
+    # 16/12 : pubs reçues de l'agent de recherche (sans Vmake : abonnement fini)
+    'n02': ('/home/user/travail/CH17/n02/base.mp4', None, ''),       # Norra 1059212360522302 (effaceur gratuit ; déjà en français) (32,5 s)
+    'g04': (CH + '/vm/g04/src.mp4', None, ''),               # GoldenAura 2970759473299364 (bandeau français d'origine gardé ; 25,2+ = écran promo, à couper) (26,9 s)
+    'th05': ('/home/user/travail/CH17/recu/05_Thermallegs_1722028042608314.mp4', None, ''),  # Thermallegs 1722028042608314 (aucun texte) (30,0 s)
+    'mo06': ('/home/user/travail/CH17/mo06/sans_citrouilles.mp4', None, ''),   # Monera 1866286034525713 (plans 8 et 10 coupés, citrouilles effacées ; bandeau italien -> "bandeau") (26,4 s)
+    'mo06src': (CH + '/vm/mo06/src.mp4', None, ''),
+    'lv07': ('/home/user/travail/CH17/lv07/base.mp4', [60, 0, 650, 1156], ''),   # Luvane 1493724589525438 (mention légale + compteur recadrés ; 31+ = « Get Yours Now », à couper) (34,3 s)
+    'dd09': ('/home/user/travail/CH17/dd09/base.mp4', None, ''),
+    # 16/12 soir : bases passées à l'IA de netteté (1080x1920) -> coordonnées des plans (cadre, filtre, bandeau) x1,5
+    'g04b': ('/home/user/travail/CH17/qualite/R35/g04_sans_logo.mp4', None, ''),   # g04 avec le logo du gobelet effacé (images 606-698)
+    'th05ia': ('/home/user/travail/CH17/ia/th05/base_ia.mp4', None, ''),
+    'mo10ia': ('/home/user/travail/CH17/ia/mo10/base_ia.mp4', None, ''),
+    'mo06ia': ('/home/user/travail/CH17/ia/mo06/base_ia.mp4', None, ''),
+    'dd09ia': ('/home/user/travail/CH17/ia/dd09/base_ia.mp4', None, ''),
+    'mo10': (CH + '/vm/mo10/src.mp4', None, ''),            # Monera 1421682363098672 (boîte blanche de sous-titres fixe 67-652 x 960-1071 -> "bandeau" + "bandeau_texte" ; rouge framboise et taupe évités) (66,5 s)     # Dodorado 2850379125358292 (effaceur gratuit) (37,5 s)  # McKie Rae 1023876057403638 (Vmake ; 0-3 s = carton « cozy scrub » + châles roses, à couper ; boutons verts -> noirs) (15,1 s)
 }
 MUSIQUES = {'noel': K + '/musique_el/noel.mp3', 'douce': K + '/musique_el/douce.mp3'}   # ElevenLabs Music
 for _m in list(MUSIQUES):   # copie rangée dans le dépôt : outils/montage-plans/musique/<nom>.mp3
@@ -122,7 +160,14 @@ def morceaux(ligne):
     return out
 
 
-def calque_texte(texte, pos, taille=76, y=None):
+def fond_du_plan(plan, p):
+    """clé facultative "fond" (plan entier et/ou plan par plan, le plan l'emporte) ; absente -> None (rendu inchangé)"""
+    if not plan.get('fond') and not p.get('fond'):
+        return None
+    return dict(plan.get('fond') or {}, **(p.get('fond') or {}))
+
+
+def calque_texte(texte, pos, taille=76, y=None, fond=None):
     im = Image.new('RGBA', (W, H), (0, 0, 0, 0))
     if not texte:
         return im
@@ -155,12 +200,23 @@ def calque_texte(texte, pos, taille=76, y=None):
     else:
         yc = int(y) if y is not None else {'haut': 330, 'milieu': 900, 'bas': 1460}.get(pos, 330)
     y0 = yc - hl * len(lignes) // 2
+    rects = []
     for k, l in enumerate(lignes):
         parts = morceaux(l)
         lw = sum(d.textlength(t, font=f) for t, _ in parts)
         x = (W - lw) / 2; y = y0 + k * hl
         bb = d.textbbox((x, y), ''.join(t for t, _ in parts), font=f)
-        d.rounded_rectangle((bb[0] - 30, y - 10, bb[0] + lw + 30, y + hl - 4), radius=26, fill=(0, 0, 0, 165))
+        rects.append((bb[0] - 30, y - 10, bb[0] + lw + 30, y + hl - 4))
+    if fond:   # (R39) un seul fond pour toutes les lignes, élargi à [x0, x1] (et [y0, y1] si donnés, en 1080x1920), opacité alpha
+        ech = (H / 1920) if F45 else 1.0
+        fx0 = min([r[0] for r in rects] + ([fond['x0']] if 'x0' in fond else []))
+        fx1 = max([r[2] for r in rects] + ([fond['x1']] if 'x1' in fond else []))
+        fy0 = min([r[1] for r in rects] + ([int(round(fond['y0'] * ech))] if 'y0' in fond else []))
+        fy1 = max([r[3] for r in rects] + ([int(round(fond['y1'] * ech))] if 'y1' in fond else []))
+        d.rounded_rectangle((fx0, fy0, fx1, fy1), radius=int(fond.get('rayon', 26)), fill=(0, 0, 0, int(fond.get('alpha', 165))))
+    else:
+        for r in rects:
+            d.rounded_rectangle(r, radius=26, fill=(0, 0, 0, 165))
     for k, l in enumerate(lignes):
         parts = morceaux(l)
         lw = sum(d.textlength(t, font=f) for t, _ in parts)
@@ -230,6 +286,76 @@ def calque_fin(lignes, bouton, yl=760, site='', offre='', appel='', garanties=''
     return im
 
 
+EMOJI = '/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf'
+_dims = {}
+
+
+def dims_base(base):
+    f = BASES[base][0]
+    if f not in _dims:
+        r = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height',
+                            '-of', 'csv=p=0', f], capture_output=True, text=True).stdout.strip().split(',')
+        _dims[f] = (int(r[0]), int(r[1]))
+    return _dims[f]
+
+
+def vers_sortie(base, p, x, y):
+    """Point (x, y) de la vidéo source -> position dans l'image de sortie (cadre, agrandissement, y45 ; zoom 1 seulement)."""
+    sw, sh = dims_base(base)
+    c = p.get('cadre') or BASES[base][1] or [0, 0, sw, sh]
+    s = max(W / c[2], H / c[3])
+    ox = (c[2] * s - W) / 2
+    oy = (c[3] * s - H) * (float(p.get('y45', 0.5)) if F45 else 0.5)
+    return (x - c[0]) * s - ox, (y - c[1]) * s - oy, s
+
+
+def est_emoji(ch):
+    return ord(ch) >= 0x2600 and ch not in '…'
+
+
+def calque_bandeau(base, p, cfg):
+    """Bandeau blanc (texte noir) posé exactement sur un bandeau d'origine fixe (ex. bandeau italien de Monera),
+    quel que soit le recadrage du plan. cfg : {"texte", "rect_src": [x0, y0, x1, y1], "taille" (px dans la source)}."""
+    im = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+    x0, y0, x1, y1 = cfg['rect_src']
+    X0, Y0, s = vers_sortie(base, p, x0, y0)
+    X1, Y1, _ = vers_sortie(base, p, x1, y1)
+    m = 3
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle((X0 - m, Y0 - m, X1 + m, Y1 + m), radius=int(cfg.get('rayon', 20) * s), fill=(255, 255, 255, 255))
+    taille = int(round(float(cfg.get('taille', 29)) * s))
+    f = police(taille)
+    fe = ImageFont.truetype(EMOJI, 109)
+    lignes = cfg['texte'].split('\n')
+    hl = int(taille * 1.25)
+    yt = (Y0 + Y1) / 2 - hl * len(lignes) / 2 - taille * 0.08
+    for k, l in enumerate(lignes):
+        l = l.replace('\ufe0f', '')
+        larg = sum(taille * 1.05 if est_emoji(ch) else d.textlength(ch, font=f) for ch in l.replace('**', ''))
+        l = l.replace('**', '\x01')
+        x = (X0 + X1) / 2 - larg / 2
+        y = yt + k * hl
+        gras = False
+        for ch in l:
+            if ch == '\x01':
+                gras = not gras
+                continue
+            if est_emoji(ch):
+                e = Image.new('RGBA', (136, 128), (0, 0, 0, 0))
+                ImageDraw.Draw(e).text((0, 0), ch, font=fe, embedded_color=True)
+                bb = e.getbbox()
+                if bb:
+                    e = e.crop(bb)
+                    t = int(taille * 0.95)
+                    e = e.resize((max(1, int(e.width * t / e.height)), t), Image.LANCZOS)
+                    im.alpha_composite(e, (int(x + taille * 0.05), int(y + taille * 0.12)))
+                x += taille * 1.05
+            else:
+                d.text((x, y), ch, font=f, fill=(150, 22, 44) if gras else (15, 15, 15))
+                x += d.textlength(ch, font=f)
+    return im
+
+
 def filtre_plan(base, p, duree_sortie):
     fichier, cadre, extra = BASES[base]
     fl = []
@@ -251,7 +377,8 @@ def filtre_plan(base, p, duree_sortie):
     else:
         fl.append('scale=%d:%d:flags=lanczos:force_original_aspect_ratio=increase' % (W, H))
         fl.append('crop=%d:%d:(iw-%d)/2:(ih-%d)*%s' % (W, H, W, H, y45))
-    fl.append('unsharp=5:5:0.7:3:3:0')
+    if not base.endswith('ia'):   # base déjà passée à l'IA de netteté (nom en ...ia) : pas de netteté en plus (halos)
+        fl.append('unsharp=5:5:0.7:3:3:0')
     return fichier, fl
 
 
@@ -340,9 +467,16 @@ def main():
         debuts.append(total)
         cal = os.path.join(tmp, 'c%02d.png' % i)
         if p.get('_fin'):
-            calque_fin(p.get('lignes', []), p.get('bouton', ''), p.get('y_lignes', 760), p.get('site', ''), p.get('offre', ''), p.get('appel', ''), p.get('garanties', ''), p.get('appel_taille', 60)).save(cal)
+            im = calque_fin(p.get('lignes', []), p.get('bouton', ''), p.get('y_lignes', 760), p.get('site', ''), p.get('offre', ''), p.get('appel', ''), p.get('garanties', ''), p.get('appel_taille', 60))
         else:
-            calque_texte(p.get('texte', ''), p.get('pos', 'haut'), int(p.get('taille', 76)), p.get('y')).save(cal)
+            im = calque_texte(p.get('texte', ''), p.get('pos', 'haut'), int(p.get('taille', 76)), p.get('y'), fond_du_plan(plan, p))
+        if plan.get('bandeau') and not p.get('sans_bandeau'):   # bandeau d'origine refait en français, sous les textes (assombri à la fin)
+            cfg = dict(plan['bandeau'])
+            if 'bandeau_texte' in p:   # bandeau qui change à chaque plan (sous-titres d'origine dans une boîte blanche fixe)
+                cfg['texte'] = p['bandeau_texte']
+            if cfg.get('texte'):
+                im = Image.alpha_composite(calque_bandeau(p['src'], p, cfg), im)
+        im.save(cal)
         s = os.path.join(tmp, 'p%02d.mp4' % i)
         total += rendre_plan(p, s, cal)
         morceaux_v.append(s)

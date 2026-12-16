@@ -93,3 +93,9 @@
   voix (0,52 -> 0,45), ou commencer le plan plus tôt dans la même scène. Et relancer `flash_fin_plan.py` sur le rendu.
 - Un défaut de la source (lumière ajoutée par l'IA, bouton sur un t-shirt) se corrige dans la base (outils/couleurs,
   gomme), pas en coupant le plan : une coupe peut être annulée par l'allongement.
+
+## v14 — 16/12/2026 (corrections de 5 pubs châle livrées : bandeau d'origine, fond élargi, bases IA)
+- Clé `"bandeau"` (plan JSON) : refait en français un bandeau d'origine fixe (boîte blanche de sous-titres italiens de Monera) à sa place exacte, quel que soit le cadre du plan (`vers_sortie`) ; `"bandeau_texte"` par plan, `"sans_bandeau"` pour un plan ou la fin. Vidéo 40 : la fin recadrée sur le haut (`cadre` + `sans_bandeau`) a fait disparaître une boîte grise vide au-dessus du bouton.
+- Clé `"fond"` (plan JSON ou plan) : un seul fond noir arrondi pour toutes les lignes, élargi à `x0`/`x1` (et `y0`/`y1`), opacité `alpha`. Vidéo 39 : `{"x0":96,"x1":984,"alpha":215}` couvre toute la largeur de l'ancien sous-titre effacé (le fond par ligne, trop étroit et transparent à 165, laissait voir le flou d'effacement). Sans la clé, rendu identique au pixel près.
+- Bases passées à l'IA de netteté : nom en `…ia` (ex. `mo10ia`), pas d'unsharp ajouté. Multiplier par 1,5 les coordonnées du plan faites sur la source 720x1280. Pour le bandeau, `rayon` est multiplié par l'échelle (1 sur une base 1080) : mettre `rayon: 30` pour garder l'arrondi d'avant.
+- Donner à l'IA de netteté la SOURCE hors des zones vraiment effacées (vidéo 39 : décor derrière les têtes, boîte aux lettres, branches, prise abîmés par des faux positifs de l'effaceur, remis depuis l'origine).

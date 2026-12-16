@@ -23,3 +23,7 @@ Test depuis le dépôt : `--seulement 479-520` sur la même pub → 42 images, O
 - Logo montagne + marque + petit logo du bas sur un gobelet bleu tenu en main (source images 639 à 700) : LaMa image par image, un rectangle par image qui suit le gobelet. Propre après vérification de chaque image zoomée 2 à 4 fois.
 - La détection automatique cadrait le logo seul et oubliait le début du mot à gauche (restes aux images 668 à 680, et le haut du logo à la 692). Agrandir le rectangle du côté du texte, puis revérifier chaque image.
 - La source répète certaines images (doublons) : leur donner EXACTEMENT le même rectangle, sinon l'effacement scintille.
+
+## 16/12/2026 (soir) : lettres sur un plateau en bois uni (pub Thermallegs, vidéo 36)
+- Sur une surface unie et floue (bois du plateau), LaMa recrée des lettres fantômes différentes à chaque image (scintillement). Mieux : un dégradé lisse calculé sur le bois juste autour (polynôme de degré 2 ajusté sur un anneau autour du masque, en excluant les zones claires et le tricot), fondu au bord du masque : propre et stable.
+- Police Poppins : pas de caractères chinois. Écrire « AI生成 » sur une image de contrôle donne des carrés vides : écrire « AI ».

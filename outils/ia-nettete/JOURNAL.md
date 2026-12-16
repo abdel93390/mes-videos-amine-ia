@@ -26,3 +26,7 @@
 - Mesuré ce jour (720x1280 -> 1080x1920, int8, 4 cœurs) : calibration int8 12 min (gardée dans `<sortie>_int8.xml`, réutilisée en cas de relance), puis environ 10 min par morceau de 1000 images.
 - Redémarrage du conteneur en plein calcul : les morceaux finis restent, seul le morceau en cours (`.part.mp4`) est à refaire ; relancer la même commande.
 - Sans perte en 1080 : 1,48 Go par morceau de 1000 images (24 Go pour 8 min 23), 14 min pour le 1er morceau (chargement compris). Recoller les morceaux en un seul fichier doublerait la place (48 Go) : option `--sans-assemblage` (écrit seulement `liste.txt`) ; `karaoke_fond_sombre.py` lit directement cette liste comme base (testé sur une liste de 2 morceaux : lecture continue d'un morceau à l'autre).
+
+## 16/12/2026 (soir) : relancer sur une base modifiée
+- `agrandir_rapide.py` reprend depuis `<sortie>_morceaux/`. Après avoir changé la base d'entrée, effacer ce dossier (ou prendre un autre nom de sortie), sinon les anciens morceaux sont repris sans le dire.
+- Durées mesurées (4 cœurs, base 720x1280 -> 1080x1920, `--int8`) : 787 à 1121 images en 9 à 15 min quand rien d'autre ne tourne.
