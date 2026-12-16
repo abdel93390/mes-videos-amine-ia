@@ -84,3 +84,7 @@ Demande de l'élève : « est-ce que tu peux supprimer les sous-titres ? » (auc
 
 ## 16/12/2026 : effacer_en_morceaux.sh, collage final corrigé
 Avec un dossier donné en chemin relatif (ex. `vm/n02/morceaux`), le collage final échouait (« Impossible to open vm/n02/morceaux/vm/n02/morceaux/clean_000000.mp4 ») : ffmpeg lit les chemins de liste.txt à partir du dossier de la liste. La liste ne contient plus que les noms des morceaux. Tous les morceaux étaient faits : le collage à la main avait donné les 975 images. Mesuré le même jour (Norra 1059212360522302, 720x1280, `--jaune --largeur-max 0`, morceaux de 250 images) : 12 à 13 min par morceau quand la machine est libre, 35 min quand 5 rendus tournent à côté.
+
+## 16/12/2026 : deux limites vues sur Dodorado 2850379125358292 (720x1280, sous-titres blancs + émojis)
+- Un mot blanc posé sur un fond très sombre (« cozy » sur un pantalon noir, images 185 à 204) n'a pas été vu : effacé ensuite avec outils/effacer-objets (rect, marge 4). Après l'effaceur, toujours balayer les plans utilisés à la recherche de lettres blanches restantes.
+- Un objet caché sous les sous-titres (batterie sur une table) ressort déformé, avec un saut de forme d'une image à l'autre. Caméra fixe : la vraie bande de table a été recollée depuis une image du même plan sans sous-titre. Les émojis en couleur restent toujours : les effacer avec outils/effacer-objets.
