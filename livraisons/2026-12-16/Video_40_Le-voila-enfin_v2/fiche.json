@@ -1,0 +1,28 @@
+{
+ "video": "Video_40",
+ "plans": "R40_le_voila",
+ "origine": "pub Monera (Italie) 1421682363098672 : 25 000 vues, environ 19 $/jour, sous tes critères (moins de 400 000 vues et moins de 70 €/jour) : prise pour ses images neuves",
+ "bilan": {
+  "duree_source_s": 66.5,
+  "vmake_s": 0,
+  "caracteres_elevenlabs_environ": 452,
+  "voix": "Claire (ElevenLabs)",
+  "replicate_appels": 0,
+  "reprises": 0,
+  "problemes": [
+   "Boîte blanche des sous-titres italiens recouverte par une boîte blanche en français",
+   "Plans aux châles framboise et taupe retirés : seulement beige, camel et vert olive",
+   "Offre « -40 % » cachée sur l'écran de fin",
+   "Boutons gardés comme dans la pub d'origine (voyant rouge)",
+   "Châle camel (plus foncé que ton beige) sur plusieurs plans : bureau, cuisine, batterie, fin"
+  ],
+  "caracteres_elevenlabs_v2": 0,
+  "ia_nettete": "Real-ESRGAN general-x4v3 sur toute la base",
+  "corrections_v2": [
+   "Fin (0:24,3-0:28,0) : boîte grise vide au-dessus de « Je commande » retirée (fin recadrée sur le haut de l'image)",
+   "Plan du bouton (0:15,4-0:16,7) : prise verte rejouée en miroir remplacée par le châle bordeaux, le doigt allume le bouton (même voix)",
+   "Toute la vidéo : base passée à l'IA de netteté (maille et visages plus nets, sans halo)"
+  ]
+ },
+ "version": "v2 (corrigée le 16/12/2026)"
+}

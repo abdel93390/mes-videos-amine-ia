@@ -1,0 +1,6 @@
+Contrôle Video_40 v2 (2026-12-16 19:35 UTC)
+Format : 1080x1920, 27,97 s, 839 images
+Video_40_Le-voila-enfin_v2.mp4 : aucun flash (v1)
+Son : I:         -14.0 LUFS
+Son : Peak:       -1.8 dBFS
+Planche 1 image par seconde regardée : aucun reste de texte italien, aucune boîte grise, aucun flou d'effacement.
