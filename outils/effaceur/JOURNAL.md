@@ -88,3 +88,9 @@ Avec un dossier donné en chemin relatif (ex. `vm/n02/morceaux`), le collage fin
 ## 16/12/2026 : deux limites vues sur Dodorado 2850379125358292 (720x1280, sous-titres blancs + émojis)
 - Un mot blanc posé sur un fond très sombre (« cozy » sur un pantalon noir, images 185 à 204) n'a pas été vu : effacé ensuite avec outils/effacer-objets (rect, marge 4). Après l'effaceur, toujours balayer les plans utilisés à la recherche de lettres blanches restantes.
 - Un objet caché sous les sous-titres (batterie sur une table) ressort déformé, avec un saut de forme d'une image à l'autre. Caméra fixe : la vraie bande de table a été recollée depuis une image du même plan sans sous-titre. Les émojis en couleur restent toujours : les effacer avec outils/effacer-objets.
+
+## 16/12/2026 (soir) : contrôle image par image de la Dodorado livrée (l'élève voit « des flous, des traces »)
+- **2 images oubliées** au début d'un sous-titre (images 926-927 de la base) : le texte anglais réapparaît en flash. Contrôler aussi la 1re et la dernière image de chaque sous-titre.
+- **Faux positifs hors du texte** : des objets fins et contrastés ont été pris pour du texte, même sur des images sans sous-titre (branches d'arbre qui scintillent, boîte aux lettres écrasée en tache noire, prise USB blanche et anse de tasse, portant de vêtements derrière des têtes). Contrôler aussi les images SANS sous-titre et hors de la bande, et y remettre l'image d'origine.
+- **Fond baveux sur un décor à motif** (tapis, 4 s) : le motif inventé saute à chaque changement de sous-titre. Caméra fixe : prendre le vrai tapis dans les images sans sous-titre du même plan (outils/fond-temporel ou fond-reel), LaMa seulement sur ce qui bouge.
+- Un fond sombre de sous-titres trop étroit ou trop transparent (65 %) laisse voir environ 35 % de la zone refaite : le prévoir aussi large que l'ancien sous-titre et plus opaque.
