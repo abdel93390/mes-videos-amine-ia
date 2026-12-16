@@ -18,3 +18,8 @@ Test depuis le dépôt : `--seulement 479-520` sur la même pub → 42 images, O
 - Zone trop étroite : la citrouille de la boîte allait jusqu'à x≈149 et la zone s'arrêtait à x=130 ; elle est restée entière aux images 422 à 431, puis un filtre l'a assombrie en bloc noir. Mesurer le bord de l'objet sur la SOURCE, à son plus grand, et prendre 10 à 20 px de plus.
 - Filigrane « AI生成 » : avec la zone [586-686], un crochet du cadre restait (le cadre va jusqu'à x≈694). Prendre le cadre entier, plus la marge.
 - Méthode `fixe` : le recalage mesure le mouvement dans une fenêtre autour de la zone. Si cette fenêtre contient un bandeau d'origine immobile, il trouve « aucun mouvement », et la pièce collée glisse sur le mur qui bouge (joints de briques cassés, jusqu'à 15 px). Prendre une fenêtre sans le bandeau, ou passer en méthode `image`.
+
+## 16/12/2026 (soir) : logo d'un gobelet qui bouge (pub GoldenAura, vidéo 35)
+- Logo montagne + marque + petit logo du bas sur un gobelet bleu tenu en main (source images 639 à 700) : LaMa image par image, un rectangle par image qui suit le gobelet. Propre après vérification de chaque image zoomée 2 à 4 fois.
+- La détection automatique cadrait le logo seul et oubliait le début du mot à gauche (restes aux images 668 à 680, et le haut du logo à la 692). Agrandir le rectangle du côté du texte, puis revérifier chaque image.
+- La source répète certaines images (doublons) : leur donner EXACTEMENT le même rectangle, sinon l'effacement scintille.
