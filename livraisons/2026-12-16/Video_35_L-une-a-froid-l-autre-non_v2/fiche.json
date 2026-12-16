@@ -1,0 +1,28 @@
+{
+ "video": "Video_35",
+ "plans": "R35_une_a_froid",
+ "origine": "pub The Golden Aura Co (France) 2970759473299364 : 20 000 vues, environ 17 $/jour, sous tes critères (moins de 400 000 vues et moins de 70 €/jour) : prise pour ses images neuves",
+ "bilan": {
+  "duree_source_s": 26.9,
+  "vmake_s": 0,
+  "caracteres_elevenlabs_environ": 352,
+  "voix": "Claire (ElevenLabs)",
+  "replicate_appels": 0,
+  "reprises": 0,
+  "problemes": [
+   "Bandeau français du haut gardé (« Le cadeau parfait pour celle qui a toujours froid… »)",
+   "Boîte avec la marque « CozyKind » coupée",
+   "Écran de fin « 2 achetés = 1 offert » coupé",
+   "Plan du poncho marron lisse (pas ta couleur ni ta maille) retiré",
+   "Châle beige un peu plus foncé que ton crème (couleur de la pub d'origine)",
+   "À vérifier : petit logo (montagne) sur le gobelet bleu de la fin, assombri sous le texte"
+  ],
+  "caracteres_elevenlabs_v2": 0,
+  "corrections_v2": [
+   "Fin (0:20,0-0:22,6) : logo montagne, marque et petit logo du gobelet bleu effacés (LaMa, image par image)",
+   "Phrase du haut et son cadre flou laissés comme avant (choix de l'élève)",
+   "Pas d'IA de netteté (source trop compressée : maille en vers)"
+  ]
+ },
+ "version": "v2 (corrigée le 16/12/2026)"
+}

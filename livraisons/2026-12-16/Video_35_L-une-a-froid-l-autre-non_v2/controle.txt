@@ -1,0 +1,7 @@
+Contrôle Video_35 v2 (2026-12-16 20:03 UTC)
+stream|width=1080|height=1920|nb_frames=679
+stream|nb_frames=1059
+Video_35_L-une-a-froid-l-autre-non_v2.mp4 : aucun flash (v1)
+Son : I:         -14.1 LUFS
+Son : Peak:       -1.7 dBFS
+Images 0 à 513 identiques à la version 1 ; plan du gobelet vérifié image par image (62 images).
