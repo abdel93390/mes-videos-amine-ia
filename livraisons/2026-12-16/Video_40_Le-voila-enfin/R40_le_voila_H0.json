@@ -1,0 +1,122 @@
+{
+ "nom": "R40_le_voila_H0",
+ "musique": "douce",
+ "accroche": 1,
+ "plans": [
+  {
+   "src": "mo10",
+   "debut": 20.12,
+   "fin": 23.07,
+   "voix": "Le voilà enfin : le châle qui chauffe.",
+   "bandeau_texte": "Le voilà enfin :\nle châle qui **chauffe**",
+   "texte": ""
+  },
+  {
+   "src": "mo10",
+   "debut": 13.7,
+   "fin": 16.78,
+   "voix": "Livraison offerte, et trente jours pour changer d'avis.",
+   "bandeau_texte": "Livraison offerte, et **30 jours**\npour changer d'avis",
+   "texte": ""
+  },
+  {
+   "src": "mo10",
+   "debut": 26.65,
+   "fin": 31.15,
+   "voix": "Tout doux, avec sa polaire grise, il chauffe la poitrine et le dos.",
+   "bandeau_texte": "Tout doux, il chauffe\n**poitrine et dos**",
+   "texte": ""
+  },
+  {
+   "src": "mo10",
+   "debut": 36.9,
+   "fin": 38.11,
+   "voix": "La batterie se range ici, dans la poche.",
+   "bandeau_texte": "La batterie,\ndans la **poche**",
+   "texte": "",
+   "vitesse": 0.9,
+   "voix_plans": 2
+  },
+  {
+   "src": "mo10",
+   "debut": 23.27,
+   "fin": 24.51,
+   "vitesse": 0.9,
+   "bandeau_texte": "La batterie,\ndans la **poche**",
+   "texte": ""
+  },
+  {
+   "src": "mo10",
+   "debut": 40.03,
+   "fin": 42.15,
+   "voix": "Un clic, et tu sens la chaleur. Trois niveaux au choix.",
+   "bandeau_texte": "Un clic, et tu sens\nla **chaleur**",
+   "texte": "",
+   "voix_plans": 2
+  },
+  {
+   "src": "mo10",
+   "debut": 16.87,
+   "fin": 18.2,
+   "bandeau_texte": "Un clic, et tu sens\nla **chaleur**",
+   "texte": ""
+  },
+  {
+   "src": "mo10",
+   "debut": 44.9,
+   "fin": 49.45,
+   "voix": "Au bureau, en voiture, au match des enfants : les mains libres.",
+   "bandeau_texte": "Au bureau, en voiture,\n**au match**",
+   "texte": ""
+  },
+  {
+   "src": "mo10",
+   "debut": 63.8,
+   "fin": 64.65,
+   "voix": "C'est le cadeau parfait pour ceux qui ont toujours froid.",
+   "bandeau_texte": "Le cadeau parfait pour qui\na **toujours froid**",
+   "texte": "",
+   "vitesse": 0.85,
+   "voix_plans": 3
+  },
+  {
+   "src": "mo10",
+   "debut": 44.16,
+   "fin": 44.81,
+   "bandeau_texte": "Le cadeau parfait pour qui\na **toujours froid**",
+   "texte": ""
+  },
+  {
+   "src": "mo10",
+   "debut": 49.53,
+   "fin": 50.85,
+   "bandeau_texte": "Le cadeau parfait pour qui\na **toujours froid**",
+   "texte": ""
+  }
+ ],
+ "bandeau": {
+  "texte": "",
+  "rect_src": [
+   66,
+   959,
+   653,
+   1072
+  ],
+  "taille": 27,
+  "rayon": 16
+ },
+ "fin": {
+  "lignes": [],
+  "appel": "Commandez dès maintenant\nsi vous voulez éviter\nd'avoir **froid**\npendant l'hiver",
+  "appel_taille": 66,
+  "bouton": "Je commande",
+  "site": "velyzio.com",
+  "y_lignes": 1450,
+  "voix": "Commandez dès maintenant si vous voulez éviter d'avoir froid pendant l'hiver.",
+  "src": "mo10",
+  "debut": 10.19,
+  "fin": 13.61,
+  "vitesse": 0.92,
+  "bandeau_texte": " "
+ }
+}
