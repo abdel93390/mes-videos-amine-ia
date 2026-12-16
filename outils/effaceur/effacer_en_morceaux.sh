@@ -33,7 +33,7 @@ done
 faits=$(ls "$D"/clean_0*.mp4 2>/dev/null | wc -l); total=$(( (NB+T-1)/T ))
 echo "travailleur $$ arrêté $(TZ=Europe/Paris date +%H:%M) ; morceaux faits : $faits/$total"
 if [ "$faits" -eq "$total" ] && [ ! -f "$D/clean.mp4" ] && ! ls "$D"/*.lock >/dev/null 2>&1; then
-  ls "$D"/clean_0*.mp4 | sed "s/.*/file '&'/" > "$D/liste.txt"
+  (cd "$D" && ls clean_0*.mp4) | sed "s/.*/file '&'/" > "$D/liste.txt"   # noms seuls : ffmpeg lit les chemins à partir du dossier de la liste (bug du 16/12 avec un dossier relatif)
   ffmpeg -v error -y -f concat -safe 0 -i "$D/liste.txt" -c copy "$D/clean.mp4"
   echo "collé : $D/clean.mp4 ($(ffprobe -v error -count_packets -select_streams v:0 -show_entries stream=nb_read_packets -of csv=p=0 "$D/clean.mp4") images sur $NB)"
 fi

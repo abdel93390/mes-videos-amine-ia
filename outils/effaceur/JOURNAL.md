@@ -81,3 +81,6 @@ Demande de l'élève : « est-ce que tu peux supprimer les sous-titres ? » (auc
 - Morceau sans sous-titre (carte de fin, 15000-15085) : l'effaceur s'arrête sur « AUCUN sous-titre » ; les images sont reprises telles quelles dans le même format (crf 16, passage en RVB comme l'effaceur), sinon le collage sans recompression échoue.
 - Raccords entre morceaux regardés (3999/4000, 9999/10000, 14999/15000) : invisibles. Décodage complet sans erreur.
 - Test de l'outil rangé : 2 morceaux de 30 images avec sous-titres (texte effacé 30/30 et 30/30) et 2 sans sous-titre (repris tels quels), collés : 60 images sur 60.
+
+## 16/12/2026 : effacer_en_morceaux.sh, collage final corrigé
+Avec un dossier donné en chemin relatif (ex. `vm/n02/morceaux`), le collage final échouait (« Impossible to open vm/n02/morceaux/vm/n02/morceaux/clean_000000.mp4 ») : ffmpeg lit les chemins de liste.txt à partir du dossier de la liste. La liste ne contient plus que les noms des morceaux. Tous les morceaux étaient faits : le collage à la main avait donné les 975 images. Mesuré le même jour (Norra 1059212360522302, 720x1280, `--jaune --largeur-max 0`, morceaux de 250 images) : 12 à 13 min par morceau quand la machine est libre, 35 min quand 5 rendus tournent à côté.
