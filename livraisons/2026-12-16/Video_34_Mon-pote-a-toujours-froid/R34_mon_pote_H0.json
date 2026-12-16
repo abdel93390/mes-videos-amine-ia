@@ -1,0 +1,96 @@
+{
+ "nom": "R34_mon_pote_H0",
+ "musique": "noel",
+ "accroche": 1,
+ "plans": [
+  {
+   "src": "n02",
+   "debut": 0,
+   "fin": 4.25,
+   "voix": "Mon pote a toujours froid… alors je lui ai offert ça !",
+   "texte": "Mon pote a\n**toujours froid**…\nalors je lui ai offert **ÇA** !",
+   "y": 290,
+   "y45": 0
+  },
+  {
+   "src": "n02",
+   "debut": 4.3,
+   "fin": 7.25,
+   "voix": "Il te faut Lové-a, le châle chauffant.",
+   "texte": "Il te faut\n**ça**",
+   "y": 1650,
+   "y45": 0
+  },
+  {
+   "src": "n02",
+   "debut": 8.13,
+   "fin": 10.18,
+   "voix": "Maille douce dehors, polaire dedans.",
+   "texte": "Maille douce dehors,\n**polaire** dedans",
+   "y": 1650,
+   "vitesse": 0.85
+  },
+  {
+   "src": "n02",
+   "debut": 10.233,
+   "fin": 12.58,
+   "voix": "Trois niveaux de chaleur.",
+   "texte": "**3 niveaux**\nde chaleur",
+   "y": 1650
+  },
+  {
+   "src": "n02",
+   "debut": 12.633,
+   "fin": 16.38,
+   "voix": "Chaud en quinze secondes, sur la nuque et le dos.",
+   "texte": "Chaud en\n**15 secondes**",
+   "y": 1650,
+   "y45": 0
+  },
+  {
+   "src": "n02",
+   "debut": 16.433,
+   "fin": 19.517,
+   "voix": "Dehors, ou en voiture le matin.",
+   "texte": "Dehors ou\nen **voiture**",
+   "y": 1650
+  },
+  {
+   "src": "n02",
+   "debut": 19.567,
+   "fin": 21.65,
+   "voix": "En télétravail, les mains libres.",
+   "texte": "En **télétravail**,\nmains libres",
+   "y": 1650
+  },
+  {
+   "src": "n02",
+   "debut": 24.067,
+   "fin": 25.85,
+   "voix": "Et il ne glisse jamais.",
+   "texte": "Il ne **glisse**\njamais",
+   "y": 1650
+  },
+  {
+   "src": "n02",
+   "debut": 25.9,
+   "fin": 29.4,
+   "voix": "Et le soir, au fond du canapé devant tes séries.",
+   "texte": "Le soir, devant\ntes **séries**",
+   "y": 1650
+  }
+ ],
+ "fin": {
+  "lignes": [],
+  "appel": "Commandez dès maintenant\nsi vous voulez éviter\nd'avoir **froid**\npendant l'hiver",
+  "appel_taille": 66,
+  "bouton": "Je commande",
+  "site": "velyzio.com",
+  "y_lignes": 1450,
+  "voix": "Commandez dès maintenant si vous voulez éviter d'avoir froid pendant l'hiver.",
+  "src": "n02",
+  "debut": 29.4,
+  "fin": 32.43,
+  "vitesse": 0.78
+ }
+}

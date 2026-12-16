@@ -1,0 +1,23 @@
+{
+ "video": "Video_34",
+ "plans": "R34_mon_pote",
+ "origine": "pub Norra Maison (France) 1059212360522302 : 161 000 vues, environ 103 €/jour",
+ "bilan": {
+  "duree_source_s": 32.5,
+  "vmake_s": 0,
+  "caracteres_elevenlabs_environ": 414,
+  "voix": "Claire (ElevenLabs)",
+  "replicate_appels": 0,
+  "reprises": 0,
+  "problemes": [
+   "Sous-titres d'origine effacés (outil gratuit), émojis et mot « commander » effacés",
+   "Accroche écrite en haut, à la place du texte d'origine (il cachait les yeux de l'homme)",
+   "Boîte au fantôme dessiné (Halloween) coupée",
+   "Lumière bleue d'un bouton passée en rouge, comme sur les autres plans (seule la teinte change)",
+   "Châle camel (plus foncé que ton beige) sur les plans voiture, télétravail et canapé",
+   "Au début, la capuche grise est celle du sweat de l'homme, pas du châle",
+   "Vmake refusé (abonnement VIP plus actif) : sous-titres effacés avec l'outil gratuit, émojis avec effacer-objets",
+   "pubs 01 (= Video_26) et 03 (= CH6) déjà faites : pas refaites ; 08 écartée (capuche)"
+  ]
+ }
+}
