@@ -1,0 +1,90 @@
+{
+ "nom": "R37_moi_non_H0",
+ "musique": "noel",
+ "accroche": 1,
+ "plans": [
+  {
+   "src": "mo06",
+   "debut": 0,
+   "fin": 3.28,
+   "voix": "Elle a froid… moi, non.",
+   "texte": "Elle a **froid**…\nmoi, **non**",
+   "y": 1650,
+   "y45": 0.3
+  },
+  {
+   "src": "mo06",
+   "debut": 3.333,
+   "fin": 6.42,
+   "voix": "Un clic, et la chaleur arrive en quinze secondes.",
+   "texte": "Un **clic**, et\nla chaleur arrive",
+   "y": 1650,
+   "y45": 0.3,
+   "vitesse": 0.95
+  },
+  {
+   "src": "mo06",
+   "debut": 6.467,
+   "fin": 10.017,
+   "voix": "Les mains libres pour tenir ton café chaud.",
+   "texte": "**Mains libres**\npour ton café",
+   "y": 1650,
+   "y45": 0.3
+  },
+  {
+   "src": "mo06",
+   "debut": 10.067,
+   "fin": 12.917,
+   "voix": "Trois niveaux de chaleur, du doux au très chaud.",
+   "texte": "**3 niveaux**\nde chaleur",
+   "y": 1650,
+   "y45": 0.3,
+   "vitesse": 0.9,
+   "filtre": "split[c1][c2];[c2]crop=47:46:'383+(-0.0136*(1+27*t)+0.00105*(1+27*t)*(1+27*t))':'90+(0.305*(1+27*t)-0.00161*(1+27*t)*(1+27*t))',format=yuva444p,geq=lum='p(X,Y)':cb='p(X,Y)':cr='p(X,Y)':a='255*min(1,(min(X,W-1-X)+1)/5)*min(1,(Y+1)/6)'[c3];[c1][c3]overlay='501+(-0.0136*(1+27*t)+0.00105*(1+27*t)*(1+27*t))':'90+(0.305*(1+27*t)-0.00161*(1+27*t)*(1+27*t))':format=yuv444"
+  },
+  {
+   "src": "mo06",
+   "debut": 13.745,
+   "fin": 15.917,
+   "voix": "Maille gaufrée dehors, polaire dedans.",
+   "texte": "**Maille gaufrée**,\npolaire dedans",
+   "y": 1650,
+   "y45": 0.3,
+   "vitesse": 0.8,
+   "filtre": "split[b1][b2];[b2]crop=64:122:88:270,split[p1][p2];[p1]hue=s=0,eq=brightness=-0.28,format=rgba[dk];[p2]format=rgba,geq=r='r(X,Y)':g='g(X,Y)':b='b(X,Y)':a='255-clip((r(X,Y)-b(X,Y)-if(lt(T,2.2),26,70))*6,0,255)'[ky];[dk][ky]overlay=format=rgb[pa];[b1][pa]overlay=88:270"
+  },
+  {
+   "src": "mo06",
+   "debut": 15.967,
+   "fin": 20.08,
+   "voix": "Le zip devant : il tient tout seul, il ne glisse pas.",
+   "texte": "Le **zip** devant,\nil ne glisse pas",
+   "y": 1650,
+   "y45": 0.3
+  }
+ ],
+ "bandeau": {
+  "texte": "Le cadeau parfait pour ceux\nqui ont toujours froid… ❄️🎁",
+  "rect_src": [
+   60,
+   136,
+   660,
+   256
+  ],
+  "taille": 32
+ },
+ "fin": {
+  "lignes": [],
+  "appel": "Commandez dès maintenant\nsi vous voulez éviter\nd'avoir **froid**\npendant l'hiver",
+  "appel_taille": 66,
+  "bouton": "Je commande",
+  "site": "velyzio.com",
+  "y_lignes": 1450,
+  "voix": "Commandez dès maintenant si vous voulez éviter d'avoir froid pendant l'hiver.",
+  "src": "mo06",
+  "debut": 0.2,
+  "fin": 3.28,
+  "y45": 0.3,
+  "vitesse": 0.88
+ }
+}
