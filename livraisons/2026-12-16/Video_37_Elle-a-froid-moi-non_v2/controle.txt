@@ -1,0 +1,7 @@
+Contrôle Video_37 v2 (2026-12-16 20:28 UTC)
+Format : 1080x1920, 23,58 s, 706 images
+Video_37_Elle-a-froid-moi-non_v2.mp4 : aucun flash (v1)
+Son : I:         -14.0 LUFS
+Son : Peak:       -1.8 dBFS
+Planche 1 image par seconde regardée : aucune citrouille, aucun bloc noir, aucun reste du filigrane.
+Reste visible : fond brun un peu mou dans la boîte et à la porte (endroits des citrouilles effacées) ; logo du bonnet et bandeau sous le voile de fin non traités (non demandés).

@@ -1,0 +1,32 @@
+{
+ "video": "Video_37",
+ "plans": "R37_moi_non",
+ "origine": "pub Monera (Italie) 1866286034525713 : 1 400 000 vues, environ 853 $/jour (la meilleure du lot)",
+ "bilan": {
+  "duree_source_s": 33.3,
+  "vmake_s": 0,
+  "caracteres_elevenlabs_environ": 331,
+  "voix": "Claire (ElevenLabs)",
+  "replicate_appels": 0,
+  "reprises": 0,
+  "problemes": [
+   "Citrouilles d'Halloween effacées (cheminée, boîte, porte)",
+   "Plans du porche (sac d'Halloween) et de la table coupés",
+   "Titre italien remplacé par un bandeau français",
+   "Petit filigrane « AI » effacé",
+   "Étiquette italienne de la boîte coupée",
+   "Boutons gardés comme dans la pub d'origine (lumière rouge, symbole marche/arrêt)",
+   "À vérifier : plan de la boîte, une citrouille assombrie au bord gauche pendant 0,4 s"
+  ],
+  "caracteres_elevenlabs_v2": 0,
+  "ia_nettete": "Real-ESRGAN general-x4v3 (base mo06ia)",
+  "corrections_v2": [
+   "Bloc noir (citrouille assombrie) dans la boîte 0:13,6-0:14,0 et liseré rouge 0:14,0-0:15,9 retirés (base refaite depuis l'origine, filtres retirés)",
+   "Restes du cadre du filigrane « AI » effacés 0:10,1-0:20,0",
+   "Tache sombre de la porte, briques du manteau qui glissaient, liseré orange au bord gauche corrigés",
+   "Lettres du sac noir et étiquettes des cartons effacées 0:15,9-0:20,0",
+   "IA de netteté sur toute la vidéo"
+  ]
+ },
+ "version": "v2 (corrigée le 16/12/2026)"
+}
