@@ -56,6 +56,7 @@ Lire le `LISEZMOI.md` d'un outil avant de l'utiliser ; noter chaque essai dans s
 | Musique de fond et bruitages faits maison (aucun droit), sous la voix | `outils/habillage-sonore/` |
 | Pub montée à partir de plusieurs vidéos (plans dans l'ordre voulu, textes, voix off ElevenLabs en cache sans repayer, écran de fin avec phrase d'appel dite et écrite, débuts différents « approches », versions 3:4 et 4:5, comparatif « origine, concurrent, approches 1-2-3 » côte à côte) | `outils/montage-plans/` |
 | Un mot mal dit (à l'anglaise…) dans une vidéo finie : remplacé sans toucher à la musique ; mot seul lu à l'anglaise par ElevenLabs → l'écrire à la française (« Bètrave ? ») | `outils/son/remplacer_mot.py` |
+| Objet à enlever du décor (citrouilles d'Halloween, sac imprimé, filigrane « AI生成 ») : effacé gratuitement par LaMa, recollé sur chaque image si la caméra est fixe | `outils/effacer-objets/` |
 
 ## Lien Instagram (Reel) envoyé à la place du fichier
 L'élève préfère que je récupère la vidéo moi-même : le lui proposer, et attendre son accord écrit dans la conversation. Alors : `pip install --user yt-dlp`, puis `python3 -m yt_dlp --no-playlist -f "bv*+ba/b" --merge-output-format mp4 -o "<dossier vide>/reel.%(ext)s" "<lien>"` (marché le 27/11/2026 sans connexion Instagram). Si la vérification de sécurité de la session bloque quand même, ne pas contourner : lui expliquer comment télécharger la vidéo et l'envoyer avec le bouton « + ».
