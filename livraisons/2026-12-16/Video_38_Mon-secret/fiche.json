@@ -1,0 +1,20 @@
+{
+ "video": "Video_38",
+ "plans": "R38_mon_secret",
+ "origine": "pub Luvane (anglais) 1493724589525438 : environ 62 $/jour, juste sous tes critères (moins de 400 000 vues et moins de 70 €/jour) : prise pour ses images neuves",
+ "bilan": {
+  "duree_source_s": 34.3,
+  "vmake_s": 0,
+  "caracteres_elevenlabs_environ": 364,
+  "voix": "Claire (ElevenLabs)",
+  "replicate_appels": 0,
+  "reprises": 0,
+  "problemes": [
+   "Avertissement légal du bas et compteur caché (recadrage)",
+   "Boîte de marque, châle rouge et fin « Get Yours Now » coupés",
+   "Rectangle flou au-dessus du bouton (texte effacé par le concurrent) refait avec la vraie maille",
+   "Boutons gardés comme dans la pub d'origine (lumière rouge, symbole marche/arrêt)",
+   "Plan « sous la couette » : châle camel (plus foncé que ton beige)"
+  ]
+ }
+}
