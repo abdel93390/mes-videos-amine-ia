@@ -1,0 +1,89 @@
+{
+ "nom": "R35_une_a_froid_H0",
+ "musique": "noel",
+ "accroche": 1,
+ "plans": [
+  {
+   "src": "g04",
+   "debut": 0,
+   "fin": 3.55,
+   "voix": "L'une a froid, l'autre non. Son secret ? Ce châle.",
+   "texte": "L'une a **froid**,\nl'autre **non**",
+   "y": 1650
+  },
+  {
+   "src": "g04",
+   "debut": 3.6,
+   "fin": 4.883,
+   "voix": "Un bouton…",
+   "texte": "Un **bouton**…",
+   "y": 1650
+  },
+  {
+   "src": "g04",
+   "debut": 4.933,
+   "fin": 7.35,
+   "voix": "et la chaleur arrive en quinze secondes.",
+   "texte": "…et la chaleur\n**arrive**",
+   "y": 1650,
+   "vitesse": 0.94
+  },
+  {
+   "src": "g04",
+   "debut": 7.9,
+   "fin": 9.817,
+   "voix": "Maille gaufrée dehors, polaire toute douce dedans.",
+   "texte": "**Maille gaufrée**,\npolaire dedans",
+   "y": 1650,
+   "vitesse": 0.8,
+   "voix_plans": 2
+  },
+  {
+   "src": "g04",
+   "debut": 12.15,
+   "fin": 12.95,
+   "vitesse": 0.9,
+   "texte": "**Maille gaufrée**,\npolaire dedans",
+   "y": 1650
+  },
+  {
+   "src": "g04",
+   "debut": 12.95,
+   "fin": 14.817,
+   "voix": "En voiture, les mains libres.",
+   "texte": "En **voiture**",
+   "y": 1650,
+   "vitesse": 0.95
+  },
+  {
+   "src": "g04",
+   "debut": 14.867,
+   "fin": 17.65,
+   "voix": "Au ski, il reste bien fermé avec son zip.",
+   "texte": "Au **ski**",
+   "y": 1650
+  },
+  {
+   "src": "g04",
+   "debut": 17.7,
+   "fin": 20.2,
+   "voix": "Trois niveaux de chaleur, avec une simple batterie USB.",
+   "texte": "**3 niveaux**\nde chaleur",
+   "y": 1650,
+   "vitesse": 0.8
+  }
+ ],
+ "fin": {
+  "lignes": [],
+  "appel": "Commandez dès maintenant\nsi vous voulez éviter\nd'avoir **froid**\npendant l'hiver",
+  "appel_taille": 66,
+  "bouton": "Je commande",
+  "site": "velyzio.com",
+  "y_lignes": 1450,
+  "voix": "Commandez dès maintenant si vous voulez éviter d'avoir froid pendant l'hiver.",
+  "src": "g04",
+  "debut": 20.2,
+  "fin": 23.25,
+  "vitesse": 0.75
+ }
+}
