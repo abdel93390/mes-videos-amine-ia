@@ -9,3 +9,7 @@ Demande de l'élève : « retirer tout ce qui est Halloween » sur la meilleure 
 - Plan dehors (sac « Halloween » + 2 citrouilles collés à la femme) : tache floue grise → plan coupé, comme les plans 8, 10 et 11.
 - Première version (v1) : torch prenait tous les cœurs pendant que l'effaceur tournait → presque à l'arrêt ; v1.1 : `FILS` limite les cœurs (3 min au lieu de plus de 20).
 Test depuis le dépôt : `--seulement 479-520` sur la même pub → 42 images, OK.
+
+## 16/12/2026 (après-midi) : deux nouveaux cas
+- **Rectangle flou fixe sur un tissu** (pub Luvane 1493724589525438, gros plan du bouton, images 265 à 288, source 720x1280) : un texte effacé par le concurrent laissait un rectangle lisse et flou sur la maille gaufrée. Zone `mode "rect"`, `methode "image"`, `marge 6`, deux rectangles pour suivre son décrochage ([102,204,612,262] et [102,258,572,311]). Résultat : la maille, la fermeture éclair et la mèche de cheveux continuent, sans tache ; la texture refaite bouge à peine plus que la vraie d'une image à l'autre, invisible à l'œil. À retenir : mesurer le plan sur la SOURCE image par image (le plan visé n'était pas celui annoncé).
+- **Restes après la base Monera « sans citrouilles »** : en montant la pub, des citrouilles sont réapparues dans des passages non traités (boîte : jusqu'à l'image 411, puis à gauche aux images 422 à 433 et un filet orange jusqu'à 466 ; une petite sur le manteau de la cheminée). Avant de monter, regarder en grand CHAQUE passage utilisé, pas seulement l'aperçu.
