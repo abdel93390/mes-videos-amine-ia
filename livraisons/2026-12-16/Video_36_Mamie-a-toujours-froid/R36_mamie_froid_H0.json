@@ -1,0 +1,76 @@
+{
+ "nom": "R36_mamie_froid_H0",
+ "musique": "douce",
+ "accroche": 1,
+ "plans": [
+  {
+   "src": "th05",
+   "debut": 0,
+   "fin": 4.0,
+   "voix": "Ta mamie a toujours froid ? Offre-lui ça.",
+   "texte": "Mamie a **toujours\nfroid** ?",
+   "y": 1650
+  },
+  {
+   "src": "th05",
+   "debut": 4.0,
+   "fin": 7.0,
+   "voix": "Regarde sa réaction quand ça chauffe.",
+   "texte": "Regarde sa\n**réaction**",
+   "y": 1650
+  },
+  {
+   "src": "th05",
+   "debut": 8.4,
+   "fin": 10.45,
+   "voix": "Maille gaufrée dehors…",
+   "texte": "**Maille gaufrée**\ndehors…",
+   "y": 1650
+  },
+  {
+   "src": "th05",
+   "debut": 14.77,
+   "fin": 17.95,
+   "voix": "polaire douce dedans, et une poche pour la batterie.",
+   "texte": "…**polaire** douce\ndedans",
+   "y": 1650
+  },
+  {
+   "src": "th05",
+   "debut": 10.53,
+   "fin": 13.25,
+   "voix": "Dehors, en couple, chacun le sien.",
+   "texte": "Dehors, **à deux**",
+   "y": 1650
+  },
+  {
+   "src": "th05",
+   "debut": 18.03,
+   "fin": 21.68,
+   "voix": "Le zip devant, et les mains restent libres.",
+   "texte": "Le **zip** devant,\nmains libres",
+   "y": 1650
+  },
+  {
+   "src": "th05",
+   "debut": 21.76,
+   "fin": 23.31,
+   "voix": "Puis sur le canapé.",
+   "texte": "Et sur le **canapé**",
+   "y": 1650,
+   "vitesse": 0.88
+  }
+ ],
+ "fin": {
+  "lignes": [],
+  "appel": "Commandez dès maintenant\nsi vous voulez éviter\nd'avoir **froid**\npendant l'hiver",
+  "appel_taille": 66,
+  "bouton": "Je commande",
+  "site": "velyzio.com",
+  "y_lignes": 1450,
+  "voix": "Commandez dès maintenant si vous voulez éviter d'avoir froid pendant l'hiver.",
+  "src": "th05",
+  "debut": 3.0,
+  "fin": 6.95
+ }
+}
