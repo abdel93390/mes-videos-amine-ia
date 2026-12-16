@@ -1,0 +1,7 @@
+Contrôle Video_39 v2 (2026-12-16 20:26 UTC)
+Format : 1080x1920, 33,83 s, 1015 images
+Video_39_Sa-propre-chaleur_v2.mp4 : aucun flash (v1)
+Son : I:         -14.1 LUFS
+Son : Peak:       -1.8 dBFS
+Planche 1 image par seconde regardée : aucun sous-titre anglais, aucune tache d'effacement visible hors du fond noir.
+Reste visible : effacement du titre de l'accroche (0:00-0:02,4) et chaussette, comme la version 1 (non demandés).

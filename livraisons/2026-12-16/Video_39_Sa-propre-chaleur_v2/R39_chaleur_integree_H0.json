@@ -1,0 +1,99 @@
+{
+  "nom": "R39_chaleur_integree_H0",
+  "musique": "douce",
+  "accroche": 1,
+  "plans": [
+    {
+      "src": "dd09ia",
+      "debut": 0,
+      "fin": 2.38,
+      "voix": "Un châle avec sa propre chaleur ? Enfin !",
+      "texte": "Un châle avec sa\n**propre chaleur** ?",
+      "y": 1650,
+      "vitesse": 0.92
+    },
+    {
+      "src": "dd09ia",
+      "debut": 5.6,
+      "fin": 10.55,
+      "voix": "C'est un châle chauffant : tu le poses sur tes épaules, tu zippes.",
+      "texte": "Sur les épaules,\ntu **zippes**",
+      "y": 1650
+    },
+    {
+      "src": "dd09ia",
+      "debut": 10.6,
+      "fin": 13.717,
+      "voix": "Et plus besoin de remonter sans cesse la couverture.",
+      "texte": "Fini de remonter\nla **couverture**",
+      "y": 1650
+    },
+    {
+      "src": "dd09ia",
+      "debut": 13.767,
+      "fin": 17.283,
+      "voix": "Huit zones chauffantes et trois niveaux de chaleur.",
+      "texte": "**8 zones**\nchauffantes",
+      "y": 1650
+    },
+    {
+      "src": "dd09ia",
+      "debut": 17.333,
+      "fin": 20.917,
+      "voix": "Sa polaire toute douce est parfaite pour lire…",
+      "texte": "**Polaire** toute\ndouce dedans",
+      "y": 1650
+    },
+    {
+      "src": "dd09ia",
+      "debut": 20.967,
+      "fin": 22.95,
+      "voix": "ou regarder une série.",
+      "texte": "…ou une **série**",
+      "y": 1650
+    },
+    {
+      "src": "dd09ia",
+      "debut": 23.0,
+      "fin": 26.683,
+      "voix": "Il marche sur USB cinq volts, avec une batterie externe.",
+      "texte": "Sur **USB 5 V**",
+      "y": 1650,
+      "vitesse": 0.98
+    },
+    {
+      "src": "dd09ia",
+      "debut": 26.733,
+      "fin": 29.817,
+      "voix": "C'est le cadeau parfait pour maman…",
+      "texte": "Le cadeau parfait\npour **maman**…",
+      "y": 1650
+    },
+    {
+      "src": "dd09ia",
+      "debut": 29.867,
+      "fin": 33.15,
+      "voix": "pour mamie, ou pour tous ceux qui ont toujours froid.",
+      "texte": "…mamie, ou qui a\n**toujours froid**",
+      "y": 1650
+    }
+  ],
+  "fin": {
+    "lignes": [],
+    "appel": "Commandez dès maintenant\nsi vous voulez éviter\nd'avoir **froid**\npendant l'hiver",
+    "appel_taille": 66,
+    "bouton": "Je commande",
+    "site": "velyzio.com",
+    "y_lignes": 1450,
+    "voix": "Commandez dès maintenant si vous voulez éviter d'avoir froid pendant l'hiver.",
+    "src": "dd09ia",
+    "debut": 10.6,
+    "fin": 13.717,
+    "vitesse": 0.79
+  },
+  "fond": {
+    "x0": 96,
+    "x1": 984,
+    "alpha": 215
+  }
+}

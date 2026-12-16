@@ -1,0 +1,32 @@
+{
+ "video": "Video_39",
+ "plans": "R39_chaleur_integree",
+ "origine": "pub Dodorado (anglais) 2850379125358292 : environ 29 $/jour, sous tes critères (moins de 400 000 vues et moins de 70 €/jour) : prise pour ses images neuves",
+ "bilan": {
+  "duree_source_s": 37.5,
+  "vmake_s": 0,
+  "caracteres_elevenlabs_environ": 499,
+  "voix": "Claire (ElevenLabs)",
+  "replicate_appels": 0,
+  "reprises": 0,
+  "problemes": [
+   "Sous-titres anglais effacés (outil gratuit), émojis effacés",
+   "Petit numéro « 38 » en haut à gauche et mot « cozy » effacés",
+   "Batterie déformée par l'effacement refaite avec la vraie image (plan « …ou une série »)",
+   "Boîte avec la marque « CozyKind » coupée",
+   "Plan des deux femmes en rouge (« shop now ») coupé",
+   "Boutons gardés comme dans la pub d'origine (lumière rouge)",
+   "Le plan du fauteuil près de la cheminée sert aussi pour l'écran de fin"
+  ],
+  "caracteres_elevenlabs_v2": 0,
+  "ia_nettete": "Real-ESRGAN general-x4v3 (base dd09ia, origine hors des zones effacées)",
+  "corrections_v2": [
+   "Sous-titre anglais oublié à 0:27,6 effacé",
+   "Image d'origine remise là où l'effaceur avait touché sans raison : décor derrière les têtes, boîte aux lettres et branches, prise USB, batterie du porche",
+   "Vrai tapis remis au plan 0:19,7-0:23,5",
+   "Fond noir des sous-titres plus large (toute la largeur de l'ancien sous-titre) et plus sombre (84 %)",
+   "IA de netteté sur toute la vidéo"
+  ]
+ },
+ "version": "v2 (corrigée le 16/12/2026)"
+}
