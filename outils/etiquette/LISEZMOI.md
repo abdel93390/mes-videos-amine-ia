@@ -81,3 +81,6 @@ Toujours regarder le résultat sur chaque plan (une image au début, au milieu e
 ## Origine et licences
 Écrit pour ce dépôt. Utilise OpenCV (Apache 2.0), NumPy, Pillow : usage commercial autorisé.
 L'historique est dans [JOURNAL.md](JOURNAL.md).
+
+## Effacer un nom ou logo de marque sur une boîte
+Voir `effacer_marque/LISEZMOI.md` (17/12/2026, boîte « CozyKind » de la vidéo 7 du châle).
