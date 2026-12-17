@@ -1,0 +1,17 @@
+{
+ "video": "Video_33",
+ "version": "v2 sans Noël",
+ "plans": "Q25_elle_et_lui_H0_hiver",
+ "changement": "plan 1 : voix « …le cadeau de Noël à deux » -> « …le cadeau d'hiver à deux » ; fin : voix et texte « pour l'offrir à Noël » -> « pour l'offrir cet hiver »",
+ "bilan": {
+  "duree_source_s": null,
+  "vmake_s": 0,
+  "caracteres_elevenlabs": 102,
+  "voix": "Claire (ElevenLabs)",
+  "replicate_appels": 0,
+  "reprises": 0,
+  "problemes": [
+   "Règle de l'élève du 17/12 : jamais le mot « Noël » ; phrase refaite seule grâce à voix_ctx (autres voix en cache)"
+  ]
+ }
+}
