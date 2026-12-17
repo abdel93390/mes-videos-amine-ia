@@ -1,0 +1,74 @@
+{
+ "nom": "T50_patinoire_H0",
+ "musique": "douce",
+ "accroche": 1,
+ "plans": [
+  {
+   "src": "sp06ia",
+   "debut": 0.0,
+   "fin": 3.383,
+   "vitesse": 0.82,
+   "voix": "Ma copine grelottait… alors j'ai sorti ça.",
+   "texte": "Ma copine **grelottait**…\nalors j'ai sorti ça",
+   "y": 1500
+  },
+  {
+   "src": "sp06ia",
+   "debut": 3.433,
+   "fin": 4.617,
+   "voix": "Un clic, et je suis au chaud en quinze secondes.",
+   "voix_plans": 2,
+   "texte": "Un **clic**…",
+   "y": 1500,
+   "vitesse": 0.9
+  },
+  {
+   "src": "sp06ia",
+   "debut": 4.667,
+   "fin": 7.217,
+   "vitesse": 0.9,
+   "texte": "…au chaud en\n**15 secondes**",
+   "y": 1500
+  },
+  {
+   "src": "sp06ia",
+   "debut": 7.267,
+   "fin": 9.85,
+   "voix": "Les mains libres pour mon café.",
+   "texte": "Les **mains libres**\npour mon café",
+   "y": 1500,
+   "vitesse": 0.9
+  },
+  {
+   "src": "sp06ia",
+   "debut": 14.9,
+   "fin": 16.22,
+   "vitesse": 0.9,
+   "voix": "Livraison offerte… et un pour mamie aussi !",
+   "voix_plans": 2,
+   "texte": "**Livraison** offerte",
+   "y": 1500
+  },
+  {
+   "src": "sp06ia",
+   "debut": 26.333,
+   "fin": 27.45,
+   "vitesse": 0.8,
+   "texte": "Un pour **mamie** aussi !",
+   "y": 1500
+  }
+ ],
+ "fin": {
+  "lignes": [],
+  "appel": "Commandez dès maintenant\nsi vous voulez éviter\nd'avoir **froid**\npendant l'hiver",
+  "appel_taille": 66,
+  "bouton": "Je commande",
+  "site": "velyzio.com",
+  "y_lignes": 1450,
+  "voix": "Commandez dès maintenant si vous voulez éviter d'avoir froid pendant l'hiver.",
+  "src": "sp06ia",
+  "debut": 10.9,
+  "fin": 14.017,
+  "vitesse": 0.77
+ }
+}

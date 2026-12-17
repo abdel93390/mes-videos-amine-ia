@@ -1,0 +1,6 @@
+Pub 50 – T50_patinoire_H0 – contrôle du 17/12/2026
+Vidéo : 1080x1920, 18,08 s, 542 images.
+Son : -14,0 LUFS intégré, crête vraie -1,9 dB.
+Flash en fin de plan : aucun.
+Voix (transcription Groq) : identique au script, mot pour mot.
+Image : 4 images/s sur toute la durée, 3 images avant et après chaque raccord, chaque zone effacée en gros plan sur la base 720 et la vidéo finie : aucun reste de logo, boutons rouges d'origine, pas de capuche, aucun plan noir.
