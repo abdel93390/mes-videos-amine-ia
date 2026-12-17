@@ -1,0 +1,17 @@
+{
+ "video": "Video_9",
+ "version": "v3",
+ "plans": "P01_costco_H0_v3",
+ "changement": "voix « …et en balade au marché, tu restes au chaud » et texte « En balade au marché »",
+ "bilan": {
+  "vmake_s": 0,
+  "caracteres_elevenlabs": 82,
+  "voix": "Claire (ElevenLabs)",
+  "replicate_appels": 0,
+  "reprises": 0,
+  "problemes": [
+   "« marché d'hiver » n'existe pas (remarque de l'élève) : « en balade au marché »",
+   "Plan allongé pour sa voix qui débordait sur la scène suivante : clé fin_max ajoutée au kit (dernière image figée au lieu de déborder)"
+  ]
+ }
+}
