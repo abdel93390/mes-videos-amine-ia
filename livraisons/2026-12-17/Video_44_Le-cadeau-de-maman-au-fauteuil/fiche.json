@@ -1,0 +1,22 @@
+{
+ "video": "Video_44",
+ "plans": "T44_mamie_fauteuil_H0",
+ "origine": "pub ChoosePulse « maman au fauteuil » du zip « 17-12 - Amine - 10 videos avec originales » (8e vidéo)",
+ "bilan": {
+  "duree_source_s": 49.0,
+  "vmake_s": 0,
+  "effaceur": "effaceur gratuit + LaMa (rectangle) + remplissage maison du sachet",
+  "caracteres_elevenlabs": 463,
+  "voix": "Claire (ElevenLabs)",
+  "replicate_appels": 0,
+  "reprises": 0,
+  "ia_nettete": "Real-ESRGAN general-x4v3 sur toute la base",
+  "problemes": [
+   "L'effaceur a raté le mot seul « this » sur la 2e ligne (12,6 à 14,6 s) : LaMa sur un rectangle",
+   "Marque et logo rouge du sachet de chocolat : LaMa laissait une tache grise, remplissage maison qui suit le sachet image par image",
+   "Lave-linge coupé (badge de marque dès 39 s) et boîte « Black Friday 50% off » coupée",
+   "Accroche : « jours » seul sur une 3e ligne au 1er rendu, remis en 3 lignes équilibrées (texte seul, voix inchangée)",
+   "Session arrêtée par le plafond d'utilisation de 23:50 à 01:40 UTC et machine redémarrée (tâche LaMa + base 720 relancée)"
+  ]
+ }
+}
