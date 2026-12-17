@@ -1,0 +1,72 @@
+{
+ "nom": "Q23_cinq_moments_H0_hiver",
+ "musique": "noel",
+ "accroche": 1,
+ "plans": [
+  {
+   "src": "nb10",
+   "debut": 0,
+   "fin": 3.0,
+   "y": 1650,
+   "texte": "**5 moments** où\ntu vas l'adorer",
+   "voix": "Cinq moments où tu vas adorer Lové-a, le châle chauffant.",
+   "vitesse": 0.719
+  },
+  {
+   "src": "sp17",
+   "debut": 13.9,
+   "fin": 17.49,
+   "texte": "1. Dans la **voiture**",
+   "y": 1650,
+   "voix": "Un : dans la voiture, avec une batterie USB dans la poche.",
+   "vitesse": 0.902
+  },
+  {
+   "src": "sp19",
+   "debut": 4.67,
+   "fin": 7.22,
+   "texte": "2. Au **match**",
+   "y": 1650,
+   "voix": "Deux : au match, dans les tribunes glacées."
+  },
+  {
+   "src": "al17",
+   "debut": 7.067,
+   "fin": 10.26,
+   "texte": "3. Au marché\nd'**hiver**",
+   "y": 1650,
+   "voix": "Trois : au marché d'hiver, avec un chocolat chaud.",
+   "voix_ctx": "Trois : au marché de Noël, avec un chocolat chaud."
+  },
+  {
+   "src": "mk10",
+   "debut": 11.17,
+   "fin": 13.56,
+   "texte": "4. Au **travail**",
+   "y": 1650,
+   "voix": "Quatre : au travail, les mains libres."
+  },
+  {
+   "src": "nb10",
+   "debut": 18.833,
+   "fin": 20.5,
+   "texte": "5. Sur le **canapé**",
+   "y": 1650,
+   "voix": "Et cinq : le soir, sur le canapé.",
+   "vitesse": 0.628
+  }
+ ],
+ "fin": {
+  "lignes": [],
+  "appel": "Commandez dès maintenant\nsi vous voulez éviter\nd'avoir **froid**\npendant l'hiver",
+  "appel_taille": 66,
+  "bouton": "Je commande",
+  "site": "velyzio.com",
+  "y_lignes": 1450,
+  "voix": "Commandez dès maintenant si vous voulez éviter d'avoir froid pendant l'hiver.",
+  "src": "sp19",
+  "debut": 21.63,
+  "fin": 24.46,
+  "vitesse": 0.797
+ }
+}
