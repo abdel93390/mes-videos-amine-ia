@@ -63,3 +63,8 @@ Test depuis le dépôt : `--seulement 479-520` sur la même pub → 42 images, O
 - Petit numéro fixe dans un coin (« 07 ») sur toute la vidéo : prendre le vrai décor dans les images voisines là où la caméra bouge peu (voiture), l'IA ailleurs, puis lisser les quelques images qui sautent.
 - Pour le gros plan de preuve d'un texte blanc sur fond blanc, choisir une image où il se voit vraiment dans la source.
 - Enseigne de magasin vue par une vitre de voiture la nuit : à chercher aussi (lettres rouges floues), même hors des sous-titres.
+
+## 17/12/2026 : Thermalpant « papi et mamie » (pub 49, refaite à la place de Video_18)
+- Petite étiquette à logo sur un bonnet qui bouge : l'outil de suivi existant a décroché. Ce qui a marché : suivi image par image par flux optique, avec des points posés à la main aux images difficiles, puis un aplat uni de la couleur de l'étiquette avec le grain du bonnet autour. De profil, l'étiquette devient une simple tache sombre (acceptable).
+- Recolorer un poncho (vert sapin -> olive, rouge -> brique) sur des gradins : limiter la règle des ombres aux abords des grandes plages de la couleur, sinon une veste noire voisine prend la teinte par taches. Vérifier image par image peau, décor, gradins et vêtements voisins.
+- Grand texte en haut sur une foule (Video_18 refaite) : un bandeau net couvre mieux qu'une grande zone refaite (Vmake avait rendu les visages de la foule flous).
