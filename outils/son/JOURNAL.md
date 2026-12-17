@@ -22,3 +22,7 @@
 - Essai gratuit : couper « La » des anciennes prises → « Petrave », « Bête grave », « Détrave » selon le point de coupe : la coupe mange le début du « b ». Écarté.
 - Nouvelle génération avec `language_code: fr` : toujours « Better of? » en anglais. Avec l'orthographe « Bètrave ? » / « Bètrave. » : français (« Bétrave ? », « Bêtrave. ») du premier coup. Environ 27 caractères au total.
 - Remplacement : demucs sur 16 s autour du passage, ancienne voix retirée entre 146,22 et 149,14 s (silences), prises posées au niveau des anciens mots (+14,9 et +6,8 dB), limiteur sur le passage. Groq sur le passage : « Bétrave ? Bêtrave. », français ; ancienne voix retirée sans reste (-51 dB, rien d'entendu).
+
+## remplacer_mot.py — 17/12/2026 : plus de plantage quand le mot à retirer est au tout début
+- Constaté par les agents des corrections CH02, CH09 et CH23 : si la zone à retirer commence avant 0,2 s, l'indice du limiteur devenait négatif et le script plantait (ou sortait un passage vide). Correction : `max(0, ...)` sur le début. Conseil : commencer à 0,25 s au moins et finir 0,2 s avant la fin du fichier.
+- Python à utiliser : celui de `outils/voix-gratuite` (`~/.cache/voix-gratuite/sep/bin/python`, il a soundfile). Compilé et relu depuis le dépôt, non relancé sur une vidéo après la correction.

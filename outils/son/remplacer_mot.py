@@ -40,7 +40,7 @@ for p in R['prises']:
     g = parle(v, oa - T0, ob - T0) / parle(t, na, nb); k = int(p['debut'] * sr); t = t[:len(new) - k]
     new[k:k + len(t)] += (t * g)[:, None]
     print(f"{os.path.basename(fich)} : gain {20*np.log10(g):+.1f} dB, posée de {p['debut']:.2f} à {p['debut']+len(t)/sr:.2f} s")
-a_, b_ = int((ra - 0.2) * sr), int((rb + 0.3) * sr); x = new[a_:b_]; plaf = np.abs(o[int(T0 * sr):int(T1 * sr)]).max()
+a_, b_ = max(0, int((ra - 0.2) * sr)), int((rb + 0.3) * sr); x = new[a_:b_]; plaf = np.abs(o[int(T0 * sr):int(T1 * sr)]).max()
 g = np.minimum(1, plaf / np.maximum(np.abs(x).max(1), 1e-9)); g = minimum_filter1d(g, int(0.006 * sr)); g = uniform_filter1d(g, int(0.004 * sr))
 g = np.minimum(g, minimum_filter1d(g, int(0.004 * sr))); new[a_:b_] = np.clip(x * g[:, None], -plaf, plaf)
 print(f'limiteur : réduction max {20*np.log10(max(g.min(), 1e-9)):.1f} dB (au-delà de -3 dB, baisser la prise trop forte)')

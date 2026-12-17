@@ -110,3 +110,9 @@
 - Tache grise d'ancien logo (2,2-2,8 s) : noyau 91, contraste 5 -> partie.
 - Contrôle : images qui se suivent (pas de lettre qui clignote) + gros plan ×2 : il reste un voile à peine visible
   de la petite ligne la plus pâle, illisible. 100 images traitées en 12 s.
+
+## 17/12/2026 : recolorer un châle de même teinte que la peau (essais CH08, CH09, CH11) — exemples rangés
+- `recolorer.py` ne suffit pas quand le châle est rose pâle ou camel proche de la peau : le masque par couleur attrape visage, mains, cheveux, décor.
+- Ce qui a marché sur des plans filmés normalement : segmentation MediaPipe (`selfie_multiclass_256x256`, fichier `seg.tflite` à télécharger depuis les modèles MediaPipe ; classe 4 = vêtement ; classes visage, peau, cheveux et accessoires exclues + dilatation 7 px), on garde la luminance D'ORIGINE (gain constant) et on ne change que a/b (+ très léger détail de teinte). Netteté mesurée (Laplacien) : égale ou meilleure que l'original. Scripts d'exemple (CH08 et CH09, coupes de plans et cibles Lab codées en dur, à adapter) : `exemples/recolorer_segmentation_CH08.py`, `exemples/recolorer_segmentation_CH09.py`. Non relancés depuis le dépôt (pas de `seg.tflite` ici).
+- PIÈGE : ne JAMAIS flouter (même 1 px) avant de prendre la luminance : la texture gaufrée est écrasée (CH09 v3, « trop flou » dit l'élève).
+- Limites : châle soulevé ou retourné (la segmentation le prend pour du fond, CH08 plan de 1 s), peau de même couleur que le châle (CH11 plans avion : taches roses, mains blanchies), liseré dentelé près des poignets. Dans ces cas : pas de solution automatique propre, l'original est gardé (règle « 100 % ou rien » du 17/12).
