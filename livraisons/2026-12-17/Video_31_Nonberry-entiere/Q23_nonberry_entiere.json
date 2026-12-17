@@ -1,0 +1,83 @@
+{
+ "nom": "Q23_nonberry_entiere",
+ "musique": "douce",
+ "accroche": 1,
+ "plans": [
+  {
+   "src": "nb10sm",
+   "debut": 0,
+   "fin": 3.0,
+   "y": 1650,
+   "fin_max": 3.0,
+   "voix": "Le cadeau parfait pour ceux qui ont toujours froid.",
+   "texte": "Le cadeau **parfait**\npour ceux qui ont froid"
+  },
+  {
+   "src": "nb10sm",
+   "debut": 3.0,
+   "fin": 4.367,
+   "y": 1650,
+   "fin_max": 4.367,
+   "voix": "Chaud en quinze secondes.",
+   "texte": "**Chaud** en\n15 secondes"
+  },
+  {
+   "src": "nb10sm",
+   "debut": 4.367,
+   "fin": 9.333,
+   "y": 1650,
+   "fin_max": 9.333,
+   "voix": "Il arrive bien plié dans sa boîte : prêt à offrir, ou à garder pour soi.",
+   "texte": "Livré **prêt à offrir**"
+  },
+  {
+   "src": "nb10sm",
+   "debut": 9.333,
+   "fin": 12.7,
+   "y": 1650,
+   "fin_max": 12.7,
+   "voix": "Un bouton, trois niveaux de chaleur.",
+   "texte": "**3 niveaux**\nde chaleur"
+  },
+  {
+   "src": "nb10sm",
+   "debut": 12.7,
+   "fin": 16.9,
+   "y": 1650,
+   "fin_max": 16.9,
+   "voix": "Maille douce dehors, polaire toute douce dedans, et une poche pour la batterie.",
+   "texte": "Maille dehors,\n**polaire** dedans"
+  },
+  {
+   "src": "nb10sm",
+   "debut": 16.9,
+   "fin": 18.833,
+   "y": 1650,
+   "fin_max": 18.833,
+   "voix": "En beige, vert ou bordeaux.",
+   "texte": "**Beige**, **vert**\nou **bordeaux**"
+  },
+  {
+   "src": "nb10sm",
+   "debut": 18.833,
+   "fin": 20.5,
+   "y": 1650,
+   "fin_max": 20.5,
+   "voix": "Et sur le canapé, comme un plaid.",
+   "texte": "…et sur le **canapé**"
+  }
+ ],
+ "fin": {
+  "lignes": [],
+  "appel": "Le cadeau qu'on porte\n**tout l'hiver**\nCommandez le vôtre\ndès maintenant",
+  "appel_taille": 66,
+  "bouton": "Je commande",
+  "site": "velyzio.com",
+  "y_lignes": 1450,
+  "voix": "Le cadeau qu'on porte tout l'hiver. Commandez le vôtre dès maintenant.",
+  "src": "nb10sm",
+  "debut": 20.5,
+  "fin": 24.9,
+  "fin_max": 24.9
+ }
+}

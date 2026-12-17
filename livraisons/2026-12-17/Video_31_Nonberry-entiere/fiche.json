@@ -1,0 +1,21 @@
+{
+ "video": "Video_31",
+ "version": "entiere",
+ "plans": "Q23_nonberry_entiere",
+ "concurrent": "Nonberry 1031996386610479 (25 s)",
+ "changement": "pub concurrente entière (22 s de morceaux de 5 pubs -> 26 s, toute la pub Nonberry), nom CozyKind effacé",
+ "bilan": {
+  "duree_source_s": 24.9,
+  "vmake_s": 0,
+  "caracteres_elevenlabs": 72,
+  "voix": "Claire (ElevenLabs)",
+  "replicate_appels": 0,
+  "reprises": 0,
+  "note_voix": "1 phrase payée (boîte, 72 caractères) ; « Un bouton, trois niveaux de chaleur. » et les 6 autres phrases reprises du cache (0 caractère)",
+  "problemes": [
+   "v1 à v4 : montage de morceaux de 5 pubs (contraire à « une pub = la pub concurrente entière »)",
+   "Nom « CozyKind » sur le couvercle et la notice (4,37-9,3 s) : effacé par un sous-agent avec outils/etiquette/effacer_marque/, vérifié en gros plan",
+   "Bouton rouge -> vert -> bleu chez le concurrent : couleurs à confirmer par l'élève pour son produit"
+  ]
+ }
+}
