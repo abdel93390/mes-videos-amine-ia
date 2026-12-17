@@ -1,0 +1,6 @@
+Video_7 v3 – contrôle du 17/12/2026
+9x16 : 39.10 s ; son après : -14.1 LUFS, crête vraie -1.8 dB ; flash : aucun flash (v1)
+3x4 : 39.10 s ; son après : -14.1 LUFS, crête vraie -1.8 dB ; flash : aucun flash (v1)
+Nouvelle phrase réécoutée (transcription Groq) : conforme.
+Plans allongés pour leur voix : aucun ne dépasse une coupure de scène de la base (fin_max), sauf l'accroche de la vidéo 30 qui couvre 2 plans voisins, comme dans la version d'origine.
+Comparaison avec la v2 : seul le passage changé diffère (puis décalage si la phrase est plus longue).
