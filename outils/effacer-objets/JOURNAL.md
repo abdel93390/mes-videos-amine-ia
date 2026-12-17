@@ -42,3 +42,8 @@ Test depuis le dépôt : `--seulement 479-520` sur la même pub → 42 images, O
 - Résultat sur la pub : 3 logos effacés sans reste (bonnet gris qui bouge, écusson de bonnet blanc, casque). Il reste seulement une très légère ligne claire au bord du bonnet blanc, visible en zoom x2.
 - Relancé depuis le dépôt le 17/12 sur la même source : il marche (sortie sans perte d'environ 460 Mo, à supprimer après usage).
 - Usage : `python3 nettoyer_petits.py src.mp4 zones.json sortie.mp4`.
+
+## 17/12/2026 (nuit) : pub Hiclise, boîte en métal (vidéo 42)
+- Logo de couleur unie (dérive d'avion rouge à croix blanche, dérive bleue à fleurs) : LaMa met du ciel blanc à la place. Mieux : repeindre la zone avec la couleur médiane de la dérive, image par image.
+- Écriture collée sous un sous-titre (nom du café sur la vitrine) : chercher le masque sur l'image déjà nettoyée du sous-titre. Sur la source, le contour noir du sous-titre cachait des bouts de lettres, et ils restaient visibles après l'effacement.
+- Prix incrusté sur une copie de pub : si on a aussi l'originale sans le prix (même cadrage), recoller sa vraie image à cet endroit plutôt que d'inventer. Vérifier d'abord le décalage entre les deux (ici 0).
