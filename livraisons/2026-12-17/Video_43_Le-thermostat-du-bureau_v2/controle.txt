@@ -1,0 +1,8 @@
+Pub 43 – T43_thermostat_H0 – contrôle du 17/12/2026
+Vidéo : 1080x1920, 25,87 s, 774 images.
+Son : -14,1 LUFS intégré, crête -1,7 dB.
+Flash en fin de plan : aucun.
+Voix (transcription Groq) : les 8 phrases entendues comme le script.
+Base : pixels retouchés des 9 plans mesurés, 100 % sous le fond noir arrondi ; fausses détections du plan bureau retirées (image d'origine).
+Vidéo finie : 4 images/s, chaque raccord 3 images avant et après, gros plans 1:1 (bande des sous-titres, logo du lave-linge, sol enneigé de la fin) : aucune lettre restante, aucun flash, aucun plan noir. Saut d'image du plan de la poche présent dans l'original.
+Reste connu : petite tache grise sur le pied de la chaise (bureau, 0-1 s et 3,2 s), sous le fond noir, presque invisible.

@@ -1,0 +1,111 @@
+{
+ "nom": "T43_thermostat_H0",
+ "musique": "douce",
+ "accroche": 1,
+ "plans": [
+  {
+   "src": "cp07ia",
+   "debut": 24.034,
+   "fin": 27.58,
+   "voix": "J'ai froid partout… et pas le droit de toucher au thermostat.",
+   "texte": "J'ai **froid** partout…\net **thermostat** interdit !",
+   "y": 1490
+  },
+  {
+   "src": "cp07ia",
+   "debut": 2.7,
+   "fin": 5.35,
+   "voix": "Ma solution : un châle chauffant.",
+   "texte": "Ma solution :\nun **châle chauffant**",
+   "y": 1490
+  },
+  {
+   "src": "cp07ia",
+   "debut": 6.7,
+   "fin": 8.4,
+   "voix": "La batterie va dans sa poche, et j'ai les mains libres.",
+   "voix_plans": 2,
+   "texte": "La batterie\ndans la **poche**",
+   "y": 1490
+  },
+  {
+   "src": "cp07ia",
+   "debut": 9.134,
+   "fin": 10.5,
+   "texte": "Les **mains libres**",
+   "y": 1490
+  },
+  {
+   "src": "cp07ia",
+   "debut": 12.4,
+   "fin": 15.58,
+   "voix": "Trois niveaux, huit zones : chaud en quinze secondes.",
+   "voix_plans": 2,
+   "texte": "**3 niveaux**, **8 zones**",
+   "y": 1490
+  },
+  {
+   "src": "cp07ia",
+   "debut": 15.667,
+   "fin": 17.0,
+   "texte": "Chaud en **15 secondes**",
+   "y": 1490
+  },
+  {
+   "src": "cp07ia",
+   "debut": 20.967,
+   "fin": 23.95,
+   "voix": "Maille gaufrée dehors, polaire dedans.",
+   "texte": "Maille gaufrée dehors,\n**polaire** dedans",
+   "y": 1490
+  },
+  {
+   "src": "cp07ia",
+   "debut": 28.3,
+   "fin": 31.51,
+   "voix": "Je chauffe juste moi, pas toute la maison.",
+   "texte": "Je chauffe juste moi,\npas la **maison**",
+   "y": 1490
+  },
+  {
+   "src": "cp07ia",
+   "debut": 34.2,
+   "fin": 36.2,
+   "voix": "Et il se lave en machine.",
+   "y": 1497,
+   "cadre": [
+    62,
+    195,
+    970,
+    1725
+   ],
+   "fond": {
+    "x0": 16,
+    "x1": 1066,
+    "y0": 1345,
+    "y1": 1650
+   },
+   "texte": "Lavable en **machine**\n(batterie retirée)"
+  }
+ ],
+ "fin": {
+  "lignes": [],
+  "appel": "Commandez dès maintenant\nsi vous voulez éviter\nd'avoir **froid**\npendant l'hiver",
+  "appel_taille": 66,
+  "bouton": "Je commande",
+  "site": "velyzio.com",
+  "y_lignes": 1450,
+  "voix": "Commandez dès maintenant si vous voulez éviter d'avoir froid pendant l'hiver.",
+  "src": "cp07ia",
+  "debut": 37.767,
+  "fin": 41.65,
+  "vitesse": 1.0
+ },
+ "fond": {
+  "x0": 80,
+  "x1": 1000,
+  "y0": 1335,
+  "y1": 1645,
+  "alpha": 230
+ }
+}
