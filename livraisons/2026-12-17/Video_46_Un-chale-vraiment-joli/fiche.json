@@ -1,0 +1,22 @@
+{
+ "video": "Video_46",
+ "plans": "T46_wishhouse_H0",
+ "origine": "pub Wishhouse du zip « 17-12 - Amine - 10 videos avec originales » (5e vidéo) ; plan du banc déjà vu dans Video_15, plan mamie au bouton déjà vu (base a1)",
+ "bilan": {
+  "duree_source_s": 33.92,
+  "vmake_s": 0,
+  "caracteres_elevenlabs": 307,
+  "voix": "Claire (ElevenLabs)",
+  "replicate_appels": 0,
+  "reprises": 0,
+  "ia_nettete": "Real-ESRGAN general-x4v3 sur toute la base",
+  "problemes": [
+   "Coupés pour capuche : escalier 11,77-15,37 s et mamie à lunettes 15,37-19,53 s (plan que l'élève voulait garder)",
+   "Coupé : sachet de bretzels avec gros logo (21,27-22,23 s) ; plan polaire zoomé x1,29 pour sortir le sachet",
+   "Coupé : col qui retombe comme une capuche (25,43-26,47 s)",
+   "« Grab it now! » sur le visage au stade : visage abîmé après effacement, caché sous le bouton « Je commande » (fin mise en page autrement)",
+   "Ciel de nuit du stade : LaMa laissait une tache, remplacé par un remplissage lisse avec le grain de l'image",
+   "Session arrêtée par le plafond d'utilisation de 23:50 à 01:40 UTC et machine redémarrée : travail repris"
+  ]
+ }
+}
