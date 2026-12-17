@@ -1,0 +1,17 @@
+{
+ "video": "Video_30",
+ "version": "v3",
+ "plans": "Q22_cinq_personnes_H0_v3",
+ "changement": "fin : « Commandez dès maintenant pour l'offrir… ou pour ne plus avoir froid » (voix et texte) ; dernière image de la fin figée 0,9 s au lieu de déborder sur un autre plan",
+ "bilan": {
+  "vmake_s": 0,
+  "caracteres_elevenlabs": 68,
+  "voix": "Claire (ElevenLabs)",
+  "replicate_appels": 0,
+  "reprises": 0,
+  "problemes": [
+   "« marché d'hiver » n'existe pas (remarque de l'élève) : « en balade au marché »",
+   "Plan allongé pour sa voix qui débordait sur la scène suivante : clé fin_max ajoutée au kit (dernière image figée au lieu de déborder)"
+  ]
+ }
+}
