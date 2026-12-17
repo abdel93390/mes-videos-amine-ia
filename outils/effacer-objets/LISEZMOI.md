@@ -19,3 +19,7 @@
 - Citrouille éclairée (jack-o'-lantern) : prendre `rect`, pas `orange` (l'intérieur jaune et la tige ne sont pas orange).
 - Gros objet collé à une personne (sac + citrouilles au pied d'une femme assise) : LaMa laisse une tache floue → couper le plan.
 - Temps : quelques minutes pour 800 images en 720x1280 si la machine est libre ; ne pas laisser torch prendre tous les cœurs quand l'effaceur tourne (FILS).
+
+## Tout petits logos (bonnet, casque, écusson) : `nettoyer_petits.py`
+Il efface image par image, sans LaMa : il repère les traits clairs ou sombres dans un petit rectangle (fixe, ou qui suit le mouvement), puis les remplit avec la surface autour. Le reste de l'image ne change pas (sortie sans perte). Source en 720x1280.
+`python3 nettoyer_petits.py src.mp4 zones.json sortie.mp4` (exemple de zones : `exemple_zones_petits_logos_patinoire.json`, description des clés en tête du script).

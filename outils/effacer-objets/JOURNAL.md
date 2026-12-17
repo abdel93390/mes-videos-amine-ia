@@ -32,3 +32,13 @@ Test depuis le dépôt : `--seulement 479-520` sur la même pub → 42 images, O
 - LaMa en pleine résolution, sur un masque qui suit la forme des lettres, laisse des « lettres fantômes ». Mieux : un masque rectangulaire autour du texte, ou LaMa en demi-résolution.
 - Ciel de nuit (stade) : LaMa laissait une tache granuleuse. Mieux : un remplissage lisse (même méthode que le bois uni) auquel on ajoute le grain pris juste à côté dans l'image.
 - Texte effacé sur un visage qui reste abîmé, sur l'écran de fin (« Grab it now! ») : on peut le cacher sous le bouton opaque « Je commande » au lieu de couper le plan. Le vérifier en gros plan 1:1 sur toute la fin : rien ne doit dépasser.
+
+## 17/12/2026 (nuit) : tout petits logos de spectateurs (pub SnowPal patinoire, vidéo 50)
+- Nouveau script `nettoyer_petits.py` : il efface de très petits logos ou lettres (bonnet, casque), image par image, sans LaMa.
+  - Il repère les traits clairs (ou sombres) dans un petit rectangle qui peut suivre la tête, puis les remplit avec les pixels voisins (cv2.inpaint).
+  - Le reste de l'image est recopié tel quel, sans perte.
+  - Réglages : un fichier de zones (exemple : `exemple_zones_petits_logos_patinoire.json`).
+  - Source en 720x1280.
+- Résultat sur la pub : 3 logos effacés sans reste (bonnet gris qui bouge, écusson de bonnet blanc, casque). Il reste seulement une très légère ligne claire au bord du bonnet blanc, visible en zoom x2.
+- Relancé depuis le dépôt le 17/12 sur la même source : il marche (sortie sans perte d'environ 460 Mo, à supprimer après usage).
+- Usage : `python3 nettoyer_petits.py src.mp4 zones.json sortie.mp4`.
