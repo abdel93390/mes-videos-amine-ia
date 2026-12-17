@@ -109,3 +109,8 @@
 - Nouvelle clé `"fin_max"` (plan ou `fin`) : fin à ne jamais dépasser. Au-delà, le plan est un peu ralenti (jamais plus vite qu'avant) puis sa dernière image est figée (fin de la vidéo 30 : 0,9 s figée sur le châle dans la boîte).
 - Contrôle après chaque rendu : pour chaque ligne « plan N allongé » du journal, chercher une coupure dans la base entre `debut` et la nouvelle fin (écart moyen entre deux images > 45 sur une image réduite 90x160) ; s'il y en a une, mettre `fin_max` = coupure - 0,05 s.
 - Coupure dans la base pile à la fin d'un plan : en 3:4, l'arrondi des images peut montrer 1 image de la scène suivante avec l'ancien texte (vidéo 9). Mettre la fin du plan une image (0,033 s) avant la coupure.
+
+## v17 — 17/12/2026 (disque plein : dossiers temporaires jamais supprimés)
+- Piège : le montage crée un dossier `/tmp/monter_<nom>_…` à chaque lancement, mais ne le supprimait qu'à la toute fin d'un rendu réussi. Chaque arrêt en route (`--voix`, « PAS EN CACHE », refus d'ElevenLabs, erreur ffmpeg) le laissait sur le disque : 533 dossiers, 7,5 Go, puis « No space left on device » au milieu du rendu de la vidéo 44 entière.
+- Correction : le dossier est supprimé à la sortie du programme, quelle qu'elle soit (`atexit`). Rendu normal inchangé.
+- Test depuis le dépôt : un `--voix` (arrêt avant le rendu) puis un plan à phrase absente du cache avec `CACHE_SEUL=1` (arrêt « PAS EN CACHE ») : aucun dossier `/tmp/monter_*` ne reste.

@@ -47,7 +47,7 @@ RÉGLAGES EN PLUS (outil commun v3) :
 - Base dont le nom finit par « ia » (passée à l'IA de netteté, 1080x1920) : aucun unsharp ajouté (sinon halos) ; les coordonnées
   du plan (cadre, filtre, bandeau rect_src/taille/rayon) sont celles de cette base (x1,5 depuis une source 720x1280).
 """
-import json, os, subprocess, sys, tempfile, shutil, hashlib, urllib.request
+import json, os, subprocess, sys, tempfile, shutil, hashlib, urllib.request, atexit
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 K = os.path.dirname(os.path.abspath(__file__))
@@ -435,6 +435,7 @@ def main():
     nom = plan['nom'] + (('_3x4' if FMT == '34' else '_4x5') if F45 else '')
     out_dir = os.path.join(CH, 'rendu'); os.makedirs(out_dir, exist_ok=True)
     tmp = tempfile.mkdtemp(prefix='monter_' + nom + '_')
+    atexit.register(shutil.rmtree, tmp, True)   # (v17) dossier temporaire supprimé même si le montage s'arrête en route (--voix, PAS EN CACHE, erreur)
     morceaux_v, total = [], 0.0
     elems = list(plan['plans'])
     if plan.get('fin'):
