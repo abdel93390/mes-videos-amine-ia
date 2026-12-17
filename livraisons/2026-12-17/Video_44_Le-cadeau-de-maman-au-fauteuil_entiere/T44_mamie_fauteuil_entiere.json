@@ -1,0 +1,154 @@
+{
+ "nom": "T44_mamie_fauteuil_entiere",
+ "musique": "douce",
+ "accroche": 1,
+ "plans": [
+  {
+   "src": "cp08ia",
+   "debut": 0.0,
+   "fin": 4.667,
+   "voix": "Enfin un cadeau d'hiver que maman porte tous les jours !",
+   "texte": "Enfin un cadeau\nque **maman** porte\ntous les jours",
+   "y": 1500
+  },
+  {
+   "src": "cp08ia",
+   "debut": 4.767,
+   "fin": 8.067,
+   "voix": "Chaque hiver, c'est elle qui garde son manteau près du sapin.",
+   "voix_ctx": "",
+   "texte": "Chaque hiver,\nelle garde son **manteau**",
+   "y": 1500
+  },
+  {
+   "src": "cp08ia",
+   "debut": 8.167,
+   "fin": 12.533,
+   "voix": "Avant, c'était deux plaids et le chauffage à fond.",
+   "texte": "Avant : **deux plaids**\net le chauffage à fond",
+   "y": 1500
+  },
+  {
+   "src": "cp08ia",
+   "debut": 12.633,
+   "fin": 14.67,
+   "voix": "Cet hiver, je lui ai offert ça : un châle chauffant avec un zip.",
+   "texte": "Cet hiver, je lui\nai offert **ça**",
+   "y": 1500,
+   "voix_plans": 2,
+   "voix_ctx": "Pour Noël, je lui ai offert ça : un châle chauffant avec un zip."
+  },
+  {
+   "src": "cp08ia",
+   "debut": 14.767,
+   "fin": 17.73,
+   "texte": "Un châle **chauffant**\navec un zip devant",
+   "y": 1500
+  },
+  {
+   "src": "cp08ia",
+   "debut": 17.833,
+   "fin": 21.167,
+   "voix": "Maille gaufrée dehors, polaire toute douce dedans.",
+   "texte": "Maille **gaufrée** dehors,\n**polaire** dedans",
+   "y": 1500
+  },
+  {
+   "src": "cp08ia",
+   "debut": 21.267,
+   "fin": 24.867,
+   "voix": "Un bouton, trois niveaux : chaud en quinze secondes.",
+   "texte": "1 bouton, 3 niveaux :\nchaud en **15 secondes**",
+   "y": 1500
+  },
+  {
+   "src": "cp08ia",
+   "debut": 24.967,
+   "fin": 26.667,
+   "voix": "Et regarde sa réaction !",
+   "texte": "Regarde sa **réaction**",
+   "y": 1500,
+   "vitesse": 0.9
+  },
+  {
+   "src": "cp08ia",
+   "debut": 26.767,
+   "fin": 28.33,
+   "voix": "Batterie USB dans la poche.",
+   "texte": "Batterie USB\ndans la **poche**",
+   "y": 1500,
+   "vitesse": 0.78
+  },
+  {
+   "src": "cp08ia",
+   "debut": 28.433,
+   "fin": 30.433,
+   "voix": "Pas de fil : elle se lève sans risque.",
+   "voix_ctx": "",
+   "texte": "**Sans fil**\nqui traîne",
+   "y": 1500,
+   "fin_max": 30.433
+  },
+  {
+   "src": "cp08ia",
+   "debut": 30.533,
+   "fin": 32.6,
+   "voix": "Elle le garde pour son café dehors… et pour la luge des petits.",
+   "texte": "Son café **dehors**…",
+   "y": 1500,
+   "voix_plans": 2
+  },
+  {
+   "src": "cp08ia",
+   "debut": 33.2,
+   "fin": 34.9,
+   "texte": "…et la **luge** des petits",
+   "y": 1500
+  },
+  {
+   "src": "cp08ia",
+   "debut": 35.0,
+   "fin": 37.333,
+   "voix": "Et même pour sa sieste, quand il neige.",
+   "voix_ctx": "",
+   "texte": "Même pour\nsa **sieste**",
+   "y": 1500
+  },
+  {
+   "src": "cp08ia",
+   "debut": 41.5,
+   "fin": 44.767,
+   "voix": "Il arrive dans sa boîte, prêt à offrir.",
+   "voix_ctx": "",
+   "texte": "Livré dans sa boîte,\n**prêt à offrir**",
+   "y": 1500
+  }
+ ],
+ "fin": {
+  "lignes": [],
+  "appel": "Le cadeau qu'on porte\n**tout l'hiver**\nCommandez le vôtre\ndès maintenant",
+  "appel_taille": 66,
+  "bouton": "Je commande",
+  "site": "velyzio.com",
+  "y_lignes": 1450,
+  "voix": "Le cadeau qu'on porte tout l'hiver. Commandez le vôtre dès maintenant.",
+  "src": "cp08ia",
+  "debut": 44.867,
+  "fin": 48.8,
+  "vitesse": 0.85,
+  "cadre": [
+   152,
+   0,
+   776,
+   1380
+  ],
+  "voix_ctx": "Commandez dès maintenant si vous voulez éviter d'avoir froid pendant l'hiver."
+ },
+ "fond": {
+  "x0": 88,
+  "x1": 992,
+  "y0": 1376,
+  "y1": 1630,
+  "alpha": 225
+ }
+}

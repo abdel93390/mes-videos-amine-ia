@@ -1,0 +1,22 @@
+{
+ "video": "Video_44",
+ "version": "entiere",
+ "plans": "T44_mamie_fauteuil_entiere",
+ "concurrent": "ChoosePulse 4855122898107505 (49 s)",
+ "changement": "pub concurrente entière (29 s -> 44 s) : album, balade, sieste et boîte remis ; machine à laver laissée de côté",
+ "bilan": {
+  "duree_source_s": 48.9,
+  "vmake_s": 0,
+  "caracteres_elevenlabs": 238,
+  "voix": "Claire (ElevenLabs)",
+  "replicate_appels": 0,
+  "reprises": 1,
+  "problemes": [
+   "v1 à v4 coupaient 3 scènes du concurrent « pour la durée » : contraire à la règle de l'élève (une pub = la pub concurrente entière)",
+   "Machine à laver (37,4-41,4 s) laissée de côté : « lavable en machine » n'est pas sur la fiche Lovéa",
+   "Phrase de la balade trop longue (« Pas de fil qui traîne : elle se lève sans risquer de tomber. ») : ralenti 0,75 + 0,31 s d'image figée ; refaite plus courte (39 caractères)",
+   "Texte de l'album coupé en 3 lignes avec « garde » seul : retour à la ligne déplacé",
+   "Disque plein pendant le rendu : 533 dossiers temporaires du montage (7,5 Go) laissés dans /tmp, supprimés"
+  ]
+ }
+}
