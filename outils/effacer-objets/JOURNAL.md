@@ -57,3 +57,9 @@ Test depuis le dépôt : `--seulement 479-520` sur la même pub → 42 images, O
 - Grand bandeau fixe (« Black Friday Sale ONLY $39.95 ») posé toute la vidéo sur un fond qui bouge (visage, mur, salon) : ni le vrai fond des images voisines ni LaMa ne l'effacent proprement, il reste des contours de lettres. Plus net : recadrer pour faire sortir le bandeau de l'image (zoom x1,19 ici) ou le cacher sous notre fond noir OPAQUE.
 - Carte blanche imprimée (marque et titre) : refaire en papier lisse toute la zone écrite, calculée sur un rectangle élargi ; avec le rectangle juste, une fine ligne apparaît à son bord. Les petites lignes illisibles et le code-barres peuvent rester.
 - Le verrou commun des calculs lourds a fait attendre jusqu'à 35 min avec 4 agents : le compter dans l'heure de fin annoncée.
+
+## 17/12/2026 : SnowPal « cloche » (pub 47, 720x1280)
+- Grande accroche anglaise posée sur un visage qui bouge : l'IA laisse des lettres fantômes et des taches sur la peau. Solution propre : notre fond noir passé en opaque (alpha 255 au lieu de 215) sur ces plans, avec l'ancien texte vérifié au pixel sous le fond. Même leçon que la pub 45 (bandeau prix).
+- Petit numéro fixe dans un coin (« 07 ») sur toute la vidéo : prendre le vrai décor dans les images voisines là où la caméra bouge peu (voiture), l'IA ailleurs, puis lisser les quelques images qui sautent.
+- Pour le gros plan de preuve d'un texte blanc sur fond blanc, choisir une image où il se voit vraiment dans la source.
+- Enseigne de magasin vue par une vitre de voiture la nuit : à chercher aussi (lettres rouges floues), même hors des sous-titres.
