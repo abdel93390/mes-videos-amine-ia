@@ -4,22 +4,27 @@ Lancé par effacer_marque.sh (flux yuv420p brut sur l'entrée standard). Réglag
 LARGEUR, HAUTEUR (taille de la vidéo), ZONES (fichier .py qui définit Z = {numéro d'image: [(type, polygone), ...]}).
 Types de zone : 'P' remplissage par le carton autour (membrane, sans bosse), 'R' modèle lisse ajusté,
 'H' interpolation ligne par ligne (zone coincée entre un bord et du texte), 'F' enlever un voile sombre en gardant les lettres.
-v1 (17/12/2026) : boîte « CozyKind » de la vidéo 7 du châle (exemple_zones_video7_cozykind.py)."""
+v1 (17/12/2026) : boîte « CozyKind » de la vidéo 7 du châle (exemple_zones_video7_cozykind.py).
+v2 (17/12/2026) : sources yuv444p gardées en yuv444p (PIXFMT) ; type 'M' = masques image par image (effacer / garder) ;
+'V' / 'L' = memes masques remplis colonne par colonne / ligne par ligne."""
 import numpy as np, cv2, sys, os, importlib.util
 
 W, H = int(os.environ.get('LARGEUR', 720)), int(os.environ.get('HAUTEUR', 1280))
+PIXFMT = os.environ.get('PIXFMT', 'yuv420p')  # v2 : 'yuv444p' accepte (couleurs pleine resolution, rien n'est sous-echantillonne)
+CS = 1 if PIXFMT == 'yuv444p' else 2  # facteur de sous-echantillonnage des couleurs
+CW, CH = W // CS, H // CS
 _spec = importlib.util.spec_from_file_location('zones', os.environ['ZONES'])
 _zones = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(_zones)
 Z = _zones.Z
-FS = W * H * 3 // 2
+FS = W * H + 2 * CW * CH
 ADD_GRAIN = False  # carton tres lisse (grain mesure ~0.1-0.5) : pas de bruit ajoute
 
 
 def split(buf):
     a = np.frombuffer(buf, np.uint8)
     Y = a[:W * H].reshape(H, W)
-    U = a[W * H:W * H + W * H // 4].reshape(H // 2, W // 2)
-    V = a[W * H + W * H // 4:].reshape(H // 2, W // 2)
+    U = a[W * H:W * H + CW * CH].reshape(CH, CW)
+    V = a[W * H + CW * CH:].reshape(CH, CW)
     return Y, U, V
 
 
@@ -31,6 +36,19 @@ def poly_mask(pts, shape=(H, W)):
     m = np.zeros(shape, np.uint8)
     cv2.fillPoly(m, [np.array(pts, np.int32)], 1)
     return m
+
+
+def zone_mask(k, pts):
+    """v2 : type 'M' = masques calcules image par image : pts = (x0, y0, E, K), E = a effacer, K = a garder
+    (texte garde, bords) ; les autres types : polygone."""
+    if k in ('M', 'V', 'L'):
+        x0, y0, E, K = pts
+        M = np.zeros((H, W), np.uint8)
+        Kf = np.zeros((H, W), np.uint8)
+        M[y0:y0 + E.shape[0], x0:x0 + E.shape[1]] = E
+        Kf[y0:y0 + K.shape[0], x0:x0 + K.shape[1]] = K
+        return M, Kf
+    return poly_mask(pts), None
 
 
 def disk(r):
@@ -66,12 +84,12 @@ def paper_model(Y, U, V, M, ring_out=18, ring_in=2, excl=None):
     if excl is not None:
         ring &= (1 - excl)
     yy, xx = np.nonzero(ring)
-    Uf = cv2.resize(U, (W, H), interpolation=cv2.INTER_NEAREST).astype(np.float32)
-    Vf = cv2.resize(V, (W, H), interpolation=cv2.INTER_NEAREST).astype(np.float32)
+    Uf = (U if CS == 1 else cv2.resize(U, (W, H), interpolation=cv2.INTER_NEAREST)).astype(np.float32)
+    Vf = (V if CS == 1 else cv2.resize(V, (W, H), interpolation=cv2.INTER_NEAREST)).astype(np.float32)
     yv = Y[yy, xx].astype(np.float32)
     uv = Uf[yy, xx]
     vv = Vf[yy, xx]
-    bright = yv > 150
+    bright = yv > min(150, np.percentile(yv, 60))  # v2 : carton dans l'ombre (plus sombre que 150) accepte
     mY, mU, mV = np.median(yv[bright]), np.median(uv[bright]), np.median(vv[bright])
     ok = (np.abs(yv - mY) < 14) & (np.abs(uv - mU) < 5) & (np.abs(vv - mV) < 5)
     x0, y0 = xx.mean(), yy.mean()
@@ -83,13 +101,13 @@ def paper_model(Y, U, V, M, ring_out=18, ring_in=2, excl=None):
     hp = Yf - cv2.GaussianBlur(Yf, (0, 0), 2.0)
     grain = float(1.4826 * np.median(np.abs(hp[yy[ok], xx[ok]])))
     # chroma : coordonnees demi-resolution
-    cU = fit_quad(xx[ok] / 2.0, yy[ok] / 2.0, uv[ok], x0 / 2, y0 / 2, sc / 2)
-    cV = fit_quad(xx[ok] / 2.0, yy[ok] / 2.0, vv[ok], x0 / 2, y0 / 2, sc / 2)
+    cU = fit_quad(xx[ok] / CS, yy[ok] / CS, uv[ok], x0 / CS, y0 / CS, sc / CS)
+    cV = fit_quad(xx[ok] / CS, yy[ok] / CS, vv[ok], x0 / CS, y0 / CS, sc / CS)
     GY, GX = np.mgrid[0:H, 0:W].astype(np.float32)
-    gy, gx = np.mgrid[0:H // 2, 0:W // 2].astype(np.float32)
+    gy, gx = np.mgrid[0:CH, 0:CW].astype(np.float32)
     PY = eval_quad(cY, GX, GY, x0, y0, sc)
-    PU = eval_quad(cU, gx, gy, x0 / 2, y0 / 2, sc / 2)
-    PV = eval_quad(cV, gx, gy, x0 / 2, y0 / 2, sc / 2)
+    PU = eval_quad(cU, gx, gy, x0 / CS, y0 / CS, sc / CS)
+    PV = eval_quad(cV, gx, gy, x0 / CS, y0 / CS, sc / CS)
     return PY, PU, PV, grain, int(ok.sum())
 
 
@@ -102,7 +120,7 @@ def feather(M, grow=1, sigma=1.0):
 
 
 def chroma_alpha(a):
-    return cv2.resize(a, (W // 2, H // 2), interpolation=cv2.INTER_AREA)
+    return a if CS == 1 else cv2.resize(a, (CW, CH), interpolation=cv2.INTER_AREA)
 
 
 def row_interp(orig, P, A, n=4, sig=1.0):
@@ -127,7 +145,7 @@ def row_interp(orig, P, A, n=4, sig=1.0):
     return corr
 
 
-def harmonic_corr(orig, P, A, tol, absolute=False):
+def harmonic_corr(orig, P, A, tol, absolute=False, extra_bad=None):
     """Residu (orig-P) prolonge dans la zone A par interpolation harmonique (Laplace) depuis les pixels
     du bord qui sont du carton (|residu| < tol) ; les pixels de bord qui ne sont pas du carton sont ignores."""
     import scipy.sparse as sp
@@ -138,6 +156,8 @@ def harmonic_corr(orig, P, A, tol, absolute=False):
     ok = (np.abs(r) < tol)
     bad = cv2.dilate((~ok).astype(np.uint8), disk(2)) > 0
     ok = ok & (~bad) & (~A)
+    if extra_bad is not None:  # v2 : pixels a ne jamais prendre comme bord (texte garde, bord de boite)
+        ok &= ~extra_bad
     idx = -np.ones((h, w), np.int64)
     ys, xs = np.nonzero(A)
     N = len(ys)
@@ -154,7 +174,11 @@ def harmonic_corr(orig, P, A, tol, absolute=False):
         diag += unk | kn
         rows.append(np.nonzero(unk)[0]); cols.append(idx[qy2[unk], qx2[unk]]); vals.append(-np.ones(unk.sum()))
         rhs[kn] += vsrc[qy2[kn], qx2[kn]]
-    diag[diag == 0] = 1
+    # v2 : petit lien vers le modele lisse du carton : un pixel (ou un ilot) sans aucun voisin de carton
+    # prenait la valeur 0 (point noir) ; il prend maintenant la valeur du modele. Effet nul ailleurs (1e-3).
+    eps = 1e-3
+    diag += eps
+    rhs += eps * (P[ys, xs] if absolute else 0.0)
     rows.append(np.arange(N)); cols.append(np.arange(N)); vals.append(diag)
     Mx = sp.csr_matrix((np.concatenate(vals), (np.concatenate(rows), np.concatenate(cols))), shape=(N, N))
     sol = spl.spsolve(Mx, rhs)
@@ -167,6 +191,43 @@ def harmonic_corr(orig, P, A, tol, absolute=False):
     return corr
 
 
+def col_fill(img, E, n=2, sig=1.5):
+    """v2 : remplit chaque colonne de E (bande fine et longue, ex. nom ecrase sur un couvercle qui bascule)
+    par une droite entre le carton juste au-dessus (n lignes) et juste en dessous (n lignes) ;
+    les valeurs de depart et d'arrivee sont lissees d'une colonne a l'autre (pas de rayures)."""
+    out = img.copy()
+    cols = np.nonzero(E.any(0))[0]
+    if len(cols) == 0:
+        return out
+    segs = []
+    for x in cols:
+        ys = np.nonzero(E[:, x])[0]
+        brk = np.nonzero(np.diff(ys) > 1)[0]
+        starts = np.r_[ys[0], ys[brk + 1]]; ends = np.r_[ys[brk], ys[-1]]
+        for a0, a1 in zip(starts, ends):
+            top = img[max(a0 - n, 0):a0, x].mean(); bot = img[a1 + 1:a1 + 1 + n, x].mean()
+            segs.append([x, a0, a1, top, bot])
+    S = np.array(segs, np.float64)
+    if len(S) > 4:  # valeur de bord aberrante (bord de boite colle au texte) -> mediane des colonnes voisines
+        o = np.argsort(S[:, 0], kind='stable')
+        for j in (3, 4):
+            v = S[o, j]
+            med = np.array([np.median(v[max(i - 7, 0):i + 8]) for i in range(len(v))])
+            bad = np.abs(v - med) > 10
+            v[bad] = med[bad]
+            S[o, j] = v
+    if len(S) > 2:  # lissage horizontal des valeurs de bord
+        o = np.argsort(S[:, 0], kind='stable')
+        for j in (3, 4):
+            v = S[o, j].astype(np.float32).reshape(-1, 1)
+            S[o, j] = cv2.GaussianBlur(v, (1, 0), sig).ravel()
+    for x, a0, a1, top, bot in S:
+        x, a0, a1 = int(x), int(a0), int(a1)
+        t = (np.arange(a0, a1 + 1) - (a0 - 0.5)) / (a1 - a0 + 2)
+        out[a0:a1 + 1, x] = top + (bot - top) * t
+    return out
+
+
 def process(buf, zones, seed=7, debug=None):
     Y0, U0, V0 = split(buf)
     Y = Y0.astype(np.float32)
@@ -174,8 +235,8 @@ def process(buf, zones, seed=7, debug=None):
     V = V0.astype(np.float32)
     allR = np.zeros((H, W), np.uint8)
     for k, pts in zones:
-        if k in ('R', 'H', 'P'):
-            allR |= poly_mask(pts)
+        if k in ('R', 'H', 'P', 'M', 'V', 'L'):
+            allR |= zone_mask(k, pts)[0]
     # 1) zones F : enlever l'assombrissement doux (bande floue) en gardant les lettres
     for k, pts in zones:
         if k != 'F':
@@ -189,9 +250,9 @@ def process(buf, zones, seed=7, debug=None):
         nl = (1 - L).astype(np.float32)
         s = 3.0
         BY = cv2.GaussianBlur(lum * nl, (0, 0), s) / np.maximum(cv2.GaussianBlur(nl, (0, 0), s), 1e-3)
-        nlc = cv2.resize(nl, (W // 2, H // 2), interpolation=cv2.INTER_AREA)
-        BU = cv2.GaussianBlur(U * nlc, (0, 0), s / 2) / np.maximum(cv2.GaussianBlur(nlc, (0, 0), s / 2), 1e-3)
-        BV = cv2.GaussianBlur(V * nlc, (0, 0), s / 2) / np.maximum(cv2.GaussianBlur(nlc, (0, 0), s / 2), 1e-3)
+        nlc = nl if CS == 1 else cv2.resize(nl, (CW, CH), interpolation=cv2.INTER_AREA)
+        BU = cv2.GaussianBlur(U * nlc, (0, 0), s / CS) / np.maximum(cv2.GaussianBlur(nlc, (0, 0), s / CS), 1e-3)
+        BV = cv2.GaussianBlur(V * nlc, (0, 0), s / CS) / np.maximum(cv2.GaussianBlur(nlc, (0, 0), s / CS), 1e-3)
         offY = np.clip(PY - BY, 0, 60)
         a = feather(M, 1, 1.0)
         ac = chroma_alpha(a)
@@ -202,20 +263,31 @@ def process(buf, zones, seed=7, debug=None):
             debug.append(('F', n, grain))
     # 2) zones R : remplacer par le carton
     for k, pts in zones:
-        if k not in ('R', 'H', 'P'):
+        if k not in ('R', 'H', 'P', 'M'):
             continue
-        M = poly_mask(pts)
+        M, Kp = zone_mask(k, pts)
         Yc = np.clip(np.rint(Y), 0, 255).astype(np.uint8)
         Uc = np.clip(np.rint(U), 0, 255).astype(np.uint8)
         Vc = np.clip(np.rint(V), 0, 255).astype(np.uint8)
         PY, PU, PV, grain, n = paper_model(Yc, Uc, Vc, M, excl=(allR & (1 - M)))
         a = feather(M, 1, 1.0)
+        if Kp is not None:  # v2 : rien ne bouge sur les pixels a garder (texte garde juste a cote, bord de la boite)
+            a[Kp > 0] = 0
         ac = chroma_alpha(a)
         if k == 'P':
             # remplissage harmonique (membrane) depuis le carton du bord : jamais de bosse au milieu
             PY = harmonic_corr(Y, PY, a > 0, 7, absolute=True)
             PU = harmonic_corr(U, PU, ac > 0, 5, absolute=True)
             PV = harmonic_corr(V, PV, ac > 0, 5, absolute=True)
+        if k == 'M':
+            # v2 : meme membrane ; le bord ne prend jamais un pixel garde (K : texte garde, bord de boite, granit)
+            # et la tolerance au modele est large (carton dans l'ombre ou en degrade : le modele lisse s'y trompe)
+            # (K est deja le texte garde elargi d'un pixel : tout le reste du bord est du carton)
+            lb = np.zeros((H, W), bool) if Kp is None else (Kp > 0)
+            lbc = lb if CS == 1 else (cv2.resize(lb.astype(np.uint8), (CW, CH), interpolation=cv2.INTER_NEAREST) > 0)
+            PY = harmonic_corr(Y, PY, a > 0, 1e9, absolute=True, extra_bad=lb)
+            PU = harmonic_corr(U, PU, ac > 0, 1e9, absolute=True, extra_bad=lbc)
+            PV = harmonic_corr(V, PV, ac > 0, 1e9, absolute=True, extra_bad=lbc)
         if k == 'H':
             PY = PY + row_interp(Y, PY, a > 0)
             PU = PU + row_interp(U, PU, ac > 0)
@@ -231,6 +303,23 @@ def process(buf, zones, seed=7, debug=None):
         V = V * (1 - ac) + PV * ac
         if debug is not None:
             debug.append(('R', n, grain))
+    # 3) zones V (v2) : interpolation verticale colonne par colonne, sans fondu (E = pixels exacts a remplacer)
+    # zones L (v2) : la meme chose ligne par ligne (carton a gauche et a droite du nom ; au-dessus un bord
+    # de boite et en dessous du texte garde, qui fausseraient la membrane)
+    for k, pts in zones:
+        if k not in ('V', 'L'):
+            continue
+        M, Kp = zone_mask(k, pts)
+        E = (M > 0) & ~(Kp > 0)
+        Ec = E if CS == 1 else (cv2.resize(E.astype(np.uint8), (CW, CH), interpolation=cv2.INTER_NEAREST) > 0)
+        if k == 'V':
+            Y = np.where(E, col_fill(Y, E), Y)
+            U = np.where(Ec, col_fill(U, Ec), U)
+            V = np.where(Ec, col_fill(V, Ec), V)
+        else:
+            Y = np.where(E, col_fill(Y.T, E.T).T, Y)
+            U = np.where(Ec, col_fill(U.T, Ec.T).T, U)
+            V = np.where(Ec, col_fill(V.T, Ec.T).T, V)
     Yo = np.clip(np.rint(Y), 0, 255).astype(np.uint8)
     Uo = np.clip(np.rint(U), 0, 255).astype(np.uint8)
     Vo = np.clip(np.rint(V), 0, 255).astype(np.uint8)
