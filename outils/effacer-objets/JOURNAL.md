@@ -68,3 +68,8 @@ Test depuis le dépôt : `--seulement 479-520` sur la même pub → 42 images, O
 - Petite étiquette à logo sur un bonnet qui bouge : l'outil de suivi existant a décroché. Ce qui a marché : suivi image par image par flux optique, avec des points posés à la main aux images difficiles, puis un aplat uni de la couleur de l'étiquette avec le grain du bonnet autour. De profil, l'étiquette devient une simple tache sombre (acceptable).
 - Recolorer un poncho (vert sapin -> olive, rouge -> brique) sur des gradins : limiter la règle des ombres aux abords des grandes plages de la couleur, sinon une veste noire voisine prend la teinte par taches. Vérifier image par image peau, décor, gradins et vêtements voisins.
 - Grand texte en haut sur une foule (Video_18 refaite) : un bandeau net couvre mieux qu'une grande zone refaite (Vmake avait rendu les visages de la foule flous).
+
+## 17/12/2026 : Thermallegs (pub 48, refaite à la place de Video_14)
+- Recolorer un châle framboise en bordeaux : la règle de teinte prend aussi les lèvres et les narines, même avec un angle de teinte étroit. Toujours protéger le visage image par image (ellipses + lèvres suivies), les mains, ongles, cheveux, fleurs du décor et les lumières du bouton, puis vérifier les lèvres en 1:1. Repères Lab pris sur la photo du produit de l'élève, règles par plan.
+- Petits restes d'écriture au bord de l'image (notice sous le châle) : ils échappent au masque principal ; les chercher sur la vidéo finie en 1:1, bord compris.
+- Couvercle et notice de marque en pleine page : couper le déballage plutôt que d'effacer de grandes zones.
