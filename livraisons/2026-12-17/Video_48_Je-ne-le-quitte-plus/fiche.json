@@ -1,0 +1,21 @@
+{
+ "video": "Video_48",
+ "plans": "T48_thermallegs_H0",
+ "origine": "pub Thermallegs du zip « 17-12 - Amine - 10 videos avec originales » (1re vidéo), refaite à la place de Video_14",
+ "bilan": {
+  "duree_source_s": 23.1,
+  "vmake_s": 0,
+  "caracteres_elevenlabs": 271,
+  "voix": "Claire (ElevenLabs)",
+  "replicate_appels": 0,
+  "reprises": 0,
+  "ia_nettete": "Real-ESRGAN general-x4v3 sur toute la base",
+  "problemes": [
+   "Video_14 corrigée : couleur rouille-saumon qui bavait sur peau, lèvres, cheveux et bois remplacée par bordeaux/brique avec règles par plan et protections image par image ; anneau du bouton gardé ; plus de coupe au milieu d'un plan ; ralentis supprimés ; passage boîte + bouton 3 couleurs remis",
+   "Une règle framboise prend aussi les lèvres et les narines : protection du visage image par image puis vérification des lèvres en 1:1",
+   "Déballage coupé (couvercle et notice CozyKind en grand)",
+   "Petit reste d'écriture au bord droit de l'image vu sur la finale, effacé et tout refait",
+   "Session arrêtée par le plafond d'utilisation de 23:50 à 01:40 UTC et machine redémarrée : travail repris"
+  ]
+ }
+}

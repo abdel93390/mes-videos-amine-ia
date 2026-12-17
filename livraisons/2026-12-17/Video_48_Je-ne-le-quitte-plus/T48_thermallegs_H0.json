@@ -1,0 +1,76 @@
+{
+ "nom": "T48_thermallegs_H0",
+ "musique": "douce",
+ "accroche": 1,
+ "plans": [
+  {
+   "src": "tl01ia",
+   "debut": 0,
+   "fin": 1.383,
+   "voix": "Ce châle chauffant, je ne le quitte plus.",
+   "voix_plans": 2,
+   "texte": "Ce châle **chauffant**…",
+   "y": 1600
+  },
+  {
+   "src": "tl01ia",
+   "debut": 1.467,
+   "fin": 3.2,
+   "texte": "…je ne le **quitte** plus",
+   "y": 1600
+  },
+  {
+   "src": "tl01ia",
+   "debut": 3.2,
+   "fin": 5.65,
+   "voix": "Chaud en quinze secondes.",
+   "texte": "Chaud en **15 secondes**",
+   "y": 1600
+  },
+  {
+   "src": "tl01ia",
+   "debut": 7.85,
+   "fin": 9.983,
+   "voix": "Huit zones, trois niveaux de chaleur.",
+   "voix_plans": 2,
+   "texte": "**8 zones**, 3 niveaux",
+   "y": 1600
+  },
+  {
+   "src": "tl01ia",
+   "debut": 10.067,
+   "fin": 10.85,
+   "texte": "**8 zones**, 3 niveaux",
+   "y": 1600
+  },
+  {
+   "src": "tl01ia",
+   "debut": 10.95,
+   "fin": 15.15,
+   "voix": "Polaire douce dedans, batterie USB dans la poche.",
+   "texte": "**Polaire** dedans,\nbatterie **USB**",
+   "y": 1600
+  },
+  {
+   "src": "tl01ia",
+   "debut": 15.25,
+   "fin": 18.6,
+   "voix": "Tu l'enfiles, et tes mains restent libres.",
+   "texte": "Les **mains libres**",
+   "y": 1600
+  }
+ ],
+ "fin": {
+  "lignes": [],
+  "appel": "Commandez dès maintenant\nsi vous voulez éviter\nd'avoir **froid**\npendant l'hiver",
+  "appel_taille": 66,
+  "bouton": "Je commande",
+  "site": "velyzio.com",
+  "y_lignes": 1450,
+  "voix": "Commandez dès maintenant si vous voulez éviter d'avoir froid pendant l'hiver.",
+  "src": "tl01ia",
+  "debut": 18.6,
+  "fin": 22.9,
+  "vitesse": 1.0
+ }
+}

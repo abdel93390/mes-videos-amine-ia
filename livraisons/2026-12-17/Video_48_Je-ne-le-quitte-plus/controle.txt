@@ -1,0 +1,8 @@
+Pub 48 – T48_thermallegs_H0 – contrôle du 17/12/2026
+Vidéo : 1080x1920, 20,34 s, 610 images.
+Son : -14,0 LUFS intégré, crête vraie -1,6 dB, aucun échantillon saturé.
+Flash en fin de plan : aucun.
+Voix (transcription Groq) : identique au script, mot pour mot.
+Base 720 avant l'IA : une image sur deux sur tout le film + gros plans image par image (lèvres, mains, notice, batterie, entrée, nuit) ; base IA vue en gros plan (lèvres, notice, batterie).
+Vidéo finie : plus de 4 images/s, raccords 3 images avant et après (images 41, 93, 167, 231, 254, 380, 481, 560), zones effacées en 1:1 : propres, aucun plan noir.
+Défaut trouvé puis corrigé : petit reste d'écriture de la notice au bord droit (images source 265-271), effacé, base, IA, rendu et contrôles refaits.
