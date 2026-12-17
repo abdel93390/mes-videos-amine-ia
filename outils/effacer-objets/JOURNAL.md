@@ -52,3 +52,8 @@ Test depuis le dépôt : `--seulement 479-520` sur la même pub → 42 images, O
 - L'effaceur a raté un mot seul sur la 2e ligne des sous-titres (« this », 12,6 à 14,6 s) : un rectangle LaMa sur ces images suffit. Toujours regarder la 2e ligne courte.
 - Logo et nom de marque imprimés sur un sachet qui bouge (chocolat posé sur une table) : LaMa laissait une tache grise et une couture au bord. Mieux : repérer les traits fins, puis remplir avec un dégradé lisse (degré 2) calculé sur la surface crème autour, en suivant le sachet image par image (corrélation de phase par rapport à une image de référence). Vu en 1:1 : aucune lettre, seulement des nuances naturelles. Exemple : `exemple_degrade_sachet.py` (valeurs de cette vidéo à adapter ; testé depuis le dépôt avec `--test 826`).
 - Un plan où un badge de marque apparaît en cours de route (lave-linge à 39 s) : couper avant plutôt qu'effacer.
+
+## 17/12/2026 : ChoosePulse « bandeau prix » (pub 45, 720x1280)
+- Grand bandeau fixe (« Black Friday Sale ONLY $39.95 ») posé toute la vidéo sur un fond qui bouge (visage, mur, salon) : ni le vrai fond des images voisines ni LaMa ne l'effacent proprement, il reste des contours de lettres. Plus net : recadrer pour faire sortir le bandeau de l'image (zoom x1,19 ici) ou le cacher sous notre fond noir OPAQUE.
+- Carte blanche imprimée (marque et titre) : refaire en papier lisse toute la zone écrite, calculée sur un rectangle élargi ; avec le rectangle juste, une fine ligne apparaît à son bord. Les petites lignes illisibles et le code-barres peuvent rester.
+- Le verrou commun des calculs lourds a fait attendre jusqu'à 35 min avec 4 agents : le compter dans l'heure de fin annoncée.
