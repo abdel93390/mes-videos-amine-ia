@@ -1,0 +1,23 @@
+{
+ "video": "Video_43",
+ "plans": "T43_thermostat_H0",
+ "origine": "pub ChoosePulse « thermostat » du zip « 17-12 - Amine - 10 videos avec originales » (7e vidéo)",
+ "bilan": {
+  "duree_source_s": 41.8,
+  "vmake_s": 0,
+  "effaceur": "effaceur gratuit + recomposition sans perte",
+  "caracteres_elevenlabs": 384,
+  "voix": "Claire (ElevenLabs)",
+  "replicate_appels": 0,
+  "reprises": 0,
+  "ia_nettete": "Real-ESRGAN general-x4v3 sur toute la base",
+  "problemes": [
+   "Voix plus rapides que prévu (20 à 26 car./s) : plans raccourcis et resserrés, sans ralenti ni image figée",
+   "Couloir (affiche MATISSE, « no cord »), canapé (« cramp days », allusion santé) et porte du lave-linge (logo LG, lessives de marque) coupés",
+   "Logo LG effacé de 34,2 à 36,2 s de la source ; plan arrêté à 36,2 s car le logo revient",
+   "Écran de fin : vrai sol enneigé recalé depuis les images voisines (sinon les traces de pas réapparaissaient)",
+   "Petite tache grise sur le pied de la chaise (bureau), sous le fond noir",
+   "Session arrêtée par le plafond d'utilisation de 23:50 à 01:40 UTC et machine redémarrée : travail repris"
+  ]
+ }
+}
