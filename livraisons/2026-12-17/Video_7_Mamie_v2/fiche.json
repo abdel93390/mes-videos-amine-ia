@@ -1,0 +1,17 @@
+{
+ "video": "Video_7",
+ "version": "v2 sans Noël",
+ "plans": "V7_mamie_hiver",
+ "changement": "plan 7 : voix « À deux au marché de Noël » -> « À deux au marché d'hiver » (pas de texte à l'écran)",
+ "bilan": {
+  "duree_source_s": null,
+  "vmake_s": 0,
+  "caracteres_elevenlabs": 40,
+  "voix": "Claire (ElevenLabs)",
+  "replicate_appels": 0,
+  "reprises": 0,
+  "problemes": [
+   "Règle de l'élève du 17/12 : jamais le mot « Noël » ; phrase refaite seule grâce à voix_ctx (autres voix en cache)"
+  ]
+ }
+}
