@@ -236,3 +236,8 @@ Le karaoké de `bandeau.py` écrit dans un bandeau blanc. Sur MYB3, les sous-tit
 ## 17/12/2026 : comparatif « concurrent | première version | dernière version » (11 pubs du châle corrigées, sans « Noël »)
 - Demande de l'élève pour une vidéo corrigée : la comparaison entière côte à côte (concurrent(s), première version livrée, dernière version), pas des extraits du passage changé.
 - `comparer.sh` marche avec plus de 3 vidéos (boucle sur les paires) : testé avec 3 concurrents + 2 versions (5 colonnes) et 1 ou 2 concurrents + 2 versions. Usage : `bash comparer.sh comp.mp4 "SNOWPAL" sp.mp4 "ALYSSA" al.mp4 "PREMIÈRE VERSION" v1.mp4 "DERNIÈRE VERSION" v3.mp4`.
+
+## 17/12/2026 : video_problemes.py v1 (11 pubs du châle face à 5 règles)
+- Demande de l'élève : « tu prends des extraits dans chaque vidéo [qui ne respectent pas] les 5 règles, une vidéo par vidéo ». Règles : décor de Noël, boîte / prêt à offrir, couleurs vendues seulement, aucune autre marque, fin « avec ou sans batterie ».
+- Repérage : planche 1 image/seconde de chaque vidéo finie (6 colonnes, 216x384), regardée image par image, puis gros plans des marques douteuses. Trouvé : boîtes « Cozyhug » (vidéo 9, 0-2 s), sac Louis Vuitton (vidéo 30, 16-19 s), boîte d'une autre marque avec un châle à capuche dessiné (vidéo 7, 17 s), châle rose pendant toute la vidéo 9.
+- Sortie : 15 à 27 s par vidéo (fiche 4 s + passages de 2 à 5 s). Testé depuis le dépôt sur la vidéo 9 : même fichier qu'avec le script de travail.

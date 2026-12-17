@@ -145,3 +145,7 @@ python3 outils/rendu-1080/couper_passage.py finie.mp4 2666 2752 sortie.mp4   # i
 - Son coupé aux mêmes instants, fondu enchaîné de 80 ms centré sur la coupe : pas de clic, son toujours calé sur l'image.
 - Couper un plan ENTIER (de coupe à coupe) plutôt que l'heure exacte demandée : un bout de plan de moins d'1 s fait un flash. Le dire à l'élève.
 - Pour la vidéo comparative, enlever les mêmes images du concurrent : `ffmpeg -i concurrent.mp4 -vf "select='not(between(n\,a\,b))',setpts=N/30/TB" -an -crf 14 concurrent_coupe.mp4`, puis `comparer.sh`.
+
+## Vidéo des problèmes (contrôle d'une pub face aux règles de l'élève)
+`python3 /home/user/mes-videos-amine-ia/outils/rendu-1080/video_problemes.py problemes.json <dossier>`
+Fiche des règles (OK / NON) au début, puis chaque passage fautif avec la règle écrite en haut (son gardé). Format du JSON en tête du script. Pour montrer ce qui ne va pas AVANT de corriger.
