@@ -1,0 +1,79 @@
+{
+ "nom": "T49_papi_mamie_H0",
+ "musique": "douce",
+ "accroche": 1,
+ "plans": [
+  {
+   "src": "tp02ia",
+   "debut": 0.0,
+   "fin": 5.28,
+   "voix": "Au match, papi et mamie gelaient… moi, j'avais bien chaud !",
+   "bandeau_texte": "Au match, papi et mamie\n**gelaient**… pas moi !",
+   "texte": ""
+  },
+  {
+   "src": "tp02ia",
+   "debut": 5.34,
+   "fin": 9.35,
+   "vitesse": 0.9,
+   "voix": "Mon secret ? Un clic, et chaud en quinze secondes.",
+   "bandeau_texte": "Un clic, et c'est chaud\nen **15 secondes**",
+   "texte": ""
+  },
+  {
+   "src": "tp02ia",
+   "debut": 14.17,
+   "fin": 19.58,
+   "voix": "Dehors, une maille gaufrée. Dedans, une polaire toute douce.",
+   "bandeau_texte": "Maille gaufrée dehors,\n**polaire** douce dedans",
+   "texte": ""
+  },
+  {
+   "src": "tp02ia",
+   "debut": 19.64,
+   "fin": 23.85,
+   "voix": "Huit zones chauffantes, trois niveaux, et les mains libres.",
+   "voix_plans": 2,
+   "bandeau_texte": "**8 zones**, 3 niveaux,\nles mains libres",
+   "texte": ""
+  },
+  {
+   "src": "tp02ia",
+   "debut": 9.4,
+   "fin": 10.95,
+   "bandeau_texte": "**8 zones**, 3 niveaux,\nles mains libres",
+   "texte": ""
+  },
+  {
+   "src": "tp02ia",
+   "debut": 11.97,
+   "fin": 14.11,
+   "vitesse": 0.85,
+   "voix": "Cette fois : un pour chacun !",
+   "bandeau_texte": "Cette fois, un pour\n**chacun** 🎁❤️",
+   "texte": ""
+  }
+ ],
+ "bandeau": {
+  "texte": "",
+  "rect_src": [72, 237, 1008, 450],
+  "taille": 64,
+  "rayon": 28
+ },
+ "fin": {
+  "lignes": [],
+  "appel": "Commandez dès maintenant\nsi vous voulez éviter\nd'avoir **froid**\npendant l'hiver",
+  "appel_taille": 66,
+  "bouton": "Je commande",
+  "site": "velyzio.com",
+  "y_lignes": 1450,
+  "voix": "Commandez dès maintenant si vous voulez éviter d'avoir froid pendant l'hiver.",
+  "src": "tp02ia",
+  "debut": 23.9,
+  "fin": 28.55,
+  "vitesse": 0.8,
+  "bandeau_texte": " ",
+  "cadre": [170, 448, 828, 1472],
+  "sans_bandeau": true
+ }
+}

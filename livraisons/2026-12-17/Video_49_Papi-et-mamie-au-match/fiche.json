@@ -1,0 +1,21 @@
+{
+ "video": "Video_49",
+ "plans": "T49_papi_mamie_H0",
+ "origine": "pub Thermalpant « papi et mamie » du zip « 17-12 - Amine - 10 videos avec originales » (2e vidéo), refaite à la place de Video_18",
+ "bilan": {
+  "duree_source_s": 28.7,
+  "vmake_s": 0,
+  "caracteres_elevenlabs": 334,
+  "voix": "Claire (ElevenLabs)",
+  "replicate_appels": 0,
+  "reprises": 0,
+  "ia_nettete": "Real-ESRGAN general-x4v3 sur toute la base",
+  "problemes": [
+   "Video_18 corrigée : zone floue Vmake du haut remplacée par un bandeau blanc net ; reste d'émoji et main abîmée (12,2 s) évités en commençant la boîte à 11,97 s ; vert qui débordait sur les gradins corrigé ; rouge de mamie passé en brique ; étiquette du bonnet et lettres du camping-car effacées",
+   "Étiquette à logo du bonnet de papi : l'outil de suivi existant a décroché, suivi image par image par flux optique + points posés à la main, puis aplat uni",
+   "Recoloration vert -> olive : la règle des ombres doit rester près des grandes plages de vert, sinon une veste noire voisine devient olive par taches",
+   "Source sans voix (chanson connue) : musique douce du kit et voix Claire",
+   "Session arrêtée par le plafond d'utilisation de 23:50 à 01:40 UTC et machine redémarrée : travail repris"
+  ]
+ }
+}
