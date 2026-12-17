@@ -1,0 +1,23 @@
+{
+ "video": "Video_42",
+ "plans": "T42_boite_metal_H0",
+ "origine": "pub Hiclise (copie 720x1280) du zip « 17-12 - Amine - 10 videos avec originales » (4e vidéo), avec l'originale Multitudet pour retrouver l'image sous le prix ; plans bureau et marché de Noël déjà vus (Video_9, Video_11)",
+ "bilan": {
+  "duree_source_s": 15.90,
+  "vmake_s": 0,
+  "caracteres_elevenlabs": 306,
+  "voix": "Claire (ElevenLabs)",
+  "replicate_appels": 0,
+  "reprises": 0,
+  "ia_nettete": "Real-ESRGAN general-x4v3 sur toute la base",
+  "problemes": [
+   "Prix « 4 PACK ONLY $19.99 » remplacé par la vraie image de l'originale Multitudet (même cadrage, décalage 0)",
+   "Visages abîmés sous les anciens sous-titres (salon, gros plan, bureau) : cachés sous notre fond presque opaque",
+   "Dérives d'avions (croix style Swiss, fleurs) repeintes d'une couleur unie : LaMa mettait du ciel blanc",
+   "Bureau ralenti à 0,73 (sous le 0,8 conseillé) pour porter sa voix sans passer la coupe",
+   "Écran de fin sur le plan de la boîte recadré x1,35 : l'ouverture de la boîte se voit deux fois",
+   "Le châle de la source a des pompons (salon, aéroport, café, bureau) : à valider par l'élève",
+   "Session arrêtée par le plafond d'utilisation de 23:50 à 01:40 UTC et machine redémarrée : travail repris"
+  ]
+ }
+}

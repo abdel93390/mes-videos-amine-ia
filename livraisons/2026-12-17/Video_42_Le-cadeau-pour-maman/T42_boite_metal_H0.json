@@ -1,0 +1,105 @@
+{
+ "nom": "T42_boite_metal_H0",
+ "musique": "douce",
+ "accroche": 1,
+ "plans": [
+  {
+   "src": "hc04ia",
+   "debut": 0.0,
+   "fin": 4.683,
+   "vitesse": 1.0,
+   "voix": "Le cadeau parfait pour ta maman frileuse… regarde dans la boîte !",
+   "texte": "Le cadeau parfait pour\nta maman **frileuse**",
+   "y": 381
+  },
+  {
+   "src": "hc04ia",
+   "debut": 4.767,
+   "fin": 6.45,
+   "vitesse": 0.9,
+   "voix": "Un châle chauffant : tu le zippes, et un clic !",
+   "voix_plans": 2,
+   "texte": "Un châle **chauffant**,\ntu le zippes…",
+   "y": 381,
+   "fond": {
+    "alpha": 250
+   }
+  },
+  {
+   "src": "hc04ia",
+   "debut": 6.517,
+   "fin": 7.75,
+   "vitesse": 0.9,
+   "texte": "…et un **clic** !",
+   "y": 381,
+   "fond": {
+    "alpha": 250
+   }
+  },
+  {
+   "src": "hc04ia",
+   "debut": 7.817,
+   "fin": 9.683,
+   "vitesse": 0.9,
+   "voix": "Chaud en quinze secondes !",
+   "texte": "Chaud en\n**15 secondes**",
+   "y": 381
+  },
+  {
+   "src": "hc04ia",
+   "debut": 9.75,
+   "fin": 12.2,
+   "vitesse": 0.8,
+   "voix": "Trois niveaux de chaleur, les mains libres.",
+   "texte": "**3 niveaux**,\nmains libres",
+   "y": 381
+  },
+  {
+   "src": "hc04ia",
+   "debut": 12.283,
+   "fin": 13.717,
+   "vitesse": 0.73,
+   "voix": "Au bureau, au chaud.",
+   "texte": "Au **bureau**,\nau chaud",
+   "y": 381,
+   "fond": {
+    "alpha": 250
+   }
+  },
+  {
+   "src": "hc04ia",
+   "debut": 13.783,
+   "fin": 15.7,
+   "vitesse": 0.9,
+   "voix": "Même dehors, en plein hiver.",
+   "texte": "Même **dehors**,\nen plein hiver",
+   "y": 381
+  }
+ ],
+ "fin": {
+  "lignes": [],
+  "appel": "Commandez dès maintenant\nsi vous voulez éviter\nd'avoir **froid**\npendant l'hiver",
+  "appel_taille": 66,
+  "bouton": "Je commande",
+  "site": "velyzio.com",
+  "y_lignes": 1450,
+  "voix": "Commandez dès maintenant si vous voulez éviter d'avoir froid pendant l'hiver.",
+  "src": "hc04ia",
+  "debut": 0.0,
+  "fin": 4.683,
+  "vitesse": 1.0,
+  "cadre": [
+   140,
+   500,
+   800,
+   1420
+  ]
+ },
+ "fond": {
+  "x0": 78,
+  "x1": 1002,
+  "y0": 262,
+  "y1": 500,
+  "alpha": 240
+ }
+}
