@@ -1,6 +1,7 @@
-Video_44 entière – contrôle du 17/12/2026
-9x16 : 44.37 s ; son : -14.0 LUFS ; flash : aucun flash (v1)
-3x4 : 44.37 s ; son : -14.0 LUFS ; flash : aucun flash (v1)
-Texte de l'album vérifié (6 s) : 3 lignes « Chaque hiver, / elle garde son / manteau », rien de coupé, en 9x16 et en 3x4.
-Réécoute complète (transcription Groq) : les 13 phrases entendues dans l'ordre ; « plaides », « peau l'air », « comporte » = même son que « plaids », « polaire », « qu'on porte » : conforme.
-Vitesse la plus lente : 0,91 (plan de la balade), aucune image figée.
+Video_44 entière v2 (machine à laver remise) – contrôle du 17/12/2026
+9x16 : 48.27 s ; son : -14.0 LUFS, crête -1.7 dBFS ; flash : aucun flash (v1)
+3x4 : 48.27 s ; son : -14.0 LUFS, crête -1.7 dBFS ; flash : aucun flash (v1)
+Scène de la machine : 36,4-40,3 s, texte « Se lave / en machine » ; machine blanche sans marque concurrente (laissée telle quelle).
+Réécoute complète (transcription Groq) : les 14 phrases entendues dans l'ordre, dont « Et il se lave en machine. » à 36,5 s ; « plaides », « peau l'air », « comporte » = même son que « plaids », « polaire », « qu'on porte » : conforme.
+Comparaison synchronisée ChoosePulse | première version | dernière version regardée à 38 s : même scène que le concurrent au même moment.
+Vitesse la plus lente : 0,91 (plan de la balade, inchangé), aucune image figée.

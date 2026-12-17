@@ -1,5 +1,5 @@
 {
- "nom": "T44_mamie_fauteuil_entiere",
+ "nom": "T44_mamie_fauteuil_entiere_v2",
  "musique": "douce",
  "accroche": 1,
  "plans": [
@@ -113,6 +113,16 @@
    "voix_ctx": "",
    "texte": "Même pour\nsa **sieste**",
    "y": 1500
+  },
+  {
+   "src": "cp08ia",
+   "debut": 37.5,
+   "fin": 41.4,
+   "fin_max": 41.4,
+   "y": 1500,
+   "voix": "Et il se lave en machine.",
+   "voix_ctx": "",
+   "texte": "Se lave\nen **machine**"
   },
   {
    "src": "cp08ia",
