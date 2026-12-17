@@ -1,0 +1,17 @@
+{
+ "video": "Video_3",
+ "version": "v4",
+ "plans": "V3_stade_v4",
+ "changement": "phrase de fin « Commandez dès maintenant si vous voulez éviter d'avoir froid pendant l'hiver. » -> « Le cadeau qu'on porte tout l'hiver. Commandez le vôtre dès maintenant. »",
+ "bilan": {
+  "vmake_s": 0,
+  "caracteres_elevenlabs": 0,
+  "note_voix": "70 caractères pour les 9 vidéos (une seule génération, recopiée)",
+  "voix": "Claire (ElevenLabs)",
+  "replicate_appels": 0,
+  "reprises": 0,
+  "problemes": [
+   "Fin avec « avec ou sans batterie » refusée par l'élève (« ça sonne pas très bien ») : 4 phrases tirées des fins de 57 pubs concurrentes proposées, il a choisi A"
+  ]
+ }
+}
