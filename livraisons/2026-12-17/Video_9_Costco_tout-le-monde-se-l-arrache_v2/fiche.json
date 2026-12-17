@@ -1,0 +1,17 @@
+{
+ "video": "Video_9",
+ "version": "v2 sans Noël",
+ "plans": "P01_costco_H0_hiver",
+ "changement": "plan 4 : voix « …au marché de Noël… » -> « …au marché d'hiver… » ; plan 6 : texte « Au marché de Noël » -> « Au marché d'hiver »",
+ "bilan": {
+  "duree_source_s": null,
+  "vmake_s": 0,
+  "caracteres_elevenlabs": 80,
+  "voix": "Claire (ElevenLabs)",
+  "replicate_appels": 0,
+  "reprises": 0,
+  "problemes": [
+   "Règle de l'élève du 17/12 : jamais le mot « Noël » ; phrase refaite seule grâce à voix_ctx (autres voix en cache)"
+  ]
+ }
+}

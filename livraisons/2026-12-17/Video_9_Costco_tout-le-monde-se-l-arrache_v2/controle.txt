@@ -1,0 +1,5 @@
+Video_9 v2 – contrôle du 17/12/2026
+9x16 : 17.67 s ; son après : -14.0 LUFS, crête vraie -1.8 dB ; flash : aucun flash (v1)
+3x4 : 17.67 s ; son après : -14.0 LUFS, crête vraie -1.8 dB ; flash : aucun flash (v1)
+Nouvelle phrase réécoutée (transcription Groq) : conforme.
+Comparaison avec la version livrée : seul le passage changé diffère, plus : Coupures recalées d'une image (le texte changeait 1 image après la coupure en 3:4) : vidéo plus courte de 0,2 s.
