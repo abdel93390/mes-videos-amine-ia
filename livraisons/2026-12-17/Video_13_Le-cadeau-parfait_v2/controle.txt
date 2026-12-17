@@ -1,0 +1,5 @@
+Video_13 v2 – contrôle du 17/12/2026
+9x16 : 30.55 s ; son après : -14.1 LUFS, crête vraie -1.7 dB ; flash : aucun flash (v1)
+3x4 : 30.55 s ; son après : -14.1 LUFS, crête vraie -1.7 dB ; flash : aucun flash (v1)
+Nouvelle phrase réécoutée (transcription Groq) : conforme (« Lové-a » entendu « l'OVA », comme dans les autres pubs).
+Comparaison avec la version livrée (image toutes les 0,25 s, son par 0,5 s) : seul le passage changé diffère ; aucun autre changement.

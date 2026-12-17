@@ -1,0 +1,17 @@
+{
+ "video": "Video_13",
+ "version": "v2 sans Noël",
+ "plans": "P10_cadeau_H0_hiver",
+ "changement": "plan 5 : voix et texte « Au marché de Noël, à deux » -> « Au marché d'hiver, à deux »",
+ "bilan": {
+  "duree_source_s": null,
+  "vmake_s": 0,
+  "caracteres_elevenlabs": 41,
+  "voix": "Claire (ElevenLabs)",
+  "replicate_appels": 0,
+  "reprises": 0,
+  "problemes": [
+   "Règle de l'élève du 17/12 : jamais le mot « Noël » ; phrase refaite seule grâce à voix_ctx (autres voix en cache)"
+  ]
+ }
+}
