@@ -1,0 +1,23 @@
+{
+ "video": "Video_47",
+ "plans": "T47_cloche_H0",
+ "origine": "pub SnowPal « cloche » du zip « 17-12 - Amine - 10 videos avec originales » (9e vidéo) ; cloche, chambre et mamie déjà utilisées (vm/11, V7_mamie)",
+ "bilan": {
+  "duree_source_s": 24.0,
+  "vmake_s": 0,
+  "caracteres_elevenlabs": 343,
+  "voix": "Claire (ElevenLabs)",
+  "replicate_appels": 0,
+  "reprises": 0,
+  "ia_nettete": "Real-ESRGAN general-x4v3 sur toute la base (refaite après l'effacement de l'enseigne)",
+  "problemes": [
+   "Accroche anglaise + 2 émojis sur un visage qui bouge : l'effacement par IA laissait des lettres fantômes, fond noir passé en opaque (215 -> 255) sur les 2 premiers plans",
+   "« 07 » dans le coin sur toute la vidéo : vrai décor des images voisines sur la voiture rouge, IA ailleurs, 8 images qui sautaient lissées",
+   "Enseigne de magasin (lettres rouges) vue par la vitre la nuit : effacée, IA de netteté et rendu refaits",
+   "Stade coupé (sweat gris à capuche)",
+   "Rouge vif de la voiture et de l'ordinateur passé en bordeaux ; châles camel du bureau et de la réunion gardés",
+   "Fin ralentie à 0,75 avec une dernière image figée 1,38 s",
+   "Session arrêtée par le plafond d'utilisation de 23:50 à 01:40 UTC et machine redémarrée : travail repris"
+  ]
+ }
+}

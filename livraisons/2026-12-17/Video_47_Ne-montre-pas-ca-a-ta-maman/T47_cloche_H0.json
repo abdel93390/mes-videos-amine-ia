@@ -1,0 +1,115 @@
+{
+ "nom": "T47_cloche_H0",
+ "musique": "douce",
+ "accroche": 1,
+ "plans": [
+  {
+   "src": "sp09ia",
+   "debut": 0.0,
+   "fin": 2.6,
+   "voix": "Ne montre surtout pas ça à ta maman…",
+   "texte": "Ne montre pas ça\nà ta **maman**…",
+   "y": 318,
+   "fond": {
+    "x0": 186,
+    "x1": 900,
+    "y0": 210,
+    "y1": 426,
+    "alpha": 255
+   }
+  },
+  {
+   "src": "sp09ia",
+   "debut": 2.6,
+   "fin": 4.95,
+   "voix": "Un châle qui chauffe tout seul !",
+   "texte": "Un châle qui\n**chauffe** tout seul",
+   "y": 318,
+   "fond": {
+    "x0": 186,
+    "x1": 900,
+    "y0": 210,
+    "y1": 426,
+    "alpha": 255
+   }
+  },
+  {
+   "src": "sp09ia",
+   "debut": 5.0,
+   "fin": 8.317,
+   "voix": "Maille gaufrée dehors, polaire toute douce dedans.",
+   "texte": "Maille gaufrée,\n**polaire** dedans",
+   "y": 1600,
+   "vitesse": 1.1
+  },
+  {
+   "src": "sp09ia",
+   "debut": 8.4,
+   "fin": 10.983,
+   "voix": "Un clic, et mamie a chaud en quinze secondes.",
+   "texte": "Un clic…",
+   "y": 1600,
+   "voix_plans": 2
+  },
+  {
+   "src": "sp09ia",
+   "debut": 11.05,
+   "fin": 12.083,
+   "texte": "…chaud en\n**15 secondes**",
+   "y": 1600
+  },
+  {
+   "src": "sp09ia",
+   "debut": 12.4,
+   "fin": 13.617,
+   "voix": "Trois niveaux de chaleur, au choix.",
+   "texte": "**3 niveaux**\nde chaleur",
+   "y": 1600,
+   "voix_plans": 2
+  },
+  {
+   "src": "sp09ia",
+   "debut": 13.68,
+   "fin": 14.883,
+   "texte": "**3 niveaux**\nde chaleur",
+   "y": 1600
+  },
+  {
+   "src": "sp09ia",
+   "debut": 18.12,
+   "fin": 19.917,
+   "voix": "Au bureau, les mains libres.",
+   "texte": "Au bureau,\n**mains libres**",
+   "y": 1600
+  },
+  {
+   "src": "sp09ia",
+   "debut": 19.99,
+   "fin": 22.05,
+   "voix": "Au chaud en réunion, et même en voiture.",
+   "texte": "Au chaud en\n**réunion**…",
+   "y": 1600,
+   "voix_plans": 2
+  },
+  {
+   "src": "sp09ia",
+   "debut": 14.95,
+   "fin": 15.95,
+   "texte": "…et en **voiture**",
+   "y": 1600
+  }
+ ],
+ "fin": {
+  "lignes": [],
+  "appel": "Commandez dès maintenant\nsi vous voulez éviter\nd'avoir **froid**\npendant l'hiver",
+  "appel_taille": 66,
+  "bouton": "Je commande",
+  "site": "velyzio.com",
+  "y_lignes": 1450,
+  "voix": "Commandez dès maintenant si vous voulez éviter d'avoir froid pendant l'hiver.",
+  "src": "sp09ia",
+  "debut": 22.12,
+  "fin": 23.8,
+  "vitesse": 0.75
+ }
+}
