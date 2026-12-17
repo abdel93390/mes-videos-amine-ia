@@ -1,0 +1,22 @@
+{
+ "video": "Video_45",
+ "plans": "T45_batterie_H0",
+ "origine": "pub ChoosePulse « bandeau prix / batterie » du zip « 17-12 - Amine - 10 videos avec originales » (10e vidéo)",
+ "bilan": {
+  "duree_source_s": 21.7,
+  "vmake_s": 0,
+  "caracteres_elevenlabs": 307,
+  "voix": "Claire (ElevenLabs)",
+  "replicate_appels": 0,
+  "reprises": 0,
+  "ia_nettete": "Real-ESRGAN general-x4v3 sur toute la base",
+  "problemes": [
+   "Bandeau « Black Friday Sale ONLY $39.95 » sur toute la vidéo : effacement fond réel + LaMa = lettres fantômes, remplacé par recadrage x1,19 (plans 4, 5, 8, fin) et fond noir opaque (plans 1, 2, 3, 6)",
+   "Source sans voix (chanson connue) : musique du kit et voix Claire ajoutées",
+   "Boîte imprimée avec un poncho à capuche et carte de marque coupées ; marque « CozyKind » de la carte refaite en papier lisse",
+   "Voix du plan polaire ralentie à 0,76 pour finir avant la coupe",
+   "Châle camel, pas recoloré (boîte, table et fauteuil de la même teinte) : à valider par l'élève",
+   "Session arrêtée par le plafond d'utilisation de 23:50 à 01:40 UTC et machine redémarrée : travail repris"
+  ]
+ }
+}

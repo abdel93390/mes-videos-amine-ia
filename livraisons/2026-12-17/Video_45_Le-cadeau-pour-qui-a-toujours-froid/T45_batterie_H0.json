@@ -1,0 +1,131 @@
+{
+ "nom": "T45_batterie_H0",
+ "musique": "douce",
+ "accroche": 1,
+ "plans": [
+  {
+   "src": "cp10ia",
+   "debut": 17.31,
+   "fin": 21.6,
+   "texte": "Le cadeau pour qui a\n**toujours froid**",
+   "voix": "Le cadeau parfait pour ceux qui ont toujours froid.",
+   "y": 1244,
+   "fond": {
+    "x0": 10,
+    "x1": 1070,
+    "y0": 1112,
+    "y1": 1376,
+    "alpha": 255
+   },
+   "cadre": [
+    84,
+    300,
+    911,
+    1620
+   ]
+  },
+  {
+   "src": "cp10ia",
+   "debut": 2.067,
+   "fin": 2.8,
+   "vitesse": 0.8,
+   "texte": "Maille **gaufrée**\ndehors…",
+   "voix": "Dehors, une jolie maille gaufrée…",
+   "voix_plans": 2,
+   "y": 201
+  },
+  {
+   "src": "cp10ia",
+   "debut": 3.533,
+   "fin": 5.567,
+   "texte": "Maille **gaufrée**\ndehors…",
+   "y": 201
+  },
+  {
+   "src": "cp10ia",
+   "debut": 5.64,
+   "fin": 7.98,
+   "vitesse": 0.76,
+   "texte": "…**polaire** douce\ndedans",
+   "voix": "…et dedans, une polaire toute douce.",
+   "y": 1244,
+   "cadre": [
+    84,
+    300,
+    911,
+    1620
+   ],
+   "fond": {
+    "x0": 10,
+    "x1": 1070,
+    "y0": 1112,
+    "y1": 1376,
+    "alpha": 255
+   }
+  },
+  {
+   "src": "cp10ia",
+   "debut": 8.04,
+   "fin": 10.0,
+   "vitesse": 0.8,
+   "cadre": [
+    84,
+    300,
+    911,
+    1620
+   ],
+   "texte": "La **batterie**\ndans la poche",
+   "voix": "Sa batterie se range dans la poche.",
+   "y": 1244,
+   "fond": {
+    "x0": 10,
+    "x1": 1070,
+    "y0": 1112,
+    "y1": 1376,
+    "alpha": 255
+   }
+  },
+  {
+   "src": "cp10ia",
+   "debut": 0.0,
+   "fin": 1.0,
+   "texte": "Un **clic**…",
+   "voix": "Un clic, et le châle chauffe en quinze secondes. Huit zones, trois niveaux.",
+   "voix_plans": 2,
+   "y": 201
+  },
+  {
+   "src": "cp10ia",
+   "debut": 10.07,
+   "fin": 13.633,
+   "texte": "Chaud en **15 secondes**\n8 zones, 3 niveaux",
+   "y": 201
+  }
+ ],
+ "fin": {
+  "lignes": [],
+  "appel": "Commandez dès maintenant\nsi vous voulez éviter\nd'avoir **froid**\npendant l'hiver",
+  "appel_taille": 66,
+  "bouton": "Je commande",
+  "site": "velyzio.com",
+  "y_lignes": 1450,
+  "voix": "Commandez dès maintenant si vous voulez éviter d'avoir froid pendant l'hiver.",
+  "src": "cp10ia",
+  "debut": 13.71,
+  "fin": 17.233,
+  "vitesse": 0.8,
+  "cadre": [
+   84,
+   300,
+   911,
+   1620
+  ]
+ },
+ "fond": {
+  "x0": 190,
+  "x1": 892,
+  "y0": 105,
+  "y1": 297,
+  "alpha": 255
+ }
+}

@@ -1,0 +1,8 @@
+Pub 45 – T45_batterie_H0 – contrôle du 17/12/2026
+Vidéo : 1080x1920, 21,69 s, 652 images.
+Son : -14,1 LUFS intégré, crête -1,9 dB.
+Flash en fin de plan : aucun.
+Voix (transcription Groq) : les 6 phrases entendues comme le script.
+Base : hors des zones traitées, identique à la source (écart maximal 2 niveaux) ; carte de la boîte vue image par image en x2.
+Vidéo finie : 4 images/s, raccords image par image, zones en 1:1 (carte, bords des fonds noirs) : aucun reste de texte, de prix ni de marque, aucun flash, aucun plan noir.
+Écarté : effacement du bandeau prix avec le vrai fond des images voisines + LaMa (lettres fantômes sur le salon et le porche).
