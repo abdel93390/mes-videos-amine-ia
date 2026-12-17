@@ -1,0 +1,58 @@
+{
+ "nom": "Q25_elle_et_lui_H0_v4",
+ "musique": "noel",
+ "accroche": 1,
+ "plans": [
+  {
+   "src": "tl20",
+   "debut": 11.5,
+   "fin": 14.06,
+   "y": 1650,
+   "texte": "Un pour **elle**,\nun pour **lui**",
+   "voix": "Un pour elle, un pour lui : le cadeau d'hiver à deux.",
+   "vitesse": 0.727,
+   "voix_ctx": "Un pour elle, un pour lui : le cadeau de Noël à deux."
+  },
+  {
+   "src": "sp17",
+   "debut": 10.07,
+   "fin": 11.45,
+   "texte": "Entre **copines**",
+   "y": 1650,
+   "voix": "Entre copines, on se le prête…",
+   "vitesse": 0.6
+  },
+  {
+   "src": "al17",
+   "debut": 16.033,
+   "fin": 19.06,
+   "texte": "Pour **lui** aussi",
+   "y": 1650,
+   "voix": "et pour lui aussi : chaud en quinze secondes, les mains libres.",
+   "vitesse": 0.783
+  },
+  {
+   "src": "sp19",
+   "debut": 21.63,
+   "fin": 24.46,
+   "texte": "**Beige**, **vert**\nou **bordeaux**",
+   "y": 1650,
+   "voix": "En beige, vert ou bordeaux, à vous de choisir.",
+   "vitesse": 0.775
+  }
+ ],
+ "fin": {
+  "lignes": [],
+  "appel": "Le cadeau qu'on porte\n**tout l'hiver**\nCommandez le vôtre\ndès maintenant",
+  "appel_taille": 66,
+  "bouton": "Je commande",
+  "site": "velyzio.com",
+  "y_lignes": 1450,
+  "voix": "Le cadeau qu'on porte tout l'hiver. Commandez le vôtre dès maintenant.",
+  "src": "tl20",
+  "debut": 8.95,
+  "fin": 10.15,
+  "vitesse": 0.6,
+  "voix_ctx": "Commandez dès maintenant pour l'offrir à Noël."
+ }
+}
