@@ -1,0 +1,7 @@
+Pub 49 – T49_papi_mamie_H0 – contrôle du 17/12/2026
+Vidéo : 1080x1920, 29,25 s, 877 images.
+Son : -14,1 LUFS intégré, crête -1,8 dB, aucun échantillon saturé.
+Flash en fin de plan : aucun.
+Voix (transcription Groq) : conforme au script (« gelaient » entendu « gelés », chiffres en chiffres : pas des erreurs).
+Base 720 avant l'IA : gradins toutes les images + gros plan toutes les 10 images, étiquette du bonnet toutes les images en gros plan, lettres du camping-car une image sur deux en x3, plans 2 à 6 toutes les images ou une sur deux + gros plans x2 à x4 (frigo, camping-car, couvercle, livre, grille) : aucun texte ni logo. Recoloration vérifiée image par image (peau, décor, gradins, vestes noires intacts).
+Vidéo finie : 126 images vues (4,3/s), les 6 raccords 3 images avant et après, bandeau en 1:1 sur chaque plan (ancien texte entièrement couvert), zones effacées en 1:1 : propres, aucun plan noir.
