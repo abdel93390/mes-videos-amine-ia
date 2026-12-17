@@ -1,0 +1,17 @@
+{
+ "video": "Video_44",
+ "version": "v2 sans Noël",
+ "plans": "T44_mamie_fauteuil_H0_hiver",
+ "changement": "plan 3 : voix et texte « Pour Noël, je lui ai offert ça » -> « Cet hiver, je lui ai offert ça »",
+ "bilan": {
+  "duree_source_s": null,
+  "vmake_s": 0,
+  "caracteres_elevenlabs": 64,
+  "voix": "Claire (ElevenLabs)",
+  "replicate_appels": 0,
+  "reprises": 0,
+  "problemes": [
+   "Règle de l'élève du 17/12 : jamais le mot « Noël » ; phrase refaite seule grâce à voix_ctx (autres voix en cache)"
+  ]
+ }
+}
