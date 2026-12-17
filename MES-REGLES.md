@@ -183,3 +183,10 @@ Quand le texte effacé passait sur un visage, Vmake laisse souvent une bouche ou
 
 ## Recherche de concurrents : agent « concurrents-monde » (03/12/2026)
 Quand l'élève envoie un produit et demande ses concurrents (Europe, USA, Canada, Australie) : suivre `.claude/skills/concurrents-monde/SKILL.md`. **Boutiques Shopify seulement** (pas d'Amazon ni d'autre site), **avec des pubs actives pour ce produit, dont plus de 3 (au moins 4) qui respectent ses critères** : 400 000 vues ou plus, ou 60-70 €/jour ou plus avec au moins 5 jours de diffusion (sinon : écartée ; les nouveaux, trop récents, vont dans « 🆕 à surveiller »), et toujours chercher celles qui l'ont lancé aujourd'hui ou hier (🆕). Gratuit d'abord (pubs Meta, fiches Shopify), TrendTrack dans le plafond de crédits qu'il donne, plan et coût annoncés avant de lancer. Noter chaque essai (crédits réels, durée) dans son `JOURNAL.md`.
+
+## Pubs du châle chauffant Lovéa : jamais « Noël » (17/12/2026)
+L'élève : « Toutes les vidéos que tu as faites et que tu vas faire prochainement, tout ce qui est le mot Noël, on le retire. »
+- Jamais le mot « Noël » : ni dans la voix, ni dans les textes à l'écran, ni dans la fin, ni dans le nom des fichiers. À la place, des mots de même longueur : « cet hiver », « marché d'hiver », « le cadeau d'hiver ».
+- Le décor de fêtes (lumières, sapin) peut rester, et le mot « cadeau » aussi, sauf s'il le demande.
+- Pour une vidéo déjà faite : changer seulement la phrase, avec `"voix_ctx"` (voir `outils/montage-plans/JOURNAL.md`, v15) : les autres voix ne sont pas repayées.
+

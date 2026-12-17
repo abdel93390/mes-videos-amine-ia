@@ -322,7 +322,8 @@ def calque_bandeau(base, p, cfg):
     X1, Y1, _ = vers_sortie(base, p, x1, y1)
     m = 3
     d = ImageDraw.Draw(im)
-    d.rounded_rectangle((X0 - m, Y0 - m, X1 + m, Y1 + m), radius=int(cfg.get('rayon', 20) * s), fill=(255, 255, 255, 255))
+    noir = cfg.get('style') == 'noir'   # (17/12) "style": "noir" -> fond noir opaque, texte blanc, mots en gras en jaune (comme les autres textes)
+    d.rounded_rectangle((X0 - m, Y0 - m, X1 + m, Y1 + m), radius=int(cfg.get('rayon', 20) * s), fill=(12, 12, 12, 255) if noir else (255, 255, 255, 255))
     taille = int(round(float(cfg.get('taille', 29)) * s))
     f = police(taille)
     fe = ImageFont.truetype(EMOJI, 109)
@@ -351,7 +352,7 @@ def calque_bandeau(base, p, cfg):
                     im.alpha_composite(e, (int(x + taille * 0.05), int(y + taille * 0.12)))
                 x += taille * 1.05
             else:
-                d.text((x, y), ch, font=f, fill=(150, 22, 44) if gras else (15, 15, 15))
+                d.text((x, y), ch, font=f, fill=(JAUNE if noir else (150, 22, 44)) if gras else ((255, 255, 255) if noir else (15, 15, 15)))
                 x += d.textlength(ch, font=f)
     return im
 
