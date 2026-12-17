@@ -1,0 +1,18 @@
+{
+ "video": "Video_7",
+ "version": "v5",
+ "plans": "V7_mamie_v5",
+ "changement": "phrase de fin « Commandez dès maintenant si vous voulez éviter d'avoir froid pendant l'hiver. » -> « Le cadeau qu'on porte tout l'hiver. Commandez le vôtre dès maintenant. » ; boîte du concurrent (logo rouge + nom « CozyKind », 17-18 s) effacée dans la base",
+ "bilan": {
+  "vmake_s": 0,
+  "caracteres_elevenlabs": 0,
+  "note_voix": "70 caractères pour les 9 vidéos (une seule génération, recopiée)",
+  "voix": "Claire (ElevenLabs)",
+  "replicate_appels": 0,
+  "reprises": 0,
+  "problemes": [
+   "Fin avec « avec ou sans batterie » refusée par l'élève (« ça sonne pas très bien ») : 4 phrases tirées des fins de 57 pubs concurrentes proposées, il a choisi A",
+   "Nom « CozyKind » écrit en clair sur 3 images seulement (237-239) : invisible sur une planche 1 image/seconde, vu image par image ; effacé avec outils/etiquette/effacer_marque/"
+  ]
+ }
+}
