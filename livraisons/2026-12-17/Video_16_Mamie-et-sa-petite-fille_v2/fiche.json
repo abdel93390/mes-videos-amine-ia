@@ -1,0 +1,17 @@
+{
+ "video": "Video_16",
+ "version": "v2 sans Noël",
+ "plans": "Q03_mamie_fille_H0_hiver",
+ "changement": "plan 9 : voix « …ou à offrir pour Noël » -> « …ou à offrir cet hiver » et texte « ou pour Noël » -> « ou à offrir cet hiver »",
+ "bilan": {
+  "duree_source_s": null,
+  "vmake_s": 0,
+  "caracteres_elevenlabs": 50,
+  "voix": "Claire (ElevenLabs)",
+  "replicate_appels": 0,
+  "reprises": 0,
+  "problemes": [
+   "Règle de l'élève du 17/12 : jamais le mot « Noël » ; phrase refaite seule grâce à voix_ctx (autres voix en cache)"
+  ]
+ }
+}

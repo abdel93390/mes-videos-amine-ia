@@ -1,0 +1,99 @@
+{
+ "nom": "Q03_mamie_fille_H0_hiver",
+ "musique": "noel",
+ "accroche": 1,
+ "plans": [
+  {
+   "src": "tp4",
+   "debut": 0,
+   "fin": 2.833,
+   "y": 1650,
+   "texte": "Mamie a\n**toujours froid** ?",
+   "voix": "Mamie a toujours froid ? On lui a trouvé ça.",
+   "vitesse": 0.973
+  },
+  {
+   "src": "tp4",
+   "debut": 2.833,
+   "fin": 5.867,
+   "texte": "Un châle qui\n**chauffe** vraiment",
+   "y": 1650,
+   "voix": "Lové-a, un châle qui chauffe vraiment, dehors comme dedans.",
+   "vitesse": 0.837
+  },
+  {
+   "src": "tp4",
+   "debut": 5.867,
+   "fin": 9.067,
+   "texte": "**Beige**, **vert**\nou **bordeaux**",
+   "y": 1650,
+   "voix": "Il existe en trois couleurs : beige, vert ou bordeaux.",
+   "vitesse": 0.816
+  },
+  {
+   "src": "tp4",
+   "debut": 9.067,
+   "fin": 12.2,
+   "texte": "Un clic :\n**3 niveaux** de chaleur",
+   "y": 1600,
+   "voix": "Un clic, et tu choisis parmi trois niveaux de chaleur."
+  },
+  {
+   "src": "tp4",
+   "debut": 12.2,
+   "fin": 14.867,
+   "texte": "Au **bureau**,\nles mains libres",
+   "y": 1650,
+   "voix": "Au bureau, tu gardes les mains libres."
+  },
+  {
+   "src": "tp4",
+   "debut": 14.867,
+   "fin": 18.34,
+   "texte": "Dehors\nou **en voiture**",
+   "y": 1650,
+   "voix": "Dehors en plein hiver, ou en voiture."
+  },
+  {
+   "src": "tp4",
+   "debut": 18.4,
+   "fin": 21.1,
+   "texte": "La chaleur dans le\n**dos** et les **épaules**",
+   "y": 1650,
+   "voix": "La chaleur se diffuse dans le dos et les épaules.",
+   "vitesse": 0.993
+  },
+  {
+   "src": "tp4",
+   "debut": 21.1,
+   "fin": 23.2,
+   "texte": "Sur simple\n**batterie USB**",
+   "y": 1650,
+   "voix": "Il marche sur une simple batterie USB.",
+   "vitesse": 0.827
+  },
+  {
+   "src": "tp4",
+   "debut": 23.2,
+   "fin": 25.9,
+   "texte": "Pour lire **au chaud**…\nou à offrir cet **hiver**",
+   "y": 1650,
+   "voix": "Parfait pour lire au chaud… ou à offrir cet hiver.",
+   "vitesse": 0.833,
+   "voix_ctx": "Parfait pour lire au chaud… ou à offrir pour Noël."
+  }
+ ],
+ "fin": {
+  "lignes": [],
+  "appel": "Commandez dès maintenant\nsi vous voulez éviter\nd'avoir **froid**\npendant l'hiver",
+  "appel_taille": 66,
+  "bouton": "Je commande",
+  "site": "velyzio.com",
+  "y_lignes": 1450,
+  "voix": "Commandez dès maintenant si vous voulez éviter d'avoir froid pendant l'hiver.",
+  "src": "tp4",
+  "debut": 25.9,
+  "fin": 28.15,
+  "vitesse": 0.6
+ }
+}
