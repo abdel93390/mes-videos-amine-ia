@@ -4,3 +4,4 @@ Réécoute complète (transcription Groq) : les 8 phrases entendues dans l'ordre
 Planche 1 image/seconde regardée : textes complets, rien de coupé.
 Boîte et notice regardées en gros plan à 4,6 / 5,0 / 5,9 / 6,5 / 7,2 / 7,6 / 8,2 s : plus aucune trace de « CozyKind », pas de tache.
 Remontage après correction du « d » final de CozyKind (images 223-242 de la base) : 25,74 s ; -14,1 LUFS, crête -1,8 dB ; aucun flash ; bord gauche de la notice regardé en gros plan à 7,6 / 7,8 / 8,0 s : plus de lettre.
+Lumière toujours rouge (base clean_couleurs_sans_marque_rouge.mp4) : 147 images changées (bouton 10,5-12,8 s, canapé 22,1-24,6 s), au plus 2 983 pixels par image, rien hors de la lumière (1er essai : un rond rouge apparu sur le ciel de la fenêtre vers 20 s, zone de recherche réduite, vérifié). Vidéo : 25,74 s ; -14,1 LUFS, crête -1,8 dB ; aucun flash.

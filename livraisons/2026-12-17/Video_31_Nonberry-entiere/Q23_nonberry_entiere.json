@@ -4,7 +4,7 @@
  "accroche": 1,
  "plans": [
   {
-   "src": "nb10sm",
+   "src": "nb10smr",
    "debut": 0,
    "fin": 3.0,
    "y": 1650,
@@ -13,7 +13,7 @@
    "texte": "Le cadeau **parfait**\npour ceux qui ont froid"
   },
   {
-   "src": "nb10sm",
+   "src": "nb10smr",
    "debut": 3.0,
    "fin": 4.367,
    "y": 1650,
@@ -22,7 +22,7 @@
    "texte": "**Chaud** en\n15 secondes"
   },
   {
-   "src": "nb10sm",
+   "src": "nb10smr",
    "debut": 4.367,
    "fin": 9.333,
    "y": 1650,
@@ -31,7 +31,7 @@
    "texte": "Livré **prêt à offrir**"
   },
   {
-   "src": "nb10sm",
+   "src": "nb10smr",
    "debut": 9.333,
    "fin": 12.7,
    "y": 1650,
@@ -40,7 +40,7 @@
    "texte": "**3 niveaux**\nde chaleur"
   },
   {
-   "src": "nb10sm",
+   "src": "nb10smr",
    "debut": 12.7,
    "fin": 16.9,
    "y": 1650,
@@ -49,7 +49,7 @@
    "texte": "Maille dehors,\n**polaire** dedans"
   },
   {
-   "src": "nb10sm",
+   "src": "nb10smr",
    "debut": 16.9,
    "fin": 18.833,
    "y": 1650,
@@ -58,7 +58,7 @@
    "texte": "**Beige**, **vert**\nou **bordeaux**"
   },
   {
-   "src": "nb10sm",
+   "src": "nb10smr",
    "debut": 18.833,
    "fin": 20.5,
    "y": 1650,
@@ -75,7 +75,7 @@
   "site": "velyzio.com",
   "y_lignes": 1450,
   "voix": "Le cadeau qu'on porte tout l'hiver. Commandez le vôtre dès maintenant.",
-  "src": "nb10sm",
+  "src": "nb10smr",
   "debut": 20.5,
   "fin": 24.9,
   "fin_max": 24.9

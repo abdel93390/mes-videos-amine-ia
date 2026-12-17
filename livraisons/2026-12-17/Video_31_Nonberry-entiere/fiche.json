@@ -15,8 +15,8 @@
   "problemes": [
    "v1 à v4 : montage de morceaux de 5 pubs (contraire à « une pub = la pub concurrente entière »)",
    "Nom « CozyKind » sur le couvercle et la notice (4,37-9,3 s) : effacé par un sous-agent avec outils/etiquette/effacer_marque/, vérifié en gros plan",
-   "Bouton rouge -> vert -> bleu chez le concurrent : couleurs à confirmer par l'élève pour son produit",
-   "1re livraison avec le « d » final de CozyKind visible 0,6 s (base corrigée arrivée après le rendu) : vidéo remontée ; toujours attendre le rapport FINAL du sous-agent avant d'utiliser sa sortie"
+   "1re livraison avec le « d » final de CozyKind visible 0,6 s (base corrigée arrivée après le rendu) : vidéo remontée ; toujours attendre le rapport FINAL du sous-agent avant d'utiliser sa sortie",
+   "Bouton de l'élève : rouge seulement. Lumière verte/bleue du concurrent passée au rouge (outil lumiere_rouge.py), plutôt que couper la scène (image figée sinon)"
   ]
  }
 }
