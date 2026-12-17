@@ -39,3 +39,11 @@ python3 outils/couleurs/texte_boite.py base.mp4 sortie.mp4 regles.json --apercu 
 - Réglages et exemple commenté : en-tête du script et `exemple_regles_texte_boite.json` (3 règles : texte net ; grosse
   tache grise d'un ancien logo ; écriture floue d'un couvercle qui se lève, sur carton crème).
 - Garder une copie de la base avant (`clean_avant_boite.mp4`), refaire la pub, puis montrer l'image avant | après.
+
+## Lumière du bouton toujours rouge (`lumiere_rouge.sh`, v1 du 17/12/2026)
+Le bouton de l'élève ne s'allume qu'en ROUGE (« Non seulement rouge », 17/12). Quand la pub concurrente montre les 3 niveaux en rouge, vert, bleu, ou une lumière bleue sur le châle :
+1. Repérer les images où la lumière est verte ou bleue, et une zone qui contient la lumière mais PAS de ciel bleu, de jeans ou de sapin (sinon un rond rouge apparaît dessus).
+2. Mesurer la teinte de la lumière rouge d'origine de la pub (pixels saturés et clairs autour du bouton ; 179 sur la pub Nonberry).
+3. `bash outils/couleurs/lumiere_rouge.sh source.mp4 sortie.mp4 "312-395:380,440,720,720;655-747:420,460,640,620" 179`
+4. Contrôle : nombre d'images et de pixels changés (rien hors de la lumière), gros plans avant | après, et une image où le doigt touche le bouton.
+Seule la teinte change (clarté et saturation gardées) : le halo et l'anneau restent naturels. Couper la scène avant le vert laisse souvent trop peu d'image pour la phrase (image figée) : changer la couleur plutôt.
