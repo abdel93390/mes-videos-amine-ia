@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Vidéo comparative : 2 ou 3 vidéos côte à côte, synchronisées, avec une étiquette en haut de chacune ; son de la dernière.
+# Vidéo comparative : 2 vidéos ou plus côte à côte, synchronisées, avec une étiquette en haut de chacune ; son de la dernière.
 # Usage : bash comparer.sh <sortie.mp4> "<étiquette 1>" <video1> "<étiquette 2>" <video2> ["<étiquette 3>" <video3>]
 # Ex. (pubs courtes) : bash comparer.sh comp.mp4 "AMÉRICAINE" us.mp4 "CONCURRENT FR" fr.mp4 "NOTRE VERSION" nous.mp4
 # v2 (09/12/2026) : vidéos de durées différentes gardées en ENTIER (la plus courte reste figée sur sa dernière image),

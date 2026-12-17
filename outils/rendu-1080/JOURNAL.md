@@ -232,3 +232,7 @@ Le karaoké de `bandeau.py` écrit dans un bandeau blanc. Sur MYB3, les sous-tit
 - Avant : `-shortest` coupait la comparaison à la vidéo la plus courte, donc on ne voyait pas que notre pub « boîte » (25 s) était plus courte que celle du concurrent français (28,5 s). L'élève l'a vu lui-même.
 - Maintenant : chaque vidéo en entier (`tpad` clone + `trim` à la plus longue), durée dans l'étiquette (« CONCURRENT FR · 28,5 s »), compteur de secondes en bas à droite, dernière étiquette en jaune. Usage inchangé.
 - Testé : américaine 25,1 s | Norra 28,5 s | V6_boite 34,7 s → 34,7 s, 29 s de calcul.
+
+## 17/12/2026 : comparatif « concurrent | première version | dernière version » (11 pubs du châle corrigées, sans « Noël »)
+- Demande de l'élève pour une vidéo corrigée : la comparaison entière côte à côte (concurrent(s), première version livrée, dernière version), pas des extraits du passage changé.
+- `comparer.sh` marche avec plus de 3 vidéos (boucle sur les paires) : testé avec 3 concurrents + 2 versions (5 colonnes) et 1 ou 2 concurrents + 2 versions. Usage : `bash comparer.sh comp.mp4 "SNOWPAL" sp.mp4 "ALYSSA" al.mp4 "PREMIÈRE VERSION" v1.mp4 "DERNIÈRE VERSION" v3.mp4`.
