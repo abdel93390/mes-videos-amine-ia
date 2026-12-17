@@ -47,3 +47,8 @@ Test depuis le dépôt : `--seulement 479-520` sur la même pub → 42 images, O
 - Logo de couleur unie (dérive d'avion rouge à croix blanche, dérive bleue à fleurs) : LaMa met du ciel blanc à la place. Mieux : repeindre la zone avec la couleur médiane de la dérive, image par image.
 - Écriture collée sous un sous-titre (nom du café sur la vitrine) : chercher le masque sur l'image déjà nettoyée du sous-titre. Sur la source, le contour noir du sous-titre cachait des bouts de lettres, et ils restaient visibles après l'effacement.
 - Prix incrusté sur une copie de pub : si on a aussi l'originale sans le prix (même cadrage), recoller sa vraie image à cet endroit plutôt que d'inventer. Vérifier d'abord le décalage entre les deux (ici 0).
+
+## 17/12/2026 : ChoosePulse « maman au fauteuil » (pub 44, 720x1280)
+- L'effaceur a raté un mot seul sur la 2e ligne des sous-titres (« this », 12,6 à 14,6 s) : un rectangle LaMa sur ces images suffit. Toujours regarder la 2e ligne courte.
+- Logo et nom de marque imprimés sur un sachet qui bouge (chocolat posé sur une table) : LaMa laissait une tache grise et une couture au bord. Mieux : repérer les traits fins, puis remplir avec un dégradé lisse (degré 2) calculé sur la surface crème autour, en suivant le sachet image par image (corrélation de phase par rapport à une image de référence). Vu en 1:1 : aucune lettre, seulement des nuances naturelles. Exemple : `exemple_degrade_sachet.py` (valeurs de cette vidéo à adapter ; testé depuis le dépôt avec `--test 826`).
+- Un plan où un badge de marque apparaît en cours de route (lave-linge à 39 s) : couper avant plutôt qu'effacer.
