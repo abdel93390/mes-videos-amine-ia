@@ -94,3 +94,9 @@ Avec un dossier donné en chemin relatif (ex. `vm/n02/morceaux`), le collage fin
 - **Faux positifs hors du texte** : des objets fins et contrastés ont été pris pour du texte, même sur des images sans sous-titre (branches d'arbre qui scintillent, boîte aux lettres écrasée en tache noire, prise USB blanche et anse de tasse, portant de vêtements derrière des têtes). Contrôler aussi les images SANS sous-titre et hors de la bande, et y remettre l'image d'origine.
 - **Fond baveux sur un décor à motif** (tapis, 4 s) : le motif inventé saute à chaque changement de sous-titre. Caméra fixe : prendre le vrai tapis dans les images sans sous-titre du même plan (outils/fond-temporel ou fond-reel), LaMa seulement sur ce qui bouge.
 - Un fond sombre de sous-titres trop étroit ou trop transparent (65 %) laisse voir environ 35 % de la zone refaite : le prévoir aussi large que l'ancien sous-titre et plus opaque.
+
+## 17/12/2026 : ChoosePulse « thermostat » (pub 43, 720x1280, sous-titres blancs)
+- Recomposition sans perte : image d'origine partout, image effacée seulement sur le masque de l'effaceur. Les fausses détections (bureau, pieds de chaise) sont retirées du masque : on y garde l'image d'origine.
+- Contrôle chiffré avant le rendu : compter les pixels retouchés de chaque plan et vérifier qu'ils sont 100 % sous le fond noir arrondi des nouveaux sous-titres. Un pixel retouché hors du fond = une trace visible.
+- Fond fixe sous les sous-titres de la fin (neige avec traces de pas) : vrai sol recalé depuis les images voisines, sinon les traces réapparaissent d'un coup quand le sous-titre change.
+- Logo qui revient dans un plan (lave-linge) : effacer tant qu'il est net et arrêter le plan juste avant son retour, plutôt que d'effacer un logo en mouvement.
