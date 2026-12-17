@@ -191,3 +191,5 @@ L'élève : « Toutes les vidéos que tu as faites et que tu vas faire prochaine
 - Le décor de fêtes (lumières, sapin) peut rester, et le mot « cadeau » aussi, sauf s'il le demande.
 - Pour une vidéo déjà faite : changer seulement la phrase, avec `"voix_ctx"` (voir `outils/montage-plans/JOURNAL.md`, v15) : les autres voix ne sont pas repayées.
 
+- Ses derniers choix (17/12/2026 après-midi), après la vidéo des « 5 règles » : « On change juste les noms des concurrents ». On efface les noms et logos des marques concurrentes (outil `outils/etiquette/effacer_marque/`) ; on laisse le décor de fêtes, les colis « prêt à offrir » et les grandes marques sans rapport (sac Louis Vuitton : « on s'en fout »).
+- Fin des pubs du châle : « Le cadeau qu'on porte tout l'hiver. Commandez le vôtre dès maintenant. » (voix Claire, texte à l'écran en 4 lignes, « tout l'hiver » en jaune). Choisie le 17/12 parmi 4 phrases tirées des fins de 57 pubs concurrentes ; « …avec ou sans batterie… » refusée (« ça sonne pas très bien »). Générée une seule fois (70 caractères) et recopiée sous la clé de cache de chaque vidéo (même phrase, contexte différent) : aucune autre voix repayée.
