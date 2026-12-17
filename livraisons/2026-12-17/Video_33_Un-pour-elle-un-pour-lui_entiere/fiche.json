@@ -1,0 +1,21 @@
+{
+ "video": "Video_33",
+ "version": "entiere",
+ "plans": "Q25_elle_et_lui_entiere",
+ "concurrent": "Alyssa 1787856428940050 (27 s)",
+ "changement": "pub concurrente entière (16 s de morceaux -> 30 s, toute la pub Alyssa)",
+ "bilan": {
+  "duree_source_s": 26.9,
+  "vmake_s": 0,
+  "caracteres_elevenlabs": 213,
+  "voix": "Claire (ElevenLabs)",
+  "replicate_appels": 0,
+  "reprises": 0,
+  "note_voix": "5 phrases nouvelles (213 caractères) ; 5 phrases déjà payées reprises du cache (0 caractère)",
+  "problemes": [
+   "v1 à v4 : montage de morceaux de 3 pubs (contraire à « une pub = la pub concurrente entière »)",
+   "SnowPal 1166423765726005 proposée d'abord : capuches dès 17 s, écartée (produit sans capuche)",
+   "Fin : 0,66 s d'image figée au 1er rendu -> ralenti 0,62 ; 1 image de trop à la coupe cheminée/marché -> plan arrêté à 24,3 s"
+  ]
+ }
+}

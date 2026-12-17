@@ -1,0 +1,102 @@
+{
+ "nom": "Q25_elle_et_lui_entiere",
+ "musique": "noel",
+ "accroche": 1,
+ "plans": [
+  {
+   "src": "al17",
+   "debut": 0,
+   "fin": 3.067,
+   "y": 1650,
+   "fin_max": 3.067,
+   "voix": "Elle grelotte… moi, je suis au chaud !",
+   "texte": "Elle **grelotte**…\nmoi, j'ai chaud"
+  },
+  {
+   "src": "al17",
+   "debut": 3.067,
+   "fin": 4.667,
+   "y": 1650,
+   "fin_max": 4.667,
+   "voix": "Un clic sur le bouton…",
+   "texte": "Un **clic**…"
+  },
+  {
+   "src": "al17",
+   "debut": 4.667,
+   "fin": 7.067,
+   "y": 1650,
+   "fin_max": 7.067,
+   "voix": "…et la chaleur arrive dans le dos et les épaules.",
+   "texte": "Chaleur dans le **dos**"
+  },
+  {
+   "src": "al17",
+   "debut": 7.067,
+   "fin": 10.3,
+   "y": 1650,
+   "fin_max": 10.3,
+   "voix": "Au marché, j'ai les mains libres pour mon chocolat.",
+   "texte": "Au **marché**,\nmains libres"
+  },
+  {
+   "src": "al17",
+   "debut": 10.3,
+   "fin": 13.1,
+   "y": 1650,
+   "fin_max": 13.1,
+   "voix": "Huit zones chauffantes, comme un plaid chaud sur moi.",
+   "texte": "**8 zones**\nchauffantes"
+  },
+  {
+   "src": "al17",
+   "debut": 13.1,
+   "fin": 16.033,
+   "y": 1650,
+   "fin_max": 16.033,
+   "voix": "Il arrive dans sa boîte, prêt à offrir.",
+   "texte": "Livré **prêt à offrir**"
+  },
+  {
+   "src": "al17",
+   "debut": 16.033,
+   "fin": 19.1,
+   "y": 1650,
+   "fin_max": 19.1,
+   "voix": "Un pour elle, un pour lui : le cadeau d'hiver à deux.",
+   "texte": "Un pour **elle**,\nun pour **lui**"
+  },
+  {
+   "src": "al17",
+   "debut": 19.1,
+   "fin": 21.567,
+   "y": 1650,
+   "fin_max": 21.567,
+   "voix": "Polaire toute douce dedans, et trois niveaux de chaleur.",
+   "texte": "**Polaire** dedans,\n3 niveaux de chaleur"
+  },
+  {
+   "src": "al17",
+   "debut": 21.567,
+   "fin": 24.3,
+   "y": 1650,
+   "fin_max": 24.3,
+   "voix": "En beige, vert ou bordeaux.",
+   "texte": "**Beige**, **vert**\nou **bordeaux**"
+  }
+ ],
+ "fin": {
+  "lignes": [],
+  "appel": "Le cadeau qu'on porte\n**tout l'hiver**\nCommandez le vôtre\ndès maintenant",
+  "appel_taille": 66,
+  "bouton": "Je commande",
+  "site": "velyzio.com",
+  "y_lignes": 1450,
+  "voix": "Le cadeau qu'on porte tout l'hiver. Commandez le vôtre dès maintenant.",
+  "src": "al17",
+  "debut": 24.333,
+  "fin": 26.8,
+  "fin_max": 26.78,
+  "vitesse": 0.62
+ }
+}
