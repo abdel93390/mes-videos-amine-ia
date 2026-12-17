@@ -186,7 +186,7 @@ Quand l'élève envoie un produit et demande ses concurrents (Europe, USA, Canad
 
 ## Pubs du châle chauffant Lovéa : jamais « Noël » (17/12/2026)
 L'élève : « Toutes les vidéos que tu as faites et que tu vas faire prochainement, tout ce qui est le mot Noël, on le retire. »
-- Jamais le mot « Noël » : ni dans la voix, ni dans les textes à l'écran, ni dans la fin, ni dans le nom des fichiers. À la place, des mots de même longueur : « cet hiver », « marché d'hiver », « le cadeau d'hiver ».
+- Jamais le mot « Noël » : ni dans la voix, ni dans les textes à l'écran, ni dans la fin, ni dans le nom des fichiers. À la place : « cet hiver », « le cadeau d'hiver ». Jamais « marché d'hiver » (ça n'existe pas, l'élève le 17/12) : « en balade au marché ».
 - Le décor de fêtes (lumières, sapin) peut rester, et le mot « cadeau » aussi, sauf s'il le demande.
 - Pour une vidéo déjà faite : changer seulement la phrase, avec `"voix_ctx"` (voir `outils/montage-plans/JOURNAL.md`, v15) : les autres voix ne sont pas repayées.
 

@@ -22,6 +22,7 @@ Plan JSON :
 - src : nom court d'une base (voir BASES) ; debut/fin en secondes DANS la base.
 - texte : **mot** = en jaune. Pas d'emoji (police sans emoji). Une ligne vide possible avec \n.
 - pos : "haut" (y≈300), "milieu" (y≈900), "bas" (y≈1450). zoom : zoom lent du début à la fin du plan (1.0 = fixe).
+- fin_max (plan ou "fin") : fin à ne jamais dépasser en allongeant le plan pour sa voix (coupure de scène dans la base) : au-delà, la dernière image est figée.
 - voix_ctx (plan) : texte de contexte pour les autres phrases (l'ancien texte d'une phrase changée, ou '' pour une phrase ajoutée) : les autres phrases restent en cache, rien n'est repayé.
 - y45 (plan) : version 4:5 seulement, partie gardée en hauteur (0 = haut, 0.5 = milieu par défaut, 1 = bas), ex. visage coupé en haut -> 0.
 - voix_avant_plus (plan ou "fin") : plan à voix RETIRÉ juste avant celui-ci : mettre son texte ici ET dans "voix_ctx" de ce plan -> toutes les voix restent en cache (0 caractère).
@@ -391,13 +392,15 @@ def allonger(p, besoin, i):
         return
     fichier = BASES[p['src']][0]
     dispo = duree_fichier(fichier) - 0.05
+    if p.get('fin_max') is not None:   # (17/12) coupure de scène dans la base : ne jamais allonger au-delà, figer la dernière image à la place
+        dispo = min(dispo, float(p['fin_max']))
     fin_voulue = float(p['debut']) + besoin * v
     if fin_voulue <= dispo:
         print('  plan %d allongé : fin %.2f -> %.2f (voix %.2f s)' % (i, float(p['fin']), fin_voulue, besoin))
         p['fin'] = round(fin_voulue, 3)
     else:
         p['fin'] = round(dispo, 3)
-        v2 = max((dispo - float(p['debut'])) / besoin, 0.75)
+        v2 = max((dispo - float(p['debut'])) / besoin, min(0.75, v) if p.get('fin_max') is not None else 0.75)   # avec fin_max : garde un ralenti déjà choisi
         print('  plan %d allongé : fin %.2f, ralenti %.2f (voix %.2f s)' % (i, dispo, v2, besoin))
         p['vitesse'] = round(v2, 3)
         reste = besoin - (dispo - float(p['debut'])) / p['vitesse']
