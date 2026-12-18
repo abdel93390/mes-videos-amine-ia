@@ -1,0 +1,820 @@
+{
+ "nom": "CAG01_FR_dragons",
+ "musique": "douce",
+ "voix_id": "Qrl71rx6Yg8RvyPYRGCQ",
+ "fond": {
+  "x0": 30,
+  "x1": 1050,
+  "y0": 1080,
+  "y1": 1217,
+  "alpha": 255
+ },
+ "bandeau": {
+  "rect_src": [
+   0,
+   0,
+   10,
+   10
+  ],
+  "style": "noir",
+  "rayon": 14,
+  "taille": 30,
+  "texte": ""
+ },
+ "plans": [
+  {
+   "src": "c01",
+   "debut": 4.4,
+   "fin": 6.8,
+   "fin_max": 6.8,
+   "y": 1148,
+   "texte": "Pourquoi vous avez\nencore **froid** ?",
+   "voix": "Pourquoi vous avez encore froid cet hiver ?",
+   "fond": {
+    "x0": 30,
+    "x1": 1050,
+    "y0": 1080,
+    "y1": 1217,
+    "alpha": 255
+   },
+   "bandeau_plan": {
+    "rect_src": [
+     142,
+     278,
+     578,
+     420
+    ],
+    "style": "blanc",
+    "rayon": 14,
+    "taille": 30,
+    "texte": "POURQUOI VOUS AVEZ\nENCORE FROID ? ❄️"
+   }
+  },
+  {
+   "src": "c01",
+   "debut": 6.8,
+   "fin": 9.0,
+   "fin_max": 9.0,
+   "y": 1148,
+   "texte": "Ce n'est pas la faute\nde votre **manteau**",
+   "voix": "Ce n'est pas la faute de votre manteau. Le problème, c'est tout ce qui se passe entre votre col et votre visage.",
+   "voix_plans": 2,
+   "fond": {
+    "x0": 30,
+    "x1": 1050,
+    "y0": 1080,
+    "y1": 1217,
+    "alpha": 255
+   },
+   "bandeau_plan": {
+    "rect_src": [
+     142,
+     278,
+     578,
+     420
+    ],
+    "style": "blanc",
+    "rayon": 14,
+    "taille": 30,
+    "texte": "POURQUOI VOUS AVEZ\nENCORE FROID ? ❄️"
+   }
+  },
+  {
+   "src": "c01",
+   "debut": 9.0,
+   "fin": 14.4,
+   "fin_max": 14.4,
+   "y": 1148,
+   "texte": "Le problème :\nentre le **col** et le **visage**",
+   "fond": {
+    "x0": 30,
+    "x1": 1050,
+    "y0": 1080,
+    "y1": 1217,
+    "alpha": 255
+   },
+   "bandeau_plan": {
+    "rect_src": [
+     142,
+     278,
+     578,
+     420
+    ],
+    "style": "blanc",
+    "rayon": 14,
+    "taille": 30,
+    "texte": "POURQUOI VOUS AVEZ\nENCORE FROID ? ❄️"
+   }
+  },
+  {
+   "src": "c01",
+   "debut": 14.4,
+   "fin": 17.967,
+   "fin_max": 17.967,
+   "y": 1148,
+   "texte": "C'est là que la mode\nd'hiver **se trompe**",
+   "voix": "Et c'est là que toute la mode d'hiver se trompe.",
+   "fond": {
+    "x0": 30,
+    "x1": 1050,
+    "y0": 1080,
+    "y1": 1217,
+    "alpha": 255
+   },
+   "sans_bandeau": true
+  },
+  {
+   "src": "c01",
+   "debut": 17.967,
+   "fin": 20.133,
+   "fin_max": 20.133,
+   "y": 1148,
+   "texte": "Les grandes **marques**",
+   "voix": "Les grandes marques vous vendent des parkas à deux cents euros, des bonnets en laine et de longues écharpes tricotées.",
+   "voix_plans": 3,
+   "fond": {
+    "x0": 30,
+    "x1": 1050,
+    "y0": 1080,
+    "y1": 1217,
+    "alpha": 255
+   },
+   "sans_bandeau": true
+  },
+  {
+   "src": "c01",
+   "debut": 20.133,
+   "fin": 22.4,
+   "fin_max": 22.4,
+   "y": 1148,
+   "texte": "Des parkas\nà **200 euros**",
+   "fond": {
+    "x0": 30,
+    "x1": 1050,
+    "y0": 1080,
+    "y1": 1217,
+    "alpha": 255
+   },
+   "sans_bandeau": true
+  },
+  {
+   "src": "c01",
+   "debut": 22.4,
+   "fin": 25.6,
+   "fin_max": 25.6,
+   "y": 1148,
+   "texte": "Bonnets en **laine**,\nlongues **écharpes**",
+   "fond": {
+    "x0": 30,
+    "x1": 1050,
+    "y0": 1080,
+    "y1": 1217,
+    "alpha": 255
+   },
+   "sans_bandeau": true
+  },
+  {
+   "src": "c01",
+   "debut": 25.6,
+   "fin": 30.033,
+   "fin_max": 30.033,
+   "y": 1148,
+   "texte": "Vous promenez\nvotre chien par **-4 °C** ?",
+   "voix": "Mais si vous promenez votre chien par moins quatre degrés, vous connaissez le petit secret : vous avez quand même froid.",
+   "voix_plans": 2,
+   "fond": {
+    "x0": 30,
+    "x1": 1050,
+    "y0": 1080,
+    "y1": 1217,
+    "alpha": 255
+   },
+   "sans_bandeau": true
+  },
+  {
+   "src": "c01",
+   "debut": 30.033,
+   "fin": 32.033,
+   "fin_max": 32.033,
+   "y": 1148,
+   "texte": "Vous avez\n**quand même froid**",
+   "fond": {
+    "x0": 30,
+    "x1": 1050,
+    "y0": 1080,
+    "y1": 1217,
+    "alpha": 255
+   },
+   "sans_bandeau": true
+  },
+  {
+   "src": "c01",
+   "debut": 32.033,
+   "fin": 36.633,
+   "fin_max": 36.633,
+   "y": 1148,
+   "texte": "Le **cou** et le **visage**\nsans protection",
+   "voix": "Votre tenue d'hiver laisse sans protection l'endroit le plus important : le cou et le visage.",
+   "fond": {
+    "x0": 30,
+    "x1": 1050,
+    "y0": 1080,
+    "y1": 1217,
+    "alpha": 255
+   },
+   "sans_bandeau": true
+  },
+  {
+   "src": "c01",
+   "debut": 36.633,
+   "fin": 41.633,
+   "fin_max": 41.633,
+   "y": 1148,
+   "texte": "Votre écharpe\n**glisse** et se défait",
+   "voix": "Quand vous vous penchez pour attacher votre chien, votre écharpe glisse et se défait.",
+   "fond": {
+    "x0": 30,
+    "x1": 1050,
+    "y0": 1080,
+    "y1": 1217,
+    "alpha": 255
+   },
+   "sans_bandeau": true
+  },
+  {
+   "src": "c01",
+   "debut": 41.633,
+   "fin": 44.5,
+   "fin_max": 44.5,
+   "y": 1148,
+   "texte": "Le col ouvert,\ncomme une **cheminée**",
+   "voix": "Votre col reste ouvert, comme une cheminée, et le vent glacé descend tout droit dans votre poitrine.",
+   "voix_plans": 2,
+   "fond": {
+    "x0": 30,
+    "x1": 1050,
+    "y0": 1080,
+    "y1": 1217,
+    "alpha": 255
+   },
+   "sans_bandeau": true
+  },
+  {
+   "src": "c01",
+   "debut": 44.567,
+   "fin": 46.93,
+   "fin_max": 46.93,
+   "y": 1148,
+   "texte": "Le vent glacé descend\ndans la **poitrine**",
+   "fond": {
+    "x0": 30,
+    "x1": 1050,
+    "y0": 1080,
+    "y1": 1217,
+    "alpha": 255
+   },
+   "sans_bandeau": true
+  },
+  {
+   "src": "c01",
+   "debut": 50.667,
+   "fin": 55.667,
+   "fin_max": 55.667,
+   "y": 1148,
+   "texte": "Votre **souffle**\nmouille l'écharpe",
+   "voix": "Et quand vous remontez l'écharpe sur votre visage, votre souffle la mouille, elle devient froide et humide, et vos lunettes s'embuent.",
+   "voix_plans": 3,
+   "fond": {
+    "x0": 30,
+    "x1": 1050,
+    "y0": 1080,
+    "y1": 1217,
+    "alpha": 255
+   },
+   "sans_bandeau": true
+  },
+  {
+   "src": "c01",
+   "debut": 55.667,
+   "fin": 56.8,
+   "fin_max": 56.8,
+   "y": 1148,
+   "texte": "Vos lunettes\n**s'embuent**",
+   "fond": {
+    "x0": 30,
+    "x1": 1050,
+    "y0": 1080,
+    "y1": 1217,
+    "alpha": 255
+   },
+   "sans_bandeau": true
+  },
+  {
+   "src": "c01",
+   "debut": 57.733,
+   "fin": 59.0,
+   "fin_max": 59.0,
+   "y": 1148,
+   "texte": "Vos lunettes\n**s'embuent**",
+   "fond": {
+    "x0": 30,
+    "x1": 1050,
+    "y0": 1080,
+    "y1": 1217,
+    "alpha": 255
+   },
+   "sans_bandeau": true
+  },
+  {
+   "src": "c01",
+   "debut": 59.8,
+   "fin": 64.467,
+   "fin_max": 64.467,
+   "y": 1148,
+   "texte": "Il vous faut\nla cagoule **Hivéa**",
+   "voix": "C'est pour ça qu'il vous faut la cagoule Hivéa : une capuche, un cache-visage et un tour de cou, réunis en une seule pièce.",
+   "voix_plans": 2,
+   "fond": {
+    "x0": 30,
+    "x1": 1050,
+    "y0": 1080,
+    "y1": 1217,
+    "alpha": 255
+   },
+   "sans_bandeau": true
+  },
+  {
+   "src": "c01",
+   "debut": 64.467,
+   "fin": 70.3,
+   "fin_max": 70.3,
+   "y": 1148,
+   "texte": "Capuche, cache-visage,\ntour de cou : **3 en 1**",
+   "taille": 70,
+   "fond": {
+    "x0": 30,
+    "x1": 1050,
+    "y0": 1080,
+    "y1": 1217,
+    "alpha": 255
+   },
+   "sans_bandeau": true
+  },
+  {
+   "src": "c01",
+   "debut": 70.3,
+   "fin": 71.5,
+   "fin_max": 71.5,
+   "y": 1148,
+   "texte": "Le col protège\ntout le **cou**",
+   "voix": "Son col descend dans votre veste et protège votre cou du vent.",
+   "fond": {
+    "x0": 30,
+    "x1": 1050,
+    "y0": 1080,
+    "y1": 1217,
+    "alpha": 255
+   },
+   "sans_bandeau": true,
+   "voix_plans": 4
+  },
+  {
+   "src": "c01",
+   "debut": 72.533,
+   "fin": 73.4,
+   "fin_max": 73.4,
+   "y": 1148,
+   "texte": "Le col protège\ntout le **cou**",
+   "fond": {
+    "x0": 30,
+    "x1": 1050,
+    "y0": 1080,
+    "y1": 1217,
+    "alpha": 255
+   },
+   "sans_bandeau": true
+  },
+  {
+   "src": "c01",
+   "debut": 73.767,
+   "fin": 74.8,
+   "fin_max": 74.8,
+   "y": 1148,
+   "texte": "Le col protège\ntout le **cou**",
+   "fond": {
+    "x0": 30,
+    "x1": 1050,
+    "y0": 1080,
+    "y1": 1217,
+    "alpha": 255
+   },
+   "sans_bandeau": true
+  },
+  {
+   "src": "c01",
+   "debut": 75.867,
+   "fin": 77.0,
+   "fin_max": 77.0,
+   "y": 1148,
+   "texte": "Le col protège\ntout le **cou**",
+   "fond": {
+    "x0": 30,
+    "x1": 1050,
+    "y0": 1080,
+    "y1": 1217,
+    "alpha": 255
+   },
+   "sans_bandeau": true
+  },
+  {
+   "src": "c01",
+   "debut": 78.533,
+   "fin": 79.8,
+   "fin_max": 79.8,
+   "y": 1148,
+   "texte": "**Double polaire**\ndoublure peluche",
+   "voix": "Double polaire : une polaire dense à l'extérieur, et une doublure peluche toute douce contre la peau.",
+   "fond": {
+    "x0": 30,
+    "x1": 1050,
+    "y0": 1080,
+    "y1": 1217,
+    "alpha": 255
+   },
+   "sans_bandeau": true,
+   "voix_plans": 4
+  },
+  {
+   "src": "c01",
+   "debut": 80.133,
+   "fin": 81.6,
+   "fin_max": 81.6,
+   "y": 1148,
+   "texte": "**Double polaire**\ndoublure peluche",
+   "fond": {
+    "x0": 30,
+    "x1": 1050,
+    "y0": 1080,
+    "y1": 1217,
+    "alpha": 255
+   },
+   "sans_bandeau": true
+  },
+  {
+   "src": "c01",
+   "debut": 83.267,
+   "fin": 84.4,
+   "fin_max": 84.4,
+   "y": 1148,
+   "texte": "**Double polaire**\ndoublure peluche",
+   "fond": {
+    "x0": 30,
+    "x1": 1050,
+    "y0": 1080,
+    "y1": 1217,
+    "alpha": 255
+   },
+   "sans_bandeau": true
+  },
+  {
+   "src": "c01",
+   "debut": 84.967,
+   "fin": 86.2,
+   "fin_max": 86.2,
+   "y": 1148,
+   "texte": "**Double polaire**\ndoublure peluche",
+   "fond": {
+    "x0": 30,
+    "x1": 1050,
+    "y0": 1080,
+    "y1": 1217,
+    "alpha": 255
+   },
+   "sans_bandeau": true
+  },
+  {
+   "src": "c01",
+   "debut": 87.5,
+   "fin": 88.8,
+   "fin_max": 88.8,
+   "y": 1148,
+   "texte": "Se rabat\n**d'une main**",
+   "voix": "Quand vous entrez dans un café, vous rabattez le cache-visage d'une main, et elle devient un tour de cou.",
+   "fond": {
+    "x0": 30,
+    "x1": 1050,
+    "y0": 1080,
+    "y1": 1217,
+    "alpha": 255
+   },
+   "sans_bandeau": true,
+   "voix_plans": 4
+  },
+  {
+   "src": "c01",
+   "debut": 89.633,
+   "fin": 91.0,
+   "fin_max": 91.0,
+   "y": 1148,
+   "texte": "Se rabat\n**d'une main**",
+   "fond": {
+    "x0": 30,
+    "x1": 1050,
+    "y0": 1080,
+    "y1": 1217,
+    "alpha": 255
+   },
+   "sans_bandeau": true
+  },
+  {
+   "src": "c01",
+   "debut": 92.633,
+   "fin": 93.9,
+   "fin_max": 93.9,
+   "y": 1148,
+   "texte": "Se rabat\n**d'une main**",
+   "fond": {
+    "x0": 30,
+    "x1": 1050,
+    "y0": 1080,
+    "y1": 1217,
+    "alpha": 255
+   },
+   "sans_bandeau": true
+  },
+  {
+   "src": "c01",
+   "debut": 95.267,
+   "fin": 96.5,
+   "fin_max": 96.5,
+   "y": 1148,
+   "texte": "Se rabat\n**d'une main**",
+   "fond": {
+    "x0": 30,
+    "x1": 1050,
+    "y0": 1080,
+    "y1": 1217,
+    "alpha": 255
+   },
+   "sans_bandeau": true
+  },
+  {
+   "src": "c01",
+   "debut": 98.233,
+   "fin": 99.4,
+   "fin_max": 99.4,
+   "y": 1148,
+   "texte": "Le cordon la garde\nbien **en place**",
+   "voix": "Le cordon de serrage, avec son stoppeur, la garde bien en place,",
+   "fond": {
+    "x0": 30,
+    "x1": 1050,
+    "y0": 1080,
+    "y1": 1217,
+    "alpha": 255
+   },
+   "sans_bandeau": true,
+   "voix_plans": 3
+  },
+  {
+   "src": "c01",
+   "debut": 101.167,
+   "fin": 102.4,
+   "fin_max": 102.4,
+   "y": 1148,
+   "texte": "Le cordon la garde\nbien **en place**",
+   "fond": {
+    "x0": 30,
+    "x1": 1050,
+    "y0": 1080,
+    "y1": 1217,
+    "alpha": 255
+   },
+   "sans_bandeau": true
+  },
+  {
+   "src": "c01",
+   "debut": 102.433,
+   "fin": 103.4,
+   "fin_max": 103.4,
+   "y": 1148,
+   "texte": "Le cordon la garde\nbien **en place**",
+   "fond": {
+    "x0": 30,
+    "x1": 1050,
+    "y0": 1080,
+    "y1": 1217,
+    "alpha": 255
+   },
+   "sans_bandeau": true
+  },
+  {
+   "src": "c01",
+   "debut": 104.433,
+   "fin": 105.2,
+   "fin_max": 105.2,
+   "y": 1148,
+   "texte": "Même sous\nun **casque**",
+   "voix": "même sous un casque, à vélo ou au ski.",
+   "fond": {
+    "x0": 30,
+    "x1": 1050,
+    "y0": 1080,
+    "y1": 1217,
+    "alpha": 255
+   },
+   "sans_bandeau": true,
+   "voix_plans": 2
+  },
+  {
+   "src": "c01",
+   "debut": 105.833,
+   "fin": 107.3,
+   "fin_max": 107.3,
+   "y": 1148,
+   "texte": "Même sous\nun **casque**",
+   "fond": {
+    "x0": 30,
+    "x1": 1050,
+    "y0": 1080,
+    "y1": 1217,
+    "alpha": 255
+   },
+   "sans_bandeau": true
+  },
+  {
+   "src": "c01",
+   "debut": 108.067,
+   "fin": 112.8,
+   "fin_max": 112.8,
+   "y": 1148,
+   "texte": "**Taille unique**\nhomme, femme, ado",
+   "voix": "Taille unique, pour homme, femme et ado, en noir, gris, beige ou vert, avec trente jours pour l'essayer.",
+   "voix_plans": 2,
+   "fond": {
+    "x0": 30,
+    "x1": 1050,
+    "y0": 1080,
+    "y1": 1217,
+    "alpha": 255
+   },
+   "sans_bandeau": true
+  },
+  {
+   "src": "c01",
+   "debut": 112.8,
+   "fin": 116.367,
+   "fin_max": 116.367,
+   "y": 1148,
+   "texte": "**30 jours**\npour l'essayer",
+   "fond": {
+    "x0": 30,
+    "x1": 1050,
+    "y0": 1080,
+    "y1": 1217,
+    "alpha": 255
+   },
+   "bandeau_plan": {
+    "rect_src": [
+     187,
+     334,
+     533,
+     680
+    ],
+    "style": "noir",
+    "rayon": 40,
+    "taille": 44,
+    "texte": "**30 JOURS**\nD'ESSAI"
+   }
+  },
+  {
+   "src": "c01",
+   "debut": 116.367,
+   "fin": 117.8,
+   "fin_max": 117.8,
+   "y": 1148,
+   "texte": "**1 achetée**\n**= 1 offerte**",
+   "voix": "En ce moment, c'est une achetée, une offerte, avec la livraison gratuite.",
+   "voix_plans": 3,
+   "fond": {
+    "x0": 30,
+    "x1": 1050,
+    "y0": 1080,
+    "y1": 1217,
+    "alpha": 255
+   },
+   "sans_bandeau": true,
+   "voix_ctx": "En ce moment, c'est deux achetées, deux offertes, et la livraison est gratuite."
+  },
+  {
+   "src": "c01",
+   "debut": 119.567,
+   "fin": 121.0,
+   "fin_max": 121.0,
+   "y": 1148,
+   "texte": "**1 achetée**\n**= 1 offerte**",
+   "fond": {
+    "x0": 30,
+    "x1": 1050,
+    "y0": 1080,
+    "y1": 1217,
+    "alpha": 255
+   },
+   "bandeau_plan": {
+    "rect_src": [
+     174,
+     276,
+     548,
+     350
+    ],
+    "style": "noir",
+    "rayon": 14,
+    "taille": 26,
+    "texte": "**1 ACHETÉE = 1 OFFERTE**"
+   }
+  },
+  {
+   "src": "c01",
+   "debut": 122.633,
+   "fin": 123.8,
+   "fin_max": 123.8,
+   "y": 1148,
+   "texte": "**Livraison**\n**gratuite**",
+   "fond": {
+    "x0": 30,
+    "x1": 1050,
+    "y0": 1080,
+    "y1": 1217,
+    "alpha": 255
+   },
+   "bandeau_plan": {
+    "rect_src": [
+     174,
+     276,
+     548,
+     350
+    ],
+    "style": "noir",
+    "rayon": 14,
+    "taille": 26,
+    "texte": "**1 ACHETÉE = 1 OFFERTE**"
+   }
+  },
+  {
+   "src": "c01",
+   "debut": 124.233,
+   "fin": 126.267,
+   "fin_max": 126.267,
+   "y": 1148,
+   "texte": "Appuyez\n**juste en dessous**",
+   "voix": "Appuyez juste en dessous pour commander la vôtre.",
+   "voix_plans": 2,
+   "fond": {
+    "x0": 30,
+    "x1": 1050,
+    "y0": 1080,
+    "y1": 1217,
+    "alpha": 255
+   },
+   "bandeau_plan": {
+    "rect_src": [
+     174,
+     276,
+     548,
+     350
+    ],
+    "style": "noir",
+    "rayon": 14,
+    "taille": 26,
+    "texte": "**1 ACHETÉE = 1 OFFERTE**"
+   }
+  },
+  {
+   "src": "c01",
+   "debut": 126.267,
+   "fin": 127.467,
+   "fin_max": 127.467,
+   "y": 1148,
+   "texte": "Appuyez\n**juste en dessous**",
+   "fond": {
+    "x0": 30,
+    "x1": 1050,
+    "y0": 1080,
+    "y1": 1217,
+    "alpha": 255
+   },
+   "bandeau_plan": {
+    "rect_src": [
+     54,
+     340,
+     668,
+     580
+    ],
+    "style": "noir",
+    "rayon": 14,
+    "taille": 36,
+    "texte": "Cagoule **Hivéa**\n**1 ACHETÉE = 1 OFFERTE**\nAPPUYEZ SUR ACHETER"
+   }
+  }
+ ]
+}

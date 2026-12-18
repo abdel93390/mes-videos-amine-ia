@@ -1,0 +1,687 @@
+{
+ "nom": "CAG05_FR_cagoules_vEN",
+ "musique": "douce",
+ "voix_id": "kENkNtk0xyzG09WW40xE",
+ "fond": {
+  "x0": 50,
+  "x1": 1030,
+  "y0": 1098,
+  "y1": 1190,
+  "alpha": 255
+ },
+ "bandeau": {
+  "rect_src": [
+   0,
+   0,
+   10,
+   10
+  ],
+  "style": "noir",
+  "rayon": 14,
+  "taille": 30,
+  "texte": ""
+ },
+ "plans": [
+  {
+   "src": "c01",
+   "debut": 16.3,
+   "fin": 17.967,
+   "fin_max": 17.967,
+   "y": 1148,
+   "texte": "Toutes ces cagoules\nse **ressemblent**",
+   "fond": {
+    "x0": 30,
+    "x1": 1050,
+    "y0": 1080,
+    "y1": 1217
+   },
+   "sans_bandeau": true,
+   "voix": "Toutes ces cagoules se ressemblent.",
+   "voix_plans": 2
+  },
+  {
+   "src": "c06",
+   "debut": 24.3,
+   "fin": 25.3,
+   "fin_max": 25.3,
+   "y": 1062,
+   "texte": "Toutes ces cagoules\nse **ressemblent**",
+   "fond": {
+    "x0": 50,
+    "x1": 1030,
+    "y0": 972,
+    "y1": 1152
+   },
+   "sans_bandeau": true,
+   "cadre": [
+    79,
+    280,
+    562,
+    1000
+   ]
+  },
+  {
+   "src": "c02fr",
+   "debut": 18.833,
+   "fin": 20.4,
+   "fin_max": 20.4,
+   "y": 1204,
+   "texte": "Celle-ci ?",
+   "fond": {
+    "x0": 50,
+    "x1": 1030,
+    "y0": 1146,
+    "y1": 1262
+   },
+   "sans_bandeau": true,
+   "voix": "Celle-ci ?",
+   "voix_avant_plus": "De l'extérieur, honnêtement, on ne voit aucune différence.",
+   "voix_ctx": "De l'extérieur, honnêtement, on ne voit aucune différence. Celle-ci ?"
+  },
+  {
+   "src": "c06",
+   "debut": 20.0,
+   "fin": 21.2,
+   "fin_max": 21.2,
+   "y": 1062,
+   "texte": "Celle-là ?",
+   "fond": {
+    "x0": 50,
+    "x1": 1030,
+    "y0": 972,
+    "y1": 1152
+   },
+   "sans_bandeau": true,
+   "cadre": [
+    79,
+    280,
+    562,
+    1000
+   ],
+   "voix": "Celle-là ?"
+  },
+  {
+   "src": "c06",
+   "debut": 21.2,
+   "fin": 22.3,
+   "fin_max": 22.3,
+   "y": 1062,
+   "texte": "Et celle-ci,\non dirait **la même**",
+   "fond": {
+    "x0": 50,
+    "x1": 1030,
+    "y0": 972,
+    "y1": 1152
+   },
+   "sans_bandeau": true,
+   "cadre": [
+    79,
+    280,
+    562,
+    1000
+   ],
+   "voix": "Et celle-ci, on dirait la même.",
+   "voix_plans": 2
+  },
+  {
+   "src": "c04fr",
+   "debut": 27.833,
+   "fin": 29.0,
+   "fin_max": 29.0,
+   "y": 1204,
+   "texte": "Et celle-ci,\non dirait **la même**",
+   "fond": {
+    "x0": 50,
+    "x1": 1030,
+    "y0": 1146,
+    "y1": 1262
+   },
+   "sans_bandeau": true
+  },
+  {
+   "src": "c02fr",
+   "debut": 38.5,
+   "fin": 40.2,
+   "fin_max": 40.2,
+   "y": 1204,
+   "texte": "La différence est\n**à l'intérieur**",
+   "fond": {
+    "x0": 50,
+    "x1": 1030,
+    "y0": 1146,
+    "y1": 1262
+   },
+   "sans_bandeau": true,
+   "voix": "Mais la différence est à l'intérieur.",
+   "vitesse": 0.9
+  },
+  {
+   "src": "c01",
+   "debut": 104.433,
+   "fin": 105.833,
+   "fin_max": 105.833,
+   "y": 1148,
+   "texte": "Avant d'acheter,\n**regardez bien**",
+   "fond": {
+    "x0": 30,
+    "x1": 1050,
+    "y0": 1080,
+    "y1": 1217
+   },
+   "sans_bandeau": true,
+   "voix": "Alors, avant d'acheter, regardez bien.",
+   "voix_plans": 2
+  },
+  {
+   "src": "c06",
+   "debut": 18.233,
+   "fin": 19.6,
+   "fin_max": 19.6,
+   "y": 1062,
+   "texte": "Avant d'acheter,\n**regardez bien**",
+   "fond": {
+    "x0": 50,
+    "x1": 1030,
+    "y0": 972,
+    "y1": 1152
+   },
+   "sans_bandeau": true,
+   "cadre": [
+    79,
+    280,
+    562,
+    1000
+   ]
+  },
+  {
+   "src": "c01",
+   "debut": 95.267,
+   "fin": 97.6,
+   "fin_max": 98.233,
+   "y": 1148,
+   "texte": "Voici la cagoule **Hivéa**",
+   "fond": {
+    "x0": 30,
+    "x1": 1050,
+    "y0": 1080,
+    "y1": 1217
+   },
+   "voix": "Voici la cagoule Hivéa.",
+   "bandeau_plan": {
+    "rect_src": [
+     190,
+     330,
+     530,
+     420
+    ],
+    "texte": "Cagoule **Hivéa**",
+    "taille": 36
+   }
+  },
+  {
+   "src": "c06",
+   "debut": 2.6,
+   "fin": 5.3,
+   "fin_max": 5.3,
+   "y": 1062,
+   "texte": "**3 en 1**\nen une seule pièce",
+   "fond": {
+    "x0": 50,
+    "x1": 1030,
+    "y0": 972,
+    "y1": 1152
+   },
+   "cadre": [
+    79,
+    280,
+    562,
+    1000
+   ],
+   "voix": "Capuche, cache-visage et tour de cou, en une seule pièce.",
+   "voix_plans": 2,
+   "bandeau_plan": {
+    "rect_src": [
+     118,
+     335,
+     602,
+     398
+    ],
+    "texte": "Capuche · Cache-visage · Tour de cou",
+    "taille": 22
+   }
+  },
+  {
+   "src": "c06",
+   "debut": 8.4,
+   "fin": 10.433,
+   "fin_max": 10.433,
+   "y": 1062,
+   "texte": "**3 en 1**\nen une seule pièce",
+   "fond": {
+    "x0": 50,
+    "x1": 1030,
+    "y0": 972,
+    "y1": 1152
+   },
+   "cadre": [
+    79,
+    280,
+    562,
+    1000
+   ],
+   "bandeau_plan": {
+    "rect_src": [
+     118,
+     335,
+     602,
+     398
+    ],
+    "texte": "Capuche · Cache-visage · Tour de cou",
+    "taille": 22
+   }
+  },
+  {
+   "src": "c01",
+   "debut": 44.533,
+   "fin": 46.967,
+   "fin_max": 46.967,
+   "y": 1148,
+   "texte": "**Nylon brillant**\nqui gèle au vent",
+   "fond": {
+    "x0": 30,
+    "x1": 1050,
+    "y0": 1080,
+    "y1": 1217
+   },
+   "sans_bandeau": true,
+   "voix": "Beaucoup sont en nylon brillant, qui gèle et devient tout raide dans le vent.",
+   "voix_plans": 2
+  },
+  {
+   "src": "c01",
+   "debut": 53.4,
+   "fin": 55.633,
+   "fin_max": 55.633,
+   "y": 1148,
+   "texte": "**Nylon brillant**\nqui gèle au vent",
+   "fond": {
+    "x0": 30,
+    "x1": 1050,
+    "y0": 1080,
+    "y1": 1217
+   },
+   "sans_bandeau": true
+  },
+  {
+   "src": "c05en",
+   "debut": 25.033,
+   "fin": 26.367,
+   "fin_max": 26.367,
+   "y": 1144,
+   "texte": "**Double polaire**\ndoublure peluche",
+   "voix": "La cagoule Hivéa est en double polaire, avec une doublure peluche toute douce qui garde votre chaleur.",
+   "voix_plans": 4,
+   "bandeau_plan": {
+    "rect_src": [
+     165,
+     278,
+     555,
+     348
+    ],
+    "texte": "**DOUBLE POLAIRE**",
+    "taille": 30
+   }
+  },
+  {
+   "src": "c05en",
+   "debut": 26.367,
+   "fin": 28.0,
+   "fin_max": 28.0,
+   "y": 1144,
+   "texte": "**Double polaire**\ndoublure peluche",
+   "sans_bandeau": true
+  },
+  {
+   "src": "c05en",
+   "debut": 29.567,
+   "fin": 31.233,
+   "fin_max": 31.233,
+   "y": 1144,
+   "texte": "**Double polaire**\ndoublure peluche",
+   "sans_bandeau": true
+  },
+  {
+   "src": "c01",
+   "debut": 80.133,
+   "fin": 81.633,
+   "fin_max": 81.633,
+   "y": 1148,
+   "texte": "**Double polaire**\ndoublure peluche",
+   "fond": {
+    "x0": 30,
+    "x1": 1050,
+    "y0": 1080,
+    "y1": 1217
+   },
+   "sans_bandeau": true
+  },
+  {
+   "src": "c06",
+   "debut": 15.6,
+   "fin": 18.233,
+   "fin_max": 18.233,
+   "y": 1062,
+   "texte": "Toute **douce**\ncontre la peau",
+   "fond": {
+    "x0": 50,
+    "x1": 1030,
+    "y0": 972,
+    "y1": 1152
+   },
+   "sans_bandeau": true,
+   "cadre": [
+    79,
+    280,
+    562,
+    1000
+   ],
+   "voix": "Elle est toute douce contre la peau."
+  },
+  {
+   "src": "c05en",
+   "debut": 32.833,
+   "fin": 36.9,
+   "fin_max": 36.9,
+   "y": 1144,
+   "texte": "Le col protège\ndu **vent**",
+   "voix": "Et son col descend bien dans votre veste, pour protéger votre cou du vent.",
+   "sans_bandeau": true
+  },
+  {
+   "src": "c05en",
+   "debut": 38.367,
+   "fin": 40.1,
+   "fin_max": 40.1,
+   "y": 1144,
+   "texte": "Se rabat\n**d'une main**",
+   "fond": {
+    "x0": 50,
+    "x1": 1030,
+    "y0": 1098,
+    "y1": 1190
+   },
+   "sans_bandeau": true,
+   "voix": "Le cache-visage se remonte sur le nez quand il y a du vent, et se rabat d'une main quand vous avez chaud.",
+   "voix_plans": 3
+  },
+  {
+   "src": "c05en",
+   "debut": 40.1,
+   "fin": 41.7,
+   "fin_max": 41.7,
+   "y": 1144,
+   "texte": "Se rabat\n**d'une main**",
+   "fond": {
+    "x0": 50,
+    "x1": 1030,
+    "y0": 1098,
+    "y1": 1190
+   },
+   "sans_bandeau": true
+  },
+  {
+   "src": "c02fr",
+   "debut": 33.6,
+   "fin": 36.633,
+   "fin_max": 36.633,
+   "y": 1204,
+   "texte": "Se rabat\n**d'une main**",
+   "fond": {
+    "x0": 50,
+    "x1": 1030,
+    "y0": 1146,
+    "y1": 1262
+   },
+   "sans_bandeau": true
+  },
+  {
+   "src": "c01",
+   "debut": 101.167,
+   "fin": 102.433,
+   "fin_max": 102.433,
+   "y": 1148,
+   "texte": "Tient sous\nle **casque**",
+   "fond": {
+    "x0": 30,
+    "x1": 1050,
+    "y0": 1080,
+    "y1": 1217
+   },
+   "sans_bandeau": true,
+   "voix": "Le cordon de serrage, avec son stoppeur, la garde bien en place, même sous un casque.",
+   "voix_plans": 3
+  },
+  {
+   "src": "c05en",
+   "debut": 41.733,
+   "fin": 44.067,
+   "fin_max": 44.067,
+   "y": 1144,
+   "texte": "Tient sous\nle **casque**",
+   "fond": {
+    "x0": 50,
+    "x1": 1030,
+    "y0": 1098,
+    "y1": 1190
+   },
+   "sans_bandeau": true
+  },
+  {
+   "src": "c04fr",
+   "debut": 34.433,
+   "fin": 37.0,
+   "fin_max": 37.0,
+   "y": 1204,
+   "texte": "Tient sous\nle **casque**",
+   "fond": {
+    "x0": 50,
+    "x1": 1030,
+    "y0": 1146,
+    "y1": 1262
+   },
+   "sans_bandeau": true
+  },
+  {
+   "src": "c05en",
+   "debut": 46.933,
+   "fin": 49.5,
+   "fin_max": 49.5,
+   "y": 1144,
+   "texte": "Remplace le **bonnet**\net l'**écharpe**",
+   "fond": {
+    "x0": 50,
+    "x1": 1030,
+    "y0": 1098,
+    "y1": 1190
+   },
+   "sans_bandeau": true,
+   "voix": "Beaucoup d'entre vous ont grelotté des années sous de grosses écharpes. Une seule cagoule remplace le bonnet, l'écharpe et le tour de cou.",
+   "voix_plans": 4
+  },
+  {
+   "src": "c01",
+   "debut": 24.033,
+   "fin": 25.6,
+   "fin_max": 25.6,
+   "y": 1148,
+   "texte": "Remplace le **bonnet**\net l'**écharpe**",
+   "fond": {
+    "x0": 30,
+    "x1": 1050,
+    "y0": 1080,
+    "y1": 1217
+   },
+   "sans_bandeau": true
+  },
+  {
+   "src": "c05en",
+   "debut": 50.633,
+   "fin": 52.667,
+   "fin_max": 52.667,
+   "y": 1144,
+   "texte": "Remplace le **bonnet**\net l'**écharpe**",
+   "fond": {
+    "x0": 50,
+    "x1": 1030,
+    "y0": 1098,
+    "y1": 1190
+   },
+   "sans_bandeau": true
+  },
+  {
+   "src": "c02fr",
+   "debut": 28.233,
+   "fin": 29.667,
+   "fin_max": 29.667,
+   "y": 1204,
+   "texte": "Remplace le **bonnet**\net l'**écharpe**",
+   "fond": {
+    "x0": 50,
+    "x1": 1030,
+    "y0": 1146,
+    "y1": 1262
+   },
+   "sans_bandeau": true
+  },
+  {
+   "src": "c05en",
+   "debut": 57.3,
+   "fin": 60.933,
+   "fin_max": 60.933,
+   "y": 1144,
+   "texte": "Enfilée en\n**2 secondes**",
+   "voix": "Elle s'enfile en deux secondes, et vous êtes au chaud.",
+   "sans_bandeau": true
+  },
+  {
+   "src": "c06",
+   "debut": 29.5,
+   "fin": 31.7,
+   "fin_max": 31.7,
+   "y": 1062,
+   "texte": "**1 achetée**\n**= 1 offerte**",
+   "fond": {
+    "x0": 50,
+    "x1": 1030,
+    "y0": 972,
+    "y1": 1152
+   },
+   "sans_bandeau": true,
+   "cadre": [
+    79,
+    280,
+    562,
+    1000
+   ],
+   "voix": "En ce moment, c'est une achetée, une offerte.",
+   "voix_plans": 2,
+   "voix_ctx": "En ce moment, c'est deux achetées, deux offertes."
+  },
+  {
+   "src": "c05en",
+   "debut": 62.367,
+   "fin": 65.433,
+   "fin_max": 65.433,
+   "y": 1144,
+   "texte": "**1 achetée**\n**= 1 offerte**",
+   "bandeau_plan": {
+    "rect_src": [
+     145,
+     398,
+     575,
+     512
+    ],
+    "texte": "**1 ACHETÉE = 1 OFFERTE**\nLivraison offerte",
+    "taille": 28
+   }
+  },
+  {
+   "src": "c05en",
+   "debut": 65.6,
+   "fin": 68.2,
+   "fin_max": 68.2,
+   "y": 1144,
+   "texte": "**30 jours**\npour l'essayer",
+   "voix": "Et vous avez trente jours pour l'essayer dans le froid.",
+   "bandeau_plan": {
+    "rect_src": [
+     98,
+     396,
+     618,
+     460
+    ],
+    "texte": "**30 JOURS D'ESSAI**",
+    "taille": 30
+   }
+  },
+  {
+   "src": "c02fr",
+   "debut": 17.533,
+   "fin": 18.833,
+   "fin_max": 18.833,
+   "y": 1204,
+   "texte": "**Livraison offerte**",
+   "fond": {
+    "x0": 50,
+    "x1": 1030,
+    "y0": 1146,
+    "y1": 1262
+   },
+   "sans_bandeau": true,
+   "voix": "La livraison est offerte.",
+   "vitesse": 0.8
+  },
+  {
+   "src": "c01",
+   "debut": 124.233,
+   "fin": 126.267,
+   "fin_max": 126.267,
+   "y": 1148,
+   "texte": "**Commandez**\ndès aujourd'hui",
+   "fond": {
+    "x0": 30,
+    "x1": 1050,
+    "y0": 1080,
+    "y1": 1217
+   },
+   "voix": "Alors commandez la vôtre dès aujourd'hui.",
+   "vitesse": 0.8,
+   "bandeau_plan": {
+    "rect_src": [
+     176,
+     276,
+     544,
+     349
+    ],
+    "texte": "**1 ACHETÉE = 1 OFFERTE**",
+    "taille": 30
+   }
+  },
+  {
+   "src": "c02fr",
+   "debut": 26.2,
+   "fin": 27.4,
+   "fin_max": 27.4,
+   "y": 1204,
+   "texte": "Merci !",
+   "fond": {
+    "x0": 50,
+    "x1": 1030,
+    "y0": 1146,
+    "y1": 1262
+   },
+   "sans_bandeau": true,
+   "voix": "Merci."
+  }
+ ]
+}

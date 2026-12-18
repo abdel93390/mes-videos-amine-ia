@@ -1,0 +1,164 @@
+{
+ "nom": "CAG06_FR_vent_glacial",
+ "musique": "douce",
+ "voix_id": "DxFXneXmdeEs93Y2HReH",
+ "fond": {
+  "x0": 50,
+  "x1": 1030,
+  "y0": 1185,
+  "y1": 1314,
+  "alpha": 255
+ },
+ "bandeau": {
+  "rect_src": [
+   77,
+   90,
+   643,
+   269
+  ],
+  "taille": 44,
+  "rayon": 14,
+  "texte": "Cet hiver,\ntu n'auras plus froid"
+ },
+ "plans": [
+  {
+   "src": "c06",
+   "debut": 0,
+   "fin": 3.2,
+   "fin_max": 3.2,
+   "y": 1250,
+   "voix": "Crois-moi, quand le grand froid arrivera, tu ne le regretteras pas.",
+   "texte": "Quand le **grand froid**\narrivera…"
+  },
+  {
+   "src": "c06",
+   "debut": 3.2,
+   "fin": 5.3,
+   "fin_max": 5.3,
+   "y": 1250,
+   "voix": "Parce qu'en ce moment, le prix est vraiment top.",
+   "texte": "Le prix est\n**vraiment top**"
+  },
+  {
+   "src": "c06",
+   "debut": 5.3,
+   "fin": 8.4,
+   "fin_max": 8.4,
+   "y": 1250,
+   "voix": "Une achetée, une offerte.",
+   "texte": "**1 achetée**\n**= 1 offerte**",
+   "voix_ctx": "Deux achetées, deux offertes.",
+   "voix_id": "CHBZe7Shiq4NEVf7FJ39"
+  },
+  {
+   "src": "c06",
+   "debut": 8.4,
+   "fin": 10.433,
+   "fin_max": 10.433,
+   "y": 1250,
+   "voix": "Autant en prendre deux.",
+   "texte": "Autant en\nprendre **deux**"
+  },
+  {
+   "src": "c06",
+   "debut": 10.433,
+   "fin": 11.9,
+   "fin_max": 11.9,
+   "y": 1250,
+   "voix": "Tu travailles dehors ?",
+   "texte": "Tu travailles\n**dehors** ?"
+  },
+  {
+   "src": "c06",
+   "debut": 11.9,
+   "fin": 14.433,
+   "fin_max": 14.433,
+   "y": 1250,
+   "voix": "Celle-ci te tiendra chaud tout l'hiver.",
+   "texte": "**Chaud**\ntout l'hiver"
+  },
+  {
+   "src": "c06",
+   "debut": 14.433,
+   "fin": 15.8,
+   "fin_max": 15.8,
+   "y": 1250,
+   "voix": "À l'intérieur, une peluche toute douce.",
+   "texte": "Une **peluche**\ntoute douce"
+  },
+  {
+   "src": "c06",
+   "debut": 15.8,
+   "fin": 17.9,
+   "fin_max": 17.9,
+   "y": 1250,
+   "voix": "De la polaire autour de la bouche et du visage.",
+   "texte": "**Polaire** autour\ndu visage"
+  },
+  {
+   "src": "c06",
+   "debut": 17.9,
+   "fin": 20.0,
+   "fin_max": 20.0,
+   "y": 1250,
+   "voix": "Comme ça, tout est protégé.",
+   "texte": "Tout est\n**protégé**"
+  },
+  {
+   "src": "c06",
+   "debut": 20.0,
+   "fin": 21.4,
+   "fin_max": 21.4,
+   "y": 1250,
+   "voix": "Elle descend jusque sous le cou,",
+   "texte": "Jusque\n**sous le cou**"
+  },
+  {
+   "src": "c06",
+   "debut": 21.4,
+   "fin": 23.4,
+   "fin_max": 23.4,
+   "y": 1250,
+   "voix": "donc le vent ne passe plus dans ton col.",
+   "texte": "Le **vent** ne passe\nplus dans ton col"
+  },
+  {
+   "src": "c06",
+   "debut": 23.4,
+   "fin": 25.3,
+   "fin_max": 25.3,
+   "y": 1250,
+   "voix": "Et tu la glisses sous ta veste.",
+   "texte": "Sous ta\n**veste**"
+  },
+  {
+   "src": "c06",
+   "debut": 25.3,
+   "fin": 27.3,
+   "fin_max": 27.3,
+   "y": 1250,
+   "voix": "Et elle est vraiment confortable à porter.",
+   "texte": "Vraiment\n**confortable**"
+  },
+  {
+   "src": "c06",
+   "debut": 27.3,
+   "fin": 29.4,
+   "fin_max": 29.4,
+   "y": 1250,
+   "voix": "Prends-en une : on t'en offre une.",
+   "texte": "Prends-en 1,\non t'en **offre 1**",
+   "voix_ctx": "Prends-en deux : on t'en offre deux.",
+   "voix_id": "CHBZe7Shiq4NEVf7FJ39"
+  },
+  {
+   "src": "c06",
+   "debut": 29.4,
+   "fin": 33.333,
+   "fin_max": 33.333,
+   "y": 1250,
+   "voix": "Et la livraison est offerte : le lien est juste en dessous.",
+   "texte": "**Livraison offerte**\nlien en dessous"
+  }
+ ]
+}

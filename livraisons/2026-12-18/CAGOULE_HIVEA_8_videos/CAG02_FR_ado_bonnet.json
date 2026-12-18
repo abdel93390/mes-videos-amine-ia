@@ -1,0 +1,263 @@
+{
+ "nom": "CAG02_FR_ado_bonnet",
+ "musique": "douce",
+ "voix_id": "EtUj8FVHB6IITPnvyYMn",
+ "fond": {
+  "x0": 50,
+  "x1": 1030,
+  "y0": 1146,
+  "y1": 1260,
+  "alpha": 255
+ },
+ "bandeau": {
+  "rect_src": [
+   62,
+   287,
+   659,
+   394
+  ],
+  "style": "noir",
+  "taille": 30,
+  "rayon": 12,
+  "texte": "MON ADO REFUSE LE BONNET\n**1 ACHETÉE = 1 OFFERTE** ❄️"
+ },
+ "plans": [
+  {
+   "src": "c02fr",
+   "debut": 2.4,
+   "fin": 3.2,
+   "fin_max": 3.2,
+   "y": 1203,
+   "texte": "Il refuse le bonnet :\nça **ruine sa coiffure**",
+   "vitesse": 0.8,
+   "voix": "Si votre ado refuse catégoriquement de mettre un bonnet parce que ça ruine sa coiffure, n'achetez plus de bonnet pour rien.",
+   "voix_plans": 4
+  },
+  {
+   "src": "c02fr",
+   "debut": 1.1,
+   "fin": 2.4,
+   "fin_max": 2.4,
+   "y": 1203,
+   "texte": "Il refuse le bonnet :\nça **ruine sa coiffure**",
+   "vitesse": 0.8
+  },
+  {
+   "src": "c02fr",
+   "debut": 3.2,
+   "fin": 4.733,
+   "fin_max": 4.733,
+   "y": 1203,
+   "texte": "Il refuse le bonnet :\nça **ruine sa coiffure**",
+   "vitesse": 0.8
+  },
+  {
+   "src": "c02fr",
+   "debut": 4.733,
+   "fin": 6.26,
+   "fin_max": 6.26,
+   "y": 1203,
+   "texte": "Il refuse le bonnet :\nça **ruine sa coiffure**"
+  },
+  {
+   "src": "c02fr",
+   "debut": 6.3,
+   "fin": 8.767,
+   "fin_max": 8.767,
+   "y": 1203,
+   "voix": "Chaque hiver, c'est exactement le même combat.",
+   "texte": "Chaque hiver,\nle **même combat**",
+   "sans_bandeau": true
+  },
+  {
+   "src": "c02fr",
+   "debut": 9.6,
+   "fin": 11.0,
+   "fin_max": 11.0,
+   "y": 1203,
+   "texte": "Juste un\n**sweat tout fin**",
+   "sans_bandeau": true,
+   "vitesse": 0.85,
+   "voix": "Ils sortent sous une pluie glaciale, avec juste un sweat tout fin, les oreilles toutes rouges,",
+   "voix_plans": 3
+  },
+  {
+   "src": "c02fr",
+   "debut": 11.0,
+   "fin": 12.467,
+   "fin_max": 12.467,
+   "y": 1203,
+   "texte": "Juste un\n**sweat tout fin**",
+   "sans_bandeau": true,
+   "vitesse": 0.85
+  },
+  {
+   "src": "c02fr",
+   "debut": 12.467,
+   "fin": 13.527,
+   "fin_max": 13.527,
+   "y": 1203,
+   "texte": "Juste un\n**sweat tout fin**",
+   "sans_bandeau": true
+  },
+  {
+   "src": "c02fr",
+   "debut": 11.0,
+   "fin": 12.467,
+   "fin_max": 12.467,
+   "y": 1203,
+   "sans_bandeau": true,
+   "texte": "**Gelés**\njusqu'aux os",
+   "vitesse": 0.9,
+   "filtre": "hflip",
+   "voix": "et ils rentrent gelés jusqu'aux os, parce qu'une écharpe, c'est trop la honte.",
+   "voix_plans": 2
+  },
+  {
+   "src": "c02fr",
+   "debut": 15.633,
+   "fin": 17.533,
+   "fin_max": 17.533,
+   "y": 1203,
+   "sans_bandeau": true,
+   "texte": "Une écharpe ?\n**Trop la honte**"
+  },
+  {
+   "src": "c02fr",
+   "debut": 17.533,
+   "fin": 22.3,
+   "fin_max": 22.3,
+   "y": 1203,
+   "voix": "Pour mon fils de 17 ans, j'ai pris la cagoule Hivéa, et depuis, il la porte tous les matins.",
+   "texte": "La cagoule **Hivéa**,\ntous les matins",
+   "sans_bandeau": true
+  },
+  {
+   "src": "c02fr",
+   "debut": 22.3,
+   "fin": 26.2,
+   "fin_max": 26.2,
+   "y": 1203,
+   "voix": "La capuche ne lui aplatit pas les cheveux, comme un bonnet trop serré.",
+   "texte": "Elle n'aplatit pas\nses **cheveux**",
+   "sans_bandeau": true
+  },
+  {
+   "src": "c02fr",
+   "debut": 26.2,
+   "fin": 28.233,
+   "fin_max": 28.233,
+   "y": 1203,
+   "voix": "Et en plus, il a l'air vraiment stylé.",
+   "texte": "Vraiment **stylé**",
+   "sans_bandeau": true
+  },
+  {
+   "src": "c02fr",
+   "debut": 28.233,
+   "fin": 32.467,
+   "fin_max": 32.467,
+   "y": 1203,
+   "voix": "Le col protège tout son cou du vent et se glisse sous sa veste.",
+   "texte": "Le col protège\ntout le **cou**",
+   "sans_bandeau": true
+  },
+  {
+   "src": "c02fr",
+   "debut": 32.467,
+   "fin": 36.633,
+   "fin_max": 36.633,
+   "y": 1203,
+   "voix": "Et quand il arrive au lycée ou monte dans le bus, il la rabat sous son menton, d'une main.",
+   "texte": "Rabattue\n**d'une main**",
+   "sans_bandeau": true
+  },
+  {
+   "src": "c02fr",
+   "debut": 36.633,
+   "fin": 38.5,
+   "fin_max": 38.5,
+   "y": 1203,
+   "voix": "Bien au chaud, zéro prise de tête.",
+   "texte": "Bien au chaud,\n**zéro prise de tête**",
+   "sans_bandeau": true
+  },
+  {
+   "src": "c02fr",
+   "debut": 38.5,
+   "fin": 40.2,
+   "fin_max": 40.2,
+   "y": 1203,
+   "sans_bandeau": true,
+   "voix": "En ce moment, c'est une achetée, une offerte.",
+   "voix_id": "mfTGOQaHQmWtCRkTBtVd",
+   "voix_ctx": "J'aurais volontiers payé le prix fort, mais j'ai vu leur offre.",
+   "voix_plans": 2,
+   "texte": "**1 achetée**\n**= 1 offerte**"
+  },
+  {
+   "src": "c02fr",
+   "debut": 41.833,
+   "fin": 42.733,
+   "fin_max": 42.733,
+   "y": 1203,
+   "sans_bandeau": true,
+   "texte": "**1 achetée**\n**= 1 offerte**"
+  },
+  {
+   "src": "c02fr",
+   "debut": 42.733,
+   "fin": 44.133,
+   "fin_max": 44.133,
+   "y": 1203,
+   "sans_bandeau": true,
+   "voix": "Une pour lui, et une pour son petit frère.",
+   "voix_id": "mfTGOQaHQmWtCRkTBtVd",
+   "voix_ctx": "En ce moment, c'est deux achetées, deux offertes.",
+   "voix_plans": 2,
+   "texte": "Une pour lui,\nune pour son **petit frère**"
+  },
+  {
+   "src": "c02fr",
+   "debut": 44.133,
+   "fin": 45.7,
+   "fin_max": 45.7,
+   "y": 1203,
+   "sans_bandeau": true,
+   "texte": "Une pour lui,\nune pour son **petit frère**"
+  },
+  {
+   "src": "c02fr",
+   "debut": 45.7,
+   "fin": 47.167,
+   "fin_max": 47.167,
+   "y": 1203,
+   "sans_bandeau": true,
+   "voix": "Si vous voulez que votre fils n'ait plus froid à la tête, aux oreilles et aux joues en allant à l'école, prenez-les : le lien est juste en dessous.",
+   "voix_id": "mfTGOQaHQmWtCRkTBtVd",
+   "voix_ctx": "Alors les deux offertes, je les donne à ses cousins.",
+   "voix_plans": 2,
+   "texte": "Plus froid à la tête,\naux **oreilles**, aux **joues**"
+  },
+  {
+   "src": "c02fr",
+   "debut": 47.167,
+   "fin": 50.767,
+   "fin_max": 50.767,
+   "y": 1203,
+   "texte": "Le **lien** est\njuste en dessous",
+   "bandeau_plan": {
+    "rect_src": [
+     60,
+     346,
+     661,
+     708
+    ],
+    "taille": 40,
+    "rayon": 16,
+    "texte": "Cagoule **Hivéa**\n**1 ACHETÉE = 1 OFFERTE**\nLivraison offerte\nAPPUYEZ SUR ACHETER 👇"
+   },
+   "voix_ctx": "Cliquez sur le lien ci-dessous, la livraison est offerte."
+  }
+ ]
+}

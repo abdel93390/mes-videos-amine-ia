@@ -1,0 +1,308 @@
+{
+ "nom": "CAG04_FR_visage_gele",
+ "musique": "douce",
+ "voix_id": "v1PmaEzQYmxIwcirdSY0",
+ "fond": {
+  "x0": 50,
+  "x1": 1030,
+  "y0": 1146,
+  "y1": 1262,
+  "alpha": 255
+ },
+ "bandeau": {
+  "rect_src": [
+   44,
+   204,
+   657,
+   350
+  ],
+  "taille": 24,
+  "rayon": 12,
+  "texte": "Réponse au commentaire de sarah\nJe voulais essayer la cagoule Hivéa,\nmais elle est trop chère pour moi 😩"
+ },
+ "plans": [
+  {
+   "src": "c04fr",
+   "debut": 0,
+   "fin": 4.067,
+   "fin_max": 4.067,
+   "y": 1204,
+   "voix": "Je voulais essayer la cagoule Hivéa, mais elle est trop chère pour moi.",
+   "texte": "Trop **chère**\npour moi ?"
+  },
+  {
+   "src": "c01",
+   "debut": 98.233,
+   "fin": 100.9,
+   "fin_max": 101.167,
+   "y": 1148,
+   "fond": {
+    "x0": 30,
+    "x1": 1050,
+    "y0": 1080,
+    "y1": 1217
+   },
+   "voix": "Alors, c'est votre jour de chance !",
+   "texte": "Votre **jour de chance** !",
+   "sans_bandeau": true
+  },
+  {
+   "src": "c02fr",
+   "debut": 42.733,
+   "fin": 44.133,
+   "fin_max": 44.133,
+   "y": 1204,
+   "voix": "En ce moment, c'est une achetée, une offerte.",
+   "voix_ctx": "En ce moment, c'est deux achetées, deux offertes.",
+   "voix_id": "ST9blHYTPaPKkmfAmHls",
+   "voix_plans": 2,
+   "texte": "**1 achetée**\n**= 1 offerte**",
+   "sans_bandeau": true
+  },
+  {
+   "src": "c02fr",
+   "debut": 44.133,
+   "fin": 45.7,
+   "fin_max": 45.7,
+   "y": 1204,
+   "texte": "**1 achetée**\n**= 1 offerte**",
+   "sans_bandeau": true
+  },
+  {
+   "src": "c04fr",
+   "debut": 12.967,
+   "fin": 17.333,
+   "fin_max": 17.333,
+   "y": 1204,
+   "voix": "Si vous faites du vélo ou que vous promenez votre chien en hiver, voici pourquoi il vous en faut une.",
+   "texte": "Vélo, **promenade**\nen hiver ?",
+   "sans_bandeau": true
+  },
+  {
+   "src": "c04fr",
+   "debut": 17.333,
+   "fin": 22.733,
+   "fin_max": 22.733,
+   "y": 1204,
+   "voix": "Votre écharpe glisse, le vent passe dans votre cou et vous mord les joues à chaque pas.",
+   "texte": "Le **vent** passe\ndans le **cou**",
+   "sans_bandeau": true,
+   "voix_ctx": "Votre écharpe glisse, le vent passe dans votre col et vous mord les joues à chaque feu rouge.",
+   "voix_id": "ST9blHYTPaPKkmfAmHls"
+  },
+  {
+   "src": "c04fr",
+   "debut": 22.733,
+   "fin": 24.633,
+   "fin_max": 24.633,
+   "y": 1204,
+   "voix": "La cagoule Hivéa règle tout ça.",
+   "texte": "La cagoule **Hivéa**\nrègle tout ça",
+   "sans_bandeau": true
+  },
+  {
+   "src": "c04fr",
+   "debut": 24.633,
+   "fin": 29.733,
+   "fin_max": 29.733,
+   "y": 1204,
+   "voix": "Capuche, cache-visage et tour de cou en une seule pièce, pour que le froid ne trouve aucune faille.",
+   "texte": "**3 en 1**\nen une seule pièce",
+   "sans_bandeau": true
+  },
+  {
+   "src": "c04fr",
+   "debut": 29.733,
+   "fin": 34.433,
+   "fin_max": 34.433,
+   "y": 1204,
+   "voix": "Une double polaire, avec une doublure peluche toute douce contre la peau.",
+   "texte": "**Double polaire**\ndoublure peluche",
+   "sans_bandeau": true
+  },
+  {
+   "src": "c04fr",
+   "debut": 34.433,
+   "fin": 39.6,
+   "fin_max": 39.6,
+   "y": 1204,
+   "voix": "Le cordon de serrage la maintient en place sous votre casque, et une fois à l'intérieur, vous la rabattez en tour de cou.",
+   "texte": "Tient sous\nle **casque**",
+   "sans_bandeau": true
+  },
+  {
+   "src": "c01",
+   "debut": 24.033,
+   "fin": 25.4,
+   "fin_max": 25.6,
+   "y": 1148,
+   "fond": {
+    "x0": 30,
+    "x1": 1050,
+    "y0": 1080,
+    "y1": 1217
+   },
+   "voix": "Elle remplace le bonnet, l'écharpe et le tour de cou.",
+   "voix_plans": 2,
+   "texte": "Remplace le **bonnet**\net l'**écharpe**",
+   "sans_bandeau": true
+  },
+  {
+   "src": "c06",
+   "debut": 0.0,
+   "fin": 1.6,
+   "fin_max": 10.4,
+   "y": 1250,
+   "fond": {
+    "y0": 1185,
+    "y1": 1314
+   },
+   "texte": "Remplace le **bonnet**\net l'**écharpe**",
+   "bandeau_plan": {
+    "rect_src": [
+     77,
+     90,
+     643,
+     269
+    ],
+    "taille": 44,
+    "rayon": 14,
+    "texte": "Cagoule **Hivéa**\n3 en 1"
+   }
+  },
+  {
+   "src": "c04fr",
+   "debut": 42.433,
+   "fin": 44.333,
+   "fin_max": 44.333,
+   "y": 1204,
+   "voix": "Taille unique, pour homme, femme et ado, avec trente jours pour l'essayer.",
+   "voix_plans": 2,
+   "texte": "**Taille unique**\n30 jours d'essai",
+   "sans_bandeau": true
+  },
+  {
+   "src": "c02fr",
+   "debut": 34.633,
+   "fin": 36.633,
+   "fin_max": 36.633,
+   "y": 1204,
+   "texte": "**Taille unique**\n30 jours d'essai",
+   "sans_bandeau": true
+  },
+  {
+   "src": "c02fr",
+   "debut": 45.7,
+   "fin": 47.167,
+   "fin_max": 47.167,
+   "y": 1204,
+   "cadre": [
+    105,
+    230,
+    511,
+    909
+   ],
+   "fond": {
+    "y0": 1132,
+    "y1": 1276
+   },
+   "voix": "Et la livraison est offerte.",
+   "texte": "**Livraison offerte**",
+   "sans_bandeau": true
+  },
+  {
+   "src": "c05fr",
+   "debut": 41.833,
+   "fin": 43.933,
+   "fin_max": 43.933,
+   "y": 1146,
+   "fond": {
+    "y0": 1086,
+    "y1": 1206
+   },
+   "voix": "Appuyez juste en dessous et commandez la vôtre.",
+   "texte": "**Commandez**\nla vôtre",
+   "sans_bandeau": true
+  },
+  {
+   "src": "c06",
+   "debut": 31.733,
+   "fin": 33.367,
+   "fin_max": 33.367,
+   "y": 1250,
+   "fond": {
+    "y0": 1185,
+    "y1": 1314
+   },
+   "voix": "Une achetée, une offerte.",
+   "voix_ctx": "Deux achetées, deux offertes.",
+   "voix_id": "ST9blHYTPaPKkmfAmHls",
+   "texte": "**1 achetée**\n**= 1 offerte**",
+   "bandeau_plan": {
+    "rect_src": [
+     77,
+     90,
+     643,
+     269
+    ],
+    "taille": 44,
+    "rayon": 14,
+    "texte": "En ce **moment** 🎁"
+   }
+  },
+  {
+   "src": "c01",
+   "debut": 30.033,
+   "fin": 32.0,
+   "fin_max": 32.033,
+   "y": 1148,
+   "fond": {
+    "x0": 30,
+    "x1": 1050,
+    "y0": 1080,
+    "y1": 1217
+   },
+   "voix": "Si vous voulez ne plus avoir froid à la tête, aux oreilles et aux joues, j'ai la solution : le lien est juste en dessous.",
+   "voix_ctx": "Alors prenez la vôtre avant la prochaine vague de froid.",
+   "voix_id": "ST9blHYTPaPKkmfAmHls",
+   "voix_plans": 3,
+   "texte": "Plus froid à la tête,\naux **oreilles**, aux **joues**",
+   "sans_bandeau": true
+  },
+  {
+   "src": "c01",
+   "debut": 41.633,
+   "fin": 43.45,
+   "fin_max": 44.533,
+   "y": 1148,
+   "fond": {
+    "x0": 30,
+    "x1": 1050,
+    "y0": 1080,
+    "y1": 1217
+   },
+   "texte": "Plus froid à la tête,\naux **oreilles**, aux **joues**",
+   "sans_bandeau": true
+  },
+  {
+   "src": "c04fr",
+   "debut": 56.833,
+   "fin": 58.0,
+   "fin_max": 58.0,
+   "y": 1204,
+   "texte": "Le **lien** est\njuste en dessous",
+   "bandeau_plan": {
+    "rect_src": [
+     58,
+     344,
+     662,
+     710
+    ],
+    "style": "noir",
+    "taille": 40,
+    "rayon": 16,
+    "texte": "Cagoule **Hivéa**\n**1 ACHETÉE = 1 OFFERTE**\nLivraison offerte\nAPPUYEZ SUR ACHETER 👇"
+   }
+  }
+ ]
+}
