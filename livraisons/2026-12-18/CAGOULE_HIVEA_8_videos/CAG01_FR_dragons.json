@@ -85,7 +85,7 @@
    "fin": 14.4,
    "fin_max": 14.4,
    "y": 1148,
-   "texte": "Le problème :\nentre le **col** et le **visage**",
+   "texte": "Le problème :\nle **cou** et le **visage**",
    "fond": {
     "x0": 30,
     "x1": 1050,
@@ -247,7 +247,7 @@
    "fin": 44.5,
    "fin_max": 44.5,
    "y": 1148,
-   "texte": "Le col ouvert,\ncomme une **cheminée**",
+   "texte": "Le **cou** à l'air,\ncomme une **cheminée**",
    "voix": "Votre col reste ouvert, comme une cheminée, et le vent glacé descend tout droit dans votre poitrine.",
    "voix_plans": 2,
    "fond": {
@@ -331,8 +331,8 @@
    "fin": 64.467,
    "fin_max": 64.467,
    "y": 1148,
-   "texte": "Il vous faut\nla cagoule **Hivéa**",
-   "voix": "C'est pour ça qu'il vous faut la cagoule Hivéa : une capuche, un cache-visage et un tour de cou, réunis en une seule pièce.",
+   "texte": "Il vous faut\nla cagoule **3 en 1**",
+   "voix": "C'est pour ça qu'il vous faut la cagoule trois en un : une capuche, un cache-visage et un tour de cou, réunis en une seule pièce.",
    "voix_plans": 2,
    "fond": {
     "x0": 30,
@@ -341,13 +341,14 @@
     "y1": 1217,
     "alpha": 255
    },
-   "sans_bandeau": true
+   "sans_bandeau": true,
+   "voix_ctx": "C'est pour ça qu'il vous faut la cagoule Hivéa : une capuche, un cache-visage et un tour de cou, réunis en une seule pièce."
   },
   {
    "src": "c01",
    "debut": 64.467,
-   "fin": 70.3,
-   "fin_max": 70.3,
+   "fin": 67.0,
+   "fin_max": 67.0,
    "y": 1148,
    "texte": "Capuche, cache-visage,\ntour de cou : **3 en 1**",
    "taille": 70,
@@ -366,7 +367,7 @@
    "fin": 71.5,
    "fin_max": 71.5,
    "y": 1148,
-   "texte": "Le col protège\ntout le **cou**",
+   "texte": "Protège tout\nle **cou**",
    "voix": "Son col descend dans votre veste et protège votre cou du vent.",
    "fond": {
     "x0": 30,
@@ -384,7 +385,7 @@
    "fin": 73.4,
    "fin_max": 73.4,
    "y": 1148,
-   "texte": "Le col protège\ntout le **cou**",
+   "texte": "Protège tout\nle **cou**",
    "fond": {
     "x0": 30,
     "x1": 1050,
@@ -400,7 +401,7 @@
    "fin": 74.8,
    "fin_max": 74.8,
    "y": 1148,
-   "texte": "Le col protège\ntout le **cou**",
+   "texte": "Protège tout\nle **cou**",
    "fond": {
     "x0": 30,
     "x1": 1050,
@@ -416,7 +417,7 @@
    "fin": 77.0,
    "fin_max": 77.0,
    "y": 1148,
-   "texte": "Le col protège\ntout le **cou**",
+   "texte": "Protège tout\nle **cou**",
    "fond": {
     "x0": 30,
     "x1": 1050,
@@ -813,7 +814,7 @@
     "style": "noir",
     "rayon": 14,
     "taille": 36,
-    "texte": "Cagoule **Hivéa**\n**1 ACHETÉE = 1 OFFERTE**\nAPPUYEZ SUR ACHETER"
+    "texte": "Cagoule **3 en 1**\n**1 ACHETÉE = 1 OFFERTE**\nAPPUYEZ SUR ACHETER"
    }
   }
  ]

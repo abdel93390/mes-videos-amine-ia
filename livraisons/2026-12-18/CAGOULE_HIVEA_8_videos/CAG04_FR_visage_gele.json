@@ -18,7 +18,7 @@
   ],
   "taille": 24,
   "rayon": 12,
-  "texte": "Réponse au commentaire de sarah\nJe voulais essayer la cagoule Hivéa,\nmais elle est trop chère pour moi 😩"
+  "texte": "Réponse au commentaire de sarah\nJe voulais essayer la cagoule 3 en 1,\nmais elle est trop chère pour moi 😩"
  },
  "plans": [
   {
@@ -27,8 +27,10 @@
    "fin": 4.067,
    "fin_max": 4.067,
    "y": 1204,
-   "voix": "Je voulais essayer la cagoule Hivéa, mais elle est trop chère pour moi.",
-   "texte": "Trop **chère**\npour moi ?"
+   "voix": "Je voulais essayer la cagoule trois en un, mais elle est trop chère pour moi.",
+   "texte": "Trop **chère**\npour moi ?",
+   "voix_ctx": "Je voulais essayer la cagoule Hivéa, mais elle est trop chère pour moi.",
+   "voix_id": "cVMAWZOKaCsHqkwM8W6D"
   },
   {
    "src": "c01",
@@ -85,10 +87,20 @@
    "fin_max": 22.733,
    "y": 1204,
    "voix": "Votre écharpe glisse, le vent passe dans votre cou et vous mord les joues à chaque pas.",
-   "texte": "Le **vent** passe\ndans le **cou**",
+   "texte": "Votre **écharpe**\nglisse",
    "sans_bandeau": true,
    "voix_ctx": "Votre écharpe glisse, le vent passe dans votre col et vous mord les joues à chaque feu rouge.",
-   "voix_id": "ST9blHYTPaPKkmfAmHls"
+   "voix_id": "ST9blHYTPaPKkmfAmHls",
+   "textes": [
+    [
+     1.256,
+     "Le **vent** passe\ndans le **cou**"
+    ],
+    [
+     2.716,
+     "Il vous mord\nles **joues**"
+    ]
+   ]
   },
   {
    "src": "c04fr",
@@ -96,9 +108,11 @@
    "fin": 24.633,
    "fin_max": 24.633,
    "y": 1204,
-   "voix": "La cagoule Hivéa règle tout ça.",
-   "texte": "La cagoule **Hivéa**\nrègle tout ça",
-   "sans_bandeau": true
+   "voix": "La cagoule trois en un règle tout ça.",
+   "texte": "La cagoule **3 en 1**\nrègle tout ça",
+   "sans_bandeau": true,
+   "voix_ctx": "La cagoule Hivéa règle tout ça.",
+   "voix_id": "cVMAWZOKaCsHqkwM8W6D"
   },
   {
    "src": "c04fr",
@@ -128,7 +142,13 @@
    "y": 1204,
    "voix": "Le cordon de serrage la maintient en place sous votre casque, et une fois à l'intérieur, vous la rabattez en tour de cou.",
    "texte": "Tient sous\nle **casque**",
-   "sans_bandeau": true
+   "sans_bandeau": true,
+   "textes": [
+    [
+     3.124,
+     "Se rabat en\n**tour de cou**"
+    ]
+   ]
   },
   {
    "src": "c01",
@@ -167,7 +187,7 @@
     ],
     "taille": 44,
     "rayon": 14,
-    "texte": "Cagoule **Hivéa**\n3 en 1"
+    "texte": "Cagoule **3 en 1**"
    }
   },
   {
@@ -178,7 +198,7 @@
    "y": 1204,
    "voix": "Taille unique, pour homme, femme et ado, avec trente jours pour l'essayer.",
    "voix_plans": 2,
-   "texte": "**Taille unique**\n30 jours d'essai",
+   "texte": "**Taille unique**\nhomme, femme, ado",
    "sans_bandeau": true
   },
   {
@@ -187,8 +207,14 @@
    "fin": 36.633,
    "fin_max": 36.633,
    "y": 1204,
-   "texte": "**Taille unique**\n30 jours d'essai",
-   "sans_bandeau": true
+   "texte": "**Taille unique**\nhomme, femme, ado",
+   "sans_bandeau": true,
+   "textes": [
+    [
+     0.623,
+     "**30 jours**\npour l'essayer"
+    ]
+   ]
   },
   {
    "src": "c02fr",
@@ -208,7 +234,13 @@
    },
    "voix": "Et la livraison est offerte.",
    "texte": "**Livraison offerte**",
-   "sans_bandeau": true
+   "sans_bandeau": true,
+   "textes": [
+    [
+     1.419,
+     "**Commandez**\nla vôtre"
+    ]
+   ]
   },
   {
    "src": "c05fr",
@@ -248,7 +280,13 @@
     "taille": 44,
     "rayon": 14,
     "texte": "En ce **moment** 🎁"
-   }
+   },
+   "textes": [
+    [
+     0.885,
+     "Plus froid à la tête,\naux **oreilles**, aux **joues**"
+    ]
+   ]
   },
   {
    "src": "c01",
@@ -290,7 +328,7 @@
    "fin": 58.0,
    "fin_max": 58.0,
    "y": 1204,
-   "texte": "Le **lien** est\njuste en dessous",
+   "texte": "J'ai la **solution**",
    "bandeau_plan": {
     "rect_src": [
      58,
@@ -301,8 +339,14 @@
     "style": "noir",
     "taille": 40,
     "rayon": 16,
-    "texte": "Cagoule **Hivéa**\n**1 ACHETÉE = 1 OFFERTE**\nLivraison offerte\nAPPUYEZ SUR ACHETER 👇"
-   }
+    "texte": "Cagoule **3 en 1**\n**1 ACHETÉE = 1 OFFERTE**\nLivraison offerte\nAPPUYEZ SUR ACHETER 👇"
+   },
+   "textes": [
+    [
+     0.791,
+     "Le **lien** est\njuste en dessous"
+    ]
+   ]
   }
  ]
 }

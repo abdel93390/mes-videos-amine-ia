@@ -75,7 +75,7 @@
    "fin": 11.133,
    "fin_max": 11.133,
    "y": 1203,
-   "texte": "Juste un\n**sweat tout fin**",
+   "texte": "Sous une\n**pluie glaciale**",
    "sans_bandeau": true,
    "vitesse": 0.85,
    "voix": "Ils sortent sous une pluie glaciale, avec juste un sweat tout fin, les oreilles toutes rouges,",
@@ -87,9 +87,15 @@
    "fin": 12.8,
    "fin_max": 12.8,
    "y": 1203,
-   "texte": "Juste un\n**sweat tout fin**",
+   "texte": "Sous une\n**pluie glaciale**",
    "sans_bandeau": true,
-   "vitesse": 0.85
+   "vitesse": 0.85,
+   "textes": [
+    [
+     0.552,
+     "Juste un\n**sweat tout fin**"
+    ]
+   ]
   },
   {
    "src": "c02fi",
@@ -98,7 +104,13 @@
    "fin_max": 14.027,
    "y": 1203,
    "texte": "Juste un\n**sweat tout fin**",
-   "sans_bandeau": true
+   "sans_bandeau": true,
+   "textes": [
+    [
+     0.69,
+     "Les **oreilles**\ntoutes **rouges**"
+    ]
+   ]
   },
   {
    "src": "c02fi",
@@ -107,7 +119,7 @@
    "fin_max": 12.8,
    "y": 1203,
    "sans_bandeau": true,
-   "texte": "**Gelés**\njusqu'aux os",
+   "texte": "**Gelé**\njusqu'à l'os",
    "vitesse": 0.9,
    "filtre": "hflip",
    "voix": "et ils rentrent gelés jusqu'aux os, parce qu'une écharpe, c'est trop la honte.",
@@ -128,9 +140,17 @@
    "fin": 23.367,
    "fin_max": 23.367,
    "y": 1203,
-   "voix": "Pour mon fils de 17 ans, j'ai pris la cagoule Hivéa, et depuis, il la porte tous les matins.",
-   "texte": "La cagoule **Hivéa**,\ntous les matins",
-   "sans_bandeau": true
+   "voix": "Pour mon fils de 17 ans, j'ai pris la cagoule trois en un, et depuis, il la porte tous les matins.",
+   "texte": "Pour mon **fils**\nde 17 ans",
+   "sans_bandeau": true,
+   "textes": [
+    [
+     1.847,
+     "La cagoule **3 en 1**,\ntous les matins"
+    ]
+   ],
+   "voix_ctx": "Pour mon fils de 17 ans, j'ai pris la cagoule Hivéa, et depuis, il la porte tous les matins.",
+   "voix_id": "kzbUqoAUkX2T8SjRLePy"
   },
   {
    "src": "c02fi",
@@ -159,7 +179,7 @@
    "fin_max": 34.167,
    "y": 1203,
    "voix": "Le col protège tout son cou du vent et se glisse sous sa veste.",
-   "texte": "Le col protège\ntout le **cou**",
+   "texte": "Protège tout\nle **cou**",
    "sans_bandeau": true
   },
   {
@@ -245,7 +265,7 @@
    "fin": 54.067,
    "fin_max": 54.067,
    "y": 1203,
-   "texte": "Le **lien** est\njuste en dessous",
+   "texte": "Plus froid à la tête,\naux **oreilles**, aux **joues**",
    "bandeau_plan": {
     "rect_src": [
      58,
@@ -255,9 +275,15 @@
     ],
     "taille": 40,
     "rayon": 16,
-    "texte": "Cagoule **Hivéa**\n**1 ACHETÉE = 1 OFFERTE**\nLivraison offerte\nAPPUYEZ SUR ACHETER 👇"
+    "texte": "Cagoule **3 en 1**\n**1 ACHETÉE = 1 OFFERTE**\nLivraison offerte\nAPPUYEZ SUR ACHETER 👇"
    },
-   "voix_ctx": "Cliquez sur le lien ci-dessous, la livraison est offerte."
+   "voix_ctx": "Cliquez sur le lien ci-dessous, la livraison est offerte.",
+   "textes": [
+    [
+     2.697,
+     "Le **lien** est\njuste en dessous"
+    ]
+   ]
   }
  ]
 }

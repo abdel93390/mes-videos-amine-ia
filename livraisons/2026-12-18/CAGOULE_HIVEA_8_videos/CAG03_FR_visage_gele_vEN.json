@@ -18,7 +18,7 @@
   ],
   "taille": 24,
   "rayon": 12,
-  "texte": "Réponse au commentaire de sarah\nJe voulais essayer la cagoule Hivéa,\nmais elle est trop chère pour moi 😩"
+  "texte": "Réponse au commentaire de sarah\nJe voulais essayer la cagoule 3 en 1,\nmais elle est trop chère pour moi 😩"
  },
  "plans": [
   {
@@ -27,8 +27,10 @@
    "fin": 4.3,
    "fin_max": 4.3,
    "y": 1204,
-   "voix": "Je voulais essayer la cagoule Hivéa, mais elle est trop chère pour moi.",
-   "texte": "Trop **chère**\npour moi ?"
+   "voix": "Je voulais essayer la cagoule trois en un, mais elle est trop chère pour moi.",
+   "texte": "Trop **chère**\npour moi ?",
+   "voix_ctx": "Je voulais essayer la cagoule Hivéa, mais elle est trop chère pour moi.",
+   "voix_id": "cVMAWZOKaCsHqkwM8W6D"
   },
   {
    "src": "c01",
@@ -136,9 +138,11 @@
    "fin": 27.4,
    "fin_max": 27.4,
    "y": 1204,
-   "voix": "La cagoule Hivéa règle tout ça.",
-   "texte": "La cagoule **Hivéa**\nrègle tout ça",
-   "sans_bandeau": true
+   "voix": "La cagoule trois en un règle tout ça.",
+   "texte": "La cagoule **3 en 1**\nrègle tout ça",
+   "sans_bandeau": true,
+   "voix_ctx": "La cagoule Hivéa règle tout ça.",
+   "voix_id": "cVMAWZOKaCsHqkwM8W6D"
   },
   {
    "src": "c03en",
@@ -163,8 +167,8 @@
   {
    "src": "c03en",
    "debut": 35.533,
-   "fin": 43.2,
-   "fin_max": 43.2,
+   "fin": 42.0,
+   "fin_max": 42.0,
    "y": 1204,
    "voix": "Le cordon de serrage la maintient en place sous votre casque, et une fois à l'intérieur, vous la rabattez en tour de cou.",
    "texte": "Tient sous\nle **casque**",
@@ -205,7 +209,7 @@
     ],
     "taille": 44,
     "rayon": 14,
-    "texte": "Cagoule **Hivéa**\n3 en 1"
+    "texte": "Cagoule **3 en 1**"
    }
   },
   {
@@ -338,7 +342,7 @@
     "style": "noir",
     "taille": 40,
     "rayon": 16,
-    "texte": "Cagoule **Hivéa**\n**1 ACHETÉE = 1 OFFERTE**\nLivraison offerte\nAPPUYEZ SUR ACHETER 👇"
+    "texte": "Cagoule **3 en 1**\n**1 ACHETÉE = 1 OFFERTE**\nLivraison offerte\nAPPUYEZ SUR ACHETER 👇"
    }
   }
  ]

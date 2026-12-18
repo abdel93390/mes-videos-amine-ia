@@ -235,14 +235,14 @@
    "fin": 97.6,
    "fin_max": 98.233,
    "y": 1148,
-   "texte": "Voici la cagoule **Hivéa**",
+   "texte": "Voici la cagoule **3 en 1**",
    "fond": {
     "x0": 30,
     "x1": 1050,
     "y0": 1080,
     "y1": 1217
    },
-   "voix": "Voici la cagoule Hivéa.",
+   "voix": "Voici la cagoule trois en un.",
    "bandeau_plan": {
     "rect_src": [
      190,
@@ -250,9 +250,10 @@
      530,
      420
     ],
-    "texte": "Cagoule **Hivéa**",
+    "texte": "Cagoule **3 en 1**",
     "taille": 36
-   }
+   },
+   "voix_ctx": "Voici la cagoule Hivéa."
   },
   {
    "src": "c06",
@@ -355,9 +356,10 @@
    "fin_max": 33.233,
    "y": 1146,
    "texte": "**Double polaire**\ndoublure peluche",
-   "voix": "La cagoule Hivéa est en double polaire, avec une doublure peluche toute douce qui garde votre chaleur.",
+   "voix": "La cagoule trois en un est en double polaire, avec une doublure peluche toute douce qui garde votre chaleur.",
    "voix_plans": 3,
-   "sans_bandeau": true
+   "sans_bandeau": true,
+   "voix_ctx": "La cagoule Hivéa est en double polaire, avec une doublure peluche toute douce qui garde votre chaleur."
   },
   {
    "src": "c05fr",
@@ -405,7 +407,7 @@
    "fin": 43.933,
    "fin_max": 43.933,
    "y": 1146,
-   "texte": "Le col protège\ndu **vent**",
+   "texte": "Protège votre\n**cou** du **vent**",
    "voix": "Et son col descend bien dans votre veste, pour protéger votre cou du vent.",
    "sans_bandeau": true
   },
@@ -587,8 +589,8 @@
   {
    "src": "c05fr",
    "debut": 73.733,
-   "fin": 75.933,
-   "fin_max": 75.933,
+   "fin": 74.533,
+   "fin_max": 74.533,
    "y": 1146,
    "texte": "**1 achetée**\n**= 1 offerte**",
    "bandeau_plan": {
@@ -622,21 +624,14 @@
    }
   },
   {
-   "src": "c02fr",
-   "debut": 17.533,
-   "fin": 18.833,
-   "fin_max": 18.833,
-   "y": 1204,
+   "src": "c05fr",
+   "debut": 79.4,
+   "fin": 81.0,
+   "fin_max": 81.0,
+   "y": 1146,
    "texte": "**Livraison offerte**",
-   "fond": {
-    "x0": 50,
-    "x1": 1030,
-    "y0": 1146,
-    "y1": 1262
-   },
-   "sans_bandeau": true,
    "voix": "La livraison est offerte.",
-   "vitesse": 0.8
+   "sans_bandeau": true
   },
   {
    "src": "c01",

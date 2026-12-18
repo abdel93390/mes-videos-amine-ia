@@ -11,3 +11,9 @@ Offre partout : 1 achetée = 1 offerte. Entrepôt, cariste, monsieur en gilet ja
 - CAG01_FR_dragons.mp4 : vidéo dragons (1 min 38)
 
 Les plans de montage (.json) sont à côté.
+
+## Version finale (18/12/2026, soir) — validée par l'élève
+- Marque retirée partout (voix et écran) : « cagoule 3 en 1 ».
+- Écran : « cou » au lieu de « col » ; « Gelé jusqu'à l'os ».
+- Trous de son corrigés (vidéo 5 FR/EN, vidéo 4, dragons) : aucun silence de plus de 1,5 s.
+- Sous-titres calés sur la voix.
