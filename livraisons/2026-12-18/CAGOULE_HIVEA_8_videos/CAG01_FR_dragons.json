@@ -82,8 +82,8 @@
   {
    "src": "c01",
    "debut": 9.0,
-   "fin": 14.4,
-   "fin_max": 14.4,
+   "fin": 13.0,
+   "fin_max": 13.0,
    "y": 1148,
    "texte": "Le problème :\nle **cou** et le **visage**",
    "fond": {
@@ -109,8 +109,8 @@
   {
    "src": "c01",
    "debut": 14.4,
-   "fin": 17.967,
-   "fin_max": 17.967,
+   "fin": 17.3,
+   "fin_max": 17.3,
    "y": 1148,
    "texte": "C'est là que la mode\nd'hiver **se trompe**",
    "voix": "Et c'est là que toute la mode d'hiver se trompe.",
@@ -160,8 +160,8 @@
   {
    "src": "c01",
    "debut": 22.4,
-   "fin": 25.6,
-   "fin_max": 25.6,
+   "fin": 24.4,
+   "fin_max": 24.4,
    "y": 1148,
    "texte": "Bonnets en **laine**,\nlongues **écharpes**",
    "fond": {
@@ -664,8 +664,8 @@
   {
    "src": "c01",
    "debut": 112.8,
-   "fin": 116.367,
-   "fin_max": 116.367,
+   "fin": 115.567,
+   "fin_max": 115.567,
    "y": 1148,
    "texte": "**30 jours**\npour l'essayer",
    "fond": {

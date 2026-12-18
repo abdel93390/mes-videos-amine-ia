@@ -17,3 +17,4 @@ Les plans de montage (.json) sont à côté.
 - Écran : « cou » au lieu de « col » ; « Gelé jusqu'à l'os ».
 - Trous de son corrigés (vidéo 5 FR/EN, vidéo 4, dragons) : aucun silence de plus de 1,5 s.
 - Sous-titres calés sur la voix.
+- Blancs entre les paroles raccourcis (vidéo 4, dragons) : aucun blanc de plus de 1,6 s dans les 8 vidéos.
