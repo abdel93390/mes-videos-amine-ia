@@ -76,6 +76,8 @@ Vmake est trop cher pour l'élève (2 crédits par seconde, soit environ 1 000 c
 2. **Bandeau blanc** (0 crédit) seulement si besoin : quand l'effaceur laisse du flou ou des restes sur un plan, ou si l'élève est pressé. Cacher les sous-titres d'origine sous un bandeau blanc et écrire la traduction en noir dedans. Si l'effaceur passe sans flou, c'est la meilleure solution : la garder.
 3. **Vmake** seulement si l'élève le demande, crédits annoncés (2 par seconde de vidéo).
 
+**Règle du 20/12/2026 : l'élève passe lui-même les vidéos sur le SITE de Vmake** (presque gratuit pour lui, bien meilleur que l'effaceur : il a même retrouvé un œil caché par un badge). Moi, je n'appelle jamais Vmake (ni l'API ni le script), sauf cas exceptionnel : alors je lui montre d'abord pourquoi (image avant/après) et j'attends son oui. Quand une pub a du texte incrusté : lui envoyer les vidéos d'origine à passer sur le site (tout le texte effacé, aucune coupe, meilleure qualité), puis reprendre ses sorties. Vmake laisse les logos de marque sur le produit (ex. « NoGlip », patch « M ») : les effacer ensuite (fusion : Vmake là où il a effacé, notre base là où nous avions effacé un logo).
+
 Ne jamais utiliser ProPainter ni MiniMax-Remover, même via Replicate : leurs licences interdisent l'usage commercial, donc les pubs.
 Pareil pour rendre les visages plus nets : ni GFPGAN (sa licence inclut le StyleGAN2 de NVIDIA, « recherche seulement », et DFDNet, non commercial), ni CodeFormer (licence S-Lab non commerciale), ni GPEN (non commercial). Vérifié le 28/11/2026 ; l'IA de netteté (`outils/ia-nettete/`, BSD-3) suffit pour les visages.
 
