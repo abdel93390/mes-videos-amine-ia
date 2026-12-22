@@ -7,7 +7,7 @@ Méthode validée par l'élève le 22/12/2026 (5 pubs châle : « parfait, t'as 
 3. Transcrire la voix d'origine (Groq, gratuit, avec les moments). Séparer voix et fond si besoin de le garder.
 4. Regarder les images : retirer tout ce qui montre la marque concurrente (carton, mention, nom), voix et image.
 5. Script français : une phrase par phrase d'origine, **assez longue pour remplir son créneau** (début à début suivant,
-   environ 16 à 19 caractères par seconde), plus une phrase dans les passages sans paroles. Ni trous, ni voix décalée.
+   environ 20 caractères par seconde, mesuré le 22/12 sur 14 scripts : à 16, il reste 1 à 3 s de trou), plus une phrase dans les passages sans paroles. Ni trous, ni voix décalée.
    Pas de « Noël », pas de promesse inventée. L'élève valide le script, le nombre de caractères est annoncé.
 6. `voix/lignes.json` : `[{"id":"S1","debut":0.0,"texte":"..."}]`, puis `python3 generer_voix.py <dossier>`.
 7. `SANS_FOND=1 python3 finir.py <dossier> <base.mp4>` (voix seule : l'élève ne veut aucune musique sur ces pubs).
