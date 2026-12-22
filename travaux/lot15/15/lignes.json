@@ -1,0 +1,82 @@
+[
+ {
+  "id": "S1",
+  "debut": 0,
+  "texte": "Trois, deux, un, partez !"
+ },
+ {
+  "id": "S1b",
+  "debut": 1.61,
+  "texte": "Deux femmes, un seul défi."
+ },
+ {
+  "id": "S2",
+  "debut": 3.0,
+  "texte": "Qui sera au chaud la première ?"
+ },
+ {
+  "id": "S2b",
+  "debut": 4.61,
+  "texte": "À vous de parier."
+ },
+ {
+  "id": "S3",
+  "debut": 5.6,
+  "texte": "Gros manteau contre châle chauffant."
+ },
+ {
+  "id": "S3b",
+  "debut": 7.37,
+  "texte": "Regardez bien."
+ },
+ {
+  "id": "S4",
+  "debut": 8.4,
+  "texte": "On a une gagnante !"
+ },
+ {
+  "id": "S4b",
+  "debut": 9.51,
+  "texte": "Sans hésiter."
+ },
+ {
+  "id": "S5",
+  "debut": 10.4,
+  "texte": "Fini les couvertures qui glissent sans arrêt."
+ },
+ {
+  "id": "S6",
+  "debut": 13.3,
+  "texte": "Ce poncho chauffant se zippe et enveloppe tes épaules et ton dos."
+ },
+ {
+  "id": "S7",
+  "debut": 17.3,
+  "texte": "Branche une batterie USB et choisis parmi trois niveaux."
+ },
+ {
+  "id": "S8",
+  "debut": 21.0,
+  "texte": "Tes mains restent libres."
+ },
+ {
+  "id": "S8b",
+  "debut": 22.63,
+  "texte": "Pour faire ce que tu veux."
+ },
+ {
+  "id": "S9",
+  "debut": 23.8,
+  "texte": "Au stade, au camping ou au bureau,"
+ },
+ {
+  "id": "S10",
+  "debut": 26.9,
+  "texte": "c'est le cadeau tout doux."
+ },
+ {
+  "id": "S11",
+  "debut": 29.0,
+  "texte": "Commandez, livraison offerte."
+ }
+]

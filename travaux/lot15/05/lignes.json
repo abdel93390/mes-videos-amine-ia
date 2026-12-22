@@ -1,0 +1,52 @@
+[
+ {
+  "id": "S1",
+  "debut": 0,
+  "texte": "Brr, il fait vraiment froid aujourd'hui."
+ },
+ {
+  "id": "S1b",
+  "debut": 2.43,
+  "texte": "Je n'en peux plus, je suis frigorifiée."
+ },
+ {
+  "id": "S2",
+  "debut": 4.5,
+  "texte": "Mais toi seule grelottes !"
+ },
+ {
+  "id": "S3",
+  "debut": 6.4,
+  "texte": "Ce châle chauffant a trois niveaux de chaleur,"
+ },
+ {
+  "id": "S4",
+  "debut": 9.4,
+  "texte": "et il se ferme d'un zip."
+ },
+ {
+  "id": "S5",
+  "debut": 11.1,
+  "texte": "Ouvre-le à plat : voilà un plaid pour le canapé."
+ },
+ {
+  "id": "S5b",
+  "debut": 13.94,
+  "texte": "Bien au chaud, tranquille."
+ },
+ {
+  "id": "S6",
+  "debut": 15.3,
+  "texte": "Le cadeau idéal pour les frileux."
+ },
+ {
+  "id": "S7",
+  "debut": 17.7,
+  "texte": "Commandez-le, livraison offerte."
+ },
+ {
+  "id": "S7b",
+  "debut": 19.62,
+  "texte": "N'attends plus l'hiver."
+ }
+]

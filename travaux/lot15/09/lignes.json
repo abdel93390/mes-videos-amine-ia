@@ -1,0 +1,62 @@
+[
+ {
+  "id": "S1",
+  "debut": 0,
+  "texte": "Voyons si ça chauffe, mamie."
+ },
+ {
+  "id": "S1b",
+  "debut": 1.63,
+  "texte": "Allez, on l'allume et tu me dis tout."
+ },
+ {
+  "id": "S2",
+  "debut": 4.2,
+  "texte": "Oh, quel bonheur, on dirait un gros câlin."
+ },
+ {
+  "id": "S3",
+  "debut": 6.7,
+  "texte": "Fini les couvertures qui glissent sans arrêt."
+ },
+ {
+  "id": "S4",
+  "debut": 9.3,
+  "texte": "Ce poncho chauffant se zippe et enveloppe tes épaules et ton dos."
+ },
+ {
+  "id": "S5",
+  "debut": 13.3,
+  "texte": "Branche une batterie USB et choisis parmi trois niveaux."
+ },
+ {
+  "id": "S5b",
+  "debut": 16.42,
+  "texte": "La chaleur, c'est toi qui choisis."
+ },
+ {
+  "id": "S6",
+  "debut": 17.9,
+  "texte": "Tes mains restent libres pour lire ou taper."
+ },
+ {
+  "id": "S7",
+  "debut": 20.9,
+  "texte": "Au stade, au camping ou au bureau,"
+ },
+ {
+  "id": "S8",
+  "debut": 23.0,
+  "texte": "c'est le cadeau tout doux."
+ },
+ {
+  "id": "S8b",
+  "debut": 24.25,
+  "texte": "Pour toute la famille."
+ },
+ {
+  "id": "S9",
+  "debut": 25.4,
+  "texte": "Commandez, livraison offerte."
+ }
+]

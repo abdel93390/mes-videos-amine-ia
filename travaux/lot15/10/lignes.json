@@ -1,0 +1,102 @@
+[
+ {
+  "id": "S1",
+  "debut": 0,
+  "texte": "Le meilleur cadeau que j'aie fait à ma femme."
+ },
+ {
+  "id": "S1b",
+  "debut": 2.16,
+  "texte": "Et de loin, croyez-moi."
+ },
+ {
+  "id": "S2",
+  "debut": 4.4,
+  "texte": "Les gars, si la vôtre a froid de novembre à avril, écoutez bien."
+ },
+ {
+  "id": "S2b",
+  "debut": 7.84,
+  "texte": "Je vous raconte."
+ },
+ {
+  "id": "S3",
+  "debut": 9.2,
+  "texte": "Chaque soir, trois couvertures, on ne voit que ses yeux."
+ },
+ {
+  "id": "S4",
+  "debut": 12.6,
+  "texte": "Elle montait le chauffage, et moi, je transpirais."
+ },
+ {
+  "id": "S5",
+  "debut": 16.0,
+  "texte": "Alors, je lui ai pris ce châle chauffant qui se ferme en poncho."
+ },
+ {
+  "id": "S6",
+  "debut": 20.0,
+  "texte": "Un bouton, trois niveaux, sur la nuque et les épaules."
+ },
+ {
+  "id": "S7",
+  "debut": 23.6,
+  "texte": "Elle a fermé les yeux, sans dire un mot."
+ },
+ {
+  "id": "S8",
+  "debut": 26.0,
+  "texte": "Maille gaufrée dehors, polaire épaisse dedans : un vrai câlin, dit-elle."
+ },
+ {
+  "id": "S8b",
+  "debut": 29.88,
+  "texte": "J'ai adoré."
+ },
+ {
+  "id": "S9",
+  "debut": 31.0,
+  "texte": "La batterie se cache dans la poche, et elle le porte partout."
+ },
+ {
+  "id": "S9b",
+  "debut": 33.93,
+  "texte": "C'est très discret."
+ },
+ {
+  "id": "S10",
+  "debut": 35.0,
+  "texte": "Même pour chercher le courrier."
+ },
+ {
+  "id": "S10b",
+  "debut": 36.57,
+  "texte": "Sans grelotter."
+ },
+ {
+  "id": "S11",
+  "debut": 38.0,
+  "texte": "Le chauffage est redescendu, et on est enfin bien tous les deux."
+ },
+ {
+  "id": "S12",
+  "debut": 42.0,
+  "texte": "Si votre femme a toujours froid, n'attendez pas."
+ },
+ {
+  "id": "S12b",
+  "debut": 44.68,
+  "texte": "Offrez-lui ce petit bonheur."
+ },
+ {
+  "id": "S13",
+  "debut": 47.0,
+  "texte": "Commandez le châle chauffant dès maintenant, livraison offerte."
+ },
+ {
+  "id": "S13b",
+  "debut": 50.43,
+  "texte": "Elle vous remerciera."
+ }
+]

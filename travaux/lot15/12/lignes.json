@@ -1,0 +1,62 @@
+[
+ {
+  "id": "S1",
+  "debut": 0,
+  "texte": "Attends, comment tu fais pour avoir aussi chaud ?"
+ },
+ {
+  "id": "S2",
+  "debut": 3.2,
+  "texte": "Regarde : j'ai un châle chauffant."
+ },
+ {
+  "id": "S3",
+  "debut": 5.6,
+  "texte": "Un bouton, et la chaleur arrive."
+ },
+ {
+  "id": "S4",
+  "debut": 8.5,
+  "texte": "Si tu cherches toujours une couche en plus, regarde-le bien."
+ },
+ {
+  "id": "S4b",
+  "debut": 11.4,
+  "texte": "Il pourrait bien te plaire."
+ },
+ {
+  "id": "S5",
+  "debut": 13.6,
+  "texte": "Il se pose sur les épaules comme un poncho et laisse les bras libres."
+ },
+ {
+  "id": "S5b",
+  "debut": 16.79,
+  "texte": "C'est très agréable."
+ },
+ {
+  "id": "S6",
+  "debut": 18.0,
+  "texte": "Le zip devant le garde bien en place."
+ },
+ {
+  "id": "S7",
+  "debut": 20.7,
+  "texte": "Pour plus de chaleur, allume-le et règle selon ton envie."
+ },
+ {
+  "id": "S7b",
+  "debut": 24.08,
+  "texte": "Moi, je l'adore comme ça."
+ },
+ {
+  "id": "S8",
+  "debut": 25.9,
+  "texte": "Maison, jardin, bureau ou voyage, il me suit partout."
+ },
+ {
+  "id": "S8b",
+  "debut": 29.31,
+  "texte": "Franchement, je ne sors plus sans."
+ }
+]

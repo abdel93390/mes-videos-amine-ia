@@ -1,0 +1,102 @@
+[
+ {
+  "id": "S1",
+  "debut": 0,
+  "texte": "Le cadeau d'hiver préféré de ma mère ? Le voici."
+ },
+ {
+  "id": "S2",
+  "debut": 3.6,
+  "texte": "Chaque hiver, c'est elle qui a le plus froid."
+ },
+ {
+  "id": "S2b",
+  "debut": 5.68,
+  "texte": "Toujours les mains glacées, la pauvre."
+ },
+ {
+  "id": "S3",
+  "debut": 7.7,
+  "texte": "Même à la maison, elle gardait son manteau sur le dos."
+ },
+ {
+  "id": "S4",
+  "debut": 11.0,
+  "texte": "Il lui fallait deux couvertures sur le fauteuil et le chauffage à fond."
+ },
+ {
+  "id": "S4b",
+  "debut": 14.21,
+  "texte": "Rien n'y faisait."
+ },
+ {
+  "id": "S5",
+  "debut": 15.5,
+  "texte": "Alors, je lui ai offert ça."
+ },
+ {
+  "id": "S6",
+  "debut": 17.8,
+  "texte": "Un châle chauffant qui se ferme en poncho."
+ },
+ {
+  "id": "S7",
+  "debut": 20.7,
+  "texte": "Maille douce dehors, polaire bien chaude dedans."
+ },
+ {
+  "id": "S8",
+  "debut": 24.1,
+  "texte": "Un bouton, trois niveaux, et il chauffe en quelques minutes."
+ },
+ {
+  "id": "S9",
+  "debut": 27.7,
+  "texte": "Regarde sa tête !"
+ },
+ {
+  "id": "S10",
+  "debut": 29.5,
+  "texte": "La batterie se range dans une poche : aucun fil où se prendre les pieds."
+ },
+ {
+  "id": "S11",
+  "debut": 33.6,
+  "texte": "Maintenant, elle boit son café dehors et regarde les petits faire de la luge."
+ },
+ {
+  "id": "S12",
+  "debut": 37.7,
+  "texte": "Et elle fait sa sieste avec, pendant qu'il neige."
+ },
+ {
+  "id": "S13",
+  "debut": 40.3,
+  "texte": "Elle ne le quitte plus de tout l'hiver."
+ },
+ {
+  "id": "S13b",
+  "debut": 42.39,
+  "texte": "Elle en est vraiment ravie."
+ },
+ {
+  "id": "S14",
+  "debut": 44.2,
+  "texte": "Il est livré gratuitement chez elle."
+ },
+ {
+  "id": "S14b",
+  "debut": 46.11,
+  "texte": "Tu n'as rien à faire."
+ },
+ {
+  "id": "S15",
+  "debut": 47.7,
+  "texte": "Si ta mère a toujours froid, commande-le-lui maintenant."
+ },
+ {
+  "id": "S15b",
+  "debut": 50.62,
+  "texte": "Fais-lui plaisir."
+ }
+]

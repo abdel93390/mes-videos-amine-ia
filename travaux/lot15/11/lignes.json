@@ -1,0 +1,67 @@
+[
+ {
+  "id": "S1",
+  "debut": 0,
+  "texte": "Mamie, ne reste pas gelée, mets ça."
+ },
+ {
+  "id": "S1b",
+  "debut": 2.36,
+  "texte": "Tu vas attraper froid."
+ },
+ {
+  "id": "S2",
+  "debut": 3.6,
+  "texte": "Oh, quelle chaleur, jusque dans le cou !"
+ },
+ {
+  "id": "S3",
+  "debut": 6.2,
+  "texte": "Ce châle chauffant sauve l'hiver."
+ },
+ {
+  "id": "S4",
+  "debut": 8.4,
+  "texte": "Il a trois niveaux de chaleur,"
+ },
+ {
+  "id": "S5",
+  "debut": 10.6,
+  "texte": "pour se prélasser tranquille."
+ },
+ {
+  "id": "S6",
+  "debut": 12.4,
+  "texte": "Batterie cachée : tu marches sans aucun fil."
+ },
+ {
+  "id": "S7",
+  "debut": 15.2,
+  "texte": "Zippé, c'est un poncho chic pour la maison ou les courses."
+ },
+ {
+  "id": "S8",
+  "debut": 18.6,
+  "texte": "Il existe en plusieurs couleurs."
+ },
+ {
+  "id": "S9",
+  "debut": 20.6,
+  "texte": "Le cadeau le plus facile à offrir."
+ },
+ {
+  "id": "S10",
+  "debut": 22.6,
+  "texte": "Ouvert en entier, il devient un grand plaid chauffant."
+ },
+ {
+  "id": "S11",
+  "debut": 26.6,
+  "texte": "Commandez le vôtre, livraison offerte."
+ },
+ {
+  "id": "S11b",
+  "debut": 28.91,
+  "texte": "Fais plaisir à ta famille."
+ }
+]
