@@ -1,0 +1,72 @@
+[
+ {
+  "id": "S1",
+  "debut": 0,
+  "texte": "Deux femmes dans la neige, elles grelottent."
+ },
+ {
+  "id": "S1b",
+  "debut": 2.22,
+  "texte": "Qui sera prête la première ?"
+ },
+ {
+  "id": "S2",
+  "debut": 3.7,
+  "texte": "L'une met son gros manteau, l'autre son châle."
+ },
+ {
+  "id": "S3",
+  "debut": 7.0,
+  "texte": "Devine qui a le plus chaud !"
+ },
+ {
+  "id": "S3b",
+  "debut": 8.29,
+  "texte": "Le manteau, ou le châle chauffant ?"
+ },
+ {
+  "id": "S4",
+  "debut": 10.6,
+  "texte": "Voilà sa boîte."
+ },
+ {
+  "id": "S5",
+  "debut": 12.0,
+  "texte": "Il se ferme d'un zip, comme un poncho."
+ },
+ {
+  "id": "S6",
+  "debut": 14.7,
+  "texte": "Au stade, avec un café."
+ },
+ {
+  "id": "S7",
+  "debut": 16.6,
+  "texte": "Mamie aussi en profite, dans son fauteuil."
+ },
+ {
+  "id": "S7b",
+  "debut": 18.51,
+  "texte": "Elle est ravie."
+ },
+ {
+  "id": "S8",
+  "debut": 20.1,
+  "texte": "À l'aéroport, tes mains restent libres."
+ },
+ {
+  "id": "S9",
+  "debut": 23.3,
+  "texte": "Dans les gradins ou sur la terrasse."
+ },
+ {
+  "id": "S10",
+  "debut": 26.3,
+  "texte": "Commandez le vôtre, livraison offerte."
+ },
+ {
+  "id": "S10b",
+  "debut": 28.4,
+  "texte": "Et partagez la chaleur à deux."
+ }
+]

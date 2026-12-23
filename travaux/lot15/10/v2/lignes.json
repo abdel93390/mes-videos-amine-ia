@@ -1,0 +1,122 @@
+[
+ {
+  "id": "S1",
+  "debut": 0,
+  "texte": "Voilà le cadeau que j'ai fait à ma femme cet hiver."
+ },
+ {
+  "id": "S1b",
+  "debut": 2.25,
+  "texte": "Et franchement, je ne regrette pas."
+ },
+ {
+  "id": "S2",
+  "debut": 4.4,
+  "texte": "Avant, elle avait froid, même en bonnet dans la cuisine."
+ },
+ {
+  "id": "S2b",
+  "debut": 7.12,
+  "texte": "Une tasse chaude à la main, sans bouger."
+ },
+ {
+  "id": "S3",
+  "debut": 9.2,
+  "texte": "Le soir, elle disparaissait sous les couvertures."
+ },
+ {
+  "id": "S4",
+  "debut": 12.6,
+  "texte": "Et elle montait sans arrêt le chauffage."
+ },
+ {
+  "id": "S4b",
+  "debut": 14.51,
+  "texte": "Moi, je cuisais."
+ },
+ {
+  "id": "S5",
+  "debut": 15.9,
+  "texte": "Alors je lui ai offert ce châle chauffant."
+ },
+ {
+  "id": "S5b",
+  "debut": 17.8,
+  "texte": "Regarde sa tête quand elle l'essaie."
+ },
+ {
+  "id": "S6",
+  "debut": 19.9,
+  "texte": "Un bouton, trois niveaux de chaleur."
+ },
+ {
+  "id": "S6b",
+  "debut": 21.56,
+  "texte": "La couleur change à chaque fois."
+ },
+ {
+  "id": "S7",
+  "debut": 23.5,
+  "texte": "Elle s'emmitoufle dedans."
+ },
+ {
+  "id": "S7b",
+  "debut": 24.65,
+  "texte": "Et elle ne bouge plus."
+ },
+ {
+  "id": "S8",
+  "debut": 26.5,
+  "texte": "La polaire est toute douce contre la joue."
+ },
+ {
+  "id": "S9",
+  "debut": 29.4,
+  "texte": "Regarde comme elle est bien."
+ },
+ {
+  "id": "S10",
+  "debut": 31.5,
+  "texte": "La poche zippée cache la batterie."
+ },
+ {
+  "id": "S11",
+  "debut": 33.9,
+  "texte": "Elle cuisine les mains libres."
+ },
+ {
+  "id": "S12",
+  "debut": 35.8,
+  "texte": "Elle va chercher le courrier avec."
+ },
+ {
+  "id": "S13",
+  "debut": 38.4,
+  "texte": "Le soir, on savoure une boisson chaude tous les deux."
+ },
+ {
+  "id": "S14",
+  "debut": 42.1,
+  "texte": "Il arrive dans sa boîte, prêt à offrir."
+ },
+ {
+  "id": "S14b",
+  "debut": 44.11,
+  "texte": "Tout est là."
+ },
+ {
+  "id": "S15",
+  "debut": 45.5,
+  "texte": "Commandez le sien, livraison offerte."
+ },
+ {
+  "id": "S16",
+  "debut": 48.6,
+  "texte": "Elle va vous remercier."
+ },
+ {
+  "id": "S16b",
+  "debut": 49.65,
+  "texte": "Et vous, vous allez adorer la voir comme ça, chaque soir."
+ }
+]

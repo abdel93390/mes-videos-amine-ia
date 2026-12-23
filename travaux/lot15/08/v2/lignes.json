@@ -1,0 +1,77 @@
+[
+ {
+  "id": "S1",
+  "debut": 0,
+  "texte": "Les gars, voilà le cadeau pour votre chérie."
+ },
+ {
+  "id": "S1b",
+  "debut": 2.11,
+  "texte": "Faites-moi confiance."
+ },
+ {
+  "id": "S2",
+  "debut": 3.8,
+  "texte": "Dehors, elle est bien au chaud avec son châle."
+ },
+ {
+  "id": "S2b",
+  "debut": 5.95,
+  "texte": "Avec son bouton."
+ },
+ {
+  "id": "S3",
+  "debut": 7.5,
+  "texte": "Sa copine, elle, grelotte et veut le même !"
+ },
+ {
+  "id": "S3b",
+  "debut": 9.64,
+  "texte": "Elle tire dessus."
+ },
+ {
+  "id": "S4",
+  "debut": 11.0,
+  "texte": "Maintenant, elles en ont un chacune."
+ },
+ {
+  "id": "S4b",
+  "debut": 12.89,
+  "texte": "Comme des jumelles."
+ },
+ {
+  "id": "S5",
+  "debut": 14.5,
+  "texte": "Une fois roulé, il se range dans un sac."
+ },
+ {
+  "id": "S6",
+  "debut": 17.2,
+  "texte": "Pratique à emporter."
+ },
+ {
+  "id": "S7",
+  "debut": 19.5,
+  "texte": "Ouvert, c'est un plaid chauffant pour le canapé."
+ },
+ {
+  "id": "S7b",
+  "debut": 21.74,
+  "texte": "Sur les jambes, c'est tout doux et bien chaud."
+ },
+ {
+  "id": "S8",
+  "debut": 24.2,
+  "texte": "Avec un café, c'est le bonheur."
+ },
+ {
+  "id": "S9",
+  "debut": 27.0,
+  "texte": "Commandez le vôtre, livraison offerte."
+ },
+ {
+  "id": "S9b",
+  "debut": 28.74,
+  "texte": "Elle va adorer."
+ }
+]
