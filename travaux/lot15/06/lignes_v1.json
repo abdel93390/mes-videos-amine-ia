@@ -1,0 +1,52 @@
+[
+ {
+  "id": "S1",
+  "debut": 0,
+  "texte": "Toujours froid ? Regarde un peu ce que j'ai trouvé."
+ },
+ {
+  "id": "S2",
+  "debut": 2.55,
+  "texte": "Un châle chauffant !"
+ },
+ {
+  "id": "S3",
+  "debut": 3.23,
+  "texte": "Il se porte comme un poncho."
+ },
+ {
+  "id": "S4",
+  "debut": 5.23,
+  "texte": "Il se ferme d'un zip."
+ },
+ {
+  "id": "S5",
+  "debut": 6.43,
+  "texte": "Branche une batterie."
+ },
+ {
+  "id": "S6",
+  "debut": 7.83,
+  "texte": "Choisis parmi trois niveaux."
+ },
+ {
+  "id": "S7",
+  "debut": 9.53,
+  "texte": "Au chaud tout l'hiver."
+ },
+ {
+  "id": "S8",
+  "debut": 10.93,
+  "texte": "Des moments à deux, bien au chaud."
+ },
+ {
+  "id": "S9",
+  "debut": 13.83,
+  "texte": "Commandez le vôtre, livraison offerte."
+ },
+ {
+  "id": "S9b",
+  "debut": 16.14,
+  "texte": "Fais-toi plaisir."
+ }
+]

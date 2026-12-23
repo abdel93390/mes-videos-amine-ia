@@ -2,12 +2,7 @@
  {
   "id": "S1",
   "debut": 0,
-  "texte": "On ouvre la boîte ensemble ? Regarde un peu ce châle chauffant."
- },
- {
-  "id": "S1b",
-  "debut": 3.6,
-  "texte": "Tu vas voir."
+  "texte": "Maman, encore froid sous ta couverture ? Essaie plutôt ce châle chauffant."
  },
  {
   "id": "S2",
