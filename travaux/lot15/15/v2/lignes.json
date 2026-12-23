@@ -30,43 +30,33 @@
   "texte": "Voilà sa boîte."
  },
  {
-  "id": "S5",
+  "id": "N1",
   "debut": 12.0,
-  "texte": "Il se ferme d'un zip, comme un poncho."
+  "texte": "Tu l'enfiles comme un poncho."
  },
  {
-  "id": "S6",
-  "debut": 14.7,
-  "texte": "Au stade, avec un café."
+  "id": "N2",
+  "debut": 14.3,
+  "texte": "Un bouton, et tu choisis parmi trois niveaux de chaleur."
  },
  {
-  "id": "S7",
-  "debut": 16.6,
-  "texte": "Mamie aussi en profite, dans son fauteuil."
+  "id": "N3",
+  "debut": 17.9,
+  "texte": "Tu t'emmitoufles dedans, la polaire est toute douce contre la joue."
  },
  {
-  "id": "S7b",
-  "debut": 18.51,
-  "texte": "Elle est ravie."
- },
- {
-  "id": "S8",
-  "debut": 20.9,
-  "texte": "Tes mains restent libres."
- },
- {
-  "id": "S9",
-  "debut": 23.0,
-  "texte": "Dans les gradins ou sur la terrasse."
+  "id": "N4",
+  "debut": 21.8,
+  "texte": "Il te suit partout, en cuisine et jusqu'à la boîte aux lettres, les mains libres."
  },
  {
   "id": "S10",
-  "debut": 25.8,
+  "debut": 26.3,
   "texte": "Commandez le vôtre, livraison offerte."
  },
  {
   "id": "S10b",
-  "debut": 28.4,
+  "debut": 28.5,
   "texte": "Et partagez la chaleur à deux."
  }
 ]
