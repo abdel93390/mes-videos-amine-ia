@@ -1,0 +1,47 @@
+[
+ {
+  "id": "S1",
+  "debut": 0,
+  "texte": "Maman, laisse cette vieille couverture."
+ },
+ {
+  "id": "S2",
+  "debut": 2.3,
+  "texte": "Enfile ça, et appuie sur le bouton."
+ },
+ {
+  "id": "S3",
+  "debut": 4.5,
+  "texte": "Dans la boîte : ton châle chauffant tout doux."
+ },
+ {
+  "id": "S4",
+  "debut": 7.1,
+  "texte": "Un bouton, trois niveaux de chaleur."
+ },
+ {
+  "id": "S5",
+  "debut": 9.1,
+  "texte": "Dedans, une polaire épaisse et toute douce."
+ },
+ {
+  "id": "S6",
+  "debut": 11.0,
+  "texte": "La batterie USB se glisse dans la poche."
+ },
+ {
+  "id": "S7",
+  "debut": 12.9,
+  "texte": "Il existe en bordeaux, en vert et en beige."
+ },
+ {
+  "id": "S8",
+  "debut": 16.0,
+  "texte": "Ouvert en entier, il devient un plaid chauffant pour le canapé."
+ },
+ {
+  "id": "S9",
+  "debut": 19.2,
+  "texte": "Commandez le vôtre, livraison offerte."
+ }
+]
