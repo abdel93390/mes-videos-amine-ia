@@ -1,0 +1,27 @@
+[
+ {
+  "id": "S1",
+  "debut": 0,
+  "texte": "Froid devant ton écran ? Regarde."
+ },
+ {
+  "id": "S2",
+  "debut": 2.0,
+  "texte": "Ce châle se ferme d'un zip."
+ },
+ {
+  "id": "S3",
+  "debut": 4.0,
+  "texte": "Un bouton, tu choisis ta chaleur."
+ },
+ {
+  "id": "S4",
+  "debut": 6.6,
+  "texte": "Et tes mains restent libres."
+ },
+ {
+  "id": "S5",
+  "debut": 9.0,
+  "texte": "Sans chauffer toute la maison. Livraison offerte."
+ }
+]

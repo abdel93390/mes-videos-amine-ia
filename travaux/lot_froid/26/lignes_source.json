@@ -1,0 +1,27 @@
+[
+ {
+  "id": "S1",
+  "debut": 0,
+  "texte": "Il gèle au bord du terrain ? Arrête de te battre avec ta grosse veste."
+ },
+ {
+  "id": "S2",
+  "debut": 4.6,
+  "texte": "Sors plutôt ce châle de sa boîte."
+ },
+ {
+  "id": "S3",
+  "debut": 7.0,
+  "texte": "Trois niveaux de chaleur."
+ },
+ {
+  "id": "S4",
+  "debut": 9.0,
+  "texte": "Au bord du terrain, tu es au chaud."
+ },
+ {
+  "id": "S5",
+  "debut": 11.2,
+  "texte": "Commande le tien, livraison offerte."
+ }
+]

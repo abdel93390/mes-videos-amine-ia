@@ -1,0 +1,27 @@
+[
+ {
+  "id": "S1",
+  "debut": 0,
+  "texte": "Ne montre surtout pas ça à une frileuse."
+ },
+ {
+  "id": "S2",
+  "debut": 2.6,
+  "texte": "Elle ne voudra plus l'enlever."
+ },
+ {
+  "id": "S3",
+  "debut": 5.0,
+  "texte": "Un bouton, et ça chauffe."
+ },
+ {
+  "id": "S4",
+  "debut": 7.0,
+  "texte": "Au match, ou au coin du feu."
+ },
+ {
+  "id": "S5",
+  "debut": 9.6,
+  "texte": "Elle aura chaud partout. Commandez, livraison offerte."
+ }
+]

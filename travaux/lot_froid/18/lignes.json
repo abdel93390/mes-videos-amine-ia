@@ -1,0 +1,57 @@
+[
+ {
+  "id": "S1",
+  "debut": 0,
+  "texte": "Pourquoi je ne l'ai pas découvert plus tôt ?"
+ },
+ {
+  "id": "S2",
+  "debut": 3.3,
+  "texte": "Il arrive dans sa boîte, tout beau, tout doux."
+ },
+ {
+  "id": "S3",
+  "debut": 7.3,
+  "texte": "Tu remontes le zip, tu appuies,"
+ },
+ {
+  "id": "S4",
+  "debut": 9.6,
+  "texte": "et la chaleur arrive aussitôt."
+ },
+ {
+  "id": "S5",
+  "debut": 11.6,
+  "texte": "Sur la piste, ton café à la main, tu es bien."
+ },
+ {
+  "id": "S6",
+  "debut": 14.6,
+  "texte": "Au bord du terrain, tu applaudis les mains libres, bien au chaud."
+ },
+ {
+  "id": "S7",
+  "debut": 18.8,
+  "texte": "Au bureau, tu l'enfiles en un instant et tu te remets au travail."
+ },
+ {
+  "id": "S8",
+  "debut": 22.6,
+  "texte": "Sa doublure est toute douce contre toi."
+ },
+ {
+  "id": "S9",
+  "debut": 25.6,
+  "texte": "Même dans l'avion, tu n'as plus besoin d'une grosse couverture."
+ },
+ {
+  "id": "S10",
+  "debut": 29.4,
+  "texte": "À table, sans monter le chauffage."
+ },
+ {
+  "id": "S11",
+  "debut": 32.5,
+  "texte": "Commandez le vôtre, livraison offerte."
+ }
+]
