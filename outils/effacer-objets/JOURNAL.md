@@ -77,3 +77,8 @@ Test depuis le dépôt : `--seulement 479-520` sur la même pub → 42 images, O
 ## 24/12/2026 : décorations de Noël derrière les personnes (lot châle)
 - Couronne sur une porte, sapin dans un salon, guirlande sur une terrasse : effacés avec `decor_derriere_personne.py` (contrôlé sur images avant/après).
 - Dépôt : ne pas faire `git pull` dans la grosse copie (il a rempli le disque avec 15 Go de fichiers incomplets) ; cloner à part avec `--depth 1 --filter=blob:none --sparse`.
+
+## 2026-12-24 : sapins derrière des personnes (châle, vidéo 8)
+- Détourage 1 image sur 3 (`PAS=3`) : 3 fois plus rapide.
+- LaMa redessine un sapin quand le ciel est derrière : `"copie"` (vrais pixels voisins, ou `"image"` = ciel d'un autre plan, `"ton"`), `"ombre"` (feuillage entre les barreaux).
+- La plaque suit la caméra (zoom, déplacement) ; un long plan qui bouge : le couper en 3 plans.
