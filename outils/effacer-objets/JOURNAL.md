@@ -73,3 +73,7 @@ Test depuis le dépôt : `--seulement 479-520` sur la même pub → 42 images, O
 - Recolorer un châle framboise en bordeaux : la règle de teinte prend aussi les lèvres et les narines, même avec un angle de teinte étroit. Toujours protéger le visage image par image (ellipses + lèvres suivies), les mains, ongles, cheveux, fleurs du décor et les lumières du bouton, puis vérifier les lèvres en 1:1. Repères Lab pris sur la photo du produit de l'élève, règles par plan.
 - Petits restes d'écriture au bord de l'image (notice sous le châle) : ils échappent au masque principal ; les chercher sur la vidéo finie en 1:1, bord compris.
 - Couvercle et notice de marque en pleine page : couper le déballage plutôt que d'effacer de grandes zones.
+
+## 24/12/2026 : décorations de Noël derrière les personnes (lot châle)
+- Couronne sur une porte, sapin dans un salon, guirlande sur une terrasse : effacés avec `decor_derriere_personne.py` (contrôlé sur images avant/après).
+- Dépôt : ne pas faire `git pull` dans la grosse copie (il a rempli le disque avec 15 Go de fichiers incomplets) ; cloner à part avec `--depth 1 --filter=blob:none --sparse`.

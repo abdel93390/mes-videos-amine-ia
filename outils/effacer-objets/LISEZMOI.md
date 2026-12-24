@@ -23,3 +23,12 @@
 ## Tout petits logos (bonnet, casque, écusson) : `nettoyer_petits.py`
 Il efface image par image, sans LaMa : il repère les traits clairs ou sombres dans un petit rectangle (fixe, ou qui suit le mouvement), puis les remplit avec la surface autour. Le reste de l'image ne change pas (sortie sans perte). Source en 720x1280.
 `python3 nettoyer_petits.py src.mp4 zones.json sortie.mp4` (exemple de zones : `exemple_zones_petits_logos_patinoire.json`, description des clés en tête du script).
+
+## Grand décor derrière une personne (sapin, guirlande, couronne) : `decor_derriere_personne.py`
+SAM2 (Apache 2.0) détoure la personne sur chaque image, LaMa refait une seule fois le décor de la zone, recollé partout où la personne n'est pas (caméra fixe). Sortie : images PNG par plan.
+`~/.cache/effaceur/env/bin/python outils/effacer-objets/decor_derriere_personne.py base.mp4 out plans.json`
+Plans : `{"nom": {"images":[a,b], "ap":i, "personnes":[{"i":{"pos":[[x,y]],"neg":[[x,y]]}}], "zones":[[[x,y],...]], "trou":"zone"|"tout", "reduit":2, "miroir":y0}}` (`ap` et les images des points comptés depuis le début du plan).
+- Décor contre une porte ou un mur : `"trou":"tout"`. Grand sapin devant une fenêtre : `"trou":"zone","reduit":2` (sinon grosse bavure floue). Halo brumeux : `"miroir": y0` prolonge les vrais pixels du dessus.
+- `REPRENDRE=1` réutilise le détourage et ne refait que le remplissage.
+- `assembler_plans.py NN plan...` recolle les plans dans `NN/base.mp4` (original gardé dans `base_noel.mp4`).
+- Environ 5 min par plan et 1 Go d'images pour 6 plans : surveiller la place (`df -h`).
