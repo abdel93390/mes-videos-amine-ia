@@ -82,3 +82,8 @@ Test depuis le dépôt : `--seulement 479-520` sur la même pub → 42 images, O
 - Détourage 1 image sur 3 (`PAS=3`) : 3 fois plus rapide.
 - LaMa redessine un sapin quand le ciel est derrière : `"copie"` (vrais pixels voisins, ou `"image"` = ciel d'un autre plan, `"ton"`), `"ombre"` (feuillage entre les barreaux).
 - La plaque suit la caméra (zoom, déplacement) ; un long plan qui bouge : le couper en 3 plans.
+
+## 25/12/2026 : châle, sapins retirés sur 14 vidéos (decor_sapins.py, recadrer_plan.py, remettre_images.py)
+- Marche : salon, porche, rue enneigée ; fond refait une fois par plan puis recollé autour des personnes.
+- Raté : repeindre un vêtement à motifs en uni (pantalon) : aspect « collé », bords dentelés. Ne pas le faire.
+- Aplat foncé à la place d'un décor = boîte noire, refusé : refaire une vraie fenêtre ou un vrai mur.

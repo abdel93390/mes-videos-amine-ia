@@ -32,3 +32,10 @@ Plans : `{"nom": {"images":[a,b], "ap":i, "personnes":[{"i":{"pos":[[x,y]],"neg"
 - `REPRENDRE=1` réutilise le détourage et ne refait que le remplissage.
 - `assembler_plans.py NN plan...` recolle les plans dans `NN/base.mp4` (original gardé dans `base_noel.mp4`).
 - Environ 5 min par plan et 1 Go d'images pour 6 plans : surveiller la place (`df -h`).
+
+## Retirer des sapins et guirlandes (caméra qui bouge, plusieurs plans)
+1. `decor_sapins.py base.mp4 sortie plans.json` : comme `decor_derriere_personne.py`, avec en plus `homo` (caméra mobile),
+   `occ` (objet qui passe), `garde` (zones intouchables), `crop` (recadrage), `bras`, `fond`.
+2. `recadrer_plan.py base.mp4 sortie plans.json` : sort le décor du cadre (vrais pixels ; au-delà de 1,5x ça ramollit).
+3. `remettre_images.py base.mp4 nouvelle.mp4 image_debut:dossier …` : remet les plans traités dans la vidéo (sans perte).
+Toujours repartir de la vidéo d'origine non montée (garder une copie avant de commencer).
