@@ -1,7 +1,0 @@
-[
- {"images": [302, 388], "rects": [[0, 66, 100, 172], [203, 98, 288, 136], [283, 36, 405, 136]], "mode": "rect", "methode": "fixe", "marge": 4},
- {"images": [302, 388], "rects": [[0, 645, 95, 792]], "mode": "rect", "methode": "fixe", "marge": 4},
- {"images": [400, 478], "rects": [[0, 220, 130, 400]], "mode": "orange", "methode": "image", "marge": 8},
- {"images": [479, 603], "rects": [[550, 1030, 720, 1230]], "mode": "orange", "methode": "fixe", "marge": 10},
- {"images": [302, 603], "rects": [[586, 1211, 686, 1255]], "mode": "rect", "methode": "image", "marge": 6, "ctx": 32}
-]
